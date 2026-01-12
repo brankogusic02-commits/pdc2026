@@ -1,0 +1,9 @@
+// Export all images from a single file for easier imports
+export const images = {
+  hero: '/images/hero.jpg',
+  services: {
+    diamondCutting: '/images/diamond-cutting.jpg',
+    concreteDrilling: '/images/concrete-drilling.jpg',
+    openingCreation: '/images/opening-creation.jpg'
+  }
+};

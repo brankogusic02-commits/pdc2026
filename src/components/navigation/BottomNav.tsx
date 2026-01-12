@@ -1,0 +1,36 @@
+import React from 'react';
+import { Logo } from '../Logo';
+
+export function BottomNav() {
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 z-50 shadow-lg">
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between py-4">
+          <Logo small />
+
+          <nav className="flex items-center space-x-8">
+            <button
+              onClick={() => scrollToSection('services')}
+              className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
+            >
+              Services
+            </button>
+            <button
+              onClick={() => scrollToSection('contact')}
+              className="px-6 py-2 bg-gradient-to-br from-slate-900 to-slate-700 text-white text-sm font-medium rounded-lg hover:from-slate-800 hover:to-slate-600 transition-all duration-300 shadow-sm"
+            >
+              Contact
+            </button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  );
+}
