@@ -1,6 +1,12 @@
-import React from 'react';
 import { Plus, Minus } from 'lucide-react';
-import { Service } from './servicesData';
+
+interface Service {
+  id: string;
+  title: string;
+  description: string;
+  features: string[];
+  image: string;
+}
 
 interface ServiceItemProps {
   service: Service;

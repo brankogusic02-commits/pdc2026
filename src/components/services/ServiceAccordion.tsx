@@ -1,17 +1,28 @@
-import React from 'react';
-import { Plus, Minus } from 'lucide-react';
+import { useState } from 'react';
 import { ServiceItem } from './ServiceItem';
-import { services } from './servicesData';
+import { images } from '../../assets/images';
+import { useLanguage } from '../../i18n';
+
+// Map service IDs to their images
+const serviceImages: Record<string, string> = {
+  'diamond-cutting': images.services.diamondCutting,
+  'concrete-drilling': images.services.concreteDrilling,
+  'opening-creation': images.services.openingCreation,
+};
 
 export function ServiceAccordion() {
-  const [activeIndex, setActiveIndex] = React.useState<number | null>(null);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const { t } = useLanguage();
 
   return (
     <div className="space-y-2">
-      {services.map((service, index) => (
+      {t.services.items.map((service, index) => (
         <ServiceItem
           key={service.id}
-          service={service}
+          service={{
+            ...service,
+            image: serviceImages[service.id] || ''
+          }}
           isActive={activeIndex === index}
           onClick={() => setActiveIndex(activeIndex === index ? null : index)}
         />

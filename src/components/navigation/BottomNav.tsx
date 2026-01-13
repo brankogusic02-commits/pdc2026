@@ -1,7 +1,9 @@
-import React from 'react';
 import { Logo } from '../Logo';
+import { useLanguage } from '../../i18n';
 
 export function BottomNav() {
+  const { t } = useLanguage();
+
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
@@ -20,13 +22,13 @@ export function BottomNav() {
               onClick={() => scrollToSection('services')}
               className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
             >
-              Services
+              {t.nav.services}
             </button>
             <button
               onClick={() => scrollToSection('contact')}
               className="px-6 py-2 bg-gradient-to-br from-slate-900 to-slate-700 text-white text-sm font-medium rounded-lg hover:from-slate-800 hover:to-slate-600 transition-all duration-300 shadow-sm"
             >
-              Contact
+              {t.nav.contact}
             </button>
           </nav>
         </div>
