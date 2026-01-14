@@ -26,7 +26,7 @@ export function BottomNav() {
             </button>
             <button
               onClick={() => scrollToSection('contact')}
-              className="px-6 py-2 bg-gradient-to-br from-slate-900 to-slate-700 text-white text-sm font-medium rounded-lg hover:from-slate-800 hover:to-slate-600 transition-all duration-300 shadow-sm"
+              className="px-6 py-2 bg-[#E9B308] text-slate-900 text-sm font-semibold rounded-lg hover:bg-yellow-400 transition-all duration-300 shadow-sm"
             >
               {t.nav.contact}
             </button>

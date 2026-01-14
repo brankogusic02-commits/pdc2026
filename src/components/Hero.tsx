@@ -9,8 +9,8 @@ export function Hero() {
     <div className="container mx-auto px-4 py-24 md:py-32">
       <div className="grid md:grid-cols-2 gap-16 items-center">
         <div className="animate-fade-in-up">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/5 border border-slate-200 mb-6">
-            <Sparkles className="h-4 w-4 text-slate-700" />
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pdc-yellow/10 border border-pdc-yellow/30 mb-6">
+            <Sparkles className="h-4 w-4 text-pdc-yellow" />
             <span className="text-sm font-medium text-slate-700">{t.hero.badge}</span>
           </div>
           <h2 className="text-6xl md:text-7xl lg:text-8xl font-bold mb-8 leading-[0.95] bg-gradient-to-br from-slate-900 via-slate-700 to-slate-900 bg-clip-text text-transparent">
@@ -36,9 +36,9 @@ export function Hero() {
             alt="Concrete cutting"
             className="relative w-full aspect-square object-cover rounded-3xl shadow-2xl shadow-slate-900/20"
           />
-          <div className="absolute -bottom-6 -right-6 bg-gradient-to-br from-slate-900 to-slate-700 text-white p-6 rounded-2xl shadow-xl backdrop-blur-sm">
+          <div className="absolute -bottom-6 -right-6 bg-pdc-yellow text-slate-900 p-6 rounded-2xl shadow-xl">
             <p className="text-sm font-semibold">{t.hero.certified}</p>
-            <p className="text-xs text-slate-300 mt-1">{t.hero.standards}</p>
+            <p className="text-xs text-slate-700 mt-1">{t.hero.standards}</p>
           </div>
         </div>
       </div>

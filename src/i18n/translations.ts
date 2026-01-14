@@ -24,42 +24,48 @@ export const translations = {
         // Services Section
         services: {
             title: 'Naše Usluge',
-            subtitle: 'Sveobuhvatna rješenja dijamantnog rezanja prilagođena vašim građevinskim potrebama',
+            subtitle: 'Sveobuhvatna rješenja dijamantnog rezanja i bušenja betona prilagođena vašim građevinskim potrebama. Pružamo profesionalne usluge u Rijeci, Primorsko-goranskoj županiji i cijeloj Hrvatskoj.',
             items: [
                 {
                     id: 'diamond-cutting',
                     title: 'Dijamantno Zidno Piljenje',
-                    description: 'Precizno rezanje betonskih površina pomoću najsuvremenije dijamantne tehnologije za čiste i točne rezultate.',
+                    description: 'Profesionalno dijamantno rezanje betona i armiranog betona pomoću najsuvremenije dijamantne tehnologije. Naše usluge zidnog piljenja garantiraju čiste, precizne rezove bez vibracija i oštećenja okolne strukture. Idealno rješenje za renovacije, adaptacije stanova, rušenje zidova i sve vrste građevinskih radova u Rijeci i okolici.',
                     features: [
-                        'Mogućnost rezanja zidova i podova',
-                        'Precizno rezanje do 700mm dubine',
-                        'Bez vibracija, bez oštećenja strukture',
-                        'Savršeno za renovacije i adaptacije',
-                        'Minimalna prašina i buka'
+                        'Rezanje betonskih zidova i podova do 700mm dubine',
+                        'Precizno dijamantno piljenje bez vibracija',
+                        'Nema oštećenja postojeće strukture objekta',
+                        'Savršeno za renovacije, adaptacije i rekonstrukcije',
+                        'Minimalna prašina i buka - idealno za stambene objekte',
+                        'Brza i efikasna realizacija projekta',
+                        'Certificirana oprema i obučeni operateri'
                     ]
                 },
                 {
                     id: 'concrete-drilling',
                     title: 'Dijamantno Bušenje',
-                    description: 'Profesionalno bušenje rupa različitih promjera u armiranom betonu i drugim građevinskim materijalima.',
+                    description: 'Profesionalno dijamantno bušenje rupa u armiranom betonu, cigli i kamenu. Koristimo dijamantne krune za precizno bušenje rupa različitih promjera za instalacije ventilacije, klima uređaja, elektrike, vodovoda i kanalizacije. Naša usluga bušenja betona dostupna je u Rijeci, Opatiji, Krku i cijeloj Primorsko-goranskoj županiji.',
                     features: [
-                        'Promjeri od 32mm do 202mm',
-                        'Vertikalno i horizontalno bušenje',
-                        'Minimalna prašina i buka',
-                        'Idealno za instalacije',
-                        'Čiste i precizne rupe svaki put'
+                        'Bušenje rupa promjera od 32mm do 202mm',
+                        'Vertikalno i horizontalno dijamantno bušenje',
+                        'Bušenje u armiranom betonu, cigli i kamenu',
+                        'Idealno za instalacije klime, ventilacije i vodovoda',
+                        'Minimalna prašina i buka tijekom radova',
+                        'Precizne i čiste rupe bez pucanja materijala',
+                        'Mogućnost bušenja pod kutom'
                     ]
                 },
                 {
                     id: 'opening-creation',
                     title: 'Izrada Otvora',
-                    description: 'Stručna izrada otvora za prozore, vrata i instalacije u betonskim konstrukcijama s preciznošću.',
+                    description: 'Stručna izrada otvora za prozore, vrata, prolaze i instalacije u betonskim i armiranobetonskim konstrukcijama. Koristimo kombinaciju dijamantnog rezanja i bušenja za preciznu izradu otvora bilo koje veličine. Naši stručnjaci analiziraju strukturalni integritet prije početka radova za maksimalnu sigurnost.',
                     features: [
-                        'Laserski precizna mjerenja',
-                        'Analiza strukturalnog integriteta',
-                        'Brza realizacija projekta',
-                        'Čisti završni rezovi',
-                        'Sveobuhvatni sigurnosni protokoli'
+                        'Izrada otvora za prozore i vrata svih dimenzija',
+                        'Laserski precizna mjerenja i označavanje',
+                        'Analiza strukturalnog integriteta konstrukcije',
+                        'Otvori za ventilacijske kanale i instalacije',
+                        'Čisti završni rezovi bez dodatne obrade',
+                        'Sveobuhvatni sigurnosni protokoli',
+                        'Savjetovanje o optimalnom rješenju za vaš projekt'
                     ]
                 }
             ]
@@ -132,42 +138,48 @@ export const translations = {
         // Services Section
         services: {
             title: 'Our Services',
-            subtitle: 'Comprehensive diamond cutting solutions tailored to your construction needs',
+            subtitle: 'Comprehensive diamond cutting and concrete drilling solutions tailored to your construction needs. Professional services available in Rijeka, Primorje-Gorski Kotar County, and throughout Croatia.',
             items: [
                 {
                     id: 'diamond-cutting',
                     title: 'Diamond Wall Sawing',
-                    description: 'Precision cutting of concrete surfaces using state-of-the-art diamond technology for clean, accurate results.',
+                    description: 'Professional diamond concrete cutting and reinforced concrete sawing using state-of-the-art diamond blade technology. Our wall sawing services deliver clean, precise cuts without vibration or damage to surrounding structures. The ideal solution for renovations, apartment adaptations, wall demolition, and all types of construction work in Rijeka and surrounding areas.',
                     features: [
-                        'Wall and floor cutting capabilities',
-                        'Precision cutting up to 700mm depth',
-                        'Vibration-free, no structural damage',
-                        'Perfect for renovation and adaptation projects',
-                        'Minimal dust and noise generation'
+                        'Concrete wall and floor cutting up to 700mm depth',
+                        'Precision diamond sawing without vibrations',
+                        'No damage to existing building structure',
+                        'Perfect for renovations, adaptations, and reconstructions',
+                        'Minimal dust and noise - ideal for residential buildings',
+                        'Fast and efficient project completion',
+                        'Certified equipment and trained operators'
                     ]
                 },
                 {
                     id: 'concrete-drilling',
                     title: 'Core Drilling',
-                    description: 'Professional drilling of various diameter holes in reinforced concrete and other construction materials.',
+                    description: 'Professional diamond core drilling in reinforced concrete, brick, and stone. We use diamond core bits for precise hole drilling of various diameters for HVAC installations, air conditioning, electrical, plumbing, and sewage systems. Our concrete drilling service is available in Rijeka, Opatija, Krk, and throughout Primorje-Gorski Kotar County.',
                     features: [
-                        'Diameters from 32mm to 202mm',
-                        'Vertical and horizontal drilling',
-                        'Minimal dust and noise',
-                        'Ideal for utility installations',
-                        'Clean, precise holes every time'
+                        'Hole drilling from 32mm to 202mm diameter',
+                        'Vertical and horizontal diamond drilling',
+                        'Drilling in reinforced concrete, brick, and stone',
+                        'Ideal for HVAC, ventilation, and plumbing installations',
+                        'Minimal dust and noise during work',
+                        'Precise and clean holes without material cracking',
+                        'Angle drilling capability'
                     ]
                 },
                 {
                     id: 'opening-creation',
                     title: 'Opening Creation',
-                    description: 'Expert creation of openings for windows, doors, and installations in concrete structures with precision.',
+                    description: 'Expert creation of openings for windows, doors, passageways, and installations in concrete and reinforced concrete structures. We use a combination of diamond cutting and drilling for precise opening creation of any size. Our specialists analyze structural integrity before starting work for maximum safety.',
                     features: [
-                        'Laser-accurate measurements',
-                        'Structural integrity analysis',
-                        'Fast project completion',
-                        'Clean finishing cuts',
-                        'Comprehensive safety protocols'
+                        'Window and door opening creation of all dimensions',
+                        'Laser-precise measurements and marking',
+                        'Structural integrity analysis of construction',
+                        'Openings for ventilation ducts and installations',
+                        'Clean finishing cuts without additional processing',
+                        'Comprehensive safety protocols',
+                        'Consultation on optimal solution for your project'
                     ]
                 }
             ]

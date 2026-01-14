@@ -13,23 +13,25 @@ function AppContent() {
   return (
     <div className="min-h-screen pb-20">
       <Header />
-      <Hero />
-      <Services />
-      <Contact />
-      <FAQ />
+      <main>
+        <Hero />
+        <Services />
+        <Contact />
+        <FAQ />
+      </main>
       <BottomNav />
 
-      <footer className="py-12 border-t border-slate-200 bg-slate-50">
+      <footer className="py-12 border-t border-slate-200 bg-slate-50" role="contentinfo">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <p className="text-slate-600">
-              © 2025 <span className="font-semibold text-slate-900">PDC</span>. {t.footer.rights}
+              © 2026 <span className="font-semibold text-slate-900">PDC</span>. {t.footer.rights}
             </p>
-            <div className="flex gap-8 text-sm">
+            <nav className="flex gap-8 text-sm" aria-label="Footer navigation">
               <a href="#services" className="text-slate-600 hover:text-slate-900 transition-colors">{t.nav.services}</a>
               <a href="#contact" className="text-slate-600 hover:text-slate-900 transition-colors">{t.nav.contact}</a>
               <a href="mailto:info@pdc.com" className="text-slate-600 hover:text-slate-900 transition-colors">Email</a>
-            </div>
+            </nav>
           </div>
         </div>
       </footer>

@@ -1,0 +1,14 @@
+# PDC Croatia - Robots.txt
+# https://pdc-croatia.com
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://pdc-croatia.com/sitemap.xml
+
+# Disallow admin/private areas (none currently)
+# Disallow: /admin/
+
+# Crawl-delay for respectful crawling
+Crawl-delay: 1

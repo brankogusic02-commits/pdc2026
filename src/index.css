@@ -10,7 +10,9 @@
     font-family: 'Inter', sans-serif;
   }
 
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     @apply font-semibold tracking-tight;
   }
 
@@ -32,10 +34,7 @@
 }
 
 .neo-button {
-  @apply px-8 py-4 bg-gradient-to-br from-slate-900 to-slate-700 text-white font-medium
-         rounded-xl hover:from-slate-800 hover:to-slate-600 transition-all duration-300
-         shadow-lg shadow-slate-900/25 hover:shadow-xl hover:shadow-slate-900/40
-         hover:-translate-y-0.5 active:translate-y-0;
+  @apply px-8 py-4 bg-[#E9B308] text-slate-900 font-semibold rounded-xl hover:bg-yellow-400 transition-all duration-300 shadow-lg shadow-[#E9B308]/25 hover:shadow-xl hover:shadow-[#E9B308]/40 hover:-translate-y-0.5 active:translate-y-0;
 }
 
 @keyframes fadeInUp {
@@ -43,6 +42,7 @@
     opacity: 0;
     transform: translateY(30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);

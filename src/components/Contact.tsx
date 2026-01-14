@@ -13,8 +13,8 @@ export function Contact() {
 
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-white rounded-2xl p-8 shadow-lg shadow-slate-200/50 border border-slate-100 hover:shadow-xl hover:shadow-slate-200/70 transition-all duration-300">
-              <div className="w-12 h-12 bg-gradient-to-br from-slate-900 to-slate-700 rounded-xl flex items-center justify-center mb-4">
-                <Phone className="h-6 w-6 text-white" />
+              <div className="w-12 h-12 bg-[#E9B308]/10 rounded-xl flex items-center justify-center mb-4">
+                <Phone className="h-6 w-6 text-[#E9B308]" />
               </div>
               <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-2">{t.contact.phone}</h3>
               <p className="text-xl font-semibold text-slate-900 mb-4">+385 91 945 1637</p>
@@ -27,8 +27,8 @@ export function Contact() {
             </div>
 
             <div className="bg-white rounded-2xl p-8 shadow-lg shadow-slate-200/50 border border-slate-100 hover:shadow-xl hover:shadow-slate-200/70 transition-all duration-300">
-              <div className="w-12 h-12 bg-gradient-to-br from-slate-900 to-slate-700 rounded-xl flex items-center justify-center mb-4">
-                <Mail className="h-6 w-6 text-white" />
+              <div className="w-12 h-12 bg-[#E9B308]/10 rounded-xl flex items-center justify-center mb-4">
+                <Mail className="h-6 w-6 text-[#E9B308]" />
               </div>
               <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-2">{t.contact.email}</h3>
               <p className="text-xl font-semibold text-slate-900 mb-4">info@pdc.com</p>
@@ -41,8 +41,8 @@ export function Contact() {
             </div>
 
             <div className="bg-white rounded-2xl p-8 shadow-lg shadow-slate-200/50 border border-slate-100 hover:shadow-xl hover:shadow-slate-200/70 transition-all duration-300">
-              <div className="w-12 h-12 bg-gradient-to-br from-slate-900 to-slate-700 rounded-xl flex items-center justify-center mb-4">
-                <MapPin className="h-6 w-6 text-white" />
+              <div className="w-12 h-12 bg-[#E9B308]/10 rounded-xl flex items-center justify-center mb-4">
+                <MapPin className="h-6 w-6 text-[#E9B308]" />
               </div>
               <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-2">{t.contact.location}</h3>
               <p className="text-xl font-semibold text-slate-900 mb-4">Lučinići 19, Marinići</p>

@@ -38,8 +38,8 @@ export function ServiceItem({ service, isActive, onClick }: ServiceItemProps) {
             <ul className="space-y-3">
               {service.features.map((feature, index) => (
                 <li key={index} className="flex items-start gap-3 text-slate-700">
-                  <span className="w-5 h-5 rounded-full bg-gradient-to-br from-slate-900 to-slate-700 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <span className="w-1.5 h-1.5 bg-white rounded-full" />
+                  <span className="w-5 h-5 rounded-full bg-[#E9B308]/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <span className="w-1.5 h-1.5 bg-[#E9B308] rounded-full" />
                   </span>
                   {feature}
                 </li>
