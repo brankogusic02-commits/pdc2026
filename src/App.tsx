@@ -1,14 +1,31 @@
-
+import {
+  createBrowserRouter,
+  RouterProvider,
+  Routes,
+  Route,
+  ScrollRestoration,
+  Outlet
+} from 'react-router-dom';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Services } from './components/Services';
 import { Contact } from './components/Contact';
 import { FAQ } from './components/faq/FAQ';
 import { Partners } from './components/Partners';
+import { PartnerPage } from './components/PartnerPage';
 import { BottomNav } from './components/navigation/BottomNav';
 import { LanguageProvider, useLanguage } from './i18n';
 
-function AppContent() {
+function Root() {
+  return (
+    <>
+      <ScrollRestoration />
+      <Outlet />
+    </>
+  );
+}
+
+function HomePage() {
   const { t } = useLanguage();
 
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -61,10 +78,27 @@ function AppContent() {
   );
 }
 
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <Root />,
+    children: [
+      {
+        path: "/",
+        element: <HomePage />,
+      },
+      {
+        path: "/partners/:id",
+        element: <PartnerPage />,
+      },
+    ],
+  },
+]);
+
 function App() {
   return (
     <LanguageProvider>
-      <AppContent />
+      <RouterProvider router={router} />
     </LanguageProvider>
   );
 }

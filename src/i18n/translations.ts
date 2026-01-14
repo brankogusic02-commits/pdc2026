@@ -114,6 +114,38 @@ export const translations = {
         partners: {
             title: 'Naši Partneri i Oprema',
             subtitle: 'Koristimo samo najbolju profesionalnu opremu renomiranih svjetskih proizvođača kako bismo osigurali vrhunsku kvalitetu i pouzdanost.',
+            items: {
+                husqvarna: {
+                    title: 'Husqvarna Construction',
+                    description: 'Husqvarna Construction je svjetski lider u građevinskoj industriji, poznat po svojim inovativnim rješenjima za rezanje i bušenje betona. Koristimo njihove napredne zidne pile i sustave za bušenje koji osiguravaju maksimalnu preciznost i učinkovitost.',
+                    features: [
+                        'Napredna tehnologija visoke frekvencije (Prime™)',
+                        'Ergonomski dizajn za sigurniji rad',
+                        'Modularni sustavi za fleksibilnu primjenu',
+                        'Eko-friendly električni motori bez ispušnih plinova'
+                    ]
+                },
+                atlasCopco: {
+                    title: 'Atlas Copco',
+                    description: 'Atlas Copco pruža robusna i pouzdana rješenja za teške uvjete rada. Njihova oprema za komprimirani zrak i alati za rušenje ključni su za naše projekte koji zahtijevaju veliku snagu i izdržljivost.',
+                    features: [
+                        'Izdržljiva pneumatska oprema',
+                        'Visoka učinkovitost i niska potrošnja energije',
+                        'Dizajnirano za najteže uvjete rada',
+                        'Pouzdana tehnologija za kontinuirani rad'
+                    ]
+                },
+                hilti: {
+                    title: 'Hilti',
+                    description: 'Hilti je sinonim za kvalitetu i inovaciju u građevinarstvu. Njihovi sustavi za dijamantno bušenje i pričvršćivanje omogućuju nam izvođenje najzahtjevnijih preciznih radova s lakoćom.',
+                    features: [
+                        'Vrhunska preciznost dijamantnih kruna',
+                        'Sustavi za upravljanje vodom i prašinom',
+                        'Pametni alati s digitalnom povezivošću',
+                        'Sigurnosne značajke (ATC) za zaštitu operatera'
+                    ]
+                }
+            }
         },
 
         // Footer
@@ -234,6 +266,38 @@ export const translations = {
         partners: {
             title: 'Our Partners & Equipment',
             subtitle: 'We use only the best professional equipment from world-renowned manufacturers to ensure top quality and reliability.',
+            items: {
+                husqvarna: {
+                    title: 'Husqvarna Construction',
+                    description: 'Husqvarna Construction is a world leader in the construction industry, known for its innovative solutions for concrete cutting and drilling. We use their advanced wall saws and drilling systems that ensure maximum precision and efficiency.',
+                    features: [
+                        'Advanced high-frequency technology (Prime™)',
+                        'Ergonomic design for safer operation',
+                        'Modular systems for flexible application',
+                        'Eco-friendly electric motors with no exhaust emissions'
+                    ]
+                },
+                atlasCopco: {
+                    title: 'Atlas Copco',
+                    description: 'Atlas Copco provides robust and reliable solutions for tough working conditions. Their compressed air equipment and demolition tools are crucial for our projects requiring high power and durability.',
+                    features: [
+                        'Durable pneumatic equipment',
+                        'High efficiency and low energy consumption',
+                        'Designed for the toughest working conditions',
+                        'Reliable technology for continuous operation'
+                    ]
+                },
+                hilti: {
+                    title: 'Hilti',
+                    description: 'Hilti is synonymous with quality and innovation in construction. Their diamond drilling and fastening systems allow us to perform the most demanding precision work with ease.',
+                    features: [
+                        'Superior precision of diamond core bits',
+                        'Water and dust management systems',
+                        'Smart tools with digital connectivity',
+                        'Safety features (ATC) for operator protection'
+                    ]
+                }
+            }
         },
 
         // Footer

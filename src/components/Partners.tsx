@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { images } from '../assets/images';
 import { useLanguage } from '../i18n';
 
@@ -5,9 +6,9 @@ export function Partners() {
     const { t } = useLanguage();
 
     const partners = [
-        { name: 'Husqvarna', logo: images.partners.husqvarna, height: 'h-12 md:h-16' },
-        { name: 'Atlas Copco', logo: images.partners.atlasCopco, height: 'h-10 md:h-14' },
-        { name: 'Hilti', logo: images.partners.hilti, height: 'h-10 md:h-14' },
+        { name: 'Husqvarna', id: 'husqvarna', logo: images.partners.husqvarna, height: 'h-12 md:h-16' },
+        { name: 'Atlas Copco', id: 'atlas-copco', logo: images.partners.atlasCopco, height: 'h-10 md:h-14' },
+        { name: 'Hilti', id: 'hilti', logo: images.partners.hilti, height: 'h-10 md:h-14' },
     ];
 
     return (
@@ -20,8 +21,9 @@ export function Partners() {
 
                 <div className="flex flex-wrap justify-center items-center gap-12 md:gap-24">
                     {partners.map((partner) => (
-                        <div
+                        <Link
                             key={partner.name}
+                            to={`/partners/${partner.id === 'atlas-copco' ? 'atlasCopco' : partner.id}`}
                             className="group relative transition-all duration-300 hover:scale-105"
                         >
                             <img
@@ -29,7 +31,7 @@ export function Partners() {
                                 alt={`${partner.name} logo`}
                                 className={`${partner.height} w-auto object-contain filter grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300`}
                             />
-                        </div>
+                        </Link>
                     ))}
                 </div>
             </div>
