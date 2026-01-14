@@ -1,8 +1,6 @@
 import {
   createBrowserRouter,
   RouterProvider,
-  Routes,
-  Route,
   ScrollRestoration,
   Outlet
 } from 'react-router-dom';
@@ -69,7 +67,7 @@ function HomePage() {
               >
                 {t.nav.contact}
               </a>
-              <a href="mailto:info@pdc.com" className="text-slate-600 hover:text-slate-900 transition-colors">Email</a>
+              <a href="mailto:info@pdc.hr" className="text-slate-600 hover:text-slate-900 transition-colors">Email</a>
             </nav>
           </div>
         </div>

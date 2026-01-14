@@ -31,9 +31,9 @@ export function Contact() {
                 <Mail className="h-6 w-6 text-[#E9B308]" />
               </div>
               <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-2">{t.contact.email}</h3>
-              <p className="text-xl font-semibold text-slate-900 mb-4">info@pdc.com</p>
+              <p className="text-xl font-semibold text-slate-900 mb-4">info@pdc.hr</p>
               <a
-                href="mailto:info@pdc.com"
+                href="mailto:info@pdc.hr"
                 className="text-sm text-slate-600 hover:text-slate-900 font-medium transition-colors"
               >
                 {t.contact.sendMessage}
