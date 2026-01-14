@@ -5,6 +5,14 @@ import { useLanguage } from '../i18n';
 export function Hero() {
   const { t } = useLanguage();
 
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <div className="container mx-auto px-4 py-12 md:py-32">
       <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
@@ -20,11 +28,19 @@ export function Hero() {
             {t.hero.description}
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <a href="#contact" className="neo-button text-center group">
+            <a
+              href="#contact"
+              onClick={(e) => scrollToSection(e, 'contact')}
+              className="neo-button text-center group"
+            >
               {t.hero.cta}
               <ArrowRight className="inline-block ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </a>
-            <a href="#services" className="px-8 py-4 text-slate-700 font-medium rounded-xl border-2 border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-all duration-300 text-center">
+            <a
+              href="#services"
+              onClick={(e) => scrollToSection(e, 'services')}
+              className="px-8 py-4 text-slate-700 font-medium rounded-xl border-2 border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-all duration-300 text-center"
+            >
               {t.hero.secondary}
             </a>
           </div>

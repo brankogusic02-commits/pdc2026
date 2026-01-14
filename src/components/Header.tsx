@@ -8,6 +8,15 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { t } = useLanguage();
 
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    setIsMenuOpen(false);
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <header className="py-6 backdrop-blur-md bg-white/80 sticky top-0 z-40 border-b border-slate-200/50 shadow-sm">
       <div className="container mx-auto px-4">
@@ -16,12 +25,20 @@ export function Header() {
 
           <div className="hidden md:flex items-center gap-8">
             <nav className="flex space-x-12 text-sm font-medium">
-              <a href="#services" className="text-slate-600 hover:text-slate-900 transition-colors relative group">
+              <a
+                href="#services"
+                onClick={(e) => scrollToSection(e, 'services')}
+                className="text-slate-600 hover:text-slate-900 transition-colors relative group"
+              >
                 {t.nav.services}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-slate-900 transition-all group-hover:w-full"></span>
               </a>
 
-              <a href="#contact" className="text-slate-600 hover:text-slate-900 transition-colors relative group">
+              <a
+                href="#contact"
+                onClick={(e) => scrollToSection(e, 'contact')}
+                className="text-slate-600 hover:text-slate-900 transition-colors relative group"
+              >
                 {t.nav.contact}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-slate-900 transition-all group-hover:w-full"></span>
               </a>
@@ -44,9 +61,21 @@ export function Header() {
       {isMenuOpen && (
         <div className="md:hidden absolute w-full bg-white/95 backdrop-blur-lg z-50 border-b border-slate-200 shadow-xl">
           <nav className="container mx-auto px-4 py-6 space-y-4 text-lg font-medium">
-            <a href="#services" className="block text-slate-900 hover:text-slate-600 transition-colors">{t.nav.services}</a>
+            <a
+              href="#services"
+              onClick={(e) => scrollToSection(e, 'services')}
+              className="block text-slate-900 hover:text-slate-600 transition-colors"
+            >
+              {t.nav.services}
+            </a>
 
-            <a href="#contact" className="block text-slate-900 hover:text-slate-600 transition-colors">{t.nav.contact}</a>
+            <a
+              href="#contact"
+              onClick={(e) => scrollToSection(e, 'contact')}
+              className="block text-slate-900 hover:text-slate-600 transition-colors"
+            >
+              {t.nav.contact}
+            </a>
           </nav>
         </div>
       )}

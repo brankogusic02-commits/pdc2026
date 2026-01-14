@@ -11,6 +11,14 @@ import { LanguageProvider, useLanguage } from './i18n';
 function AppContent() {
   const { t } = useLanguage();
 
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <div className="min-h-screen pb-20">
       <Header />
@@ -30,8 +38,20 @@ function AppContent() {
               © 2026 <span className="font-semibold text-slate-900">PDC</span>. {t.footer.rights}
             </p>
             <nav className="flex gap-8 text-sm" aria-label="Footer navigation">
-              <a href="#services" className="text-slate-600 hover:text-slate-900 transition-colors">{t.nav.services}</a>
-              <a href="#contact" className="text-slate-600 hover:text-slate-900 transition-colors">{t.nav.contact}</a>
+              <a
+                href="#services"
+                onClick={(e) => scrollToSection(e, 'services')}
+                className="text-slate-600 hover:text-slate-900 transition-colors"
+              >
+                {t.nav.services}
+              </a>
+              <a
+                href="#contact"
+                onClick={(e) => scrollToSection(e, 'contact')}
+                className="text-slate-600 hover:text-slate-900 transition-colors"
+              >
+                {t.nav.contact}
+              </a>
               <a href="mailto:info@pdc.com" className="text-slate-600 hover:text-slate-900 transition-colors">Email</a>
             </nav>
           </div>
