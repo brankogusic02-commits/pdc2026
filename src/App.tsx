@@ -4,6 +4,7 @@ import { Hero } from './components/Hero';
 import { Services } from './components/Services';
 import { Contact } from './components/Contact';
 import { FAQ } from './components/faq/FAQ';
+import { Partners } from './components/Partners';
 import { BottomNav } from './components/navigation/BottomNav';
 import { LanguageProvider, useLanguage } from './i18n';
 
@@ -18,6 +19,7 @@ function AppContent() {
         <Services />
         <Contact />
         <FAQ />
+        <Partners />
       </main>
       <BottomNav />
 

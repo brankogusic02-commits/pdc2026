@@ -110,6 +110,12 @@ export const translations = {
             ]
         },
 
+        // Partners Section
+        partners: {
+            title: 'Naši Partneri i Oprema',
+            subtitle: 'Koristimo samo najbolju profesionalnu opremu renomiranih svjetskih proizvođača kako bismo osigurali vrhunsku kvalitetu i pouzdanost.',
+        },
+
         // Footer
         footer: {
             rights: 'Sva prava pridržana.',
@@ -222,6 +228,12 @@ export const translations = {
                     answer: 'We use state-of-the-art diamond cutting technology and professional-grade equipment to ensure precision, efficiency, and minimal disturbance to existing structures.'
                 }
             ]
+        },
+
+        // Partners Section
+        partners: {
+            title: 'Our Partners & Equipment',
+            subtitle: 'We use only the best professional equipment from world-renowned manufacturers to ensure top quality and reliability.',
         },
 
         // Footer

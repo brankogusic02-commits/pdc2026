@@ -5,5 +5,10 @@ export const images = {
     diamondCutting: '/images/diamond-cutting.jpg',
     concreteDrilling: '/images/concrete-drilling.jpg',
     openingCreation: '/images/opening-creation.jpg'
+  },
+  partners: {
+    hilti: '/partners/hilti.png',
+    husqvarna: '/partners/husqvarna.png',
+    atlasCopco: '/partners/atlas-copco.png'
   }
 };

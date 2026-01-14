@@ -1,0 +1,38 @@
+import { images } from '../assets/images';
+import { useLanguage } from '../i18n';
+
+export function Partners() {
+    const { t } = useLanguage();
+
+    const partners = [
+        { name: 'Husqvarna', logo: images.partners.husqvarna, height: 'h-12 md:h-16' },
+        { name: 'Atlas Copco', logo: images.partners.atlasCopco, height: 'h-10 md:h-14' },
+        { name: 'Hilti', logo: images.partners.hilti, height: 'h-10 md:h-14' },
+    ];
+
+    return (
+        <section className="py-16 bg-slate-50 border-t border-slate-200">
+            <div className="container mx-auto px-4">
+                <div className="text-center mb-12 max-w-2xl mx-auto">
+                    <h2 className="text-3xl md:text-4xl font-bold mb-4 text-slate-900">{t.partners.title}</h2>
+                    <p className="text-slate-600">{t.partners.subtitle}</p>
+                </div>
+
+                <div className="flex flex-wrap justify-center items-center gap-12 md:gap-24">
+                    {partners.map((partner) => (
+                        <div
+                            key={partner.name}
+                            className="group relative transition-all duration-300 hover:scale-105"
+                        >
+                            <img
+                                src={partner.logo}
+                                alt={`${partner.name} logo`}
+                                className={`${partner.height} w-auto object-contain filter grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300`}
+                            />
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+    );
+}
