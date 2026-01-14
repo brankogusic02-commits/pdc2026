@@ -1,4 +1,4 @@
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles, Phone } from 'lucide-react';
 import { images } from '../assets/images';
 import { useLanguage } from '../i18n';
 
@@ -35,6 +35,13 @@ export function Hero() {
             >
               {t.hero.cta}
               <ArrowRight className="inline-block ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+            </a>
+            <a
+              href="tel:+385919451637"
+              className="px-8 py-4 bg-slate-100 text-slate-900 font-semibold rounded-xl hover:bg-slate-200 transition-all duration-300 shadow-md hover:shadow-lg active:translate-y-0 text-center flex items-center justify-center gap-2"
+            >
+              <Phone className="h-5 w-5 text-[#E9B308]" />
+              {t.contact.callUs.replace(' →', '')}
             </a>
             <a
               href="#services"
