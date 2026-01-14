@@ -31,7 +31,7 @@ export function ServiceItem({ service, isActive, onClick }: ServiceItemProps) {
         </div>
       </button>
 
-      <div className={`overflow-hidden transition-all duration-500 ${isActive ? 'max-h-[800px]' : 'max-h-0'}`}>
+      <div className={`overflow-hidden transition-all duration-500 ${isActive ? 'max-h-[2000px]' : 'max-h-0'}`}>
         <div className="grid md:grid-cols-2 gap-8 p-8 pt-0">
           <div className="space-y-6">
             <p className="text-lg text-slate-600 leading-relaxed">{service.description}</p>
@@ -46,7 +46,7 @@ export function ServiceItem({ service, isActive, onClick }: ServiceItemProps) {
               ))}
             </ul>
           </div>
-          <div className="relative aspect-square rounded-xl overflow-hidden">
+          <div className="relative aspect-video md:aspect-square rounded-xl overflow-hidden">
             <img
               src={service.image}
               alt={service.title}
