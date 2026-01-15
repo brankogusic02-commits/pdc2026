@@ -89,7 +89,19 @@ export const translations = {
             items: [
                 {
                     question: 'Koja područja pokrivate?',
-                    answer: 'Pokrivamo cijelu riječku regiju i okolna područja. Za veće projekte djelujemo diljem Hrvatske i možemo prihvatiti međunarodne projekte.'
+                    answer: 'Pokrivamo Rijeku, Opatiju, Crikvenicu, Krk, Gorski kotar i cijelu Primorsko-goransku županiju. Za veće projekte radimo na području cijele Hrvatske.'
+                },
+                {
+                    question: 'Bušite li rupe za napu u armiranom betonu?',
+                    answer: 'Da, specijalizirani smo za precizno dijamantno bušenje rupa za kuhinjske nape, ventilaciju i klima uređaje u armiranom betonu, bez vibracija i oštećenja okolne strukture.'
+                },
+                {
+                    question: 'Možete li rezati beton bez prašine u namještenom stanu?',
+                    answer: 'Naravno. Koristimo vrhunske sustave s vodenim hlađenjem i industrijskim usisavačima koji osiguravaju rad bez prašine, što je idealno za adaptacije već namještenih stanova.'
+                },
+                {
+                    question: 'Koja je cijena bušenja po centimetru?',
+                    answer: 'Cijena dijamantnog bušenja ovisi o promjeru rupe, dubini i čvrstoći materijala (npr. količini armature). Kontaktirajte nas za besplatnu procjenu i točan izračun.'
                 },
                 {
                     question: 'Koliko obično traje projekt?',
@@ -241,7 +253,19 @@ export const translations = {
             items: [
                 {
                     question: 'What areas do you service?',
-                    answer: 'We cover the entire Rijeka region and surrounding areas. For larger projects, we operate throughout Croatia and can accommodate projects internationally.'
+                    answer: 'We cover Rijeka, Opatija, Crikvenica, Krk, Gorski kotar, and the entire Primorje-Gorski Kotar County. For larger projects, we operate throughout Croatia.'
+                },
+                {
+                    question: 'Do you drill holes for kitchen hoods in reinforced concrete?',
+                    answer: 'Yes, we specialize in precision diamond core drilling for range hoods, ventilation, and air conditioning in reinforced concrete, without vibrations or damage to surrounding structures.'
+                },
+                {
+                    question: 'Can you cut concrete without dust in a furnished apartment?',
+                    answer: 'Absolutely. We use high-end water-cooled systems and industrial vacuums that ensure dust-free operations, making it ideal for renovations of already furnished apartments.'
+                },
+                {
+                    question: 'What is the price of drilling per centimeter?',
+                    answer: 'The price for diamond drilling depends on the hole diameter, depth, and material hardness (e.g., amount of rebar). Contact us for a free assessment and accurate quote.'
                 },
                 {
                     question: 'How long does a typical project take?',
