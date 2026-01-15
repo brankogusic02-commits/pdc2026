@@ -13,7 +13,7 @@ export const translations = {
         // Hero Section
         hero: {
             badge: 'Profesionalno Dijamantno Rezanje',
-            title: 'Profesionalno rezanje i bušenje',
+            title: 'PDC.hr | Profesionalno dijamantno rezanje i bušenje',
             description: 'Napredna dijamantna tehnologija za nenadmašnu točnost i učinkovitost vaših projekata.',
             cta: 'Zatražite ponudu',
             secondary: 'Naše usluge',
@@ -165,7 +165,7 @@ export const translations = {
         // Hero Section
         hero: {
             badge: 'Professional Diamond Cutting',
-            title: 'Precision cutting for modern construction',
+            title: 'PDC.hr | Professional Diamond Cutting & Drilling',
             description: 'Advanced diamond technology delivering unmatched accuracy and efficiency for your projects.',
             cta: 'Get a Quote',
             secondary: 'Our Services',
