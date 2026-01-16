@@ -9,6 +9,7 @@ export const images = {
   partners: {
     hilti: '/partners/hilti.png',
     husqvarna: '/partners/husqvarna.png',
-    atlasCopco: '/partners/atlas-copco.png'
+    atlasCopco: '/partners/atlas-copco.png',
+    habitatGlass: '/partners/habitat-glass.png'
   }
 };

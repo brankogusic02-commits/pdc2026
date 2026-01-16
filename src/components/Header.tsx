@@ -42,6 +42,15 @@ export function Header() {
                 {t.nav.contact}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-slate-900 transition-all group-hover:w-full"></span>
               </a>
+
+              <a
+                href="#partners"
+                onClick={(e) => scrollToSection(e, 'partners')}
+                className="text-slate-600 hover:text-slate-900 transition-colors relative group"
+              >
+                {t.nav.partners}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-slate-900 transition-all group-hover:w-full"></span>
+              </a>
             </nav>
             <LanguageToggle />
           </div>
@@ -75,6 +84,14 @@ export function Header() {
               className="block text-slate-900 hover:text-slate-600 transition-colors"
             >
               {t.nav.contact}
+            </a>
+
+            <a
+              href="#partners"
+              onClick={(e) => scrollToSection(e, 'partners')}
+              className="block text-slate-900 hover:text-slate-600 transition-colors"
+            >
+              {t.nav.partners}
             </a>
           </nav>
         </div>

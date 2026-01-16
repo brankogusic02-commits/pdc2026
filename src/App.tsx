@@ -4,6 +4,7 @@ import {
   ScrollRestoration,
   Outlet
 } from 'react-router-dom';
+import { Phone } from 'lucide-react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Services } from './components/Services';
@@ -11,6 +12,7 @@ import { Contact } from './components/Contact';
 import { FAQ } from './components/faq/FAQ';
 import { Partners } from './components/Partners';
 import { PartnerPage } from './components/PartnerPage';
+import { HabitatGlass } from './components/HabitatGlass';
 import { BottomNav } from './components/navigation/BottomNav';
 import { LanguageProvider, useLanguage } from './i18n';
 
@@ -48,11 +50,20 @@ function HomePage() {
 
       <footer className="py-12 border-t border-slate-200 bg-slate-50" role="contentinfo">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-8">
             <p className="text-slate-600">
               © 2026 <span className="font-semibold text-slate-900">PDC</span>. {t.footer.rights}
             </p>
-            <nav className="flex gap-8 text-sm" aria-label="Footer navigation">
+
+            <a
+              href="tel:+385919451637"
+              className="px-6 py-3 bg-white text-slate-900 font-semibold rounded-xl hover:bg-slate-100 transition-all duration-300 shadow-sm hover:shadow-md active:translate-y-0 text-center flex items-center justify-center gap-2 border border-slate-200"
+            >
+              <Phone className="h-4 w-4 text-[#E9B308]" />
+              {t.contact.callUs.replace(' →', '')}
+            </a>
+
+            <nav className="flex flex-wrap justify-center gap-x-8 gap-y-4 text-sm" aria-label="Footer navigation">
               <a
                 href="#services"
                 onClick={(e) => scrollToSection(e, 'services')}
@@ -66,6 +77,13 @@ function HomePage() {
                 className="text-slate-600 hover:text-slate-900 transition-colors"
               >
                 {t.nav.contact}
+              </a>
+              <a
+                href="#partners"
+                onClick={(e) => scrollToSection(e, 'partners')}
+                className="text-slate-600 hover:text-slate-900 transition-colors"
+              >
+                {t.nav.partners}
               </a>
               <a href="mailto:info@pdc.hr" className="text-slate-600 hover:text-slate-900 transition-colors">Email</a>
             </nav>
@@ -84,6 +102,10 @@ const router = createBrowserRouter([
       {
         path: "/",
         element: <HomePage />,
+      },
+      {
+        path: "/partners/habitat-glass",
+        element: <HabitatGlass />,
       },
       {
         path: "/partners/:id",

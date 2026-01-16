@@ -25,6 +25,12 @@ export function BottomNav() {
               {t.nav.services}
             </button>
             <button
+              onClick={() => scrollToSection('partners')}
+              className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
+            >
+              {t.nav.partners}
+            </button>
+            <button
               onClick={() => scrollToSection('contact')}
               className="px-6 py-2 bg-[#E9B308] text-slate-900 text-sm font-semibold rounded-lg hover:bg-yellow-400 transition-all duration-300 shadow-sm"
             >

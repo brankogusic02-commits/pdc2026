@@ -8,6 +8,7 @@ export const translations = {
             services: 'Usluge',
             about: 'O nama',
             contact: 'Kontakt',
+            partners: 'Partneri',
         },
 
         // Hero Section
@@ -156,6 +157,31 @@ export const translations = {
                         'Pametni alati s digitalnom povezivošću',
                         'Sigurnosne značajke (ATC) za zaštitu operatera'
                     ]
+                },
+                habitatGlass: {
+                    hero: {
+                        title: 'Sinergija betona i stakla: PDC & Habitat Glass',
+                        subtitle: 'Spoj 35 godina stručnosti u arhitektonskom staklu i vrhunske tehnologije rezanja betona.'
+                    },
+                    intro: [
+                        'Partnerstvo između PDC-a i Habitat Glass-a donosi besprijekoran spoj inženjerske preciznosti i estetskog savršenstva. Dok PDC osigurava savršeno pripremljene otvore u armiranom betonu koristeći najnaprednije tehnike dijamantnog rezanja, Habitat Glass preuzima kormilo s vrhunskom ugradnjom staklenih sustava.',
+                        'Naš zajednički rad rezultira rješenjima po principu "ključ u ruke" koja štede vrijeme i garantiraju vrhunsku kvalitetu. Habitat Glass u svaki projekt unosi švicarsku preciznost, od luksuznih stambenih objekata do kompleksnih komercijalnih fasada, osiguravajući da vizija arhitekta postane besprijekorna stvarnost.'
+                    ],
+                    services: [
+                        'Samostojeće staklene ograde bez okvira (minimalistički dizajn)',
+                        'Spider fasadni sustavi s točkastim fiksiranjem',
+                        'Luksuzni interijeri s elementima mramora i stakla',
+                        'Aluminijski sustavi visokih performansi s termičkim mostom (Termika)'
+                    ],
+                    portfolioTitle: 'Odabrani Međunarodni Projekti',
+                    portfolio: [
+                        { project: '785 Columbus Avenue', location: 'New York (SAD)' },
+                        { project: 'Alto Vetro & AIB Bank', location: 'Dublin (Irska)' },
+                        { project: 'Illum Rooftop', location: 'Kopenhagen (Danska)' },
+                        { project: 'Hauptbahnhof SBB', location: 'Bern (Švicarska)' },
+                        { project: 'Lidl Logistics Center', location: 'Sévaz (Švicarska)' }
+                    ],
+                    cta: 'Zatražite jedinstvenu ponudu za pripremu i ugradnju.'
                 }
             }
         },
@@ -172,6 +198,7 @@ export const translations = {
             services: 'Services',
             about: 'About',
             contact: 'Contact',
+            partners: 'Partners',
         },
 
         // Hero Section
@@ -320,6 +347,31 @@ export const translations = {
                         'Smart tools with digital connectivity',
                         'Safety features (ATC) for operator protection'
                     ]
+                },
+                habitatGlass: {
+                    hero: {
+                        title: 'Concrete & Glass Synergy: PDC & Habitat Glass',
+                        subtitle: 'A fusion of 35 years of architectural glass expertise and cutting-edge concrete technology.'
+                    },
+                    intro: [
+                        'The partnership between PDC and Habitat Glass represents a seamless fusion of engineering precision and aesthetic perfection. While PDC ensures perfectly prepared openings in reinforced concrete using advanced diamond cutting techniques, Habitat Glass leads with premium installations of glass systems.',
+                        'Our collaborative workflow provides a "turnkey" solution that saves time and guarantees top-tier quality. Habitat Glass delivers Swiss precision to every project, ranging from luxury residential properties to complex commercial facades, ensuring that the architect\'s vision becomes a flawless reality.'
+                    ],
+                    services: [
+                        'Frameless Glass Railings (Minimalist Design)',
+                        'Spider Glass Facade Systems (Point-fixed glazing)',
+                        'Luxury Interiors featuring Marble and Glass integrations',
+                        'High-performance Thermal Break Aluminum Systems'
+                    ],
+                    portfolioTitle: 'Selected International Projects',
+                    portfolio: [
+                        { project: '785 Columbus Avenue', location: 'New York (USA)' },
+                        { project: 'Alto Vetro & AIB Bank', location: 'Dublin (Ireland)' },
+                        { project: 'Illum Rooftop', location: 'Copenhagen (Denmark)' },
+                        { project: 'Hauptbahnhof SBB', location: 'Bern (Switzerland)' },
+                        { project: 'Lidl Logistics Center', location: 'Sévaz (Switzerland)' }
+                    ],
+                    cta: 'Request a unified quote for preparation and installation.'
                 }
             }
         },
