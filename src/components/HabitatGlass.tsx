@@ -43,7 +43,7 @@ export function HabitatGlass() {
     const navigate = useNavigate();
     const [currentImage, setCurrentImage] = useState(0);
 
-    const data = t.partners.items.habitatGlass;
+    const data = (t.partners as any)?.items?.habitatGlass;
 
     useEffect(() => {
         const timer = setInterval(() => {

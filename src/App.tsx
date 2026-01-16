@@ -2,7 +2,8 @@ import {
   createBrowserRouter,
   RouterProvider,
   ScrollRestoration,
-  Outlet
+  Outlet,
+  Navigate
 } from 'react-router-dom';
 import { Phone } from 'lucide-react';
 import { Header } from './components/Header';
@@ -110,6 +111,10 @@ const router = createBrowserRouter([
       {
         path: "/partners/:id",
         element: <PartnerPage />,
+      },
+      {
+        path: "*",
+        element: <Navigate to="/" replace />,
       },
     ],
   },
