@@ -33,7 +33,20 @@ export function Header() {
     <header className="py-6 backdrop-blur-md bg-white/80 sticky top-0 z-40 border-b border-slate-200/50 shadow-sm">
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center">
-          <Logo />
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              if (isOnLandingPage) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              } else {
+                navigate('/');
+              }
+            }}
+            className="cursor-pointer"
+          >
+            <Logo />
+          </a>
 
           <div className="hidden md:flex items-center gap-8">
             <nav className="flex space-x-12 text-sm font-medium">
