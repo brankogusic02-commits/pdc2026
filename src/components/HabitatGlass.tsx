@@ -36,6 +36,10 @@ const galleryImages = [
     {
         url: '/images/habitat/habitat_8.jpg',
         caption: 'Urban Development Projects'
+    },
+    {
+        url: '/images/habitat/habitat_spyder.jpg',
+        caption: 'Spyder Glass System'
     }
 ];
 
