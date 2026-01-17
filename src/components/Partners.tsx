@@ -1,15 +1,14 @@
 import { Link } from 'react-router-dom';
-import { images } from '../assets/images';
 import { useLanguage } from '../i18n';
 
 export function Partners() {
     const { t } = useLanguage();
 
     const partners = [
-        { name: 'Husqvarna', id: 'husqvarna', logo: images.partners.husqvarna, height: 'h-12 md:h-16' },
-        { name: 'Atlas Copco', id: 'atlasCopco', logo: images.partners.atlasCopco, height: 'h-10 md:h-14' },
-        { name: 'Hilti', id: 'hilti', logo: images.partners.hilti, height: 'h-10 md:h-14' },
-        { name: 'Habitat Glass', id: 'habitat-glass', logo: images.partners.habitatGlass, height: 'h-10 md:h-14' },
+        { name: 'HUSQVARNA', id: 'husqvarna', subtitle: 'CONSTRUCTION' },
+        { name: 'ATLAS COPCO', id: 'atlasCopco', subtitle: 'POWER TECHNIQUE' },
+        { name: 'HILTI', id: 'hilti', subtitle: 'BEYOND TOOLS' },
+        { name: 'HABITAT GLASS', id: 'habitat-glass', subtitle: 'PARTNER' },
     ];
 
     return (
@@ -27,18 +26,14 @@ export function Partners() {
                             to={`/partners/${partner.id}`}
                             className="group relative transition-all duration-300 hover:scale-105"
                         >
-                            {partner.id === 'habitat-glass' ? (
-                                <div className="flex flex-col items-center">
-                                    <span className="text-xl font-bold text-slate-400 group-hover:text-slate-900 transition-colors">HABITAT GLASS</span>
-                                    <span className="text-[10px] text-slate-400 font-bold tracking-widest mt-1">PARTNER</span>
-                                </div>
-                            ) : (
-                                <img
-                                    src={partner.logo}
-                                    alt={`${partner.name} logo`}
-                                    className={`${partner.height} w-auto object-contain filter grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300`}
-                                />
-                            )}
+                            <div className="flex flex-col items-center">
+                                <span className="text-xl md:text-2xl font-bold text-slate-400 group-hover:text-slate-900 transition-colors duration-300">
+                                    {partner.name}
+                                </span>
+                                <span className="text-[10px] text-slate-400 group-hover:text-[#E9B308] font-bold tracking-widest mt-1 transition-colors duration-300">
+                                    {partner.subtitle}
+                                </span>
+                            </div>
                         </Link>
                     ))}
                 </div>

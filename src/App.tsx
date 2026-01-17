@@ -12,6 +12,7 @@ import { Services } from './components/Services';
 import { Contact } from './components/Contact';
 import { FAQ } from './components/faq/FAQ';
 import { Partners } from './components/Partners';
+import { AboutUs } from './components/AboutUs';
 import { PartnerPage } from './components/PartnerPage';
 import { HabitatGlass } from './components/HabitatGlass';
 import { BottomNav } from './components/navigation/BottomNav';
@@ -46,6 +47,7 @@ function HomePage() {
         <Contact />
         <FAQ />
         <Partners />
+        <AboutUs />
       </main>
       <BottomNav />
 

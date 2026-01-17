@@ -1,7 +1,6 @@
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Wrench, Cog } from 'lucide-react';
 import { useLanguage } from '../i18n';
-import { images } from '../assets/images';
 
 export function PartnerPage() {
     const { id } = useParams<{ id: string }>();
@@ -26,48 +25,69 @@ export function PartnerPage() {
         );
     }
 
-    // Map IDs to specific images
-    const partnerImages: Record<string, string> = {
-        'husqvarna': images.partners.husqvarna,
-        'atlas-copco': images.partners.atlasCopco,
-        'hilti': images.partners.hilti
-    };
-
-    const logoSrc = partnerImages[id === 'atlasCopco' ? 'atlas-copco' : id || ''] || '';
-
     return (
-        <div className="min-h-screen bg-white">
-            {/* Navigation Bar Placeholder or Simple Back Button */}
+        <div className="min-h-screen bg-white pb-16">
             <div className="container mx-auto px-4 py-8">
                 <button
                     onClick={() => navigate(-1)}
                     className="inline-flex items-center text-slate-600 hover:text-slate-900 transition-colors mb-12 group"
                 >
                     <ArrowLeft className="h-5 w-5 mr-2 group-hover:-translate-x-1 transition-transform" />
-                    {t.nav.services} {/* Using "Services" or generic "Back" if available, functionally acts as Back */}
+                    {t.nav.services}
                 </button>
 
-                <div className="grid lg:grid-cols-2 gap-16 items-start">
-                    {/* Left Column: Content */}
-                    <div className="animate-fade-in-up">
-                        <div className="h-24 flex items-center mb-8">
-                            <img
-                                src={logoSrc}
-                                alt={`${partnerData.title} logo`}
-                                className="h-full object-contain max-w-[200px]"
-                            />
-                        </div>
+                {/* Header Section */}
+                <div className="max-w-4xl mb-16">
+                    <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+                        {partnerData.title}
+                    </h1>
+                    <p className="text-xl text-slate-600 leading-relaxed">
+                        {partnerData.description}
+                    </p>
+                </div>
 
-                        <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
-                            {partnerData.title}
-                        </h1>
+                {/* Main Content Grid */}
+                <div className="grid lg:grid-cols-3 gap-12 items-start">
+                    {/* Left Column: Equipment Details */}
+                    <div className="lg:col-span-2 space-y-10">
+                        {/* Equipment Section */}
+                        {partnerData.equipment && (
+                            <div className="bg-slate-50 rounded-3xl p-8 md:p-10 border border-slate-100">
+                                <div className="flex items-center gap-3 mb-6">
+                                    <div className="p-3 bg-[#E9B308]/10 rounded-xl">
+                                        <Wrench className="h-6 w-6 text-[#E9B308]" />
+                                    </div>
+                                    <h2 className="text-2xl font-bold text-slate-900">{partnerData.equipment.title}</h2>
+                                </div>
 
-                        <p className="text-xl text-slate-600 leading-relaxed mb-10">
-                            {partnerData.description}
-                        </p>
+                                <h3 className="text-xl font-semibold text-slate-900 mb-4">
+                                    {partnerData.equipment.main}
+                                </h3>
+                                <p className="text-slate-600 leading-relaxed mb-8">
+                                    {partnerData.equipment.mainDescription}
+                                </p>
 
-                        <div className="bg-slate-50 rounded-2xl p-8 border border-slate-100">
-                            <h3 className="text-lg font-semibold text-slate-900 mb-6 flex items-center gap-2">
+                                {/* Accessories */}
+                                <div className="bg-white rounded-2xl p-6 border border-slate-200">
+                                    <h4 className="text-lg font-semibold text-slate-900 mb-4 flex items-center gap-2">
+                                        <Cog className="h-5 w-5 text-[#E9B308]" />
+                                        {t.nav.services}
+                                    </h4>
+                                    <ul className="grid md:grid-cols-2 gap-3">
+                                        {partnerData.equipment.accessories.map((accessory: string, index: number) => (
+                                            <li key={index} className="flex items-start gap-3">
+                                                <CheckCircle2 className="h-5 w-5 text-[#E9B308] flex-shrink-0 mt-0.5" />
+                                                <span className="text-slate-700 text-sm">{accessory}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Features Section */}
+                        <div className="bg-white rounded-3xl p-8 md:p-10 border border-slate-200">
+                            <h3 className="text-xl font-semibold text-slate-900 mb-6 flex items-center gap-2">
                                 <span className="w-1.5 h-6 bg-[#E9B308] rounded-full"></span>
                                 Key Features & Technologies
                             </h3>
@@ -82,28 +102,45 @@ export function PartnerPage() {
                         </div>
                     </div>
 
-                    {/* Right Column: Visual/Context Image placeholder or styled box */}
-                    <div className="relative animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-                        <div className="aspect-square bg-slate-900 rounded-3xl overflow-hidden relative">
-                            <div className="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center"></div>
-                            <div className="absolute inset-0 bg-gradient-to-br from-slate-900/90 to-slate-800/90"></div>
+                    {/* Right Column: Image */}
+                    <div className="lg:col-span-1">
+                        <div className="sticky top-8">
+                            {/* Equipment Image Placeholder */}
+                            <div className="aspect-[4/3] bg-slate-100 rounded-2xl overflow-hidden border border-slate-200 mb-6">
+                                {partnerData.image ? (
+                                    <img
+                                        src={partnerData.image}
+                                        alt={`${partnerData.title} equipment`}
+                                        className="w-full h-full object-cover"
+                                        onError={(e) => {
+                                            // Fallback to placeholder if image fails to load
+                                            (e.target as HTMLImageElement).style.display = 'none';
+                                            (e.target as HTMLImageElement).parentElement!.classList.add('flex', 'items-center', 'justify-center');
+                                            (e.target as HTMLImageElement).parentElement!.innerHTML = `<div class="text-center p-4"><div class="text-slate-400 text-sm">Slika opreme</div><div class="text-slate-300 text-xs mt-1">${partnerData.title}</div></div>`;
+                                        }}
+                                    />
+                                ) : (
+                                    <div className="w-full h-full flex items-center justify-center">
+                                        <div className="text-center p-4">
+                                            <div className="text-slate-400 text-sm">Slika opreme</div>
+                                            <div className="text-slate-300 text-xs mt-1">{partnerData.title}</div>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
 
-                            <div className="relative h-full flex flex-col items-center justify-center text-center p-12">
-                                <span className="inline-block p-4 rounded-full bg-[#E9B308]/20 mb-6">
-                                    <img src={logoSrc} alt="logo icon" className="h-12 w-auto brightness-0 invert opacity-100" />
-                                </span>
-                                <h3 className="text-2xl font-bold text-white mb-4">Official Partner</h3>
-                                <p className="text-slate-300">
+                            {/* Partner Badge */}
+                            <div className="bg-slate-900 rounded-2xl p-6 text-center">
+                                <h3 className="text-lg font-bold text-white mb-2">Official Partner</h3>
+                                <p className="text-slate-400 text-sm">
                                     We are proud certified operators of {partnerData.title} equipment.
                                 </p>
                             </div>
                         </div>
-
-                        {/* Decorative element */}
-                        <div className="absolute -z-10 -bottom-6 -right-6 w-full h-full border-2 border-[#E9B308]/30 rounded-3xl"></div>
                     </div>
                 </div>
             </div>
         </div>
     );
 }
+

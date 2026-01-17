@@ -130,33 +130,72 @@ export const translations = {
             items: {
                 husqvarna: {
                     title: 'Husqvarna Construction',
-                    description: 'Husqvarna Construction je svjetski lider u građevinskoj industriji, poznat po svojim inovativnim rješenjima za rezanje i bušenje betona. Koristimo njihove napredne zidne pile i sustave za bušenje koji osiguravaju maksimalnu preciznost i učinkovitost.',
+                    description: 'Husqvarna Construction je svjetski lider u proizvodnji profesionalne opreme za dijamantno rezanje i bušenje betona. Više od 330 godina iskustva u izradi alata čini Husqvarnu sinonimom za pouzdanost, inovaciju i vrhunsku kvalitetu. U PDC-u ponosno koristimo Husqvarna opremu jer znamo da svaki rez mora biti precizan, a svaki projekt izveden bez kompromisa.',
+                    equipment: {
+                        title: 'Naša Husqvarna oprema',
+                        main: 'Husqvarna WS 482 HF – Profesionalna zidna pila',
+                        mainDescription: 'Husqvarna WS 482 HF je vrhunska zidna pila visoke frekvencije, dizajnirana za najtežze zadatke dijamantnog rezanja. Ova pila omogućuje rezanje armiranog betona, kamena i cigle s izuzetnom preciznošću i minimalnim vibracijama. Idealna je za izradu velikih otvora za vrata, prozore, ventilacijske kanale i konstrukcijske prolaze.',
+                        accessories: [
+                            'Tračna vodilica za precizno vođenje pile',
+                            'Dijamantni segmentirani rezni diskovi različitih promjera',
+                            'Sustav za hlađenje vodom koji eliminira prašinu',
+                            'Napajanje visokom frekvencijom za maksimalnu snagu'
+                        ]
+                    },
                     features: [
-                        'Napredna tehnologija visoke frekvencije (Prime™)',
-                        'Ergonomski dizajn za sigurniji rad',
-                        'Modularni sustavi za fleksibilnu primjenu',
-                        'Eko-friendly električni motori bez ispušnih plinova'
-                    ]
+                        'Prime™ tehnologija visoke frekvencije za 30% veću snagu',
+                        'Ergonomski dizajn s niskom razinom vibracija za sigurniji rad',
+                        'Mogućnost rezanja do 730mm dubine u jednom prolazu',
+                        'Električni pogon – bez ispušnih plinova, idealno za zatvorene prostore',
+                        'Modularni sustav za brzu prilagodbu različitim uvjetima rada'
+                    ],
+                    image: '/images/partners/husqvarna-ws482hf.jpg'
                 },
                 atlasCopco: {
                     title: 'Atlas Copco',
-                    description: 'Atlas Copco pruža robusna i pouzdana rješenja za teške uvjete rada. Njihova oprema za komprimirani zrak i alati za rušenje ključni su za naše projekte koji zahtijevaju veliku snagu i izdržljivost.',
+                    description: 'Atlas Copco je globalni lider u proizvodnji industrijske opreme, kompresora i generatora. Osnovana 1873. godine u Stockholmu, tvrtka je poznata po svojoj predanosti inovacijama i održivosti. U PDC-u oslanjamo se na Atlas Copco opremu jer nam pruža pouzdanu energiju na svakom gradilištu – bilo da radimo u urbanim sredinama ili na udaljenim lokacijama bez pristupa električnoj mreži.',
+                    equipment: {
+                        title: 'Naša Atlas Copco oprema',
+                        main: 'Atlas Copco QES 40 – Tihi dizel agregat',
+                        mainDescription: 'Atlas Copco QES 40 je kompaktni, tihi dizel generator snage 40 kVA, dizajniran za profesionalnu primjenu na gradilištima. Ovaj generator napaja sve naše električne alate kada nema pristupa gradskoj mreži. Iznimno tih rad (samo 67 dB na 7m) čini ga idealnim za rad u urbanim sredinama, blizu stambenih objekata i noćne radove.',
+                        accessories: [
+                            'Automatska regulacija napona za stabilan rad alata',
+                            'Veliki spremnik goriva za dugotrajni rad bez prekida',
+                            'Kompaktne dimenzije za jednostavan transport',
+                            'Niski troškovi održavanja i visoka pouzdanost'
+                        ]
+                    },
                     features: [
-                        'Izdržljiva pneumatska oprema',
-                        'Visoka učinkovitost i niska potrošnja energije',
-                        'Dizajnirano za najteže uvjete rada',
-                        'Pouzdana tehnologija za kontinuirani rad'
-                    ]
+                        'Izlazna snaga 40 kVA – dovoljna za napajanje više alata istovremeno',
+                        'Razina buke samo 67 dB – idealno za urbane sredine',
+                        'Ekonomičan dizel motor s niskom potrošnjom goriva',
+                        'Robustan dizajn za najteže uvjete na gradilištu',
+                        'Jednostavno rukovanje i održavanje'
+                    ],
+                    image: '/images/partners/atlas-copco-qes40.jpg'
                 },
                 hilti: {
                     title: 'Hilti',
-                    description: 'Hilti je sinonim za kvalitetu i inovaciju u građevinarstvu. Njihovi sustavi za dijamantno bušenje i pričvršćivanje omogućuju nam izvođenje najzahtjevnijih preciznih radova s lakoćom.',
+                    description: 'Hilti je sinonim za vrhunsku kvalitetu i inovacije u građevinskoj industriji. Od svog osnutka 1941. godine u Liechtensteinu, Hilti je postavio standarde za profesionalne alate i sustave pričvršćivanja. U PDC-u koristimo Hilti sustave za dijamantno bušenje jer zahtijevamo apsolutnu preciznost, pouzdanost i sigurnost pri svakom bušenju.',
+                    equipment: {
+                        title: 'Naša Hilti oprema',
+                        main: 'Hilti DD 250-E i DD 150-U – Sustavi za dijamantno bušenje',
+                        mainDescription: 'Hilti DD 250-E je naš glavni alat za bušenje velikih promjera u armiranom betonu. S mogućnošću bušenja rupa do 500mm promjera, ova mašina je idealna za instalacije ventilacijskih sustava, kanalizacije i velikih prolaza. Hilti DD 150-U koristimo za manje promjere i rad na uskim lokacijama, gdje je potrebna izuzetna preciznost i manevarski prostor.',
+                        accessories: [
+                            'Dijamantne krune promjera od 8mm do 500mm',
+                            'DD-WC vodeno hlađenje s filterom za recirkulaciju',
+                            'Vakuumske postolje za sigurno pričvršćivanje bez bušenja',
+                            'Sustav za skupljanje vode i mulja za čisto radno mjesto'
+                        ]
+                    },
                     features: [
-                        'Vrhunska preciznost dijamantnih kruna',
-                        'Sustavi za upravljanje vodom i prašinom',
-                        'Pametni alati s digitalnom povezivošću',
-                        'Sigurnosne značajke (ATC) za zaštitu operatera'
-                    ]
+                        'Aktivna kontrola okretnog momenta (ATC) za zaštitu operatera',
+                        'Bušenje pod kutom za specijalne instalacije',
+                        'Integrirana dijagnostika alata za preventivno održavanje',
+                        'Kompatibilnost s Hilti ON!Track sustavom praćenja opreme',
+                        'Ergonomski dizajn za smanjenje zamora pri duljem radu'
+                    ],
+                    image: '/images/partners/hilti-jaibot.jpg'
                 },
                 habitatGlass: {
                     hero: {
@@ -184,6 +223,34 @@ export const translations = {
                     cta: 'Zatražite jedinstvenu ponudu za pripremu i ugradnju.'
                 }
             }
+        },
+
+        // About Us Section
+        aboutUs: {
+            title: 'O nama',
+            intro: [
+                'PDC je specijalizirana građevinska tvrtka posvećena vrhunskoj izvedbi dijamantnog rezanja i bušenja betona. Naš fokus je jasan: pružiti maksimalnu preciznost uz minimalan utjecaj na statiku i okolinu objekta.',
+                'Bilo da se radi o manjim adaptacijama u privatnim stanovima ili velikim infrastrukturnim projektima, pristupamo svakom zadatku s istom razinom profesionalnosti. Razumijemo da građevinski zahvati mogu biti stresni, stoga koristimo tehnologije koje omogućuju rad bez pretjerane buke, prašine i opasnih vibracija koje bi mogle oštetiti konstrukciju.'
+            ],
+            expertiseTitle: 'Naša stručnost i iskustvo',
+            expertiseText: 'Iza nas stoji više od 15 godina iskustva u industriji dijamantne tehnike. Tijekom tog vremena susreli smo se s najzahtjevnijim izazovima na terenu – od preciznog rezanja otvora za dizala i stepeništa, do bušenja armiranog betona za složene instalacijske sustave. Naše dugogodišnje iskustvo jamstvo je da ćemo pronaći rješenje i za najkompliciranije situacije na gradilištu.',
+            whyChooseTitle: 'Zašto investitori i voditelji projekata biraju PDC?',
+            reasons: [
+                {
+                    title: 'Vrhunska tehnologija i oprema',
+                    description: 'Ne pristajemo na kompromise kada je u pitanju alat. Koristimo isključivo najkvalitetniju opremu renomiranih svjetskih proizvođača (poput Hilti, Husqvarna, Tyrolit). To nam omogućuje bržu izvedbu, milimetarsku preciznost rezova i čišće gradilište nakon završenog posla.'
+                },
+                {
+                    title: 'Sigurnost i očuvanje statike objekta',
+                    description: 'Sigurnost na radu naš je apsolutni prioritet. Naši strogi sigurnosni protokoli štite ne samo naše djelatnike, već i vašu imovinu. Za razliku od klasičnog štemanja, dijamantno rezanje ne prenosi vibracije na ostatak konstrukcije, čime se čuva statička stabilnost zgrade – ključan faktor pri renovacijama starijih objekata i novogradnji.'
+                },
+                {
+                    title: 'Certificirani stručni tim',
+                    description: 'Strojevi su moćni samo onoliko koliko su vješti ljudi koji njima upravljaju. Naš tim čine certificirani profesionalci koji redovito prolaze edukacije o novim tehnikama rezanja i sigurnosnim standardima. Od prvog izvida lokacije do završnog čišćenja, naši operateri su efikasni, uredni i stručni.'
+                }
+            ],
+            missionTitle: 'Naša misija',
+            missionText: 'Cilj nam je ostati prvi izbor za dijamantnu tehniku u regiji, kontinuirano ulažući u ljude i tehnologiju. Vjerujemo da je kvalitetno odrađen posao najbolja reklama, a tisuće uspješno izrezanih metara betona govore u naše ime.'
         },
 
         // Footer
@@ -320,33 +387,72 @@ export const translations = {
             items: {
                 husqvarna: {
                     title: 'Husqvarna Construction',
-                    description: 'Husqvarna Construction is a world leader in the construction industry, known for its innovative solutions for concrete cutting and drilling. We use their advanced wall saws and drilling systems that ensure maximum precision and efficiency.',
+                    description: 'Husqvarna Construction is a world leader in professional diamond cutting and concrete drilling equipment. With over 330 years of tool-making expertise, Husqvarna is synonymous with reliability, innovation, and top-tier quality. At PDC, we proudly use Husqvarna equipment because we know every cut must be precise, and every project executed without compromise.',
+                    equipment: {
+                        title: 'Our Husqvarna Equipment',
+                        main: 'Husqvarna WS 482 HF – Professional Wall Saw',
+                        mainDescription: 'The Husqvarna WS 482 HF is a premium high-frequency wall saw designed for the toughest diamond cutting tasks. This saw enables cutting of reinforced concrete, stone, and brick with exceptional precision and minimal vibration. It is ideal for creating large openings for doors, windows, ventilation ducts, and structural passages.',
+                        accessories: [
+                            'Track guide system for precise saw guidance',
+                            'Diamond segmented cutting blades of various diameters',
+                            'Water cooling system that eliminates dust',
+                            'High-frequency power supply for maximum power'
+                        ]
+                    },
                     features: [
-                        'Advanced high-frequency technology (Prime™)',
-                        'Ergonomic design for safer operation',
-                        'Modular systems for flexible application',
-                        'Eco-friendly electric motors with no exhaust emissions'
-                    ]
+                        'Prime™ high-frequency technology for 30% more power',
+                        'Ergonomic design with low vibration levels for safer operation',
+                        'Capable of cutting up to 730mm depth in a single pass',
+                        'Electric drive – no exhaust fumes, ideal for enclosed spaces',
+                        'Modular system for quick adaptation to different working conditions'
+                    ],
+                    image: '/images/partners/husqvarna-ws482hf.jpg'
                 },
                 atlasCopco: {
                     title: 'Atlas Copco',
-                    description: 'Atlas Copco provides robust and reliable solutions for tough working conditions. Their compressed air equipment and demolition tools are crucial for our projects requiring high power and durability.',
+                    description: 'Atlas Copco is a global leader in industrial equipment, compressors, and generators. Founded in 1873 in Stockholm, the company is known for its commitment to innovation and sustainability. At PDC, we rely on Atlas Copco equipment because it provides reliable power on every construction site – whether we work in urban areas or remote locations without access to the electrical grid.',
+                    equipment: {
+                        title: 'Our Atlas Copco Equipment',
+                        main: 'Atlas Copco QES 40 – Silent Diesel Generator',
+                        mainDescription: 'The Atlas Copco QES 40 is a compact, silent diesel generator with 40 kVA output, designed for professional use on construction sites. This generator powers all our electric tools when there is no access to the city grid. The extremely quiet operation (only 67 dB at 7m) makes it ideal for work in urban areas, near residential buildings, and night shifts.',
+                        accessories: [
+                            'Automatic voltage regulation for stable tool operation',
+                            'Large fuel tank for extended operation without interruption',
+                            'Compact dimensions for easy transport',
+                            'Low maintenance costs and high reliability'
+                        ]
+                    },
                     features: [
-                        'Durable pneumatic equipment',
-                        'High efficiency and low energy consumption',
-                        'Designed for the toughest working conditions',
-                        'Reliable technology for continuous operation'
-                    ]
+                        'Output power of 40 kVA – sufficient to power multiple tools simultaneously',
+                        'Noise level of only 67 dB – ideal for urban environments',
+                        'Economical diesel engine with low fuel consumption',
+                        'Robust design for the toughest construction site conditions',
+                        'Easy operation and maintenance'
+                    ],
+                    image: '/images/partners/atlas-copco-qes40.jpg'
                 },
                 hilti: {
                     title: 'Hilti',
-                    description: 'Hilti is synonymous with quality and innovation in construction. Their diamond drilling and fastening systems allow us to perform the most demanding precision work with ease.',
+                    description: 'Hilti is synonymous with superior quality and innovation in the construction industry. Since its founding in 1941 in Liechtenstein, Hilti has set the standards for professional tools and fastening systems. At PDC, we use Hilti diamond drilling systems because we demand absolute precision, reliability, and safety with every drill.',
+                    equipment: {
+                        title: 'Our Hilti Equipment',
+                        main: 'Hilti DD 250-E and DD 150-U – Diamond Drilling Systems',
+                        mainDescription: 'The Hilti DD 250-E is our primary tool for drilling large diameters in reinforced concrete. With the ability to drill holes up to 500mm in diameter, this machine is ideal for installing ventilation systems, sewage, and large passages. We use the Hilti DD 150-U for smaller diameters and work in tight locations where exceptional precision and maneuverability are needed.',
+                        accessories: [
+                            'Diamond core bits from 8mm to 500mm diameter',
+                            'DD-WC water cooling with recirculation filter',
+                            'Vacuum base plates for secure mounting without drilling',
+                            'Water and slurry collection system for a clean workspace'
+                        ]
+                    },
                     features: [
-                        'Superior precision of diamond core bits',
-                        'Water and dust management systems',
-                        'Smart tools with digital connectivity',
-                        'Safety features (ATC) for operator protection'
-                    ]
+                        'Active Torque Control (ATC) for operator protection',
+                        'Angle drilling for special installations',
+                        'Integrated tool diagnostics for preventive maintenance',
+                        'Compatibility with Hilti ON!Track equipment tracking system',
+                        'Ergonomic design to reduce fatigue during extended work'
+                    ],
+                    image: '/images/partners/hilti-jaibot.jpg'
                 },
                 habitatGlass: {
                     hero: {
@@ -374,6 +480,34 @@ export const translations = {
                     cta: 'Request a unified quote for preparation and installation.'
                 }
             }
+        },
+
+        // About Us Section
+        aboutUs: {
+            title: 'About Us',
+            intro: [
+                'PDC is a specialized construction company dedicated to the exceptional execution of diamond cutting and concrete drilling. Our focus is clear: to provide maximum precision with minimal impact on the structural integrity and surroundings of the building.',
+                'Whether it\'s minor adaptations in private apartments or large infrastructure projects, we approach every task with the same level of professionalism. We understand that construction work can be stressful, which is why we use technologies that enable work without excessive noise, dust, and dangerous vibrations that could damage the structure.'
+            ],
+            expertiseTitle: 'Our Expertise and Experience',
+            expertiseText: 'We have over 15 years of experience in the diamond cutting industry behind us. During that time, we have encountered the most demanding challenges in the field – from precise cutting of openings for elevators and staircases, to drilling reinforced concrete for complex installation systems. Our years of experience guarantee that we will find a solution even for the most complicated situations on the construction site.',
+            whyChooseTitle: 'Why do investors and project managers choose PDC?',
+            reasons: [
+                {
+                    title: 'Top Technology and Equipment',
+                    description: 'We don\'t compromise when it comes to tools. We use only the highest quality equipment from world-renowned manufacturers (such as Hilti, Husqvarna, Tyrolit). This enables faster execution, millimeter precision of cuts, and a cleaner construction site after the job is done.'
+                },
+                {
+                    title: 'Safety and Structural Preservation',
+                    description: 'Workplace safety is our absolute priority. Our strict safety protocols protect not only our workers but also your property. Unlike traditional chiseling, diamond cutting does not transmit vibrations to the rest of the structure, preserving the static stability of the building – a key factor in renovations of older buildings and new construction.'
+                },
+                {
+                    title: 'Certified Expert Team',
+                    description: 'Machines are only as powerful as the skilled people who operate them. Our team consists of certified professionals who regularly undergo training on new cutting techniques and safety standards. From the first site inspection to the final cleanup, our operators are efficient, tidy, and professional.'
+                }
+            ],
+            missionTitle: 'Our Mission',
+            missionText: 'Our goal is to remain the first choice for diamond cutting technology in the region, continuously investing in people and technology. We believe that a job well done is the best advertisement, and thousands of successfully cut meters of concrete speak for us.'
         },
 
         // Footer

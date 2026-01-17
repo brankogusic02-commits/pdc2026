@@ -43,7 +43,7 @@ export function HabitatGlass() {
     const navigate = useNavigate();
     const [currentImage, setCurrentImage] = useState(0);
 
-    const data = (t.partners as any)?.items?.habitatGlass;
+    const data = t.partners.items.habitatGlass;
 
     useEffect(() => {
         const timer = setInterval(() => {
@@ -94,7 +94,7 @@ export function HabitatGlass() {
                                 {t.nav.about}
                             </h2>
                             <div className="space-y-4 text-slate-600 leading-relaxed text-lg">
-                                {data.intro.map((p, i) => (
+                                {data.intro.map((p: string, i: number) => (
                                     <p key={i}>{p}</p>
                                 ))}
                             </div>
@@ -103,7 +103,7 @@ export function HabitatGlass() {
                         <section className="bg-white rounded-3xl p-8 md:p-10 shadow-lg shadow-slate-200/40 border border-slate-100">
                             <h2 className="text-2xl font-bold text-slate-900 mb-8">{t.nav.services}</h2>
                             <div className="grid gap-4">
-                                {data.services.map((service, i) => (
+                                {data.services.map((service: string, i: number) => (
                                     <div key={i} className="flex items-start gap-4 group">
                                         <div className="mt-1 bg-[#E9B308]/10 p-1 rounded-full group-hover:bg-[#E9B308] transition-colors duration-300">
                                             <CheckCircle2 className="h-5 w-5 text-[#E9B308] group-hover:text-white" />
@@ -124,7 +124,7 @@ export function HabitatGlass() {
                                 {data.portfolioTitle}
                             </h2>
                             <div className="space-y-6">
-                                {data.portfolio.map((item, i) => (
+                                {data.portfolio.map((item: { project: string; location: string }, i: number) => (
                                     <div key={i} className="flex justify-between items-center py-4 border-b border-white/10 last:border-0 hover:bg-white/5 transition-colors rounded-lg px-2">
                                         <span className="font-semibold text-lg">{item.project}</span>
                                         <span className="text-slate-400 text-sm whitespace-nowrap">{item.location}</span>
