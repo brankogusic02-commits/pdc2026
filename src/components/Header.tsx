@@ -1,5 +1,6 @@
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Logo } from './Logo';
 import { LanguageToggle } from './LanguageToggle';
 import { useLanguage } from '../i18n';
@@ -7,13 +8,24 @@ import { useLanguage } from '../i18n';
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { t } = useLanguage();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const isOnLandingPage = location.pathname === '/';
 
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
     setIsMenuOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+
+    if (isOnLandingPage) {
+      // On landing page - just scroll to section
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      // On subpage - navigate to landing page with hash
+      navigate(`/#${id}`);
     }
   };
 
