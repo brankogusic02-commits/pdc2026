@@ -52,16 +52,22 @@ export function Hero() {
             </a>
           </div>
         </div>
-        <div className="relative animate-fade-in-up max-w-[320px] mx-auto md:max-w-none md:mx-0" style={{ animationDelay: '0.2s' }}>
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-900/20 to-slate-700/20 rounded-3xl blur-3xl"></div>
-          <img
-            src={images.hero}
-            alt="Concrete cutting"
-            className="relative w-full aspect-square object-cover rounded-3xl shadow-2xl shadow-slate-900/20"
-          />
-          <div className="absolute -bottom-4 right-0 md:-bottom-6 md:-right-6 bg-[#E9B308] text-slate-900 p-4 md:p-6 rounded-2xl shadow-xl">
-            <p className="text-xs md:text-sm font-semibold">{t.hero.certified}</p>
-            <p className="text-[10px] md:text-xs text-slate-700 mt-1">{t.hero.standards}</p>
+        <div className="relative animate-fade-in-up max-w-[320px] mx-auto md:max-w-none md:mx-0 flex justify-center items-center" style={{ animationDelay: '0.2s' }}>
+          {/* Decorative Background Frame */}
+          <div className="absolute inset-4 border-2 border-[#E9B308]/20 rounded-3xl -rotate-3 md:-rotate-6"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-slate-900/10 to-transparent rounded-3xl blur-2xl"></div>
+
+          <div className="relative w-full aspect-square overflow-visible flex items-center justify-center">
+            <img
+              src={images.hero}
+              alt="Professional concrete cutter"
+              className="relative w-full h-full object-cover rounded-3xl shadow-2xl shadow-slate-900/30 scale-110 md:scale-125 hover:scale-[1.12] md:hover:scale-[1.28] transition-transform duration-500 origin-center"
+            />
+            {/* Overlay badge positioned relative to the spill-out image */}
+            <div className="absolute -bottom-8 -right-4 md:-bottom-12 md:-right-8 bg-[#E9B308] text-slate-900 p-4 md:p-6 rounded-2xl shadow-xl z-10 rotate-3">
+              <p className="text-xs md:text-sm font-semibold">{t.hero.certified}</p>
+              <p className="text-[10px] md:text-xs text-slate-700 mt-1">{t.hero.standards}</p>
+            </div>
           </div>
         </div>
       </div>
