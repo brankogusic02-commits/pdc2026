@@ -14,10 +14,13 @@ import { Contact } from './components/Contact';
 import { FAQ } from './components/faq/FAQ';
 import { Partners } from './components/Partners';
 import { AboutUs } from './components/AboutUs';
+import { ContractorsCTA } from './components/ContractorsCTA';
 import { PartnerPage } from './components/PartnerPage';
 import { HabitatGlass } from './components/HabitatGlass';
 import { BottomNav } from './components/navigation/BottomNav';
 import { ServiceLandingPage } from './pages/ServiceLandingPage';
+import { B2BLandingPage } from './pages/B2BLandingPage';
+import { b2bLandingPageOrder } from './pages/b2bLandingPagesData';
 import { LanguageProvider, useLanguage } from './i18n';
 
 function Root() {
@@ -51,6 +54,7 @@ function HomePage() {
         <FAQ />
         <Partners />
         <AboutUs />
+        <ContractorsCTA />
       </main>
       <BottomNav />
 
@@ -121,6 +125,12 @@ const router = createBrowserRouter([
         path: "/usluge/:slug",
         element: <ServiceLandingPage />,
       },
+      // Root-level B2B landing pages. Each slug is explicit so the router
+      // cleanly distinguishes them from the catch-all redirect below.
+      ...b2bLandingPageOrder.map((slug) => ({
+        path: `/${slug}`,
+        element: <B2BLandingPage />,
+      })),
       {
         path: "*",
         element: <Navigate to="/" replace />,

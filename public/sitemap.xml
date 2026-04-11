@@ -42,6 +42,38 @@
     <priority>0.9</priority>
   </url>
 
+  <!-- B2B / specialist subcontractor landing pages -->
+  <url>
+    <loc>https://pdc.hr/kooperanti-za-rezanje-betona</loc>
+    <lastmod>2026-04-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdc.hr/industrijsko-rezanje-armiranog-betona</loc>
+    <lastmod>2026-04-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdc.hr/dijamantno-busenje-velikih-profila</loc>
+    <lastmod>2026-04-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdc.hr/rezanje-betonskih-ploca-i-temelja</loc>
+    <lastmod>2026-04-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdc.hr/probijanje-okna-dizala</loc>
+    <lastmod>2026-04-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
   <!-- Partner pages -->
   <url>
     <loc>https://pdc.hr/partners/husqvarna</loc>

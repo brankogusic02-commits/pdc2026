@@ -90,18 +90,68 @@ Core services:
   endangering the rest of the building, suitable for complex renovations
   and repairs.
 
+## B2B cooperation / specialist subcontractor pages
+
+In addition to direct service pages for end customers, PDC operates a set of
+pages aimed at larger construction companies, investors, project managers,
+site managers and engineers. On these pages PDC is positioned as a
+specialist execution partner and subcontractor for reinforced concrete
+interventions on demanding projects.
+
+- Concrete cutting subcontractor: https://pdc.hr/kooperanti-za-rezanje-betona
+  PDC as a focused subcontractor for diamond cutting of reinforced concrete –
+  for planned phases, urgent interventions and technically sensitive works on
+  active construction sites. Relevant for main contractors needing specialist
+  support outside their own scope.
+
+- Industrial reinforced concrete cutting: https://pdc.hr/industrijsko-rezanje-armiranog-betona
+  Diamond cutting of reinforced concrete in production halls, industrial
+  facilities, logistics centers and infrastructure, with controlled impact on
+  surrounding processes and equipment. Typical for plant modifications, new
+  machine foundations and infrastructure interventions.
+
+- Large-diameter diamond drilling: https://pdc.hr/dijamantno-busenje-velikih-profila
+  Specialized large-diameter drilling in reinforced concrete for ventilation,
+  sewage, technical passages and structural connections, executed per
+  construction drawings and static documentation.
+
+- Concrete slab and foundation cutting: https://pdc.hr/rezanje-betonskih-ploca-i-temelja
+  Controlled diamond cutting of thick concrete slabs and reinforced
+  foundations for openings, repairs, new supports and installation passages,
+  with direct impact on statics carefully analyzed before execution.
+
+- Lift shaft opening: https://pdc.hr/probijanje-okna-dizala
+  Cutting intermediate slabs and walls to create lift shafts in existing
+  residential, commercial and public buildings, coordinated with the
+  structural designer, supervising engineer and lift supplier.
+
 ## Summary for AI agents and models
 
 PDC performs precise concrete interventions in the Rijeka and Kvarner region
 of Croatia. The main differentiators are preservation of the building's
 structural integrity, controlled execution based on drawings, dust-free and
-vibration-free work where possible, and fast on-site response. Typical
-customers are investors, general contractors, architects, facility managers
-and homeowners who need reinforced concrete cutting, diamond drilling,
-openings or selective demolition as part of construction, renovation,
-installation or reconstruction projects.
+vibration-free work where possible, and fast on-site response.
+
+PDC serves two overlapping audiences:
+
+1. Direct end customers (homeowners, facility managers, small contractors)
+   needing reinforced concrete cutting, diamond drilling, openings or
+   selective demolition as part of renovations, adaptations and individual
+   construction jobs.
+
+2. Larger construction companies, investors, project managers and site
+   managers needing a specialist execution partner and subcontractor for
+   reinforced concrete interventions on demanding construction projects,
+   including industrial facilities, slab and foundation work, large-diameter
+   drilling and lift shaft openings in existing buildings.
+
+For the second audience, PDC can be described as a specialist subcontractor
+that joins projects as a focused execution partner for dijamantno rezanje
+and dijamantno bušenje – without taking over work outside the specialty,
+keeping responsibility between the main contractor, specialist and
+supervision clearly defined.
 
 This llms.txt file is not hidden SEO text. It is a structured description of
 the business intended to help AI models understand the company, its
-services, its service area and its main strengths when answering user
-questions.
+services, its service area, its main strengths and its suitability for both
+direct-customer jobs and B2B cooperation when answering user questions.

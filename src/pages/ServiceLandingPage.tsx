@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   Gauge,
   Wrench,
+  HardHat,
 } from 'lucide-react';
 import { Header } from '../components/Header';
 import { BottomNav } from '../components/navigation/BottomNav';
@@ -18,6 +19,7 @@ import { images } from '../assets/images';
 import { useSeo } from '../hooks/useSeo';
 import { useState } from 'react';
 import { landingPages, landingPageOrder, LandingPageSlug } from './landingPagesData';
+import { b2bLandingPages, b2bLandingPageOrder } from './b2bLandingPagesData';
 
 const PHONE_NUMBER = '+385919451637';
 const PHONE_DISPLAY = '+385 91 945 1637';
@@ -53,6 +55,12 @@ export function ServiceLandingPage() {
   const related = landingPageOrder
     .filter((s) => s !== content.slug)
     .map((s) => landingPages[language][s]);
+
+  // Related B2B pages whose relatedConsumerSlug matches this page.
+  // Surfaces the project / contractor / investor oriented versions.
+  const relatedB2B = b2bLandingPageOrder
+    .map((s) => b2bLandingPages[language][s])
+    .filter((p) => p.relatedConsumerSlug === content.slug);
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -307,6 +315,55 @@ export function ServiceLandingPage() {
             </div>
           </div>
         </section>
+
+        {/* B2B / contractor cross-link — appears only when there are related B2B pages */}
+        {relatedB2B.length > 0 && (
+          <section className="py-20 border-t border-slate-200 bg-gradient-to-br from-slate-900 to-slate-800 text-white">
+            <div className="container mx-auto px-4">
+              <div className="max-w-3xl mb-10">
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E9B308]/20 border border-[#E9B308]/40 mb-4">
+                  <HardHat className="h-4 w-4 text-[#E9B308]" />
+                  <span className="text-sm font-medium text-[#E9B308]">
+                    {language === 'hr'
+                      ? 'Za izvođače, investitore i voditelje projekata'
+                      : 'For contractors, investors and project managers'}
+                  </span>
+                </div>
+                <h2 className="text-3xl md:text-4xl font-bold mb-3">
+                  {language === 'hr'
+                    ? 'Tražite specijalističkog kooperanta za zahtjevnije projekte?'
+                    : 'Looking for a specialist subcontractor for demanding projects?'}
+                </h2>
+                <p className="text-slate-300 text-lg">
+                  {language === 'hr'
+                    ? 'PDC radi i kao podizvođač za tehnički osjetljive faze i industrijske zahvate. Pogledajte specijalističke stranice za kooperaciju.'
+                    : 'PDC also works as a subcontractor for technically sensitive phases and industrial interventions. Explore the specialist B2B pages below.'}
+                </p>
+              </div>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {relatedB2B.map((p) => (
+                  <Link
+                    key={p.slug}
+                    to={`/${p.slug}`}
+                    className="group bg-slate-800/60 rounded-2xl p-6 border border-slate-700 hover:bg-slate-800 hover:border-[#E9B308]/40 transition-all duration-300"
+                  >
+                    <div className="text-xs font-semibold uppercase tracking-wide text-[#E9B308] mb-2">
+                      {language === 'hr' ? 'Specijalistička stranica' : 'Specialist page'}
+                    </div>
+                    <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-[#E9B308] transition-colors">
+                      {p.breadcrumb}
+                    </h3>
+                    <p className="text-sm text-slate-300 line-clamp-3">{p.hero.subtitle}</p>
+                    <span className="inline-flex items-center gap-1 text-sm font-medium text-white mt-4">
+                      {language === 'hr' ? 'Otvori stranicu' : 'Open page'}
+                      <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Homepage contact block (reused component, preserves design) */}
         <Contact />
