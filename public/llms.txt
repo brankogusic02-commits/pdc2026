@@ -90,6 +90,12 @@ Core services:
   endangering the rest of the building, suitable for complex renovations
   and repairs.
 
+- Gallery: https://pdc.hr/galerija
+  Photo gallery of PDC's professional diamond equipment and examples of
+  concrete cutting, drilling and opening-creation work on site. Each image
+  is captioned with a short description explaining what is shown and where
+  it is used during execution.
+
 ## B2B cooperation / specialist subcontractor pages
 
 In addition to direct service pages for end customers, PDC operates a set of

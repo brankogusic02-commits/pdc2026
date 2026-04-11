@@ -9,6 +9,7 @@ export const translations = {
             about: 'O nama',
             contact: 'Kontakt',
             partners: 'Partneri',
+            gallery: 'Galerija',
         },
 
         // Hero Section
@@ -305,6 +306,7 @@ export const translations = {
             about: 'About',
             contact: 'Contact',
             partners: 'Partners',
+            gallery: 'Gallery',
         },
 
         // Hero Section

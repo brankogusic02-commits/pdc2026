@@ -3,7 +3,8 @@ import {
   RouterProvider,
   ScrollRestoration,
   Outlet,
-  Navigate
+  Navigate,
+  Link
 } from 'react-router-dom';
 import { Phone } from 'lucide-react';
 import { Header } from './components/Header';
@@ -21,6 +22,7 @@ import { BottomNav } from './components/navigation/BottomNav';
 import { ServiceLandingPage } from './pages/ServiceLandingPage';
 import { B2BLandingPage } from './pages/B2BLandingPage';
 import { b2bLandingPageOrder } from './pages/b2bLandingPagesData';
+import { GalleryPage } from './pages/GalleryPage';
 import { LanguageProvider, useLanguage } from './i18n';
 
 function Root() {
@@ -95,6 +97,9 @@ function HomePage() {
               >
                 {t.nav.partners}
               </a>
+              <Link to="/galerija" className="text-slate-600 hover:text-slate-900 transition-colors">
+                {t.nav.gallery}
+              </Link>
               <a href="mailto:info@pdc.hr" className="text-slate-600 hover:text-slate-900 transition-colors">Email</a>
             </nav>
           </div>
@@ -124,6 +129,10 @@ const router = createBrowserRouter([
       {
         path: "/usluge/:slug",
         element: <ServiceLandingPage />,
+      },
+      {
+        path: "/galerija",
+        element: <GalleryPage />,
       },
       // Root-level B2B landing pages. Each slug is explicit so the router
       // cleanly distinguishes them from the catch-all redirect below.

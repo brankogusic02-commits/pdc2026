@@ -1,6 +1,6 @@
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Logo } from './Logo';
 import { LanguageToggle } from './LanguageToggle';
 import { useLanguage } from '../i18n';
@@ -76,6 +76,14 @@ export function Header() {
                 {t.nav.partners}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-slate-900 transition-all group-hover:w-full"></span>
               </a>
+
+              <Link
+                to="/galerija"
+                className="text-slate-600 hover:text-slate-900 transition-colors relative group"
+              >
+                {t.nav.gallery}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-slate-900 transition-all group-hover:w-full"></span>
+              </Link>
             </nav>
             <LanguageToggle />
           </div>
@@ -118,6 +126,14 @@ export function Header() {
             >
               {t.nav.partners}
             </a>
+
+            <Link
+              to="/galerija"
+              onClick={() => setIsMenuOpen(false)}
+              className="block text-slate-900 hover:text-slate-600 transition-colors"
+            >
+              {t.nav.gallery}
+            </Link>
           </nav>
         </div>
       )}
