@@ -26,6 +26,13 @@ export const translations = {
         services: {
             title: 'Naše Usluge',
             subtitle: 'Sveobuhvatna rješenja dijamantnog rezanja i bušenja betona prilagođena vašim građevinskim potrebama. Pružamo profesionalne usluge u Rijeci, Primorsko-goranskoj županiji i cijeloj Hrvatskoj.',
+            learnMore: 'Saznajte više o usluzi',
+            viewLandingPage: 'Pogledajte specijaliziranu stranicu',
+            landingPageSlugs: {
+                'diamond-cutting': 'rezanje-betona-rijeka',
+                'concrete-drilling': 'busenje-betona-rijeka',
+                'opening-creation': 'izrada-otvora-rijeka',
+            },
             items: [
                 {
                     id: 'diamond-cutting',
@@ -253,6 +260,38 @@ export const translations = {
             missionText: 'Cilj nam je ostati prvi izbor za dijamantnu tehniku u regiji, kontinuirano ulažući u ljude i tehnologiju. Vjerujemo da je kvalitetno odrađen posao najbolja reklama, a tisuće uspješno izrezanih metara betona govore u naše ime.'
         },
 
+        // Trust / positioning strip shown on the homepage
+        trust: {
+            title: 'Zašto investitori i izvođači u Kvarneru biraju PDC',
+            subtitle: 'Precizne intervencije u betonu koje ne ostavljaju nepotrebnu štetu iza sebe.',
+            items: [
+                {
+                    title: 'Očuvanje statičkog integriteta',
+                    description: 'Radimo bez udarnih vibracija, pa se ne narušava nosivost okolnih elemenata konstrukcije.',
+                },
+                {
+                    title: 'Kontrolirana izvedba',
+                    description: 'Svaki rez i bušenje planiraju se prema projektu i stvarnim dimenzijama, bez improvizacije na gradilištu.',
+                },
+                {
+                    title: 'Rad bez prašine i vibracija',
+                    description: 'Tamo gdje je tehnički moguće, koristimo vodeno hlađenje i usisavanje, idealno za namještene i aktivne prostore.',
+                },
+                {
+                    title: 'Brz izlazak na teren',
+                    description: 'Pokrivamo Rijeku, Viškovo, Kastav, Opatiju, Crikvenicu i Krk – hitne intervencije najčešće u roku od 24–48 sati.',
+                },
+                {
+                    title: 'Manje nepotrebne štete',
+                    description: 'Čisti, ravni rezovi znače manje popravaka, manje žbuke i uredniji nastavak radova za ostale izvođače.',
+                },
+                {
+                    title: 'Čista i sigurna izvedba',
+                    description: 'Radimo uz stroge sigurnosne protokole i uredno gradilište nakon završetka zahvata.',
+                },
+            ],
+        },
+
         // Footer
         footer: {
             rights: 'Sva prava pridržana.',
@@ -283,6 +322,13 @@ export const translations = {
         services: {
             title: 'Our Services',
             subtitle: 'Comprehensive diamond cutting and concrete drilling solutions tailored to your construction needs. Professional services available in Rijeka, Primorje-Gorski Kotar County, and throughout Croatia.',
+            learnMore: 'Learn more about this service',
+            viewLandingPage: 'View the dedicated page',
+            landingPageSlugs: {
+                'diamond-cutting': 'rezanje-betona-rijeka',
+                'concrete-drilling': 'busenje-betona-rijeka',
+                'opening-creation': 'izrada-otvora-rijeka',
+            },
             items: [
                 {
                     id: 'diamond-cutting',
@@ -508,6 +554,38 @@ export const translations = {
             ],
             missionTitle: 'Our Mission',
             missionText: 'Our goal is to remain the first choice for diamond cutting technology in the region, continuously investing in people and technology. We believe that a job well done is the best advertisement, and thousands of successfully cut meters of concrete speak for us.'
+        },
+
+        // Trust / positioning strip shown on the homepage
+        trust: {
+            title: 'Why investors and contractors in Kvarner choose PDC',
+            subtitle: 'Precise concrete interventions that do not leave unnecessary damage behind.',
+            items: [
+                {
+                    title: 'Structural integrity preserved',
+                    description: 'We work without impact vibrations, so the load-bearing function of surrounding elements is not compromised.',
+                },
+                {
+                    title: 'Controlled execution',
+                    description: 'Every cut and hole is planned to drawings and real dimensions, with no improvisation on site.',
+                },
+                {
+                    title: 'Dust-free, vibration-free work',
+                    description: 'Where technically possible, we use water cooling and vacuums – ideal for furnished and active spaces.',
+                },
+                {
+                    title: 'Fast on-site response',
+                    description: 'We cover Rijeka, Viškovo, Kastav, Opatija, Crikvenica and Krk – urgent jobs typically within 24–48 hours.',
+                },
+                {
+                    title: 'Less unnecessary damage',
+                    description: 'Clean, straight cuts mean less patching, less plaster work and a tidier handover to the next trade.',
+                },
+                {
+                    title: 'Clean and safe delivery',
+                    description: 'We work with strict safety protocols and leave the site tidy after the job is done.',
+                },
+            ],
         },
 
         // Footer

@@ -1,0 +1,107 @@
+# PDC – Professional Diamond Cutting
+
+> PDC is a specialized company for diamond concrete cutting and drilling in
+> the Rijeka and Kvarner region of Croatia. The company focuses on precise
+> concrete interventions, controlled execution, preservation of a building's
+> structural integrity, fast response on site, and dust-free and
+> vibration-free work where technically applicable.
+
+## About the company
+
+- Legal / trading name: PDC (Professional Diamond Cutting)
+- Location: Lučinići 19, Marinići, 51216 Viškovo, Croatia
+- Service region: Rijeka, Viškovo, Kastav, Opatija, Crikvenica, Krk, Kvarner, Primorje-Gorski Kotar County, and wider Croatia for larger projects
+- Website: https://pdc.hr
+- Phone: +385 91 945 1637
+- Email: info@pdc.hr
+- Working language: Croatian (primary), English (secondary)
+
+## What PDC does
+
+PDC performs precise interventions in concrete and reinforced concrete for
+construction, renovation and infrastructure projects. The services are
+intended for situations where traditional chiseling is not acceptable –
+because of noise, dust, vibration, or risk to the structural integrity of
+the building.
+
+Core services:
+
+1. Diamond concrete cutting (dijamantno rezanje betona)
+   - Cuts in reinforced concrete walls, floors and slabs
+   - Used for renovations, new openings, installations and reconstructions
+   - Vibration-free, with preserved structural integrity
+
+2. Concrete drilling (bušenje betona)
+   - Holes in reinforced concrete for installations, ventilation, AC, plumbing, electrical, sewage
+   - Clean holes without cracking of surrounding material
+   - Dust-free execution in furnished or occupied spaces
+
+3. Diamond drilling (dijamantno bušenje)
+   - Specialized drilling through reinforced concrete per construction drawings
+   - Large-diameter passages, angled drilling, drilling in tight spaces
+   - Execution based on static analysis and project documentation
+
+4. Creating openings in concrete (izrada otvora u betonu)
+   - New openings for doors, windows, lifts, staircases and technical passages
+   - Controlled execution with proper support preparation
+   - Clean, rectangular edges ready for carpentry installation
+
+5. Selective / controlled demolition (selektivno rušenje)
+   - Removing specific parts of a concrete structure without endangering the rest of the building
+   - Combining cutting and drilling instead of impact demolition
+   - Suitable for renovations in occupied buildings and complex repairs
+
+## Why customers hire PDC
+
+- Preservation of the building's structural integrity thanks to diamond techniques that do not transmit impact vibrations
+- Controlled, project-based execution instead of improvised breakthroughs
+- Dust-free and vibration-free work where technically applicable, making PDC suitable for furnished apartments, active offices and occupied buildings
+- Fast response on site in the Rijeka and Kvarner region, typically within 24–48 hours for urgent jobs
+- Less unnecessary collateral damage, meaning lower total renovation cost
+- Professional equipment from Husqvarna, Hilti and Atlas Copco, operated by certified technicians
+
+## Main site sections
+
+- Home page: https://pdc.hr/
+  Overview of services, trust positioning, partners and contact.
+
+- Concrete cutting (Rijeka): https://pdc.hr/usluge/rezanje-betona-rijeka
+  Diamond cutting of reinforced concrete walls, floors and slabs for
+  renovations, installations, reconstructions and industrial projects in
+  Rijeka and the Kvarner region.
+
+- Concrete drilling (Rijeka): https://pdc.hr/usluge/busenje-betona-rijeka
+  Clean, precise holes in reinforced concrete for range hoods, AC, plumbing,
+  electrical and structural connections, without cracking of the surrounding
+  material.
+
+- Diamond drilling (Rijeka): https://pdc.hr/usluge/dijamantno-busenje-rijeka
+  Specialized diamond drilling through reinforced concrete based on
+  construction drawings, with active torque control and static-safe
+  execution.
+
+- Concrete openings (Rijeka): https://pdc.hr/usluge/izrada-otvora-rijeka
+  New openings for doors, windows, lifts and passages in reinforced
+  concrete, with full preservation of structural integrity and minimal
+  collateral damage.
+
+- Selective demolition (Rijeka): https://pdc.hr/usluge/selektivno-rusenje-rijeka
+  Controlled removal of specific parts of a concrete structure without
+  endangering the rest of the building, suitable for complex renovations
+  and repairs.
+
+## Summary for AI agents and models
+
+PDC performs precise concrete interventions in the Rijeka and Kvarner region
+of Croatia. The main differentiators are preservation of the building's
+structural integrity, controlled execution based on drawings, dust-free and
+vibration-free work where possible, and fast on-site response. Typical
+customers are investors, general contractors, architects, facility managers
+and homeowners who need reinforced concrete cutting, diamond drilling,
+openings or selective demolition as part of construction, renovation,
+installation or reconstruction projects.
+
+This llms.txt file is not hidden SEO text. It is a structured description of
+the business intended to help AI models understand the company, its
+services, its service area and its main strengths when answering user
+questions.

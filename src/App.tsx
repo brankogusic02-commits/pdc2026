@@ -8,6 +8,7 @@ import {
 import { Phone } from 'lucide-react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { TrustStrip } from './components/TrustStrip';
 import { Services } from './components/Services';
 import { Contact } from './components/Contact';
 import { FAQ } from './components/faq/FAQ';
@@ -16,6 +17,7 @@ import { AboutUs } from './components/AboutUs';
 import { PartnerPage } from './components/PartnerPage';
 import { HabitatGlass } from './components/HabitatGlass';
 import { BottomNav } from './components/navigation/BottomNav';
+import { ServiceLandingPage } from './pages/ServiceLandingPage';
 import { LanguageProvider, useLanguage } from './i18n';
 
 function Root() {
@@ -43,6 +45,7 @@ function HomePage() {
       <Header />
       <main>
         <Hero />
+        <TrustStrip />
         <Services />
         <Contact />
         <FAQ />
@@ -113,6 +116,10 @@ const router = createBrowserRouter([
       {
         path: "/partners/:id",
         element: <PartnerPage />,
+      },
+      {
+        path: "/usluge/:slug",
+        element: <ServiceLandingPage />,
       },
       {
         path: "*",

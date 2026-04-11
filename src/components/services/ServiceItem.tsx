@@ -1,4 +1,6 @@
-import { Plus, Minus } from 'lucide-react';
+import { Plus, Minus, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { useLanguage } from '../../i18n';
 
 interface Service {
   id: string;
@@ -15,6 +17,10 @@ interface ServiceItemProps {
 }
 
 export function ServiceItem({ service, isActive, onClick }: ServiceItemProps) {
+  const { t } = useLanguage();
+  const slug = (t.services as { landingPageSlugs?: Record<string, string> }).landingPageSlugs?.[
+    service.id
+  ];
   return (
     <div className={`bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden transition-all duration-300 ${isActive ? 'shadow-xl' : 'hover:shadow-md'}`}>
       <button
@@ -45,6 +51,15 @@ export function ServiceItem({ service, isActive, onClick }: ServiceItemProps) {
                 </li>
               ))}
             </ul>
+            {slug && (
+              <Link
+                to={`/usluge/${slug}`}
+                className="inline-flex items-center gap-2 mt-2 px-5 py-3 bg-slate-900 text-white font-medium rounded-xl hover:bg-slate-800 transition-all duration-300 shadow-sm hover:shadow-md group/cta"
+              >
+                {(t.services as { learnMore?: string }).learnMore ?? 'Saznajte više'}
+                <ArrowRight className="h-4 w-4 group-hover/cta:translate-x-1 transition-transform" />
+              </Link>
+            )}
           </div>
           <div className="relative aspect-video md:aspect-square rounded-xl overflow-hidden">
             <img
