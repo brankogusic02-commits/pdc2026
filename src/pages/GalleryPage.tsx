@@ -4,6 +4,7 @@ import { Header } from '../components/Header';
 import { BottomNav } from '../components/navigation/BottomNav';
 import { useLanguage } from '../i18n';
 import { useSeo } from '../hooks/useSeo';
+import { AnimatedSection, StaggerGrid, StaggerItem } from '../lib/AnimatedSection';
 
 // Gallery page – photo gallery of PDC equipment and on-site work.
 // Reuses the site's existing design system (same cards, typography, palette).
@@ -151,7 +152,7 @@ export function GalleryPage() {
 
         {/* Hero header */}
         <section className="container mx-auto px-4 py-12 md:py-20">
-          <div className="max-w-3xl">
+          <AnimatedSection className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E9B308]/10 border border-[#E9B308]/30 mb-6">
               <Camera className="h-4 w-4 text-[#E9B308]" />
               <span className="text-sm font-medium text-slate-700">
@@ -168,18 +169,18 @@ export function GalleryPage() {
                 ? 'Profesionalna oprema i primjeri izvedbe dijamantnog rezanja i bušenja armiranog betona. Svaki prikaz kratko opisuje što vidite i u kojoj se fazi rada primjenjuje.'
                 : 'Professional equipment and examples of diamond cutting and drilling work in reinforced concrete. Each item briefly describes what you see and where it is used on site.'}
             </p>
-          </div>
+          </AnimatedSection>
         </section>
 
         {/* Gallery grid */}
         <section className="py-10 md:py-16 border-y border-slate-200 bg-slate-50/50">
           <div className="container mx-auto px-4">
-            <div className="grid md:grid-cols-2 gap-8 md:gap-10">
+            <StaggerGrid className="grid md:grid-cols-2 gap-8 md:gap-10">
               {gallery.map((item) => {
                 const copy = language === 'hr' ? item.hr : item.en;
                 return (
+                  <StaggerItem key={item.id}>
                   <figure
-                    key={item.id}
                     className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300"
                   >
                     <div
@@ -202,16 +203,17 @@ export function GalleryPage() {
                       <p className="text-slate-600 leading-relaxed">{copy.description}</p>
                     </figcaption>
                   </figure>
+                  </StaggerItem>
                 );
               })}
-            </div>
+            </StaggerGrid>
           </div>
         </section>
 
         {/* Final CTA */}
         <section className="py-20 md:py-24">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-10 md:p-14 text-center shadow-2xl">
+            <AnimatedSection direction="scale" className="max-w-4xl mx-auto bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-10 md:p-14 text-center shadow-2xl">
               <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
                 {language === 'hr'
                   ? 'Trebate sličnu izvedbu na svom projektu?'
@@ -238,7 +240,7 @@ export function GalleryPage() {
                   {t.contact.title}
                 </Link>
               </div>
-            </div>
+            </AnimatedSection>
           </div>
         </section>
       </main>

@@ -2,6 +2,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, Wrench, Cog } from 'lucide-react';
 import { useLanguage } from '../i18n';
 import { Header } from './Header';
+import { AnimatedSection } from '../lib/AnimatedSection';
 
 export function PartnerPage() {
     const { id } = useParams<{ id: string }>();
@@ -40,19 +41,19 @@ export function PartnerPage() {
                     </button>
 
                     {/* Header Section */}
-                    <div className="max-w-4xl mb-16">
+                    <AnimatedSection className="max-w-4xl mb-16">
                         <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
                             {partnerData.title}
                         </h1>
                         <p className="text-xl text-slate-600 leading-relaxed">
                             {partnerData.description}
                         </p>
-                    </div>
+                    </AnimatedSection>
 
                     {/* Main Content Grid */}
                     <div className="grid lg:grid-cols-3 gap-12 items-start">
                         {/* Left Column: Equipment Details */}
-                        <div className="lg:col-span-2 space-y-10">
+                        <AnimatedSection delay={0.15} className="lg:col-span-2 space-y-10">
                             {/* Equipment Section */}
                             {partnerData.equipment && (
                                 <div className="bg-slate-50 rounded-3xl p-8 md:p-10 border border-slate-100">
@@ -103,10 +104,10 @@ export function PartnerPage() {
                                     ))}
                                 </ul>
                             </div>
-                        </div>
+                        </AnimatedSection>
 
                         {/* Right Column: Image */}
-                        <div className="lg:col-span-1">
+                        <AnimatedSection direction="right" delay={0.3} className="lg:col-span-1">
                             <div className="sticky top-8">
                                 {/* Equipment Image Placeholder */}
                                 <div className="aspect-[4/3] bg-slate-100 rounded-2xl overflow-hidden border border-slate-200 mb-6">
@@ -140,7 +141,7 @@ export function PartnerPage() {
                                     </p>
                                 </div>
                             </div>
-                        </div>
+                        </AnimatedSection>
                     </div>
                 </div>
             </div>

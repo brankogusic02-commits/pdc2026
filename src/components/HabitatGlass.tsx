@@ -3,6 +3,7 @@ import { ArrowLeft, CheckCircle2, Globe, Building2, Phone } from 'lucide-react';
 import { useLanguage } from '../i18n';
 import { useState, useEffect } from 'react';
 import { Header } from './Header';
+import { AnimatedSection } from '../lib/AnimatedSection';
 
 const galleryImages = [
     {
@@ -73,7 +74,7 @@ export function HabitatGlass() {
                     </button>
 
                     {/* Hero Section */}
-                    <div className="bg-white rounded-[2rem] p-8 md:p-16 shadow-xl shadow-slate-200/50 border border-slate-100 mb-12 overflow-hidden relative">
+                    <AnimatedSection direction="scale" className="bg-white rounded-[2rem] p-8 md:p-16 shadow-xl shadow-slate-200/50 border border-slate-100 mb-12 overflow-hidden relative">
                         <div className="absolute top-0 right-0 w-64 h-64 bg-[#E9B308]/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
 
                         <div className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto">
@@ -90,11 +91,11 @@ export function HabitatGlass() {
                                 {data.hero.subtitle}
                             </p>
                         </div>
-                    </div>
+                    </AnimatedSection>
 
                     <div className="grid lg:grid-cols-2 gap-12 items-start">
                         {/* Introduction & Services */}
-                        <div className="space-y-12">
+                        <AnimatedSection delay={0.1} className="space-y-12">
                             <section className="bg-white rounded-3xl p-8 md:p-10 shadow-lg shadow-slate-200/40 border border-slate-100">
                                 <h2 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
                                     <Building2 className="text-[#E9B308] h-6 w-6" />
@@ -120,10 +121,10 @@ export function HabitatGlass() {
                                     ))}
                                 </div>
                             </section>
-                        </div>
+                        </AnimatedSection>
 
                         {/* Portfolio & Gallery */}
-                        <div className="space-y-12">
+                        <AnimatedSection direction="right" delay={0.2} className="space-y-12">
                             {/* International Portfolio */}
                             <section className="bg-slate-900 rounded-3xl p-8 md:p-10 text-white shadow-2xl">
                                 <h2 className="text-2xl font-bold mb-8 flex items-center gap-2">
@@ -166,11 +167,11 @@ export function HabitatGlass() {
                                     ))}
                                 </div>
                             </section>
-                        </div>
+                        </AnimatedSection>
                     </div>
 
                     {/* CTA section */}
-                    <div className="mt-20 bg-[#E9B308] rounded-[2.5rem] p-10 md:p-16 text-slate-900 text-center relative overflow-hidden">
+                    <AnimatedSection direction="scale" delay={0.1} className="mt-20 bg-[#E9B308] rounded-[2.5rem] p-10 md:p-16 text-slate-900 text-center relative overflow-hidden">
                         <div className="absolute top-0 left-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
                         <div className="relative z-10">
                             <h2 className="text-2xl md:text-3xl font-bold mb-8 max-w-2xl mx-auto leading-tight">
@@ -184,7 +185,7 @@ export function HabitatGlass() {
                                 {t.nav.contact}
                             </a>
                         </div>
-                    </div>
+                    </AnimatedSection>
                 </div>
             </div>
         </>

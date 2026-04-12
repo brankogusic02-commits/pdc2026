@@ -23,6 +23,7 @@ import { ServiceLandingPage } from './pages/ServiceLandingPage';
 import { B2BLandingPage } from './pages/B2BLandingPage';
 import { b2bLandingPageOrder } from './pages/b2bLandingPagesData';
 import { GalleryPage } from './pages/GalleryPage';
+import { ThemeShowcase } from './pages/ThemeShowcase';
 import { LanguageProvider, useLanguage } from './i18n';
 
 function Root() {
@@ -133,6 +134,10 @@ const router = createBrowserRouter([
       {
         path: "/galerija",
         element: <GalleryPage />,
+      },
+      {
+        path: "/teme",
+        element: <ThemeShowcase />,
       },
       // Root-level B2B landing pages. Each slug is explicit so the router
       // cleanly distinguishes them from the catch-all redirect below.

@@ -12,6 +12,7 @@ import {
   Building2,
   ClipboardList,
 } from 'lucide-react';
+import { AnimatedSection, StaggerGrid, StaggerItem } from '../lib/AnimatedSection';
 import { Header } from '../components/Header';
 import { BottomNav } from '../components/navigation/BottomNav';
 import { FAQItem } from '../components/faq/FAQItem';
@@ -92,7 +93,7 @@ export function B2BLandingPage() {
         {/* Hero */}
         <section className="container mx-auto px-4 py-12 md:py-24">
           <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
-            <div className="animate-fade-in-up">
+            <AnimatedSection direction="left">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E9B308]/10 border border-[#E9B308]/30 mb-6">
                 <HardHat className="h-4 w-4 text-[#E9B308]" />
                 <span className="text-sm font-medium text-slate-700">{content.hero.badge}</span>
@@ -136,11 +137,12 @@ export function B2BLandingPage() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </AnimatedSection>
 
-            <div
-              className="relative animate-fade-in-up max-w-[320px] mx-auto md:max-w-none md:mx-0"
-              style={{ animationDelay: '0.2s' }}
+            <AnimatedSection
+              direction="right"
+              delay={0.2}
+              className="relative max-w-[320px] mx-auto md:max-w-none md:mx-0"
             >
               <div className="absolute inset-0 bg-gradient-to-br from-slate-900/20 to-slate-700/20 rounded-3xl blur-3xl"></div>
               <img
@@ -156,52 +158,50 @@ export function B2BLandingPage() {
                   {language === 'hr' ? 'Rijeka · Kvarner · HR' : 'Rijeka · Kvarner · HR'}
                 </p>
               </div>
-            </div>
+            </AnimatedSection>
           </div>
         </section>
 
         {/* Typical project scenarios */}
         <section className="py-20 md:py-24 border-y border-slate-200 bg-slate-50/50">
           <div className="container mx-auto px-4">
-            <div className="max-w-2xl mb-12">
+            <AnimatedSection className="max-w-2xl mb-12">
               <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-br from-slate-900 to-slate-600 bg-clip-text text-transparent font-bold">
                 {content.scenarios.title}
               </h2>
               <p className="text-lg text-slate-600">{content.scenarios.intro}</p>
-            </div>
+            </AnimatedSection>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <StaggerGrid className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" delay={0.1}>
               {content.scenarios.items.map((item) => (
-                <div
-                  key={item.title}
-                  className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300"
-                >
-                  <div className="w-10 h-10 bg-[#E9B308]/10 rounded-xl flex items-center justify-center mb-4">
-                    <Wrench className="h-5 w-5 text-[#E9B308]" />
+                <StaggerItem key={item.title}>
+                  <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300">
+                    <div className="w-10 h-10 bg-[#E9B308]/10 rounded-xl flex items-center justify-center mb-4">
+                      <Wrench className="h-5 w-5 text-[#E9B308]" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-slate-900 mb-2">{item.title}</h3>
+                    <p className="text-slate-600 leading-relaxed">{item.description}</p>
                   </div>
-                  <h3 className="text-lg font-semibold text-slate-900 mb-2">{item.title}</h3>
-                  <p className="text-slate-600 leading-relaxed">{item.description}</p>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGrid>
           </div>
         </section>
 
         {/* Why specialist execution matters */}
         <section className="py-20 md:py-24">
           <div className="container mx-auto px-4">
-            <div className="max-w-2xl mb-12">
+            <AnimatedSection className="max-w-2xl mb-12">
               <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-br from-slate-900 to-slate-600 bg-clip-text text-transparent font-bold">
                 {content.whySpecialist.title}
               </h2>
               <p className="text-lg text-slate-600">{content.whySpecialist.intro}</p>
-            </div>
+            </AnimatedSection>
 
-            <div className="grid md:grid-cols-2 gap-6">
+            <StaggerGrid className="grid md:grid-cols-2 gap-6" delay={0.1}>
               {content.whySpecialist.items.map((item) => (
-                <div
-                  key={item.title}
-                  className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300"
+                <StaggerItem key={item.title}>
+                  <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300"
                 >
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-slate-900 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -213,24 +213,24 @@ export function B2BLandingPage() {
                     </div>
                   </div>
                 </div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGrid>
           </div>
         </section>
 
         {/* Why contractors choose PDC */}
         <section className="py-20 md:py-24 bg-slate-900 text-white">
           <div className="container mx-auto px-4">
-            <div className="max-w-2xl mb-12">
+            <AnimatedSection className="max-w-2xl mb-12">
               <h2 className="text-4xl md:text-5xl mb-4 font-bold text-white">
                 {content.whyChoose.title}
               </h2>
-            </div>
-            <div className="grid md:grid-cols-2 gap-6">
+            </AnimatedSection>
+            <StaggerGrid className="grid md:grid-cols-2 gap-6" delay={0.1}>
               {content.whyChoose.items.map((item) => (
-                <div
-                  key={item.title}
-                  className="bg-slate-800/60 rounded-2xl p-6 border border-slate-700"
+                <StaggerItem key={item.title}>
+                  <div className="bg-slate-800/60 rounded-2xl p-6 border border-slate-700"
                 >
                   <div className="flex items-center gap-3 mb-3">
                     <div className="w-10 h-10 bg-[#E9B308] rounded-xl flex items-center justify-center">
@@ -240,8 +240,9 @@ export function B2BLandingPage() {
                   </div>
                   <p className="text-slate-300 leading-relaxed">{item.description}</p>
                 </div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGrid>
           </div>
         </section>
 
@@ -325,7 +326,7 @@ export function B2BLandingPage() {
         {/* Final CTA */}
         <section id="b2b-contact" className="py-20 md:py-24">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-10 md:p-14 text-center shadow-2xl">
+            <AnimatedSection direction="scale" className="max-w-4xl mx-auto bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-10 md:p-14 text-center shadow-2xl">
               <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
                 {content.finalCta.title}
               </h2>
@@ -348,7 +349,7 @@ export function B2BLandingPage() {
                   info@pdc.hr
                 </a>
               </div>
-            </div>
+            </AnimatedSection>
           </div>
         </section>
 
