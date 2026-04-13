@@ -26,7 +26,7 @@ export function Contact() {
       icon: MapPin,
       title: t.contact.location,
       value: 'Lučinići 19, Marinići',
-      extra: <p className="text-sm text-slate-600">Viškovo 51216, Croatia</p>,
+      extra: <p className="text-sm text-slate-600">Viškovo 51216, Hrvatska</p>,
     },
   ];
 

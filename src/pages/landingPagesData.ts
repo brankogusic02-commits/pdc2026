@@ -50,6 +50,7 @@ export type LandingPageContent = {
 type LandingPagesByLang = {
   hr: Record<string, LandingPageContent>;
   en: Record<string, LandingPageContent>;
+  de: Record<string, LandingPageContent>;
 };
 
 const KVARNER_CITIES = ['Rijeka', 'Viškovo', 'Kastav', 'Opatija', 'Crikvenica', 'Krk', 'Kvarner'];
@@ -1227,6 +1228,433 @@ export const landingPages: LandingPagesByLang = {
       finalCta: {
         title: 'Need controlled demolition in Kvarner?',
         description: 'Describe what needs to be removed and by when – we respond with an execution proposal, coordination plan and quote.',
+      },
+    },
+  },
+
+  de: {
+    'rezanje-betona-rijeka': {
+      slug: 'rezanje-betona-rijeka',
+      breadcrumb: 'Betonschneiden Rijeka',
+      meta: {
+        title: 'Betonschneiden Rijeka | Vibrationsfreies Diamantschneiden – PDC',
+        description:
+          'Pr\u00e4zises Diamantschneiden von Beton und Stahlbeton in Rijeka und der Region Kvarner. Ohne Vibrationen, ohne Besch\u00e4digung der Statik, schneller Vor-Ort-Einsatz.',
+      },
+      hero: {
+        badge: 'Diamantschneiden von Beton',
+        h1: 'Betonschneiden in Rijeka \u2013 pr\u00e4zise, vibrationsfrei und ohne Besch\u00e4digung der Statik',
+        subtitle:
+          'Diamantschneiden von Stahlbeton f\u00fcr Sanierungen, neue \u00d6ffnungen und anspruchsvolle Bauarbeiten in Rijeka, Vi\u0161kovo, Kastav, Opatija, Crikvenica und Krk.',
+        ctaPrimary: 'Angebot anfordern',
+        ctaSecondary: 'Jetzt anrufen',
+        imageKey: 'diamondCutting',
+        trustPoints: [
+          'Ohne Vibrationen und Stemmen',
+          'Erhaltung der Tragstruktur',
+          'Schneller Einsatz in Kvarner',
+        ],
+      },
+      useCases: {
+        title: 'Wann Sie Diamantschneiden von Beton ben\u00f6tigen',
+        intro:
+          'Betonschneiden wird eingesetzt, wenn herk\u00f6mmliches Stemmen keine Option ist \u2013 sei es wegen L\u00e4rm, Staub, Vibrationen oder Risiko f\u00fcr die Tragstruktur.',
+        items: [
+          {
+            title: 'Wohnungs- und Haussanierungen',
+            description:
+              'Entfernung von Betonwandteilen beim Zusammenlegen von R\u00e4umen, Verlegen von B\u00e4dern oder \u00d6ffnen der K\u00fcche zum Wohnzimmer \u2013 ohne Besch\u00e4digung der Nachbarwohnungen.',
+          },
+          {
+            title: 'Neue \u00d6ffnungen in Stahlbeton',
+            description:
+              'Herstellung von \u00d6ffnungen f\u00fcr T\u00fcren, Fenster, Aufz\u00fcge und Treppen in bestehenden Betonkonstruktionen mit kontrollierter Auflager-Vorbereitung.',
+          },
+          {
+            title: 'Schnitte f\u00fcr Installationen',
+            description:
+              'Pr\u00e4zise Schlitze und Durchf\u00fchrungen f\u00fcr L\u00fcftung, Heizung, Wasser- und Elektroinstallationen durch Betondecken und -w\u00e4nde.',
+          },
+          {
+            title: 'Rekonstruktionen und Sanierungen',
+            description:
+              'Kontrollierte Entfernung besch\u00e4digter Konstruktionsteile bei der Sanierung \u00e4lterer Geb\u00e4ude.',
+          },
+          {
+            title: 'Industrie- und Infrastrukturprojekte',
+            description:
+              'Schneiden von B\u00f6den, Fundamenten und W\u00e4nden in Produktionsanlagen, Garagen und \u00f6ffentlichen Geb\u00e4uden ohne Unterbrechung der umliegenden Prozesse.',
+          },
+        ],
+      },
+      whyPrecise: {
+        title: 'Warum pr\u00e4zises Schneiden den Unterschied macht',
+        intro:
+          'Beim Betonschneiden zeigt sich der Unterschied zwischen einem guten und einem schlechten Ansatz erst nach Abschluss der Arbeiten \u2013 in der Statik, den Fristen und den Reparaturkosten.',
+        items: [
+          {
+            title: 'Erhaltung der statischen Integrit\u00e4t',
+            description:
+              'Diamantschneiden \u00fcbertr\u00e4gt keine Sto\u00dfvibrationen auf den Rest der Konstruktion, sodass keine Mikrorisse entstehen und die Tragf\u00e4higkeit von Decken und W\u00e4nden nicht beeintr\u00e4chtigt wird.',
+          },
+          {
+            title: 'Kontrollierte, ma\u00dfgenaue Ausf\u00fchrung',
+            description:
+              'Jeder Schnitt wird millimetergenau geplant, basierend auf der statischen Berechnung und den tats\u00e4chlichen \u00d6ffnungsma\u00dfen \u2013 keine improvisierten Durchbr\u00fcche.',
+          },
+          {
+            title: 'Weniger unn\u00f6tige Sch\u00e4den',
+            description:
+              'Saubere, gerade Schnitte bedeuten weniger Nachbesserungen, weniger Putzarbeiten und eine deutlich sauberere Baustelle f\u00fcr den n\u00e4chsten Auftragnehmer.',
+          },
+          {
+            title: 'Sicherheit w\u00e4hrend der Sanierung',
+            description:
+              'Die Arbeiten werden so ausgef\u00fchrt, dass Bewohner, M\u00f6bel und benachbarte R\u00e4ume gesch\u00fctzt sind \u2013 besonders wichtig bei Eingriffen in bewohnten Wohngeb\u00e4uden.',
+          },
+        ],
+      },
+      benefits: {
+        title: 'Was Sie erhalten, wenn PDC Ihr Betonschneiden \u00fcbernimmt',
+        items: [
+          {
+            title: 'Schneller Einsatz in Kvarner',
+            description:
+              'Wir decken Rijeka, Vi\u0161kovo, Kastav, Opatija, Crikvenica und Krk ab. Dringende Auftr\u00e4ge werden in der Regel innerhalb von 24\u201348 Stunden bearbeitet.',
+          },
+          {
+            title: 'Staubfreies Arbeiten, wo technisch m\u00f6glich',
+            description:
+              'Wassergek\u00fchlte Systeme und Industriestaubsauger erm\u00f6glichen Arbeiten in m\u00f6blierten Wohnungen, B\u00fcros und aktiven Gewerber\u00e4umen.',
+          },
+          {
+            title: 'Professionelle Diamantausr\u00fcstung',
+            description:
+              'Husqvarna-Hochfrequenz-Wands\u00e4gen liefern Schnitte bis 730 mm Tiefe in einem Durchgang, mit kontrollierten Vibrationen und minimaler L\u00e4rmbelastung.',
+          },
+          {
+            title: 'Saubere und pr\u00e4zise Ausf\u00fchrung',
+            description:
+              'Gerade, rechtwinklige Schnitte ohne Nachbearbeitung \u2013 bereit f\u00fcr den n\u00e4chsten Auftragnehmer ohne Verz\u00f6gerungen und Nacharbeit.',
+          },
+        ],
+      },
+      serviceArea: {
+        title: 'Einsatzgebiet \u2013 Rijeka und Kvarner',
+        intro:
+          'Unser prim\u00e4res Einsatzgebiet ist Rijeka und Umgebung, mit regelm\u00e4\u00dfiger Abdeckung der gesamten Region Kvarner.',
+        cities: KVARNER_CITIES,
+      },
+      faq: {
+        title: 'H\u00e4ufig gestellte Fragen zum Betonschneiden in Rijeka',
+        items: [
+          {
+            question: 'Kann Beton in einer m\u00f6blierten Wohnung staubfrei geschnitten werden?',
+            answer:
+              'Ja. Beim Diamantschneiden verwenden wir Wasserk\u00fchlung und Industriestaubsauger, sodass die Arbeiten in Wohnr\u00e4umen praktisch staubfrei ausgef\u00fchrt werden. M\u00f6bel k\u00f6nnen auf Wunsch zus\u00e4tzlich mit Folie abgedeckt werden.',
+          },
+          {
+            question: 'Gef\u00e4hrdet das Schneiden die Geb\u00e4udestatik?',
+            answer:
+              'Schnitte werden auf Grundlage der statischen Berechnung und der tats\u00e4chlichen Bewehrungsanordnung geplant. Diamantschneiden \u00fcbertr\u00e4gt keine Sto\u00dfvibrationen, was es bei \u00e4lteren und mehrest\u00f6ckigen Geb\u00e4uden wesentlich sicherer macht als Stemmen.',
+          },
+          {
+            question: 'Wie schnell k\u00f6nnen Sie nach Rijeka oder Opatija kommen?',
+            answer:
+              'Bei dringenden Eins\u00e4tzen in Rijeka, Vi\u0161kovo, Kastav und Opatija sind wir in der Regel innerhalb von 24 bis 48 Stunden vor Ort. Gr\u00f6\u00dfere Projekte werden nach einer Vor-Ort-Besichtigung geplant.',
+          },
+          {
+            question: 'Bis zu welcher Tiefe k\u00f6nnen Sie Beton schneiden?',
+            answer:
+              'Unsere Ausr\u00fcstung erm\u00f6glicht Schnitte in Stahlbeton bis ca. 700 mm Tiefe in einem Durchgang. Bei gr\u00f6\u00dferen Dicken kombinieren wir Schneiden und Diamantbohren.',
+          },
+          {
+            question: 'Wie wird der Preis f\u00fcr das Betonschneiden bestimmt?',
+            answer:
+              'Der Preis h\u00e4ngt von der Betonst\u00e4rke, der Bewehrungsmenge, der Zug\u00e4nglichkeit der Baustelle und der Gesamtschnittl\u00e4nge ab. Wir erstellen Angebote nach Pr\u00fcfung des Projekts \u2013 die Begutachtung ist kostenlos.',
+          },
+        ],
+      },
+      finalCta: {
+        title: 'Brauchen Sie Betonschneiden in Rijeka oder Kvarner?',
+        description:
+          'Senden Sie uns eine Zeichnung, Fotos oder eine kurze Beschreibung der Arbeiten. Wir melden uns mit einem konkreten Ausf\u00fchrungsvorschlag und Angebot.',
+      },
+    },
+    'busenje-betona-rijeka': {
+      slug: 'busenje-betona-rijeka',
+      breadcrumb: 'Betonbohren Rijeka',
+      meta: {
+        title: 'Betonbohren Rijeka | Pr\u00e4zises Kernbohren – PDC',
+        description:
+          'Professionelles Betonbohren in Rijeka und Kvarner. Bohrungen f\u00fcr Installationen, Dunstabz\u00fcge, Klimaanlagen und L\u00fcftung \u2013 sauber, pr\u00e4zise, vibrationsfrei.',
+      },
+      hero: {
+        badge: 'Betonbohren',
+        h1: 'Betonbohren in Rijeka \u2013 sauber, pr\u00e4zise und ohne Besch\u00e4digung der Umgebung',
+        subtitle:
+          'Bohren von L\u00f6chern in Stahlbeton f\u00fcr Installationen, L\u00fcftung, Wasserversorgung, Elektrik und Klimaanlagen in Wohn- und Gewerbebauten in Rijeka und Kvarner.',
+        ctaPrimary: 'Angebot anfordern',
+        ctaSecondary: 'Jetzt anrufen',
+        imageKey: 'concreteDrilling',
+        trustPoints: [
+          'Kein Rei\u00dfen oder Besch\u00e4digen um das Bohrloch',
+          'Staubfrei in Wohnr\u00e4umen',
+          'Arbeiten in bewohnten Geb\u00e4uden',
+        ],
+      },
+      useCases: {
+        title: 'Wann Sie Betonbohren ben\u00f6tigen',
+        intro: 'Der sauberste Weg, eine Installation durch eine Decke oder Wand zu f\u00fchren, ohne die Konstruktion und umliegende R\u00e4ume zu besch\u00e4digen.',
+        items: [
+          { title: 'Bohrungen f\u00fcr Dunstabzugshaube und L\u00fcftung', description: 'Pr\u00e4zise Bohrungen durch Stahlbeton f\u00fcr K\u00fcchenabluft, Badezimmerentl\u00fcftung und L\u00fcftungskan\u00e4le \u2013 ohne Besch\u00e4digung von Fliesen und Putz um das Bohrloch.' },
+          { title: 'Klimaanlagen-Installation', description: 'Bohren von Durchf\u00fchrungen f\u00fcr Kupferleitungen und Kondensatableitung von Split-Klimaanlagen in Wohnungen und Gewerber\u00e4umen.' },
+          { title: 'Wasser, Abwasser und Heizung', description: 'Vertikale und horizontale Durchf\u00fchrungen durch Betondecken und -w\u00e4nde f\u00fcr Wasser-, Abwasser- und Zentralheizungsleitungen.' },
+          { title: 'Elektro- und Telekommunikationsinstallationen', description: 'Bohrungen f\u00fcr Kabel und Schutzrohre durch tragende Betonw\u00e4nde ohne Besch\u00e4digung der umgebenden Struktur.' },
+          { title: 'Verankerungen und Konstruktionsverbindungen', description: 'Pr\u00e4zises Bohren f\u00fcr chemische und mechanische D\u00fcbel f\u00fcr Konsolen, Gel\u00e4nder, Stahlkonstruktionen und Fertigbauteile.' },
+        ],
+      },
+      whyPrecise: {
+        title: 'Warum die Bohrmethode wichtiger ist, als man denkt',
+        intro: 'Schlechtes Bohren verursacht Probleme, die sich erst sp\u00e4ter zeigen \u2013 von gebrochenen Fliesen bis zu durchtrennter Bewehrung in einer tragenden Wand.',
+        items: [
+          { title: 'Kein Rei\u00dfen des Betons um das Bohrloch', description: 'Eine Diamantkrone schneidet das Loch, statt es aufzubrechen. Keine Mikrorisse, keine abgeplatzten Kanten, und umliegende Fliesen und Putz bleiben intakt.' },
+          { title: 'Kontrolliertes Bohren durch Bewehrung', description: 'Diamantbohren schneidet die Bewehrung sauber, ohne Ziehen und Rei\u00dfen. So wird der umgebende Beton gesch\u00fctzt und die Tragf\u00e4higkeit der Wand nicht gef\u00e4hrdet.' },
+          { title: 'Exakter Durchmesser und Position', description: 'Das Bohrloch sitzt genau dort, wo es ben\u00f6tigt wird, mit exakt dem Durchmesser, den der Installateur braucht. Kein nachtr\u00e4gliches Erweitern und Ausbessern.' },
+          { title: 'Saubere Baustelle und M\u00f6bel', description: 'Wasserk\u00fchlung und Schlammaufnahme erm\u00f6glichen Arbeiten in m\u00f6blierten Wohnungen, B\u00fcros und Gesch\u00e4ften ohne Beeintr\u00e4chtigung des Raums.' },
+        ],
+      },
+      benefits: {
+        title: 'Was Sie erhalten, wenn PDC Ihr Betonbohren \u00fcbernimmt',
+        items: [
+          { title: 'Schneller Einsatz in Kvarner', description: 'Rijeka, Vi\u0161kovo, Kastav, Opatija, Crikvenica, Krk \u2013 wir decken die Region regelm\u00e4\u00dfig ab, sodass dringende Bohrungen meist innerhalb von ein bis zwei Tagen m\u00f6glich sind.' },
+          { title: 'Bohren ohne Vibrationen und Staub', description: 'Professionelle Diamantkernbohrer mit Wasserk\u00fchlung. Leise, sauber und akzeptabel auch in voll bewohnten Wohngeb\u00e4uden.' },
+          { title: 'Breites Spektrum an Durchmessern', description: 'Von kleineren Profilen bis zu gro\u00dfen \u00d6ffnungen f\u00fcr L\u00fcftungssysteme \u2013 vertikal, horizontal und unter einem Winkel.' },
+          { title: 'Fachkundige Bewertung vor der Ausf\u00fchrung', description: 'Vor dem Bohren pr\u00fcfen wir die Bewehrungs- und Installationsanordnung, damit es w\u00e4hrend der Arbeit keine unangenehmen \u00dcberraschungen gibt.' },
+        ],
+      },
+      serviceArea: {
+        title: 'Einsatzgebiet \u2013 Rijeka und Kvarner',
+        intro: 'Wir f\u00fchren Betonbohrungen in der gesamten Region Kvarner durch.',
+        cities: KVARNER_CITIES,
+      },
+      faq: {
+        title: 'H\u00e4ufig gestellte Fragen zum Betonbohren',
+        items: [
+          { question: 'K\u00f6nnen Sie ein Loch f\u00fcr eine Dunstabzugshaube in Stahlbeton bohren?', answer: 'Ja. Wir sind auf die Herstellung von Durchf\u00fchrungen f\u00fcr K\u00fcchenhauben, L\u00fcftung und Klimaanlagen in Stahlbeton spezialisiert \u2013 ohne Besch\u00e4digung der Fliesen und des Putzes um das Bohrloch und ohne Beeintr\u00e4chtigung der Tragkonstruktion.' },
+          { question: 'Arbeitet Ihre Ausr\u00fcstung staubfrei?', answer: 'Diamantbohren verwendet Wasserk\u00fchlung, die den Staub w\u00e4hrend der Arbeit eliminiert. Bei Trockensystemen setzen wir Industriestaubsauger ein. In beiden F\u00e4llen bleibt der Raum sauber f\u00fcr weitere Arbeiten.' },
+          { question: 'K\u00f6nnen Sie sowohl in nichttragenden als auch in tragenden W\u00e4nden bohren?', answer: 'Ja, aber bei tragenden W\u00e4nden beurteilen wir zun\u00e4chst die Bewehrungsanordnung und die statische Funktion des Elements, um das Bohrloch sicher zu positionieren.' },
+          { question: 'Wie schnell k\u00f6nnen Sie vor Ort sein?', answer: 'In Rijeka, Vi\u0161kovo, Kastav und Opatija sind wir in der Regel innerhalb von 24\u201348 Stunden vor Ort. Den genauen Termin best\u00e4tigen wir nach Erhalt der grundlegenden Informationen zum Auftrag.' },
+          { question: 'Was kostet das Bohren eines Lochs in Beton?', answer: 'Der Preis h\u00e4ngt vom Bohrloch-Durchmesser, der Tiefe und der Bewehrungsmenge ab. Teilen Sie uns mit, was genau gebohrt werden muss \u2013 das Angebot ist kostenlos.' },
+        ],
+      },
+      finalCta: {
+        title: 'Brauchen Sie Betonbohren in Rijeka oder Kvarner?',
+        description: 'Nennen Sie uns Durchmesser, Tiefe und Lage \u2013 wir melden uns mit einem Termin und einer Kostensch\u00e4tzung.',
+      },
+    },
+    'dijamantno-busenje-rijeka': {
+      slug: 'dijamantno-busenje-rijeka',
+      breadcrumb: 'Diamantbohren Rijeka',
+      meta: {
+        title: 'Diamantbohren Rijeka | Pr\u00e4zises Bohren in Stahlbeton \u2013 PDC',
+        description:
+          'Spezialisiertes Diamantbohren in Stahlbeton in Rijeka und Kvarner \u2013 f\u00fcr anspruchsvolle Installationen und Konstruktionsdurchf\u00fchrungen. Sauber, leise, vibrationsfrei.',
+      },
+      hero: {
+        badge: 'Diamantbohren',
+        h1: 'Diamantbohren in Rijeka \u2013 f\u00fcr anspruchsvolle Durchf\u00fchrungen in Stahlbeton',
+        subtitle:
+          'Spezialisiertes Diamantbohren f\u00fcr geplante Durchf\u00fchrungen durch Stahlbeton, Fundamente und tragende W\u00e4nde. Pr\u00e4zise, leise und ohne Risiko f\u00fcr die Konstruktion.',
+        ctaPrimary: 'Angebot anfordern',
+        ctaSecondary: 'Jetzt anrufen',
+        imageKey: 'concreteDrilling',
+        trustPoints: ['Saubere Schnitte durch Bewehrung', 'Leises Arbeiten in bewohnten Geb\u00e4uden', 'Ausf\u00fchrung nach Pl\u00e4nen'],
+      },
+      useCases: {
+        title: 'Wann Diamantbohren eingesetzt wird',
+        intro: 'Diamantbohren ist die L\u00f6sung, wenn ein Standardbohrer nicht mehr ausreicht \u2013 durch dicken Stahlbeton, unter kontrollierten Vibrationen und nach Plan.',
+        items: [
+          { title: 'Geplante Durchf\u00fchrungen durch tragende W\u00e4nde', description: 'Bohrungen gem\u00e4\u00df statischem Entwurf durch tragende W\u00e4nde, Tr\u00e4ger und St\u00fctzen \u2013 mit minimaler Auswirkung auf die Konstruktion.' },
+          { title: 'Gro\u00dfdurchmesser-Installationsdurchf\u00fchrungen', description: 'Durchf\u00fchrungen f\u00fcr L\u00fcftung, Entw\u00e4sserung, Brandschutzsysteme und Telekommunikationskabel bei Neubau und Sanierung.' },
+          { title: 'Fundamente, Decken und Kellerw\u00e4nde', description: 'Bohren durch dicke Betondecken, Bodenkonstruktionen und bewehrte Fundamente bei Sanierungen und Erweiterungen.' },
+          { title: 'Schr\u00e4gbohren und enge Verh\u00e4ltnisse', description: 'Nicht-Standard-Bohrungen \u2013 unter einem bestimmten Winkel oder in R\u00e4umen mit eingeschr\u00e4nktem Zugang, wo Spezialausr\u00fcstung erforderlich ist.' },
+          { title: 'Industrie- und Infrastrukturarbeiten', description: 'Arbeiten in Produktionsanlagen, Tiefgaragen, an Br\u00fccken und anderen Bauwerken, wo das Bohren die umliegenden Prozesse nicht unterbrechen darf.' },
+        ],
+      },
+      whyPrecise: {
+        title: 'Warum die Diamanttechnik der richtige Ansatz f\u00fcr Stahlbeton ist',
+        intro: 'In Stahlbeton geht jedes Bohrloch durch mindestens mehrere Stahlst\u00e4be. Wie der Bohrer mit der Bewehrung umgeht, beeinflusst direkt die Tragf\u00e4higkeit des Elements.',
+        items: [
+          { title: 'Sauberes Schneiden der Bewehrung', description: 'Diamantkronen schneiden die Bewehrung glatt, ohne Schl\u00e4ge oder Rucken. Kein Abplatzen des Betons um die St\u00e4be, und die Tragf\u00e4higkeit des Elements bleibt vorhersehbar.' },
+          { title: 'Bohrloch nach Plan', description: 'Position, Durchmesser und Winkel folgen dem statischen Entwurf und den Ausf\u00fchrungszeichnungen. Entscheidend, wenn Bauherr und Bauleitung eine genaue Ausf\u00fchrungsdokumentation verlangen.' },
+          { title: 'Keine Sto\u00dfvibrationen am Geb\u00e4ude', description: 'Diamantbohren \u00fcbertr\u00e4gt keine Schl\u00e4ge auf die umgebende Konstruktion \u2013 entscheidend bei \u00e4lteren Geb\u00e4uden und Hochh\u00e4usern.' },
+          { title: 'Leiser Betrieb f\u00fcr st\u00e4dtische Standorte', description: 'Der L\u00e4rmpegel erlaubt die Ausf\u00fchrung in Wohngebieten und in Geb\u00e4uden, in denen andere Gewerke parallel arbeiten.' },
+        ],
+      },
+      benefits: {
+        title: 'Was Sie durch die Beauftragung von PDC f\u00fcr Diamantbohren erhalten',
+        items: [
+          { title: 'Ausr\u00fcstung f\u00fcr anspruchsvolle Aufgaben', description: 'Hilti DD 250-E und DD 150-U \u2013 professionelle Diamantbohrsysteme mit aktiver Drehmomentsteuerung, Wasserk\u00fchlung und stabilem St\u00e4nder.' },
+          { title: 'Ausf\u00fchrung gem\u00e4\u00df Dokumentation', description: 'Wir arbeiten nach Zeichnungen und statischen Berechnungen. Bei Bedarf koordinieren wir uns vor dem Einsatz mit Planern und Bauleitung.' },
+          { title: 'Schnelle Abdeckung Rijeka / Kvarner', description: 'Wir arbeiten regelm\u00e4\u00dfig in Rijeka, Vi\u0161kovo, Kastav, Opatija, Crikvenica und Krk \u2013 f\u00fcr Einzelauftr\u00e4ge und gro\u00dfe Projekte.' },
+          { title: 'Kontrollierte, saubere Ausf\u00fchrung', description: 'Wasserk\u00fchlung, Schlammaufnahme und Reinigung der Baustelle nach der Arbeit \u2013 bereit f\u00fcr die n\u00e4chsten Gewerke.' },
+        ],
+      },
+      serviceArea: {
+        title: 'Einsatzgebiet \u2013 Rijeka und Kvarner',
+        intro: 'Wir f\u00fchren Diamantbohrungen vorrangig in Rijeka und Umgebung durch, mit regelm\u00e4\u00dfiger Abdeckung der gesamten Region Kvarner.',
+        cities: KVARNER_CITIES,
+      },
+      faq: {
+        title: 'H\u00e4ufig gestellte Fragen zum Diamantbohren',
+        items: [
+          { question: 'Worin unterscheidet sich Diamantbohren vom normalen Bohren?', answer: 'Eine Diamantkrone schneidet Beton und Bewehrung, anstatt sie durch Schlag zu zertr\u00fcmmern. Das bedeutet ein pr\u00e4zises Bohrloch, keine Besch\u00e4digung der Umgebung, keine Sto\u00dfvibrationen und einen kontrollierten Einfluss auf die Tragf\u00e4higkeit des Elements.' },
+          { question: 'K\u00f6nnen Sie nach Ausf\u00fchrungspl\u00e4nen und Statik arbeiten?', answer: 'Ja. Wir arbeiten nach Zeichnungen, Ausf\u00fchrungsdetails und statischen Berechnungen. Bei Bedarf stimmen wir uns vor dem Bohren mit dem Planer und dem bauleitenden Ingenieur ab.' },
+          { question: 'Kann Diamantbohren in bewohnten Geb\u00e4uden eingesetzt werden?', answer: 'Ja. Der L\u00e4rmpegel und das Fehlen von Sto\u00dfvibrationen erm\u00f6glichen Arbeiten in Wohngeb\u00e4uden, B\u00fcros und Gewerber\u00e4umen ohne wesentliche St\u00f6rung.' },
+          { question: 'Welche Tiefen und Durchmesser k\u00f6nnen Sie ausf\u00fchren?', answer: 'Unsere Ausr\u00fcstung deckt ein breites Spektrum an Durchmessern in Stahlbeton ab, einschlie\u00dflich gro\u00dfer Durchf\u00fchrungen f\u00fcr L\u00fcftung und Infrastruktur. Teilen Sie uns Ihre Projektdetails mit und wir best\u00e4tigen.' },
+          { question: 'Wie lange dauert die Ausf\u00fchrung?', answer: 'Kleinere Auftr\u00e4ge werden in der Regel am selben Tag abgeschlossen. Gr\u00f6\u00dfere Projekte werden nach Baustellenlogistik geplant.' },
+        ],
+      },
+      finalCta: {
+        title: 'Diamantbohren nach Plan \u2013 Rijeka und Kvarner',
+        description: 'Senden Sie uns die Projektdokumentation oder eine Beschreibung des Auftrags. Wir melden uns mit einem Ausf\u00fchrungsvorschlag, Termin und Angebot.',
+      },
+    },
+    'izrada-otvora-rijeka': {
+      slug: 'izrada-otvora-rijeka',
+      breadcrumb: '\u00d6ffnungen in Beton Rijeka',
+      meta: {
+        title: 'Beton\u00f6ffnungen Rijeka | T\u00fcren, Fenster, Durchg\u00e4nge \u2013 PDC',
+        description:
+          '\u00d6ffnungsherstellung f\u00fcr T\u00fcren, Fenster und Durchg\u00e4nge in Stahlbeton in Rijeka und Kvarner. Kontrollierte Ausf\u00fchrung mit Erhaltung der Geb\u00e4udestatik.',
+      },
+      hero: {
+        badge: '\u00d6ffnungen in Beton',
+        h1: '\u00d6ffnungsherstellung in Beton \u2013 Rijeka, Opatija, Krk und ganz Kvarner',
+        subtitle:
+          'Neue \u00d6ffnungen f\u00fcr T\u00fcren, Fenster und Durchg\u00e4nge in Stahlbeton, pr\u00e4zise und kontrolliert ausgef\u00fchrt, unter voller Erhaltung der Tragf\u00e4higkeit und statischen Integrit\u00e4t des Geb\u00e4udes.',
+        ctaPrimary: 'Angebot anfordern',
+        ctaSecondary: 'Jetzt anrufen',
+        imageKey: 'openingCreation',
+        trustPoints: ['Erhaltung der Geb\u00e4udestatik', 'Pr\u00e4zise Kanten ohne Nacharbeit', 'Geplante Ausf\u00fchrung nach Zeichnungen'],
+      },
+      useCases: {
+        title: 'Wann Sie eine \u00d6ffnung in Beton ben\u00f6tigen',
+        intro: 'Jede gr\u00f6\u00dfere Sanierung steht irgendwann vor derselben Frage \u2013 wie durchbricht man Beton, ohne das Geb\u00e4ude zu gef\u00e4hrden. Typische F\u00e4lle:',
+        items: [
+          { title: 'Neue T\u00fcr- und Fenster\u00f6ffnungen', description: 'Herstellung neuer \u00d6ffnungen f\u00fcr Eingangs- und Innent\u00fcren, Franz\u00f6sische Fenster und Balkont\u00fcren in bestehenden Betonw\u00e4nden.' },
+          { title: 'R\u00e4ume zusammenlegen', description: 'Erweitern bestehender \u00d6ffnungen oder Herstellung neuer Durchg\u00e4nge beim Zusammenlegen von K\u00fcche und Wohnzimmer, Anbau von Ankleidezimmern und \u00e4hnlichen Grundriss\u00e4nderungen.' },
+          { title: '\u00d6ffnungen f\u00fcr Aufz\u00fcge und Treppen', description: 'Herstellung von \u00d6ffnungen in Decken f\u00fcr neue Aufz\u00fcge, Treppen oder vertikale Sch\u00e4chte in Wohn- und Gewerbebauten.' },
+          { title: 'Technische \u00d6ffnungen und Durchf\u00fchrungen', description: '\u00d6ffnungen f\u00fcr L\u00fcftung, technische Verbindungen zwischen R\u00e4umen und Durchf\u00fchrungen f\u00fcr gr\u00f6\u00dfere Installationssysteme.' },
+          { title: 'Sanierungen und Rekonstruktionen', description: 'Austausch besch\u00e4digter Betonwandteile oder Herstellung neuer \u00d6ffnungen bei komplexen Sanierungen \u00e4lterer Geb\u00e4ude.' },
+        ],
+      },
+      whyPrecise: {
+        title: 'Warum bei \u00d6ffnungen jeder Millimeter z\u00e4hlt',
+        intro: 'Eine \u00d6ffnung in Beton ist nicht nur ein Loch in der Wand \u2013 es ist ein Eingriff in die Tragkonstruktion. Die Ausf\u00fchrungsmethode beeinflusst direkt die Statik und die Reparaturkosten.',
+        items: [
+          { title: 'Erhaltung der Geb\u00e4udestatik', description: 'Vor den Arbeiten wird die Rolle der Wand in der Tragkonstruktion analysiert. Die \u00d6ffnung wird so hergestellt, dass die Last\u00fcbertragung nicht beeintr\u00e4chtigt wird, mit einem ordnungsgem\u00e4\u00dfen Sturz \u00fcber der \u00d6ffnung.' },
+          { title: 'Saubere Kanten ohne Nacharbeit', description: 'Diamantschneiden liefert gerade, rechtwinklige \u00d6ffnungskanten \u2013 bereit f\u00fcr den Tischlereinbau ohne zus\u00e4tzliche Bearbeitung und ohne gro\u00dfe Putzmengen.' },
+          { title: 'Kontrollierte Auswirkung auf Nachbarr\u00e4ume', description: 'Schneiden ohne Sto\u00dfvibrationen sch\u00fctzt Nachbarwohnungen, Fliesen, Putz und Installationen \u2013 besonders wichtig in bewohnten Mehrstockgeb\u00e4uden.' },
+          { title: 'Pr\u00e4zise Vorbereitung f\u00fcr Folgegewerke', description: 'Die \u00d6ffnung entspricht exakt den Zeichnungen, sodass Tischler und andere Gewerke ohne Verz\u00f6gerungen weiterarbeiten k\u00f6nnen.' },
+        ],
+      },
+      benefits: {
+        title: 'Was Sie erhalten, wenn PDC Ihre \u00d6ffnungen herstellt',
+        items: [
+          { title: 'Geplante, nicht improvisierte Ausf\u00fchrung', description: 'Die \u00d6ffnung wird vorab positioniert und vermessen, und die Arbeiten werden mit anderen Auftragnehmern koordiniert, um Verz\u00f6gerungen auf der Baustelle zu vermeiden.' },
+          { title: 'Pr\u00e4zise Diamantausr\u00fcstung', description: 'Husqvarna-Wands\u00e4gen und Hilti-Diamantbohrsysteme erm\u00f6glichen die Herstellung von \u00d6ffnungen jeder Standardgr\u00f6\u00dfe.' },
+          { title: 'Saubere Arbeit in bewohnten Geb\u00e4uden', description: '\u00d6ffnungen k\u00f6nnen auch in m\u00f6blierten Wohnungen und aktiven Gewerber\u00e4umen hergestellt werden, ohne kritische Staub- und L\u00e4rmbelastung.' },
+          { title: 'Verf\u00fcgbarkeit in ganz Kvarner', description: 'Rijeka, Vi\u0161kovo, Kastav, Opatija, Crikvenica, Krk \u2013 wir decken die gesamte Region mit schnellem Einsatz bei dringenden Auftr\u00e4gen ab.' },
+        ],
+      },
+      serviceArea: {
+        title: 'Einsatzgebiet \u2013 Rijeka und Kvarner',
+        intro: 'Wir stellen \u00d6ffnungen in Beton in Rijeka und der gesamten Region Kvarner her, von st\u00e4dtischen Wohngebieten bis zu entlegeneren Standorten.',
+        cities: KVARNER_CITIES,
+      },
+      faq: {
+        title: 'H\u00e4ufig gestellte Fragen zu Beton\u00f6ffnungen',
+        items: [
+          { question: 'Kann ich eine neue T\u00fcr\u00f6ffnung in einer tragenden Wand erhalten?', answer: 'Ja, aber vor den Arbeiten wird die Rolle der Wand bestimmt und eine St\u00fcrz-L\u00f6sung \u00fcber der \u00d6ffnung vorbereitet. An tragenden W\u00e4nden arbeiten wir ausschlie\u00dflich mit ausreichender statischer Analyse.' },
+          { question: 'Wie sehen die Kanten der \u00d6ffnung aus?', answer: 'Diamantschneiden liefert gerade, saubere Kanten. Kein gebrochener Beton und keine gro\u00dfen Putzmengen \u2013 die \u00d6ffnung ist mit minimaler Nachbearbeitung bereit f\u00fcr den Tischlereinbau.' },
+          { question: 'Gef\u00e4hrdet die \u00d6ffnungsherstellung den Rest des Geb\u00e4udes?', answer: 'Nicht mit dem richtigen Ansatz. Wir verwenden keine Schlagtechniken, sodass keine Vibrationen auf den Rest des Geb\u00e4udes \u00fcbertragen werden, und die \u00d6ffnung wird so positioniert, dass die Statik erhalten bleibt.' },
+          { question: 'Wie lange dauert die Herstellung einer \u00d6ffnung normalerweise?', answer: 'Eine Standard-T\u00fcr\u00f6ffnung wird in der Regel an einem Arbeitstag hergestellt. Gr\u00f6\u00dfere \u00d6ffnungen und Deckeneingriffe werden nach Projektkomplexit\u00e4t geplant.' },
+          { question: 'K\u00f6nnen Sie arbeiten, w\u00e4hrend Mieter im Geb\u00e4ude wohnen?', answer: 'Ja. Wir arbeiten mit staub- und l\u00e4rmarmen Techniken und sch\u00fctzen die Gemeinschaftsbereiche, sodass die Mieter ihre R\u00e4ume weiterhin normal nutzen k\u00f6nnen.' },
+        ],
+      },
+      finalCta: {
+        title: 'Brauchen Sie eine neue \u00d6ffnung in einer Betonwand?',
+        description: 'Senden Sie uns eine Zeichnung oder ein Foto der Wand \u2013 wir melden uns mit einer Ausf\u00fchrungseinsch\u00e4tzung, einem Zeitplan und einem Angebot.',
+      },
+    },
+    'selektivno-rusenje-rijeka': {
+      slug: 'selektivno-rusenje-rijeka',
+      breadcrumb: 'Selektiver R\u00fcckbau Rijeka',
+      meta: {
+        title: 'Selektiver R\u00fcckbau Rijeka | Kontrollierter Betonabbruch \u2013 PDC',
+        description:
+          'Selektiver und kontrollierter Betonabbruch in Rijeka und Kvarner. Entfernung von Konstruktionsteilen ohne Risiko f\u00fcr den Rest des Geb\u00e4udes.',
+      },
+      hero: {
+        badge: 'Selektiver R\u00fcckbau',
+        h1: 'Selektiver R\u00fcckbau in Rijeka \u2013 kontrolliert, sicher, ohne unn\u00f6tige Sch\u00e4den',
+        subtitle:
+          'Entfernung gezielter Teile einer Betonkonstruktion ohne Gef\u00e4hrdung des restlichen Geb\u00e4udes. Die richtige L\u00f6sung f\u00fcr Sanierungen, Rekonstruktionen und anspruchsvolle Instandsetzungen.',
+        ctaPrimary: 'Angebot anfordern',
+        ctaSecondary: 'Jetzt anrufen',
+        imageKey: 'diamondCutting',
+        trustPoints: ['Kontrollierte Entfernung ohne Schl\u00e4ge', 'Erhaltung der Restkonstruktion', 'Weniger Abfall und weniger Nacharbeit'],
+      },
+      useCases: {
+        title: 'Wann selektiver R\u00fcckbau ben\u00f6tigt wird',
+        intro: 'Selektiver R\u00fcckbau ist der richtige Ansatz, wenn nur ein Teil der Konstruktion entfernt werden muss, ohne den Rest des Geb\u00e4udes zu besch\u00e4digen.',
+        items: [
+          { title: 'Entfernung von Trenn- und nichttragenden W\u00e4nden', description: 'Pr\u00e4zise Entfernung von Wandteilen beim Zusammenlegen von R\u00e4umen oder Umgestaltung des Grundrisses ohne Besch\u00e4digung benachbarter R\u00e4ume.' },
+          { title: 'Teilweiser Decken- und Bodenabbruch', description: 'Kontrolliertes Durchbrechen von Deckenteilen f\u00fcr neue \u00d6ffnungen, Aufz\u00fcge, Treppen oder Reparatur von Installationen unter dem Boden.' },
+          { title: 'Sanierung besch\u00e4digter Elemente', description: 'Entfernung nur des besch\u00e4digten Teils eines Betonelements (Tr\u00e4ger, St\u00fctze, Sturz) unter Beibehaltung und Wiedereinbindung des intakten Konstruktionsteils.' },
+          { title: 'Sanierungen in bewohnten Geb\u00e4uden', description: 'R\u00fcckbau in Wohn- und Gewerbebauten, in denen Mieter oder Besch\u00e4ftigte w\u00e4hrend der Arbeiten weiterhin im Betrieb bleiben m\u00fcssen.' },
+          { title: 'Vorbereitung f\u00fcr Erweiterungen und Rekonstruktionen', description: 'Gezieltes Entfernen von Teilen der bestehenden Konstruktion als Vorbereitung f\u00fcr neue Betonelemente, Stahlkonstruktionen oder neue Installationssysteme.' },
+        ],
+      },
+      whyPrecise: {
+        title: 'Warum kontrollierter R\u00fcckbau das Projekt sch\u00fctzt',
+        intro: 'Brutaler Abbruch schafft mehr Probleme als er l\u00f6st \u2013 von gef\u00e4hrdeter Statik bis zu unn\u00f6tigem Abfall und Nacharbeit. Ein kontrollierter Ansatz sch\u00fctzt sowohl das Geb\u00e4ude als auch das Budget.',
+        items: [
+          { title: 'Erhaltung der statischen Integrit\u00e4t', description: 'Jeder Schnitt wird so geplant, dass Lasten nicht auf unbeabsichtigte Elemente \u00fcbertragen werden und keine Risse in den verbleibenden Konstruktionsteilen entstehen.' },
+          { title: 'Kontrollierte, schlagfreie Ausf\u00fchrung', description: 'Eine Kombination aus Schneiden und Bohren entfernt genau das, was n\u00f6tig ist \u2013 keine Baggerschl\u00e4ge, keine unkontrollierten Durchbr\u00fcche, keine riskanten Vibrationen.' },
+          { title: 'Weniger Abfall und weniger Reparaturkosten', description: 'Pr\u00e4zise Entfernung bedeutet weniger Bauschutt, weniger Installationssch\u00e4den und weniger zus\u00e4tzliche Reparaturen nach dem Abbruch.' },
+          { title: 'Sicherheit f\u00fcr Menschen und Umgebung', description: 'Kontrollierter R\u00fcckbau erm\u00f6glicht Arbeiten in genutzten Geb\u00e4uden mit minimaler St\u00f6rung f\u00fcr Mieter und Personal.' },
+        ],
+      },
+      benefits: {
+        title: 'Warum Bauherren PDC f\u00fcr selektiven R\u00fcckbau w\u00e4hlen',
+        items: [
+          { title: 'Erfahrung unter anspruchsvollen Bedingungen', description: 'Mehr als ein Jahrzehnt Erfahrung im selektiven R\u00fcckbau in Rijeka und Kvarner \u2013 von kleinen Sanierungen bis zu gro\u00dfen Rekonstruktionen.' },
+          { title: 'Kombination aus Schneiden und Bohren', description: 'Wir verwenden die gleiche Ausr\u00fcstung wie f\u00fcr das Schneiden und Diamantbohren, was eine kontrollierte Trennung pr\u00e4zise definierter Konstruktionsteile erm\u00f6glicht.' },
+          { title: 'Koordination mit anderen Gewerken', description: 'Die Arbeiten werden so geplant, dass andere Gewerke auf der Baustelle nicht blockiert werden \u2013 Tischler, Installateure und Maurer k\u00f6nnen ihre Arbeit ohne unn\u00f6tiges Warten fortsetzen.' },
+          { title: 'Schneller Einsatz und regionale Abdeckung', description: 'Wir decken Rijeka, Vi\u0161kovo, Kastav, Opatija, Crikvenica und Krk ab, mit schnellem Einsatz bei dringenden Sanierungen und Rekonstruktionen.' },
+        ],
+      },
+      serviceArea: {
+        title: 'Einsatzgebiet \u2013 Rijeka und Kvarner',
+        intro: 'Wir f\u00fchren selektiven R\u00fcckbau in Rijeka und der gesamten Region Kvarner durch, sowohl in Wohn- als auch in Gewerbebauten.',
+        cities: KVARNER_CITIES,
+      },
+      faq: {
+        title: 'H\u00e4ufig gestellte Fragen zum selektiven R\u00fcckbau',
+        items: [
+          { question: 'Ist selektiver R\u00fcckbau sicher f\u00fcr den Rest des Geb\u00e4udes?', answer: 'Ja, vorausgesetzt, er wird mit kontrollierten Techniken und nach Analyse der statischen Rolle des entfernten Elements durchgef\u00fchrt. Genau das unterscheidet ihn vom herk\u00f6mmlichen Abbruch.' },
+          { question: 'K\u00f6nnen Sie in einem genutzten Geb\u00e4ude arbeiten?', answer: 'Ja. Wir verwenden l\u00e4rmarme Techniken ohne Sto\u00dfvibrationen und organisieren die Arbeiten so, dass die St\u00f6rung f\u00fcr benachbarte R\u00e4ume minimal ist.' },
+          { question: 'Umfasst die Leistung auch den Schuttabtransport?', answer: 'Nach Vereinbarung. Im Angebot kann festgelegt werden, ob der Schuttabtransport und die Entsorgung in der Leistung enthalten sind oder von einem anderen Auftragnehmer \u00fcbernommen werden.' },
+          { question: 'Brauche ich einen Statiker vor dem R\u00fcckbau?', answer: 'Bei Eingriffen in die Tragkonstruktion \u2013 ja. Bei Bedarf k\u00f6nnen wir auf die Notwendigkeit einer statischen Analyse hinweisen und die Ausf\u00fchrung mit dem Planer oder der Bauleitung abstimmen.' },
+          { question: 'Wie lange dauert selektiver R\u00fcckbau?', answer: 'Abh\u00e4ngig von Umfang und Komplexit\u00e4t. Kleinere Eingriffe werden in der Regel in ein bis zwei Tagen abgeschlossen, w\u00e4hrend gr\u00f6\u00dfere Rekonstruktionen in Phasen geplant werden.' },
+        ],
+      },
+      finalCta: {
+        title: 'Brauchen Sie kontrollierten R\u00fcckbau in Kvarner?',
+        description: 'Beschreiben Sie, was entfernt werden muss und bis wann \u2013 wir melden uns mit einem Ausf\u00fchrungsvorschlag, einer Koordinationsplanung und einem Angebot.',
       },
     },
   },

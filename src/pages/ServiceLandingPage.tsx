@@ -81,7 +81,7 @@ export function ServiceLandingPage() {
           <ol className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
             <li>
               <Link to="/" className="hover:text-slate-900 transition-colors">
-                {language === 'hr' ? 'Početna' : 'Home'}
+                {({ hr: 'Početna', en: 'Home', de: 'Startseite' } as Record<string, string>)[language]}
               </Link>
             </li>
             <li aria-hidden="true">/</li>
@@ -153,10 +153,10 @@ export function ServiceLandingPage() {
               />
               <div className="absolute -bottom-4 right-0 md:-bottom-6 md:-right-6 bg-[#E9B308] text-slate-900 p-4 md:p-6 rounded-2xl shadow-xl">
                 <p className="text-xs md:text-sm font-semibold">
-                  {language === 'hr' ? 'Rijeka · Kvarner' : 'Rijeka · Kvarner'}
+                  {({ hr: 'Rijeka · Kvarner', en: 'Rijeka · Kvarner', de: 'Rijeka · Kvarner' } as Record<string, string>)[language]}
                 </p>
                 <p className="text-[10px] md:text-xs text-slate-700 mt-1">
-                  {language === 'hr' ? 'Brz izlazak na teren' : 'Fast on-site response'}
+                  {({ hr: 'Brz izlazak na teren', en: 'Fast on-site response', de: 'Schnelle Vor-Ort-Reaktion' } as Record<string, string>)[language]}
                 </p>
               </div>
             </AnimatedSection>
@@ -330,20 +330,14 @@ export function ServiceLandingPage() {
                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E9B308]/20 border border-[#E9B308]/40 mb-4">
                   <HardHat className="h-4 w-4 text-[#E9B308]" />
                   <span className="text-sm font-medium text-[#E9B308]">
-                    {language === 'hr'
-                      ? 'Za izvođače, investitore i voditelje projekata'
-                      : 'For contractors, investors and project managers'}
+                    {({ hr: 'Za izvođače, investitore i voditelje projekata', en: 'For contractors, investors and project managers', de: 'Für Auftragnehmer, Investoren und Projektleiter' } as Record<string, string>)[language]}
                   </span>
                 </div>
                 <h2 className="text-3xl md:text-4xl font-bold mb-3">
-                  {language === 'hr'
-                    ? 'Tražite specijalističkog kooperanta za zahtjevnije projekte?'
-                    : 'Looking for a specialist subcontractor for demanding projects?'}
+                  {({ hr: 'Tražite specijalističkog kooperanta za zahtjevnije projekte?', en: 'Looking for a specialist subcontractor for demanding projects?', de: 'Suchen Sie einen spezialisierten Subunternehmer für anspruchsvolle Projekte?' } as Record<string, string>)[language]}
                 </h2>
                 <p className="text-slate-300 text-lg">
-                  {language === 'hr'
-                    ? 'PDC radi i kao podizvođač za tehnički osjetljive faze i industrijske zahvate. Pogledajte specijalističke stranice za kooperaciju.'
-                    : 'PDC also works as a subcontractor for technically sensitive phases and industrial interventions. Explore the specialist B2B pages below.'}
+                  {({ hr: 'PDC radi i kao podizvođač za tehnički osjetljive faze i industrijske zahvate. Pogledajte specijalističke stranice za kooperaciju.', en: 'PDC also works as a subcontractor for technically sensitive phases and industrial interventions. Explore the specialist B2B pages below.', de: 'PDC arbeitet auch als Subunternehmer für technisch sensible Phasen und industrielle Eingriffe. Entdecken Sie die spezialisierten B2B-Seiten unten.' } as Record<string, string>)[language]}
                 </p>
               </div>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -354,14 +348,14 @@ export function ServiceLandingPage() {
                     className="group bg-slate-800/60 rounded-2xl p-6 border border-slate-700 hover:bg-slate-800 hover:border-[#E9B308]/40 transition-all duration-300"
                   >
                     <div className="text-xs font-semibold uppercase tracking-wide text-[#E9B308] mb-2">
-                      {language === 'hr' ? 'Specijalistička stranica' : 'Specialist page'}
+                      {({ hr: 'Specijalistička stranica', en: 'Specialist page', de: 'Spezialistenseite' } as Record<string, string>)[language]}
                     </div>
                     <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-[#E9B308] transition-colors">
                       {p.breadcrumb}
                     </h3>
                     <p className="text-sm text-slate-300 line-clamp-3">{p.hero.subtitle}</p>
                     <span className="inline-flex items-center gap-1 text-sm font-medium text-white mt-4">
-                      {language === 'hr' ? 'Otvori stranicu' : 'Open page'}
+                      {({ hr: 'Otvori stranicu', en: 'Open page', de: 'Seite öffnen' } as Record<string, string>)[language]}
                       <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                     </span>
                   </Link>
@@ -378,7 +372,7 @@ export function ServiceLandingPage() {
         <section className="py-20 border-t border-slate-200 bg-slate-50/50">
           <div className="container mx-auto px-4">
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-8">
-              {language === 'hr' ? 'Ostale specijalizirane usluge' : 'Other specialized services'}
+              {({ hr: 'Ostale specijalizirane usluge', en: 'Other specialized services', de: 'Weitere spezialisierte Leistungen' } as Record<string, string>)[language]}
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
               {related.map((r) => (
@@ -390,7 +384,7 @@ export function ServiceLandingPage() {
                   <div className="flex items-center gap-2 mb-3">
                     <CheckCircle2 className="h-4 w-4 text-[#E9B308]" />
                     <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                      {language === 'hr' ? 'Usluga' : 'Service'}
+                      {({ hr: 'Usluga', en: 'Service', de: 'Leistung' } as Record<string, string>)[language]}
                     </span>
                   </div>
                   <h3 className="text-lg font-semibold text-slate-900 group-hover:text-slate-700 transition-colors">
@@ -398,7 +392,7 @@ export function ServiceLandingPage() {
                   </h3>
                   <p className="text-sm text-slate-600 mt-2 line-clamp-3">{r.hero.subtitle}</p>
                   <span className="inline-flex items-center gap-1 text-sm font-medium text-slate-900 mt-4">
-                    {language === 'hr' ? 'Saznajte više' : 'Learn more'}
+                    {({ hr: 'Saznajte više', en: 'Learn more', de: 'Mehr erfahren' } as Record<string, string>)[language]}
                     <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                   </span>
                 </Link>

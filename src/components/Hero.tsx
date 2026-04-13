@@ -90,7 +90,7 @@ export function Hero() {
           <div className="absolute inset-0 bg-gradient-to-br from-slate-900/20 to-slate-700/20 rounded-3xl blur-3xl"></div>
           <img
             src={images.hero}
-            alt="Concrete cutting"
+            alt="Dijamantno rezanje betona"
             className="relative w-full aspect-square object-cover rounded-3xl shadow-2xl shadow-slate-900/20"
           />
           <motion.div

@@ -25,6 +25,11 @@ type GalleryItem = {
     description: string;
     alt: string;
   };
+  de: {
+    title: string;
+    description: string;
+    alt: string;
+  };
 };
 
 const gallery: GalleryItem[] = [
@@ -44,6 +49,12 @@ const gallery: GalleryItem[] = [
         'Complete set of diamond tools we use on construction sites in Rijeka and Kvarner – wall saws, handheld cutters and diamond drilling systems from top manufacturers.',
       alt: 'Full set of PDC professional diamond equipment in an industrial space',
     },
+    de: {
+      title: 'Professionelle Diamantausrüstung im Gesamtaufbau',
+      description:
+        'Kompletter Satz an Diamantwerkzeugen, die wir auf Baustellen in Rijeka und Kvarner einsetzen – Wandsägen, Handschneider und Diamantbohrsysteme namhafter Hersteller.',
+      alt: 'Kompletter Satz professioneller PDC-Diamantausrüstung in einem Industrieraum',
+    },
   },
   {
     id: 'diamond-drilling-setup',
@@ -60,6 +71,12 @@ const gallery: GalleryItem[] = [
       description:
         'Operator setting up the diamond drill before drilling large diameters in reinforced concrete. We work with water cooling and active torque control, per project documentation.',
       alt: 'PDC operator preparing a professional diamond drilling system for reinforced concrete',
+    },
+    de: {
+      title: 'Vorbereitung des Diamantbohrsystems',
+      description:
+        'Der Bediener richtet die Diamantbohrmaschine vor dem Bohren großer Durchmesser in Stahlbeton ein. Wir arbeiten mit Wasserkühlung und aktiver Drehmomentkontrolle gemäß Projektdokumentation.',
+      alt: 'PDC-Bediener bereitet ein professionelles Diamantbohrsystem für Stahlbeton vor',
     },
   },
   {
@@ -78,6 +95,12 @@ const gallery: GalleryItem[] = [
         'Professional floor saw for cutting thick concrete slabs and industrial floors. A mobile system for controlled cuts in underground garages, halls and technical spaces.',
       alt: 'Operator with a professional floor saw in an underground garage',
     },
+    de: {
+      title: 'Mobile Bodensäge auf der Baustelle',
+      description:
+        'Professionelle Bodensäge zum Schneiden dicker Betonplatten und Industrieböden. Ein mobiles System für kontrollierte Schnitte in Tiefgaragen, Hallen und Technikräumen.',
+      alt: 'Bediener mit einer professionellen Bodensäge in einer Tiefgarage',
+    },
   },
   {
     id: 'opening-result',
@@ -94,6 +117,12 @@ const gallery: GalleryItem[] = [
       description:
         'Rectangular opening executed with a diamond wall saw in reinforced concrete. Precise execution without impact vibrations or damage to the surrounding structure – ready for carpentry installation.',
       alt: 'Clean rectangular opening in a reinforced concrete wall with a diamond wall saw in the background',
+    },
+    de: {
+      title: 'Saubere Öffnung im Stahlbeton nach Diamantschnitt',
+      description:
+        'Rechteckige Öffnung mit einer Diamantwandsäge im Stahlbeton ausgeführt. Präzise Ausführung ohne Stoßvibrationen und ohne Beschädigung der umliegenden Konstruktion – bereit für den Einbau von Tischlerarbeiten.',
+      alt: 'Saubere rechteckige Öffnung in einer Stahlbetonwand mit einer Diamantwandsäge im Hintergrund',
     },
   },
   {
@@ -112,6 +141,12 @@ const gallery: GalleryItem[] = [
         'Setting up the wall saw on its track before cutting a reinforced slab. The track guide system enables millimeter precision and perfectly straight, clean cuts in thick concrete.',
       alt: 'Operator setting up a professional wall saw on a track guide system for concrete cutting',
     },
+    de: {
+      title: 'Wandsäge auf Schienenführungssystem',
+      description:
+        'Aufbau der Wandsäge auf der Schiene vor dem Schneiden einer bewehrten Platte. Das Schienenführungssystem ermöglicht millimetergenaue Präzision und perfekt gerade, saubere Schnitte in dickem Beton.',
+      alt: 'Bediener richtet eine professionelle Wandsäge auf einem Schienenführungssystem zum Betonschneiden ein',
+    },
   },
 ];
 
@@ -120,13 +155,9 @@ export function GalleryPage() {
 
   useSeo({
     title:
-      language === 'hr'
-        ? 'Galerija – dijamantna oprema i izvedba | PDC'
-        : 'Gallery – Diamond Equipment and Execution | PDC',
+      ({ hr: 'Galerija – dijamantna oprema i izvedba | PDC', en: 'Gallery – Diamond Equipment and Execution | PDC', de: 'Galerie – Diamantausrüstung und Ausführung | PDC' } as Record<string, string>)[language],
     description:
-      language === 'hr'
-        ? 'Galerija profesionalne dijamantne opreme PDC-a i primjera izvedbe rezanja i bušenja armiranog betona u Rijeci i Kvarneru.'
-        : 'Gallery of PDC professional diamond equipment and examples of concrete cutting and drilling work in Rijeka and Kvarner.',
+      ({ hr: 'Galerija profesionalne dijamantne opreme PDC-a i primjera izvedbe rezanja i bušenja armiranog betona u Rijeci i Kvarneru.', en: 'Gallery of PDC professional diamond equipment and examples of concrete cutting and drilling work in Rijeka and Kvarner.', de: 'Galerie der professionellen Diamantausrüstung von PDC und Beispiele für Betonschneid- und Bohrarbeiten in Rijeka und Kvarner.' } as Record<string, string>)[language],
     canonicalPath: '/galerija',
   });
 
@@ -140,12 +171,12 @@ export function GalleryPage() {
           <ol className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
             <li>
               <Link to="/" className="hover:text-slate-900 transition-colors">
-                {language === 'hr' ? 'Početna' : 'Home'}
+                {({ hr: 'Početna', en: 'Home', de: 'Startseite' } as Record<string, string>)[language]}
               </Link>
             </li>
             <li aria-hidden="true">/</li>
             <li className="text-slate-900 font-medium">
-              {language === 'hr' ? 'Galerija' : 'Gallery'}
+              {({ hr: 'Galerija', en: 'Gallery', de: 'Galerie' } as Record<string, string>)[language]}
             </li>
           </ol>
         </nav>
@@ -156,18 +187,14 @@ export function GalleryPage() {
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E9B308]/10 border border-[#E9B308]/30 mb-6">
               <Camera className="h-4 w-4 text-[#E9B308]" />
               <span className="text-sm font-medium text-slate-700">
-                {language === 'hr' ? 'Galerija opreme i izvedbe' : 'Equipment and work gallery'}
+                {({ hr: 'Galerija opreme i izvedbe', en: 'Equipment and work gallery', de: 'Galerie der Ausrüstung und Arbeiten' } as Record<string, string>)[language]}
               </span>
             </div>
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-[0.95] bg-gradient-to-br from-slate-900 via-slate-700 to-slate-900 bg-clip-text text-transparent">
-              {language === 'hr'
-                ? 'Dijamantna oprema i izvedba – uvid u naš rad'
-                : 'Diamond equipment and execution – a look at our work'}
+              {({ hr: 'Dijamantna oprema i izvedba – uvid u naš rad', en: 'Diamond equipment and execution – a look at our work', de: 'Diamantausrüstung und Ausführung – ein Einblick in unsere Arbeit' } as Record<string, string>)[language]}
             </h1>
             <p className="text-lg md:text-xl text-slate-600 leading-relaxed">
-              {language === 'hr'
-                ? 'Profesionalna oprema i primjeri izvedbe dijamantnog rezanja i bušenja armiranog betona. Svaki prikaz kratko opisuje što vidite i u kojoj se fazi rada primjenjuje.'
-                : 'Professional equipment and examples of diamond cutting and drilling work in reinforced concrete. Each item briefly describes what you see and where it is used on site.'}
+              {({ hr: 'Profesionalna oprema i primjeri izvedbe dijamantnog rezanja i bušenja armiranog betona. Svaki prikaz kratko opisuje što vidite i u kojoj se fazi rada primjenjuje.', en: 'Professional equipment and examples of diamond cutting and drilling work in reinforced concrete. Each item briefly describes what you see and where it is used on site.', de: 'Professionelle Ausrüstung und Beispiele für Diamantschneid- und Bohrarbeiten in Stahlbeton. Jeder Eintrag beschreibt kurz, was Sie sehen und in welcher Arbeitsphase es eingesetzt wird.' } as Record<string, string>)[language]}
             </p>
           </AnimatedSection>
         </section>
@@ -177,7 +204,7 @@ export function GalleryPage() {
           <div className="container mx-auto px-4">
             <StaggerGrid className="grid md:grid-cols-2 gap-8 md:gap-10">
               {gallery.map((item) => {
-                const copy = language === 'hr' ? item.hr : item.en;
+                const copy = item[language as keyof Pick<GalleryItem, 'hr' | 'en' | 'de'>];
                 return (
                   <StaggerItem key={item.id}>
                   <figure
@@ -215,14 +242,10 @@ export function GalleryPage() {
           <div className="container mx-auto px-4">
             <AnimatedSection direction="scale" className="max-w-4xl mx-auto bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-10 md:p-14 text-center shadow-2xl">
               <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
-                {language === 'hr'
-                  ? 'Trebate sličnu izvedbu na svom projektu?'
-                  : 'Need similar execution on your project?'}
+                {({ hr: 'Trebate sličnu izvedbu na svom projektu?', en: 'Need similar execution on your project?', de: 'Benötigen Sie eine ähnliche Ausführung für Ihr Projekt?' } as Record<string, string>)[language]}
               </h2>
               <p className="text-lg md:text-xl text-slate-300 mb-8 max-w-2xl mx-auto">
-                {language === 'hr'
-                  ? 'Javite nam opis zahvata ili pošaljite nacrt. Javljamo se s prijedlogom izvedbe i ponudom.'
-                  : 'Send us a description or drawings. We respond with an execution proposal and quote.'}
+                {({ hr: 'Javite nam opis zahvata ili pošaljite nacrt. Javljamo se s prijedlogom izvedbe i ponudom.', en: 'Send us a description or drawings. We respond with an execution proposal and quote.', de: 'Senden Sie uns eine Beschreibung oder Zeichnungen. Wir antworten mit einem Ausführungsvorschlag und Angebot.' } as Record<string, string>)[language]}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a

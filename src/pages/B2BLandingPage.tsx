@@ -76,7 +76,7 @@ export function B2BLandingPage() {
           <ol className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
             <li>
               <Link to="/" className="hover:text-slate-900 transition-colors">
-                {language === 'hr' ? 'Početna' : 'Home'}
+                {({ hr: 'Početna', en: 'Home', de: 'Startseite' } as Record<string, string>)[language]}
               </Link>
             </li>
             <li aria-hidden="true">/</li>
@@ -152,10 +152,10 @@ export function B2BLandingPage() {
               />
               <div className="absolute -bottom-4 right-0 md:-bottom-6 md:-right-6 bg-[#E9B308] text-slate-900 p-4 md:p-6 rounded-2xl shadow-xl">
                 <p className="text-xs md:text-sm font-semibold">
-                  {language === 'hr' ? 'Za izvođače i investitore' : 'For contractors & investors'}
+                  {({ hr: 'Za izvođače i investitore', en: 'For contractors & investors', de: 'Für Auftragnehmer & Investoren' } as Record<string, string>)[language]}
                 </p>
                 <p className="text-[10px] md:text-xs text-slate-700 mt-1">
-                  {language === 'hr' ? 'Rijeka · Kvarner · HR' : 'Rijeka · Kvarner · HR'}
+                  {({ hr: 'Rijeka · Kvarner · HR', en: 'Rijeka · Kvarner · HR', de: 'Rijeka · Kvarner · HR' } as Record<string, string>)[language]}
                 </p>
               </div>
             </AnimatedSection>
@@ -254,7 +254,7 @@ export function B2BLandingPage() {
                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 text-white mb-4">
                   <ClipboardList className="h-4 w-4 text-[#E9B308]" />
                   <span className="text-xs font-semibold uppercase tracking-wide">
-                    {language === 'hr' ? 'Kooperacija' : 'Cooperation'}
+                    {({ hr: 'Kooperacija', en: 'Cooperation', de: 'Kooperation' } as Record<string, string>)[language]}
                   </span>
                 </div>
                 <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-br from-slate-900 to-slate-600 bg-clip-text text-transparent font-bold">
@@ -357,9 +357,7 @@ export function B2BLandingPage() {
         <section className="py-20 border-t border-slate-200 bg-slate-50/50">
           <div className="container mx-auto px-4">
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-8">
-              {language === 'hr'
-                ? 'Povezane specijalističke stranice'
-                : 'Related specialist pages'}
+              {({ hr: 'Povezane specijalističke stranice', en: 'Related specialist pages', de: 'Verwandte Fachseiten' } as Record<string, string>)[language]}
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
               {relatedB2B.map((r) => (
@@ -371,7 +369,7 @@ export function B2BLandingPage() {
                   <div className="flex items-center gap-2 mb-3">
                     <HardHat className="h-4 w-4 text-[#E9B308]" />
                     <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                      {language === 'hr' ? 'B2B usluga' : 'B2B service'}
+                      {({ hr: 'B2B usluga', en: 'B2B service', de: 'B2B-Dienstleistung' } as Record<string, string>)[language]}
                     </span>
                   </div>
                   <h3 className="text-lg font-semibold text-slate-900 group-hover:text-slate-700 transition-colors">
@@ -379,7 +377,7 @@ export function B2BLandingPage() {
                   </h3>
                   <p className="text-sm text-slate-600 mt-2 line-clamp-3">{r.hero.subtitle}</p>
                   <span className="inline-flex items-center gap-1 text-sm font-medium text-slate-900 mt-4">
-                    {language === 'hr' ? 'Otvori' : 'Open'}
+                    {({ hr: 'Otvori', en: 'Open', de: 'Öffnen' } as Record<string, string>)[language]}
                     <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                   </span>
                 </Link>
@@ -390,7 +388,7 @@ export function B2BLandingPage() {
               <div className="mt-10 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div>
                   <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">
-                    {language === 'hr' ? 'Vezana osnovna usluga' : 'Related core service'}
+                    {({ hr: 'Vezana osnovna usluga', en: 'Related core service', de: 'Verwandte Kernleistung' } as Record<string, string>)[language]}
                   </div>
                   <h3 className="text-lg font-semibold text-slate-900">
                     {relatedConsumer.breadcrumb}
@@ -403,7 +401,7 @@ export function B2BLandingPage() {
                   to={`/usluge/${relatedConsumer.slug}`}
                   className="inline-flex items-center gap-2 px-5 py-3 bg-slate-900 text-white font-medium rounded-xl hover:bg-slate-800 transition-all duration-300 shadow-sm hover:shadow-md"
                 >
-                  {language === 'hr' ? 'Otvori stranicu' : 'Open page'}
+                  {({ hr: 'Otvori stranicu', en: 'Open page', de: 'Seite öffnen' } as Record<string, string>)[language]}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>

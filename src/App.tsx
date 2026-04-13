@@ -103,7 +103,7 @@ function HomePage() {
               <Link to="/galerija" className="text-slate-600 hover:text-slate-900 transition-colors">
                 {t.nav.gallery}
               </Link>
-              <a href="mailto:info@pdc.hr" className="text-slate-600 hover:text-slate-900 transition-colors">Email</a>
+              <a href="mailto:info@pdc.hr" className="text-slate-600 hover:text-slate-900 transition-colors">E-pošta</a>
             </nav>
           </div>
         </div>

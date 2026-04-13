@@ -58,6 +58,7 @@ export type B2BLandingPageContent = {
 type B2BPagesByLang = {
   hr: Record<string, B2BLandingPageContent>;
   en: Record<string, B2BLandingPageContent>;
+  de: Record<string, B2BLandingPageContent>;
 };
 
 export const b2bLandingPages: B2BPagesByLang = {
@@ -1361,6 +1362,454 @@ export const b2bLandingPages: B2BPagesByLang = {
       finalCta: {
         title: 'Planning to add a lift to an existing building?',
         description: 'Send the lift construction project or a description of the intervention – we respond with a shaft execution proposal, coordination plan and quote.',
+      },
+      relatedConsumerSlug: 'izrada-otvora-rijeka',
+    },
+  },
+
+  de: {
+    'kooperanti-za-rezanje-betona': {
+      slug: 'kooperanti-za-rezanje-betona',
+      breadcrumb: 'Subunternehmer für Betonschneiden',
+      meta: {
+        title: 'Subunternehmer für Betonschneiden | Spezialisierter Ausführungspartner – PDC',
+        description:
+          'PDC als spezialisierter Subunternehmer für das Schneiden von Beton und Stahlbeton auf anspruchsvollen Baustellen. Schnelle Mobilisierung, kontrollierte Ausführung.',
+      },
+      hero: {
+        badge: 'Subunternehmer-Kooperation',
+        h1: 'Spezialisierter Subunternehmer für Betonschneiden auf anspruchsvollen Baustellen',
+        subtitle:
+          'PDC beteiligt sich an Projekten als fokussierter Subunternehmer für das Diamantschneiden von Stahlbeton – für geplante Phasen, dringende Einsätze und technisch sensible Arbeiten auf aktiven Baustellen.',
+        ctaPrimary: 'Projektbeschreibung senden',
+        ctaSecondary: 'Bauleiter anrufen',
+        imageKey: 'diamondCutting',
+        trustPoints: ['Schnelle Team- und Gerätemobilisierung', 'Koordination mit anderen Gewerken', 'Ausführung nach Plänen und Statik'],
+      },
+      scenarios: {
+        title: 'Typische Situationen für den Einsatz eines Subunternehmers',
+        intro: 'Auftragnehmer und Investoren beauftragen PDC dort, wo spezialisierte Diamanttechnik die eigenen Ressourcen übersteigt – aufgrund von Ausrüstung, Erfahrung oder knappen Terminen.',
+        items: [
+          { title: 'Technisch sensible Ausführungsphasen', description: 'Stahlbetonschneiden in Phasen, in denen Schlagtechniken keine Option sind – in bewohnten Gebäuden, aktiven Geschäftsräumen oder in der Nähe empfindlicher Geräte.' },
+          { title: 'Abdeckung von Spitzenlasten auf der Baustelle', description: 'Wir kommen als zusätzliche Ressource, wenn Termine eng sind und das Hauptteam nicht alle Betonarbeiten gleichzeitig abdecken kann.' },
+          { title: 'Dringende Einsätze und Sanierungen', description: 'Schnelle Mobilisierung für dringende Schnitte aufgrund von Projektänderungen, Ausführungsfehlern oder während der Bauarbeiten entdeckten Problemen.' },
+          { title: 'Spezialarbeiten außerhalb des Standardumfangs', description: 'Große Schnitttiefen, anspruchsvolle Positionen, Arbeiten in der Höhe und in engen Räumen, die Diamantausrüstung und erfahrene Bediener erfordern.' },
+          { title: 'Langfristige Zusammenarbeit als fester Subunternehmer', description: 'Kontinuierliche Zusammenarbeit mit Baufirmen, die regelmäßig Diamantschneiden und -bohren als Teil ihrer Projekte benötigen.' },
+        ],
+      },
+      whySpecialist: {
+        title: 'Warum spezialisierte Ausführung das Projektrisiko reduziert',
+        intro: 'Das Schneiden von Stahlbeton ist eine Arbeit, bei der ein schlechter Ansatz seine vollen Kosten erst später zeigt – in der Statik, bei Terminen und Sanierungskosten.',
+        items: [
+          { title: 'Kontrollierte Auswirkung auf die Konstruktion', description: 'Diamanttechnik überträgt keine Schlagvibrationen auf umliegende Elemente, was bei aktiven Gebäuden, in der Nähe von Geräten und bei älteren Konstruktionen entscheidend ist.' },
+          { title: 'Ausführung nach Dokumentation', description: 'Schnitte werden nach Ausführungsplänen und Statikzeichnungen durchgeführt – ohne Improvisation, die Auflager, Bewehrung oder Folgegewerke komplizieren würde.' },
+          { title: 'Weniger Verzögerungen auf der Baustelle', description: 'Saubere, präzise Schnitte bedeuten weniger Nacharbeit und weniger Blockierung anderer Gewerke.' },
+          { title: 'Vorhersagbares Ergebnis für Projektleiter', description: 'Ein Spezialist bringt Erfahrung in der Risikobewertung und Zeitplanung mit, was die Terminplanung für Projektleiter erleichtert.' },
+        ],
+      },
+      whyChoose: {
+        title: 'Warum Auftragnehmer und Investoren PDC wählen',
+        items: [
+          { title: 'Ausschließlicher Fokus auf Diamanttechnik', description: 'PDC macht nicht alles – wir sind auf das Schneiden und Diamantbohren von Stahlbeton spezialisiert, mit Erfahrung, Ausrüstung und Bedienern, die dieser Disziplin gewidmet sind.' },
+          { title: 'Schnelle Mobilisierung in Kvarner', description: 'Wir decken Rijeka, Viškovo, Kastav, Opatija, Crikvenica und Krk ab. Bei dringenden Einsätzen sind wir in der Regel innerhalb von 24–48 Stunden vor Ort.' },
+          { title: 'Koordination mit anderen Gewerken', description: 'Wir sind es gewohnt, als Teil eines größeren Teams zu arbeiten – Zeitplan, Zugang, Schutz und Reinigung werden mit dem Bauleiter koordiniert.' },
+          { title: 'Professionelle Ausrüstung für anspruchsvolle Aufgaben', description: 'Husqvarna Wandsägen und Hilti Diamantbohrsysteme mit aktiver Drehmomentkontrolle und Wasserkühlung.' },
+        ],
+      },
+      cooperation: {
+        title: 'PDC als spezialisierter Subunternehmer',
+        intro: 'PDC wird als fokussierter Subunternehmer für Betonarbeiten eingesetzt – ohne Übernahme von Arbeiten außerhalb der Spezialisierung. Dies gewährleistet klare Verantwortlichkeiten zwischen Hauptauftragnehmer, Spezialist und Bauüberwachung.',
+        bullets: [
+          'Klar definierter Arbeitsumfang und Verantwortlichkeit',
+          'Vertragsmodell angepasst an die Subunternehmer-Kooperation',
+          'Koordination mit dem Bauleiter und anderen Gewerken',
+          'Flexibilität bei geplanten und ungeplanten Terminen',
+          'Einhaltung von HSE-Standards und Sicherheitsprotokollen der Baustelle',
+          'Ausführungsdokumentation auf Anfrage',
+        ],
+      },
+      siteTypes: {
+        title: 'Baustellentypen, auf denen PDC regelmäßig arbeitet',
+        intro: 'Projekte reichen von Wohnhochhäusern bis zu Industrieanlagen und Infrastruktur.',
+        items: [
+          'Wohnhochhäuser bei Sanierung und Aufstockung',
+          'Geschäfts- und Einzelhandelsgebäude bei Umbau',
+          'Industrieanlagen und Produktionshallen',
+          'Tiefgaragen und Logistikzentren',
+          'Öffentliche und institutionelle Gebäude',
+          'Infrastruktur und technische Räume',
+          'Hotel- und Tourismuskomplexe',
+        ],
+      },
+      faq: {
+        title: 'Häufige Fragen von Auftragnehmern und Investoren',
+        items: [
+          { question: 'Können Sie nur für eine bestimmte Phase auf die Baustelle kommen?', answer: 'Ja. Wir übernehmen genau den Teil der Arbeit, der spezialisierte Diamanttechnik erfordert – ohne Übernahme anderer Gewerke.' },
+          { question: 'Wie wird die Zusammenarbeit vertraglich organisiert?', answer: 'Wir arbeiten sowohl als direkter Subunternehmer des Hauptauftragnehmers als auch als Kooperationspartner mit einem Vertrag direkt mit dem Investor.' },
+          { question: 'Wie schnell können Sie das Team mobilisieren?', answer: 'Für Projekte in Rijeka und Kvarner in der Regel innerhalb von 24–48 Stunden bei dringenden Aufträgen. Größere geplante Einsätze werden nach Bauzeitplan terminiert.' },
+          { question: 'Arbeiten Sie nach Ausführungsplänen und Statik?', answer: 'Ja. Schnitte werden nach Projektdokumentation und Statikzeichnungen geplant, bei Bedarf in Abstimmung mit Planern und prüfenden Ingenieuren.' },
+          { question: 'Stellen Sie Ausführungsdokumentation bereit?', answer: 'Auf Anfrage liefern wir einen Ausführungsbericht, Fotos und grundlegende Aufzeichnungen zum Arbeitsumfang.' },
+        ],
+      },
+      finalCta: {
+        title: 'Benötigen Sie einen spezialisierten Subunternehmer für Betonschneiden?',
+        description: 'Senden Sie Projektdetails, Zeichnungen oder eine Beschreibung der Phase, in der Sie uns benötigen. Wir melden uns mit einem Ausführungsvorschlag, Zeitplan und Angebot.',
+      },
+      relatedConsumerSlug: 'rezanje-betona-rijeka',
+    },
+    'industrijsko-rezanje-armiranog-betona': {
+      slug: 'industrijsko-rezanje-armiranog-betona',
+      breadcrumb: 'Industrielles Stahlbetonschneiden',
+      meta: {
+        title: 'Industrielles Stahlbetonschneiden | Spezialisierte Ausführung – PDC',
+        description:
+          'Industrielles Diamantschneiden von Stahlbeton in Produktionsanlagen, Hallen und Infrastrukturobjekten. Kontrollierte Ausführung ohne Betriebsunterbrechung.',
+      },
+      hero: {
+        badge: 'Industrielles Schneiden',
+        h1: 'Industrielles Stahlbetonschneiden – kontrollierte Ausführung in aktiven Anlagen',
+        subtitle:
+          'Diamantschneiden von Stahlbeton in Produktionshallen, Industrieanlagen, Logistikzentren und Infrastrukturobjekten – mit kontrollierter Auswirkung auf umliegende Prozesse und Geräte.',
+        ctaPrimary: 'Projekt senden',
+        ctaSecondary: 'Bauleiter anrufen',
+        imageKey: 'diamondCutting',
+        trustPoints: ['Keine Schlagvibrationen', 'Minimale Betriebsbeeinträchtigung', 'Dokumentierte Ausführung'],
+      },
+      scenarios: {
+        title: 'Wann industrielles Betonschneiden erforderlich ist',
+        intro: 'Industrielles Schneiden erfordert einen kontrollierten Ansatz – die Anlage ist oft in Betrieb, die Ausrüstung ist empfindlich und jeder Stillstand hat einen klaren Preis.',
+        items: [
+          { title: 'Industrie-Boden- und Deckenschnitte', description: 'Öffnungen und Schnitte in dicken armieren Industrieböden für neue Fundamente, Kanäle, Revisionsöffnungen und Installationsdurchführungen.' },
+          { title: 'Modifikationen an Produktionshallen', description: 'Stahlbetonarbeiten bei Neuanordnung von Produktionslinien, Einbau neuer Geräte oder Neuaufteilung von Flächen.' },
+          { title: 'Infrastruktureingriffe', description: 'Betonschneiden in Energie-, Wasserversorgungs- und Verkehrsanlagen unter Einhaltung der Betreibervorgaben und Sicherheitsregeln.' },
+          { title: 'Logistikzentren und Garagen', description: 'Arbeiten in Tiefgaragen, Lagerhallen und Logistikzentren, oft unter Bedingungen mit begrenzter Höhe und Zugang.' },
+          { title: 'Phasenweise Arbeiten ohne Betriebsunterbrechung', description: 'Ausführung in Schichten, an Wochenenden oder in Nachtschichten, um die Produktion in umliegenden Bereichen aufrechtzuerhalten.' },
+        ],
+      },
+      whySpecialist: {
+        title: 'Warum industrielle Arbeiten spezialisierte Ausführung erfordern',
+        intro: 'Unter industriellen Bedingungen sind die Kosten eines Fehlers nicht nur baulicher Art – sie werden auch in Produktions-, Geräte- und Logistikausfallzeiten gemessen.',
+        items: [
+          { title: 'Minimale Auswirkung auf umliegende Geräte', description: 'Diamanttechnik erzeugt keine Schlagvibrationen, die empfindliche Maschinen, Messgeräte oder umliegende Betonkonstruktionen beeinträchtigen könnten.' },
+          { title: 'Planbare Ausführung nach Zeitplan', description: 'Ein präziser Zeitrahmen wird geplant, einschließlich Mobilisierung, Ausführung, Reinigung und Dokumentation – entscheidend für Anlagenleiter.' },
+          { title: 'Staub- und Schlammkontrolle', description: 'Wasserkühlung und Schlammaufnahme ermöglichen Arbeiten in Bereichen, wo Sauberkeit betriebliche und hygienische Bedeutung hat.' },
+          { title: 'Sicherheit unter komplexen Bedingungen', description: 'Arbeiten in der Nähe von Geräten, Rohrleitungen, Kabeln und Medienleitungen erfordern Erfahrung und disziplinierte Einhaltung der Sicherheitsregeln der Anlage.' },
+        ],
+      },
+      whyChoose: {
+        title: 'Warum industrielle Projektleiter PDC wählen',
+        items: [
+          { title: 'Ausrüstung für dicken Stahlbeton', description: 'Husqvarna Hochfrequenz-Wandsägen für Schnitte bis 730 mm in einem Durchgang, passend für reale industrielle Konstruktionsstärken.' },
+          { title: 'Arbeit nach HSE-Regeln der Anlage', description: 'Wir sind es gewohnt, in Anlagen mit strengen Sicherheitsprotokollen, Arbeitserlaubnissen und Koordination mit dem Betreiber zu arbeiten.' },
+          { title: 'Flexibilität bei Schicht- und Nachtarbeit', description: 'Wenn die Produktion nicht stoppen darf, organisieren wir die Ausführung in vereinbarten Zeitfenstern außerhalb der regulären Schichten.' },
+          { title: 'Saubere Übergabe des Arbeitsplatzes', description: 'Nach der Ausführung ist der Bereich bereit für die Wiederaufnahme des Betriebs – ohne Schutt, ohne Schlamm und ohne Reinigungsaufwand für den Betreiber.' },
+        ],
+      },
+      cooperation: {
+        title: 'PDC als Subunternehmer bei Industrieprojekten',
+        intro: 'Bei industriellen Projekten wird PDC typischerweise als spezialisierter Subunternehmer des Hauptauftragnehmers oder direkt vom Anlagenbetreiber für ein klar definiertes Arbeitssegment beauftragt.',
+        bullets: [
+          'Technische Abstimmung mit Anlagenleitung und Hauptauftragnehmer',
+          'Arbeit zu vereinbarten Zeiten ohne Produktionsunterbrechung',
+          'Einhaltung von Sicherheitsprotokollen und Arbeitserlaubnissen',
+          'Arbeitsplatzvorbereitung, Geräteschutz und Reinigung nach Ausführung',
+          'Ausführungsdokumentation und Fotos auf Anfrage',
+          'Klare Verantwortungsaufteilung im Vertragsverhältnis',
+        ],
+      },
+      siteTypes: {
+        title: 'Typen von Industrieanlagen',
+        intro: 'Bei solchen Projekten arbeiten wir regelmäßig mit Instandhaltungsleitern, Projektteams und Hauptauftragnehmern zusammen.',
+        items: [
+          'Produktionshallen und Industrieanlagen',
+          'Logistikzentren und Lagerhäuser',
+          'Tiefgaragen und öffentliche Parkplätze',
+          'Energie- und Infrastrukturobjekte',
+          'Lebensmittel- und Pharmaindustrie',
+          'Verkehrsanlagen (Häfen, Terminals)',
+          'Wasseraufbereitungsanlagen',
+        ],
+      },
+      faq: {
+        title: 'Häufige Fragen zu industriellen Einsätzen',
+        items: [
+          { question: 'Können Sie in einer Anlage arbeiten, die nicht stoppen kann?', answer: 'Ja. Einsätze werden in vereinbarten Zeitfenstern geplant, einschließlich Schichten außerhalb der Arbeitszeit, Wochenenden und Nachtschichten.' },
+          { question: 'Wie schützen Sie umliegende Geräte während der Ausführung?', answer: 'Wir bereiten den Geräteschutz vor, verwenden Schlammaufnahme und Wasserkühlung und wählen Schnitttechniken, die die Auswirkung auf umliegende Maschinen und Konstruktionen minimieren.' },
+          { question: 'Können Sie nach den HSE-Regeln der Anlage arbeiten?', answer: 'Wir arbeiten nach den Regeln der Anlage, einschließlich Arbeitserlaubnissen, Verwendung persönlicher Schutzausrüstung und Koordination mit dem Sicherheitsbeauftragten des Projekts.' },
+          { question: 'Liefern Sie Ausführungsdokumentation?', answer: 'Auf Anfrage erstellen wir Fotos und eine Zusammenfassung der ausgeführten Arbeiten für Investor, Betreiber und Bauüberwachung.' },
+          { question: 'Arbeiten Sie auch außerhalb von Rijeka?', answer: 'Für größere Industrieprojekte arbeiten wir auch außerhalb von Kvarner, nach Vereinbarung über Termine und Mobilisierungsbedingungen.' },
+        ],
+      },
+      finalCta: {
+        title: 'Planen Sie einen industriellen Eingriff in Beton?',
+        description: 'Senden Sie grundlegende Informationen zum Projekt – Anlagentyp, Konstruktionsstärken, erwarteter Zeitplan. Wir melden uns mit einem Ausführungsvorschlag, Terminen und Angebot.',
+      },
+      relatedConsumerSlug: 'rezanje-betona-rijeka',
+    },
+    'dijamantno-busenje-velikih-profila': {
+      slug: 'dijamantno-busenje-velikih-profila',
+      breadcrumb: 'Diamantbohren großer Durchmesser',
+      meta: {
+        title: 'Diamantbohren großer Durchmesser | Stahlbeton – PDC',
+        description:
+          'Diamantbohren großer Durchmesser in Stahlbeton für Lüftung, Kanalisation und Infrastrukturdurchführungen. Ausführung nach Plänen und Statikdokumentation.',
+      },
+      hero: {
+        badge: 'Großdurchmesser-Bohrungen',
+        h1: 'Diamantbohren großer Durchmesser – projektierte Durchführungen in Stahlbeton',
+        subtitle:
+          'Spezialisierte Großdurchmesser-Bohrungen für Lüftung, Kanalisation, technische Durchführungen und Konstruktionsverbindungen, basierend auf Ausführungsplänen und Statikdokumentation.',
+        ctaPrimary: 'Zeichnungen senden',
+        ctaSecondary: 'Bauleiter anrufen',
+        imageKey: 'concreteDrilling',
+        trustPoints: ['Aktive Drehmomentkontrolle', 'Ausführung nach Statikdokumentation', 'Keine Schlagvibrationen'],
+      },
+      scenarios: {
+        title: 'Wann große Diamantbohrungen erforderlich sind',
+        intro: 'Große Bohrungen in Stahlbeton treten dort auf, wo bedeutende Installationen oder Konstruktionsverbindungen durch tragende Elemente geführt werden müssen.',
+        items: [
+          { title: 'Lüftungs- und Brandschutzsysteme', description: 'Große Durchführungen durch Decken und Wände für Hauptlüftungskanäle, Rauchabzug und Brandschutzsysteme.' },
+          { title: 'Kanalisation und Entwässerung', description: 'Durchführungen für Kanalisationssteigleitungen, Regenwasserabfluss und technische Anschlüsse bei Neubau und Sanierung.' },
+          { title: 'Energie- und Telekommunikationsdurchführungen', description: 'Große Durchführungen für Kabelbündel, Schutzrohre und Hauptinstallationstrassen in Infrastrukturobjekten.' },
+          { title: 'Konstruktionsverbindungen und Verankerungen', description: 'Bohrungen für Stahlkonstruktionen, große Anker und Übergangselemente zwischen bestehenden und neuen Konstruktionsteilen.' },
+          { title: 'Sanierungen und Erweiterungen', description: 'Durchführungen zwischen bestehenden und neuen Gebäudeteilen bei Sanierung, Erweiterung und Hinzufügung neuer Funktionseinheiten.' },
+        ],
+      },
+      whySpecialist: {
+        title: 'Warum große Durchführungen in Beton spezialisierte Ausführung erfordern',
+        intro: 'Große Bohrungen in tragenden Elementen haben sowohl technisches als auch statisches Gewicht. Die Ausführung wird nicht auf der Baustelle improvisiert.',
+        items: [
+          { title: 'Ausführung nach statischer Analyse', description: 'Position, Durchmesser und Winkel folgen dem Ausführungsprojekt und den statischen Berechnungen – um eine unzulässige Schwächung des tragenden Querschnitts zu verhindern.' },
+          { title: 'Sauberes Schneiden der Bewehrung', description: 'Diamantbohrkronen schneiden Bewehrung ohne Schlag. Kein Betonabplatzen um die Stäbe, und die Tragfähigkeit des Querschnitts bleibt vorhersagbar.' },
+          { title: 'Kontrollierte Auswirkung auf die umgebende Konstruktion', description: 'Keine Schlagvibrationen, die auf umliegende Elemente übertragen werden, besonders wichtig bei Eingriffen in bestehende Konstruktionen unter Last.' },
+          { title: 'Sicherheit bei großen Durchmessern', description: 'Große Durchmesser erfordern stabile Montage, kontrolliertes Drehmoment und erfahrene Bediener – andernfalls steigt das Risiko kostspieliger Fehler.' },
+        ],
+      },
+      whyChoose: {
+        title: 'Warum Projektleiter PDC für große Bohrungen wählen',
+        items: [
+          { title: 'Hilti-Systeme für große Durchmesser', description: 'Hilti DD 250-E und DD 150-U – professionelle Diamantbohrsysteme mit aktiver Drehmomentkontrolle und stabilem Ständer für große Durchmesser in Stahlbeton.' },
+          { title: 'Arbeit nach Projektdokumentation', description: 'Bohrungen werden nach Zeichnungen, Ausführungsdetails und Statikplänen durchgeführt. Wir stimmen uns vor Arbeitsbeginn mit Planer und Bauüberwachung ab.' },
+          { title: 'Erfahrung in anspruchsvollen Positionen', description: 'Wir arbeiten in engen Räumen, in der Höhe, in Kellern und Technikräumen – dort, wo der Zugang begrenzt und die Aufgabe technisch komplex ist.' },
+          { title: 'Leiser Betrieb in städtischen Gebieten', description: 'Der Geräuschpegel ermöglicht die Ausführung in bewohnten Gebäuden und in Bereichen, wo andere Gewerke parallel arbeiten.' },
+        ],
+      },
+      cooperation: {
+        title: 'PDC als Subunternehmer für große Bohrungen',
+        intro: 'Große Bohrungen sind meist Teil anspruchsvoller Ausführungsphasen, in denen der Hauptauftragnehmer einen Spezialisten genau wegen Ausrüstung und Erfahrung in Stahlbeton beauftragt.',
+        bullets: [
+          'Ausführung nach Ausführungs- und Statikplänen',
+          'Koordination mit Planer, Bauüberwachung und Hauptauftragnehmer',
+          'Zugangsvorbereitung und Schutz umliegender Elemente',
+          'Ausführungsdokumentation auf Anfrage des Investors',
+          'Klare Verantwortung für das Arbeitssegment',
+          'Schnelle Reaktion auf Änderungen auf der Baustelle',
+        ],
+      },
+      siteTypes: {
+        title: 'Typen von Eingriffen und Objekten',
+        intro: 'Große Bohrungen treten in den unterschiedlichsten Projekttypen auf – von Wohnhochhäusern bis zur Infrastruktur.',
+        items: [
+          'Wohn- und Geschäftshochhäuser',
+          'Hotel- und Tourismusgebäude',
+          'Industrieanlagen',
+          'Tiefgaragen und Logistik',
+          'Wasser- und Medienaufbereitungsanlagen',
+          'Infrastruktur und technische Räume',
+          'Sanierungen und Erweiterungen älterer Gebäude',
+        ],
+      },
+      faq: {
+        title: 'Häufige Fragen zu großen Bohrungen',
+        items: [
+          { question: 'Welche Bohrdurchmesser sind möglich?', answer: 'Wir führen einen breiten Bereich von Durchmessern in Stahlbeton aus, einschließlich großer Durchführungen für Lüftung, Kanalisation und Infrastruktur. Teilen Sie uns Ihre Projektdetails mit und wir bestätigen.' },
+          { question: 'Arbeiten Sie nach Zeichnungen und Statik?', answer: 'Ja. Position, Durchmesser und Winkel folgen dem Ausführungsprojekt und den Statikplänen, bei Bedarf in Abstimmung mit Planer und Bauüberwachung.' },
+          { question: 'Kann in tragenden Elementen gebohrt werden?', answer: 'Ja, aber nur im Rahmen der statischen Analyse und nach Projektdokumentation. Bei Eingriffen in kritische tragende Elemente ist die Zustimmung des Planers erforderlich.' },
+          { question: 'Wie gewährleisten Sie die Positionsgenauigkeit?', answer: 'Vor dem Bohren führen wir präzise Messungen und Markierungen durch, stabilisieren das Stativ und kontrollieren den Prozess mit aktiver Drehmomentkontrolle.' },
+          { question: 'Wie lange dauert die Ausführung bei großen Projekten?', answer: 'Die Ausführung wird nach Anzahl der Bohrungen, Durchmessern und Zugang geplant. Die Termine werden in Abstimmung mit dem Bauleiter festgelegt.' },
+        ],
+      },
+      finalCta: {
+        title: 'Planen Sie große Durchführungen in Stahlbeton?',
+        description: 'Senden Sie Projektdokumentation und eine Beschreibung des Auftrags. Wir melden uns mit einem Ausführungsvorschlag, einer Dauerabschätzung und einem Angebot.',
+      },
+      relatedConsumerSlug: 'dijamantno-busenje-rijeka',
+    },
+    'rezanje-betonskih-ploca-i-temelja': {
+      slug: 'rezanje-betonskih-ploca-i-temelja',
+      breadcrumb: 'Decken- und Fundamentschneiden',
+      meta: {
+        title: 'Betondecken- und Fundamentschneiden | Stahlbeton – PDC',
+        description:
+          'Diamantschneiden von Betondecken und Stahlbetonfundamenten in Rijeka und Kvarner. Kontrollierte Eingriffe in Fundamente, Böden und tragende Decken.',
+      },
+      hero: {
+        badge: 'Decken und Fundamente',
+        h1: 'Betondecken- und Fundamentschneiden – kontrollierte Arbeiten in tragenden Konstruktionen',
+        subtitle:
+          'Diamantschneiden dicker Betondecken, Bodenkonstruktionen und Stahlbetonfundamente für Öffnungen, Sanierungen, neue Auflager und Installationsdurchführungen.',
+        ctaPrimary: 'Auftragsbeschreibung senden',
+        ctaSecondary: 'Bauleiter anrufen',
+        imageKey: 'diamondCutting',
+        trustPoints: ['Präzise Schnitte in dickem Beton', 'Kontrollierte Auswirkung auf die Statik', 'Saubere Ausführung ohne Schlag'],
+      },
+      scenarios: {
+        title: 'Wann Decken- und Fundamentschneiden erforderlich ist',
+        intro: 'Das Schneiden von Decken und Fundamenten erfordert Erfahrung und Diamantausrüstung – klassische Techniken funktionieren hier einfach nicht.',
+        items: [
+          { title: 'Neue Öffnungen in Geschossdecken', description: 'Schneiden von Öffnungen für Aufzüge, Treppenhäuser, technische Kanäle und große Installationsdurchführungen in bestehenden Geschossdecken.' },
+          { title: 'Arbeiten in Stahlbetonfundamenten', description: 'Kontrolliertes Schneiden von Teilen der Fundamentkonstruktion bei Sanierungen, Erweiterungen und Änderungen des Gründungskonzepts.' },
+          { title: 'Dicke Industrieböden', description: 'Schneiden in dicken armierten Industrieböden für neue Maschinenfundamente, Kanäle und Revisionsöffnungen.' },
+          { title: 'Sanierung beschädigter Decken', description: 'Entfernung nur des beschädigten Teils einer Decke oder eines Fundaments, unter Beibehaltung und Reintegration des gesunden Teils.' },
+          { title: 'Installationsdurchführungen in Fundamentzonen', description: 'Präzise Durchführungen für Kanalisation, Wasserversorgung, Heizung und andere Medien in Keller- und Fundamentbereichen.' },
+        ],
+      },
+      whySpecialist: {
+        title: 'Warum Decken und Fundamente ein Sonderfall sind',
+        intro: 'Decken und Fundamente sind die empfindlichsten Teile der Konstruktion – jeder Fehler hier wirkt sich direkt auf die Gesamtstatik des Gebäudes aus.',
+        items: [
+          { title: 'Große Dicken und starke Bewehrung', description: 'Decken und Fundamente haben oft mehrere Bewehrungslagen und erhebliche Dicke – ohne spezialisierte Diamantausrüstung ist die Arbeit langsam und unpräzise.' },
+          { title: 'Direkter Einfluss auf die Statik', description: 'Jede Öffnung in einer tragenden Decke oder einem Fundament verändert die Lastübertragung. Position und Abmessungen müssen mit dem Projekt übereinstimmen.' },
+          { title: 'Kontrollierte Ausführung ohne Schlag', description: 'Schlagtechniken in Fundamenten erzeugen das Risiko von Mikrorissen und Vibrationsübertragung. Diamantschneiden eliminiert dieses Problem.' },
+          { title: 'Vorbereitung für Folgearbeiten', description: 'Saubere Schnitte vereinfachen die Vorbereitung neuer Betonelemente, Bewehrung und Anschlüsse an den gesunden Teil der bestehenden Konstruktion.' },
+        ],
+      },
+      whyChoose: {
+        title: 'Warum Investoren und Planer auf PDC vertrauen',
+        items: [
+          { title: 'Ausrüstung für große Dicken', description: 'Hochfrequenz-Wandsägen liefern Schnitte bis ca. 700 mm in einem Durchgang und decken damit die meisten realen Decken und Fundamente ab.' },
+          { title: 'Geplante Ausführung nach Zeichnungen', description: 'Wir arbeiten nach Ausführungsdokumentation, in Abstimmung mit dem Planer und prüfenden Ingenieur, wenn das Projekt es erfordert.' },
+          { title: 'Erfahrung in anspruchsvollen Bereichen', description: 'Wir arbeiten in Kellern, technischen Ebenen und engen Verhältnissen mit begrenztem Zugang.' },
+          { title: 'Klare Koordination mit dem Hauptauftragnehmer', description: 'Zeitplan, Zugang und Übergabe werden mit dem Bauleiter für einen vorhersehbaren Arbeitsablauf abgestimmt.' },
+        ],
+      },
+      cooperation: {
+        title: 'PDC als Subunternehmer für Eingriffe in tragende Konstruktionen',
+        intro: 'Bei Arbeiten an Decken und Fundamenten werden wir in der Regel vom Hauptauftragnehmer oder direkt vom Investor für ein klar definiertes Segment spezialisierter Arbeit beauftragt.',
+        bullets: [
+          'Ausführung nach Ausführungs- und Statikplänen',
+          'Koordination mit Planer und Bauüberwachung',
+          'Klare Verantwortungsaufteilung im Vertrag',
+          'Ausführungsdokumentation auf Anfrage des Investors',
+          'Flexibilität über die Baustellenarbeitsphasen',
+          'Einhaltung der HSE-Regeln des Projekts',
+        ],
+      },
+      siteTypes: {
+        title: 'Typen von Eingriffen',
+        intro: 'Projekte, bei denen wir am häufigsten Decken und Fundamente schneiden:',
+        items: [
+          'Sanierungen alter Gebäude und Infrastruktur',
+          'Erweiterungen und Aufstockungen bestehender Gebäude',
+          'Einbau neuer Aufzüge und Treppenhäuser',
+          'Industrieumbauten und neue Maschinenfundamente',
+          'Umnutzung von Gewerbeflächen',
+          'Keller- und Technikbereiche',
+          'Vorbereitung für neue Installationshauptleitungen',
+        ],
+      },
+      faq: {
+        title: 'Häufige Fragen zum Decken- und Fundamentschneiden',
+        items: [
+          { question: 'Bis zu welcher Tiefe können Sie in einer Decke schneiden?', answer: 'Unsere Wandsäge liefert Schnitte bis ca. 700 mm in einem Durchgang. Bei größeren Dicken kombinieren wir Schneiden und Diamantbohren.' },
+          { question: 'Ist vor den Arbeiten eine statische Analyse erforderlich?', answer: 'Bei Eingriffen in tragende Decken und Fundamente – ja. Wir arbeiten nur nach Projekt und Statikplänen, bei Bedarf in Abstimmung mit dem Planer.' },
+          { question: 'Können Sie in Kellern und Technikräumen arbeiten?', answer: 'Ja. Wir sind an enge Verhältnisse, begrenzten Zugang und parallele Arbeit anderer Gewerke gewöhnt.' },
+          { question: 'Wie sehen die Schnittkanten aus?', answer: 'Diamantschneiden liefert gerade, saubere Kanten ohne gebrochenen Beton, was die Vorbereitung von Bewehrung und neuen Anschlüssen erleichtert.' },
+          { question: 'Wie lange dauert die Ausführung?', answer: 'Die Dauer hängt von Dicke, Bewehrungsmenge und Anzahl der Schnitte ab. Wir liefern einen Terminvorschlag nach Prüfung der Dokumentation oder Besichtigung der Baustelle.' },
+        ],
+      },
+      finalCta: {
+        title: 'Benötigen Sie Schnitte in Decken oder Fundamenten?',
+        description: 'Senden Sie eine Auftragsbeschreibung und Projektdokumentation – wir melden uns mit einer Ausführungseinschätzung, Terminen und Angebot.',
+      },
+      relatedConsumerSlug: 'rezanje-betona-rijeka',
+    },
+    'probijanje-okna-dizala': {
+      slug: 'probijanje-okna-dizala',
+      breadcrumb: 'Aufzugsschacht-Erstellung',
+      meta: {
+        title: 'Aufzugsschacht-Erstellung | Diamantschneiden in bestehenden Gebäuden – PDC',
+        description:
+          'Erstellung von Aufzugsschachtöffnungen in bestehenden Gebäuden. Kontrolliertes Schneiden von Geschossdecken und Wänden unter Erhaltung der tragenden Konstruktion.',
+      },
+      hero: {
+        badge: 'Aufzugsschacht im Bestandsgebäude',
+        h1: 'Aufzugsschacht-Erstellung – kontrollierter Eingriff in bestehende Konstruktionen',
+        subtitle:
+          'Diamantschneiden von Geschossdecken und Wänden zur Erstellung von Aufzugsschächten in bestehenden Wohn-, Geschäfts- und öffentlichen Gebäuden, mit klarer Planung und Abstimmung mit dem Planer.',
+        ctaPrimary: 'Aufzugsschacht-Projekt senden',
+        ctaSecondary: 'Bauleiter anrufen',
+        imageKey: 'openingCreation',
+        trustPoints: ['Tragende Konstruktion erhalten', 'Schnitte nach Ausführungsplänen', 'Arbeit in bewohnten Gebäuden'],
+      },
+      scenarios: {
+        title: 'Wann Aufzugsschachtöffnungen erforderlich sind',
+        intro: 'Der Einbau eines Aufzugs in ein bestehendes Gebäude ist einer der technisch anspruchsvollsten Eingriffe im Bauwesen – jeder Zentimeter der Deckenöffnung muss gut geplant sein.',
+        items: [
+          { title: 'Aufzugsnachrüstung in Wohngebäuden', description: 'Erstellung von Aufzugsschächten in bestehenden Mehrgeschossern im Rahmen energetischer Sanierung, Barrierefreiheit oder Standardanhebung des Gebäudes.' },
+          { title: 'Aufzugseinbau in Geschäftsgebäuden', description: 'Arbeiten in Büro- und Handelsgebäuden bei Umnutzung oder Erweiterung der vertikalen Erschließungskapazität.' },
+          { title: 'Öffentliche und institutionelle Gebäude', description: 'Schulen, Gesundheitszentren und öffentliche Einrichtungen – Erstellung von Aufzugsschächten in Gebäuden, die oft während der Arbeiten in Betrieb bleiben.' },
+          { title: 'Hotel- und Tourismusgebäude', description: 'Umnutzungen, Renovierungen und Erweiterungen von Hotels, die einen Aufzug einbauen oder einen bestehenden Schacht erweitern müssen.' },
+          { title: 'Sanierung älterer Gebäude', description: 'Arbeiten in älteren Betonkonstruktionen mit hoher statischer Empfindlichkeit, wo jede Öffnung sorgfältige Vorbereitung erfordert.' },
+        ],
+      },
+      whySpecialist: {
+        title: 'Warum die Erstellung eines Aufzugsschachts ein Sonderfall ist',
+        intro: 'Ein Aufzugsschacht durchläuft die gesamte Gebäudehöhe – das bedeutet mehrere Decken- und Wandöffnungen in streng definierten Positionen.',
+        items: [
+          { title: 'Tragende Konstruktion erhalten', description: 'Öffnungen in Decken beeinflussen direkt die Statik. Position, Abmessungen und Auflagervorbereitung müssen mit dem Projekt übereinstimmen.' },
+          { title: 'Präzise Ausrichtung über mehrere Ebenen', description: 'Öffnungen auf verschiedenen Geschossen müssen exakt übereinstimmen, damit der Aufzugsschacht zusammengebaut werden kann. Diamantschneiden ermöglicht genau diese Präzision.' },
+          { title: 'Kontrollierte Ausführung in bewohnten Gebäuden', description: 'Das Gebäude bleibt in der Regel während der Arbeiten in Betrieb – die Ausführung muss leise, sauber und organisiert sein, um die Bewohner minimal zu stören.' },
+          { title: 'Saubere Kanten für Folgegewerke', description: 'Saubere, rechtwinklige Öffnungskanten vereinfachen den Einbau von Aufzugsführungen, Verkleidungen und Nacharbeiten ohne Ausbesserung von gebrochenem Beton.' },
+        ],
+      },
+      whyChoose: {
+        title: 'Warum Auftragnehmer PDC für Aufzugsschächte wählen',
+        items: [
+          { title: 'Erfahrung bei vertikalen Eingriffen', description: 'Jahrelange Arbeit an Eingriffen in Wohn- und Geschäftshochhäusern, einschließlich Arbeiten in bestehenden Decken und Wänden von Aufzugsschächten.' },
+          { title: 'Ausrüstung für dicke Stahlbetondecken', description: 'Husqvarna Wandsägen und Hilti Diamantbohrsysteme für Arbeiten in realen Konstruktionsstärken ohne Schlagvibrationen.' },
+          { title: 'Koordination mit dem Planer', description: 'Wir arbeiten nach dem Ausführungsprojekt des Aufzugs, in Abstimmung mit dem Tragwerksplaner und prüfenden Ingenieur.' },
+          { title: 'Leiser Betrieb und sauberer Raum', description: 'Lärm- und Staubpegel ermöglichen Arbeiten in Gebäuden, die während der Ausführung in Betrieb bleiben.' },
+        ],
+      },
+      cooperation: {
+        title: 'PDC als Subunternehmer für Aufzugsschächte',
+        intro: 'Aufzugsschacht-Projekte sind Teamarbeit – Planer, Hauptauftragnehmer, Aufzugslieferant und Diamanttechnik-Spezialist müssen synchron arbeiten. PDC tritt diesem Team als fokussierter Spezialist für das Schneiden von Decken und Wänden bei.',
+        bullets: [
+          'Koordination mit Planer und Aufzugslieferant',
+          'Ausführung nach dem Aufzugsschacht-Ausführungsprojekt',
+          'Phasenweise Arbeitsplanung nach Geschossen',
+          'Schutz von Gemeinschaftsflächen in bewohnten Gebäuden',
+          'Ausführungsdokumentation auf Anfrage',
+          'Klare Verantwortung für das Arbeitssegment',
+        ],
+      },
+      siteTypes: {
+        title: 'Gebäudetypen mit Aufzugsschächten',
+        intro: 'Projekte, bei denen wir regelmäßig an Aufzugsschächten arbeiten:',
+        items: [
+          'Wohnhochhäuser bei energetischer Sanierung',
+          'Bürogebäude',
+          'Einkaufszentren und Einzelhandel',
+          'Hotel- und Tourismusgebäude',
+          'Schulen, Pflegeheime und öffentliche Einrichtungen',
+          'Sanierung älterer Gebäude',
+          'Barrierefreiheits-Anpassungen',
+        ],
+      },
+      faq: {
+        title: 'Häufige Fragen zu Aufzugsschächten',
+        items: [
+          { question: 'Können Sie in einem Gebäude arbeiten, das in Nutzung ist?', answer: 'Ja. Das Schneiden wird in Phasen geplant, mit Schutz der Gemeinschaftsflächen und Koordination mit den Nutzern. Wir verwenden staubarme Techniken ohne Schlagvibrationen.' },
+          { question: 'Arbeiten Sie nach dem Aufzugs-Ausführungsprojekt?', answer: 'Ja. Schnitte werden nach dem Ausführungsprojekt durchgeführt, in Abstimmung mit dem Tragwerksplaner, prüfenden Ingenieur und Aufzugslieferanten.' },
+          { question: 'Wie stellen Sie die Ausrichtung der Öffnungen über alle Geschosse sicher?', answer: 'Vor Arbeitsbeginn führen wir präzise Messungen und Markierungen pro Geschoss durch. Diamantschneiden liefert gerade und exakte Kanten, was die Schachtausrichtung über die gesamte Höhe sicherstellt.' },
+          { question: 'Ist der Eingriff gefährlich für die übrige Konstruktion?', answer: 'Bei korrekter Ausführung und statischer Analyse – nein. Wir verwenden keine Schlagtechniken, und die Öffnungsposition folgt dem Projekt zur Erhaltung der Tragfähigkeit des Gebäudes.' },
+          { question: 'Wie lange dauert die Erstellung eines Aufzugsschachts?', answer: 'Abhängig von der Geschossanzahl, Deckendicke und Zugang. Ein detaillierter Zeitplan wird in Abstimmung mit dem Hauptauftragnehmer und Aufzugslieferanten erstellt.' },
+        ],
+      },
+      finalCta: {
+        title: 'Planen Sie den Einbau eines Aufzugs in ein bestehendes Gebäude?',
+        description: 'Senden Sie das Aufzugs-Ausführungsprojekt oder eine Beschreibung des Eingriffs – wir melden uns mit einem Ausführungsvorschlag für den Schacht, Koordinationsplan und Angebot.',
       },
       relatedConsumerSlug: 'izrada-otvora-rijeka',
     },

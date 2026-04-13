@@ -1,13 +1,28 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, Wrench, Cog } from 'lucide-react';
 import { useLanguage } from '../i18n';
+import type { Language } from '../i18n/translations';
 import { Header } from './Header';
 import { AnimatedSection } from '../lib/AnimatedSection';
+
+const i18n: Record<string, Record<Language, string>> = {
+    notFound: { hr: 'Partner nije pronađen', en: 'Partner not found', de: 'Partner nicht gefunden' },
+    goBack: { hr: 'Povratak na početnu', en: 'Go back home', de: 'Zurück zur Startseite' },
+    features: { hr: 'Ključne značajke i tehnologije', en: 'Key Features & Technologies', de: 'Hauptmerkmale und Technologien' },
+    officialPartner: { hr: 'Službeni partner', en: 'Official Partner', de: 'Offizieller Partner' },
+    proudOperators: {
+        hr: 'Ponosni smo certificirani operateri {title} opreme.',
+        en: 'We are proud certified operators of {title} equipment.',
+        de: 'Wir sind stolze zertifizierte Bediener von {title}-Ausrüstung.',
+    },
+    equipmentAlt: { hr: '{title} oprema', en: '{title} equipment', de: '{title} Ausrüstung' },
+    imageLabel: { hr: 'Slika opreme', en: 'Equipment image', de: 'Ausrüstungsbild' },
+};
 
 export function PartnerPage() {
     const { id } = useParams<{ id: string }>();
     const navigate = useNavigate();
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
 
     // Helper to get partner data based on ID
     // We perform a safe cast or check since t.partners.items is now defined
@@ -18,9 +33,9 @@ export function PartnerPage() {
         return (
             <div className="min-h-screen flex items-center justify-center bg-slate-50">
                 <div className="text-center">
-                    <h1 className="text-2xl font-bold text-slate-900 mb-4">Partner not found</h1>
+                    <h1 className="text-2xl font-bold text-slate-900 mb-4">{i18n.notFound[language]}</h1>
                     <button onClick={() => navigate('/')} className="text-pdc-yellow hover:text-yellow-600 font-medium">
-                        Go back home
+                        {i18n.goBack[language]}
                     </button>
                 </div>
             </div>
@@ -93,7 +108,7 @@ export function PartnerPage() {
                             <div className="bg-white rounded-3xl p-8 md:p-10 border border-slate-200">
                                 <h3 className="text-xl font-semibold text-slate-900 mb-6 flex items-center gap-2">
                                     <span className="w-1.5 h-6 bg-[#E9B308] rounded-full"></span>
-                                    Key Features & Technologies
+                                    {i18n.features[language]}
                                 </h3>
                                 <ul className="space-y-4">
                                     {partnerData.features.map((feature: string, index: number) => (
@@ -114,7 +129,7 @@ export function PartnerPage() {
                                     {partnerData.image ? (
                                         <img
                                             src={partnerData.image}
-                                            alt={`${partnerData.title} equipment`}
+                                            alt={i18n.equipmentAlt[language].replace('{title}', partnerData.title)}
                                             className="w-full h-full object-cover"
                                             onError={(e) => {
                                                 // Fallback to placeholder if image fails to load
@@ -135,9 +150,9 @@ export function PartnerPage() {
 
                                 {/* Partner Badge */}
                                 <div className="bg-slate-900 rounded-2xl p-6 text-center">
-                                    <h3 className="text-lg font-bold text-white mb-2">Official Partner</h3>
+                                    <h3 className="text-lg font-bold text-white mb-2">{i18n.officialPartner[language]}</h3>
                                     <p className="text-slate-400 text-sm">
-                                        We are proud certified operators of {partnerData.title} equipment.
+                                        {i18n.proudOperators[language].replace('{title}', partnerData.title)}
                                     </p>
                                 </div>
                             </div>

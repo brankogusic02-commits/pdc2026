@@ -8,39 +8,39 @@ import { AnimatedSection } from '../lib/AnimatedSection';
 const galleryImages = [
     {
         url: '/images/habitat/habitat_1.jpg',
-        caption: 'Luxury Glass Facade'
+        caption: 'Luksuzna staklena fasada'
     },
     {
         url: '/images/habitat/habitat_2.jpg',
-        caption: 'Modern Commercial Building'
+        caption: 'Moderna komercijalna zgrada'
     },
     {
         url: '/images/habitat/habitat_3.jpg',
-        caption: 'Architectural Glass Solutions'
+        caption: 'Arhitektonska staklena rješenja'
     },
     {
         url: '/images/habitat/habitat_4.jpg',
-        caption: 'Global Projects'
+        caption: 'Globalni projekti'
     },
     {
         url: '/images/habitat/habitat_5.jpg',
-        caption: 'Luxury High-Rise Glazing'
+        caption: 'Luksuzno visokogradnje ostakljivanje'
     },
     {
         url: '/images/habitat/habitat_6.png',
-        caption: 'Premium Residential Complexes'
+        caption: 'Premium stambeni kompleksi'
     },
     {
         url: '/images/habitat/habitat_7.jpg',
-        caption: 'Sustainable Architecture'
+        caption: 'Održiva arhitektura'
     },
     {
         url: '/images/habitat/habitat_8.jpg',
-        caption: 'Urban Development Projects'
+        caption: 'Projekti urbanog razvoja'
     },
     {
         url: '/images/habitat/habitat_spyder.jpg',
-        caption: 'Spyder Glass System'
+        caption: 'Spyder stakleni sustav'
     }
 ];
 
@@ -155,7 +155,7 @@ export function HabitatGlass() {
                                     </div>
                                 ))}
                                 <div className="absolute top-6 right-6 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-white text-xs font-medium">
-                                    Primjeri izvedenih radova / Featured Work Samples
+                                    Primjeri izvedenih radova
                                 </div>
                                 <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
                                     {galleryImages.map((_, i) => (

@@ -9,27 +9,51 @@ interface Message {
   text: string;
 }
 
-const chatTranslations = {
-  hr: {
-    title: 'PDC Asistent',
-    subtitle: 'Pitajte nas bilo što',
-    placeholder: 'Upišite poruku...',
-    greeting: 'Pozdrav! 👋 Ja sam PDC virtualni asistent. Kako vam mogu pomoći? Pitajte me o našim uslugama dijamantnog rezanja i bušenja betona.',
-    errorMessage: 'Došlo je do greške. Pokušajte ponovo ili nas nazovite.',
-    rateLimited: 'Previše poruka. Pričekajte minutu.',
-    sessionLimit: 'Dostigli ste limit poruka. Za daljnja pitanja nazovite nas na +385 91 945 1637 ili pišite na info@pdc.hr.',
-    callUs: 'Nazovite nas',
-  },
-  en: {
-    title: 'PDC Assistant',
-    subtitle: 'Ask us anything',
-    placeholder: 'Type a message...',
-    greeting: 'Hello! 👋 I\'m the PDC virtual assistant. How can I help you? Ask me about our diamond cutting and concrete drilling services.',
-    errorMessage: 'An error occurred. Please try again or call us.',
-    rateLimited: 'Too many messages. Please wait a minute.',
-    sessionLimit: 'You\'ve reached the message limit. For further questions call +385 91 945 1637 or email info@pdc.hr.',
-    callUs: 'Call us',
-  },
+const t = {
+  title: 'PDC Asistent',
+  subtitle: 'Pitajte nas bilo što',
+  placeholder: 'Upišite poruku...',
+  greeting: 'Pozdrav! 👋 Ja sam PDC virtualni asistent. Kako vam mogu pomoći? Pitajte me o našim uslugama dijamantnog rezanja i bušenja betona.',
+  errorMessage: 'Došlo je do pogreške. Pokušajte ponovno ili nas nazovite na +385 91 945 1637.',
+  rateLimited: 'Previše poruka. Pričekajte minutu.',
+  sessionLimit: 'Dostigli ste limit poruka. Za daljnja pitanja nazovite nas na +385 91 945 1637 ili pišite na info@pdc.hr.',
+  callUs: 'Nazovite nas',
+  openChat: 'Otvorite chat',
+  closeChat: 'Zatvorite chat',
+  sendMessage: 'Pošaljite poruku',
+  bubble: 'Imate pitanje? Pitajte nas!',
+};
+
+const tEn = {
+  ...t,
+  title: 'PDC Assistant',
+  subtitle: 'Ask us anything',
+  placeholder: 'Type a message...',
+  greeting: 'Hello! 👋 I\'m the PDC virtual assistant. How can I help you? Ask me about our diamond cutting and concrete drilling services.',
+  errorMessage: 'An error occurred. Please try again or call us at +385 91 945 1637.',
+  rateLimited: 'Too many messages. Please wait a minute.',
+  sessionLimit: 'You\'ve reached the message limit. For further questions call +385 91 945 1637 or email info@pdc.hr.',
+  callUs: 'Call us',
+  openChat: 'Open chat',
+  closeChat: 'Close chat',
+  sendMessage: 'Send message',
+  bubble: 'Have a question? Ask us!',
+};
+
+const tDe = {
+  ...t,
+  title: 'PDC Assistent',
+  subtitle: 'Fragen Sie uns',
+  placeholder: 'Nachricht eingeben...',
+  greeting: 'Hallo! 👋 Ich bin der virtuelle PDC-Assistent. Wie kann ich Ihnen helfen? Fragen Sie mich zu unseren Diamantschneid- und Betonbohrdienstleistungen.',
+  errorMessage: 'Ein Fehler ist aufgetreten. Versuchen Sie es erneut oder rufen Sie uns an: +385 91 945 1637.',
+  rateLimited: 'Zu viele Nachrichten. Bitte warten Sie eine Minute.',
+  sessionLimit: 'Sie haben das Nachrichtenlimit erreicht. Für weitere Fragen rufen Sie +385 91 945 1637 an oder schreiben Sie an info@pdc.hr.',
+  callUs: 'Anrufen',
+  openChat: 'Chat öffnen',
+  closeChat: 'Chat schließen',
+  sendMessage: 'Nachricht senden',
+  bubble: 'Haben Sie eine Frage? Fragen Sie uns!',
 };
 
 const COOLDOWN_MS = 3000;
@@ -45,17 +69,17 @@ export function ChatWidget() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const { language } = useLanguage();
-  const t = chatTranslations[language];
+  const ct = language === 'de' ? tDe : language === 'en' ? tEn : t;
 
   useEffect(() => {
     if (isOpen && messages.length === 0) {
       setMessages([{
         id: 'greeting',
         role: 'model',
-        text: t.greeting,
+        text: ct.greeting,
       }]);
     }
-  }, [isOpen, messages.length, t.greeting]);
+  }, [isOpen, messages.length]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -64,6 +88,17 @@ export function ChatWidget() {
   useEffect(() => {
     if (isOpen) {
       inputRef.current?.focus();
+    }
+  }, [isOpen]);
+
+  // Lock body scroll on mobile when chat is open
+  useEffect(() => {
+    if (isOpen) {
+      const isMobile = window.innerWidth < 640;
+      if (isMobile) {
+        document.body.style.overflow = 'hidden';
+        return () => { document.body.style.overflow = ''; };
+      }
     }
   }, [isOpen]);
 
@@ -77,7 +112,7 @@ export function ChatWidget() {
     if (sessionLimitReached) {
       setMessages((prev) => [
         ...prev,
-        { id: Date.now().toString(), role: 'model', text: t.sessionLimit },
+        { id: Date.now().toString(), role: 'model', text: ct.sessionLimit },
       ]);
       setInput('');
       return;
@@ -95,7 +130,6 @@ export function ChatWidget() {
     setIsLoading(true);
 
     try {
-      // Send only last 10 messages to API to save tokens and limit prompt injection surface
       const apiMessages = updatedMessages
         .filter((m) => m.id !== 'greeting')
         .map((m) => ({ role: m.role, text: m.text }))
@@ -112,7 +146,7 @@ export function ChatWidget() {
       if (res.status === 429) {
         setMessages((prev) => [
           ...prev,
-          { id: (Date.now() + 1).toString(), role: 'model', text: t.rateLimited },
+          { id: (Date.now() + 1).toString(), role: 'model', text: ct.rateLimited },
         ]);
         return;
       }
@@ -126,7 +160,7 @@ export function ChatWidget() {
     } catch {
       setMessages((prev) => [
         ...prev,
-        { id: (Date.now() + 1).toString(), role: 'model', text: t.errorMessage },
+        { id: (Date.now() + 1).toString(), role: 'model', text: ct.errorMessage },
       ]);
     } finally {
       setIsLoading(false);
@@ -144,24 +178,36 @@ export function ChatWidget() {
 
   return (
     <>
-      {/* Floating button */}
+      {/* Floating button + label */}
       <AnimatePresence>
         {!isOpen && (
-          <motion.button
+          <motion.div
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
             transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+            className="fixed bottom-24 right-4 z-50 flex items-center gap-2 cursor-pointer"
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-24 right-4 z-50 w-14 h-14 bg-[#E9B308] text-slate-900 rounded-full shadow-lg hover:shadow-xl hover:bg-yellow-400 transition-shadow flex items-center justify-center"
-            aria-label="Open chat"
           >
-            <MessageCircle className="w-6 h-6" />
-          </motion.button>
+            <motion.span
+              initial={{ opacity: 0, x: 10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.5, duration: 0.3 }}
+              className="bg-white text-slate-800 text-xs font-medium px-3 py-2 rounded-xl shadow-lg border border-slate-200 whitespace-nowrap hidden sm:block"
+            >
+              {ct.bubble}
+            </motion.span>
+            <button
+              className="w-14 h-14 bg-[#E9B308] text-slate-900 rounded-full shadow-lg hover:shadow-xl hover:bg-yellow-400 active:scale-95 transition-all flex items-center justify-center"
+              aria-label={ct.openChat}
+            >
+              <MessageCircle className="w-6 h-6" />
+            </button>
+          </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Chat panel */}
+      {/* Chat panel — full screen on mobile, floating on desktop */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -169,42 +215,47 @@ export function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="fixed bottom-24 right-4 z-50 w-[360px] max-w-[calc(100vw-2rem)] h-[500px] max-h-[calc(100vh-8rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden"
+            className="fixed z-50 bg-white flex flex-col overflow-hidden
+              inset-0 sm:inset-auto
+              sm:bottom-24 sm:right-4
+              sm:w-[360px] sm:max-w-[calc(100vw-2rem)]
+              sm:h-[500px] sm:max-h-[calc(100vh-8rem)]
+              sm:rounded-2xl sm:shadow-2xl sm:border sm:border-slate-200"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-3 bg-slate-900 text-white rounded-t-2xl shrink-0">
+            <div className="flex items-center justify-between px-4 py-3 sm:py-3 bg-slate-900 text-white sm:rounded-t-2xl shrink-0 safe-area-top">
               <div>
-                <h3 className="font-semibold text-sm">{t.title}</h3>
-                <p className="text-xs text-slate-400">{t.subtitle}</p>
+                <h3 className="font-semibold text-sm">{ct.title}</h3>
+                <p className="text-xs text-slate-400">{ct.subtitle}</p>
               </div>
               <div className="flex items-center gap-2">
                 <a
                   href="tel:+385919451637"
-                  className="p-1.5 hover:bg-slate-700 rounded-lg transition-colors"
-                  aria-label={t.callUs}
-                  title={t.callUs}
+                  className="p-2 sm:p-1.5 hover:bg-slate-700 active:bg-slate-600 rounded-lg transition-colors"
+                  aria-label={ct.callUs}
+                  title={ct.callUs}
                 >
-                  <Phone className="w-4 h-4 text-[#E9B308]" />
+                  <Phone className="w-5 h-5 sm:w-4 sm:h-4 text-[#E9B308]" />
                 </a>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="p-1.5 hover:bg-slate-700 rounded-lg transition-colors"
-                  aria-label="Close chat"
+                  className="p-2 sm:p-1.5 hover:bg-slate-700 active:bg-slate-600 rounded-lg transition-colors"
+                  aria-label={ct.closeChat}
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-5 h-5 sm:w-4 sm:h-4" />
                 </button>
               </div>
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3">
+            <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3 overscroll-contain">
               {messages.map((msg) => (
                 <div
                   key={msg.id}
                   className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-[80%] px-3 py-2 rounded-2xl text-sm leading-relaxed ${
+                    className={`max-w-[85%] sm:max-w-[80%] px-3 py-2.5 sm:py-2 rounded-2xl text-sm leading-relaxed ${
                       msg.role === 'user'
                         ? 'bg-[#E9B308] text-slate-900 rounded-br-md'
                         : 'bg-slate-100 text-slate-800 rounded-bl-md'
@@ -218,7 +269,7 @@ export function ChatWidget() {
               {isLoading && (
                 <div className="flex justify-start">
                   <div className="bg-slate-100 rounded-2xl rounded-bl-md px-4 py-3">
-                    <div className="flex gap-1">
+                    <div className="flex gap-1.5">
                       <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
                       <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
                       <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
@@ -230,8 +281,8 @@ export function ChatWidget() {
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Input */}
-            <div className="px-3 py-3 border-t border-slate-200 shrink-0">
+            {/* Input — larger touch targets on mobile */}
+            <div className="px-3 py-3 border-t border-slate-200 shrink-0 safe-area-bottom">
               <div className="flex items-center gap-2">
                 <input
                   ref={inputRef}
@@ -239,18 +290,18 @@ export function ChatWidget() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  placeholder={t.placeholder}
+                  placeholder={ct.placeholder}
                   maxLength={MAX_MESSAGE_LENGTH}
                   disabled={isLoading || sessionLimitReached}
-                  className="flex-1 px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#E9B308]/50 focus:border-[#E9B308] disabled:opacity-50 placeholder:text-slate-400"
+                  className="flex-1 px-3 py-3 sm:py-2 text-base sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#E9B308]/50 focus:border-[#E9B308] disabled:opacity-50 placeholder:text-slate-400"
                 />
                 <button
                   onClick={sendMessage}
                   disabled={!input.trim() || isLoading || cooldown}
-                  className="p-2 bg-[#E9B308] text-slate-900 rounded-xl hover:bg-yellow-400 transition-colors disabled:opacity-40 disabled:hover:bg-[#E9B308]"
-                  aria-label="Send message"
+                  className="p-3 sm:p-2 bg-[#E9B308] text-slate-900 rounded-xl hover:bg-yellow-400 active:scale-95 transition-all disabled:opacity-40 disabled:hover:bg-[#E9B308]"
+                  aria-label={ct.sendMessage}
                 >
-                  <Send className="w-4 h-4" />
+                  <Send className="w-5 h-5 sm:w-4 sm:h-4" />
                 </button>
               </div>
             </div>

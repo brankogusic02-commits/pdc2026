@@ -10,9 +10,9 @@ export function Partners() {
     const inView = useInView(ref, { once: true, margin: '-60px' });
 
     const partners = [
-        { name: 'HUSQVARNA', id: 'husqvarna', subtitle: 'CONSTRUCTION' },
-        { name: 'ATLAS COPCO', id: 'atlasCopco', subtitle: 'POWER TECHNIQUE' },
-        { name: 'HILTI', id: 'hilti', subtitle: 'BEYOND TOOLS' },
+        { name: 'HUSQVARNA', id: 'husqvarna', subtitle: 'GRAĐEVINARSTVO' },
+        { name: 'ATLAS COPCO', id: 'atlasCopco', subtitle: 'ENERGETSKA TEHNIKA' },
+        { name: 'HILTI', id: 'hilti', subtitle: 'PROFESIONALNI ALATI' },
         { name: 'HABITAT GLASS', id: 'habitat-glass', subtitle: 'PARTNER' },
     ];
 

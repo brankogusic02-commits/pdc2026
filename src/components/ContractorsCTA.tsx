@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, useInView } from 'motion/react';
 import { ArrowRight, HardHat, Building2, Wrench, KeyRound, ClipboardList } from 'lucide-react';
 import { useLanguage } from '../i18n';
+import type { Language } from '../i18n/translations';
 import { fadeInUp, staggerContainer, staggerItem } from '../lib/motion';
 
 type B2BLink = {
@@ -10,6 +11,7 @@ type B2BLink = {
   icon: typeof HardHat;
   hr: { title: string; description: string };
   en: { title: string; description: string };
+  de: { title: string; description: string };
 };
 
 const B2B_LINKS: B2BLink[] = [
@@ -18,45 +20,69 @@ const B2B_LINKS: B2BLink[] = [
     icon: HardHat,
     hr: { title: 'Kooperanti za rezanje betona', description: 'Specijalistički podizvođač za zahtjevne faze izvedbe.' },
     en: { title: 'Concrete cutting subcontractor', description: 'Specialist subcontractor for demanding execution phases.' },
+    de: { title: 'Betonschneide-Subunternehmer', description: 'Spezialisierter Subunternehmer für anspruchsvolle Ausführungsphasen.' },
   },
   {
     slug: 'industrijsko-rezanje-armiranog-betona',
     icon: Building2,
     hr: { title: 'Industrijsko rezanje', description: 'Kontrolirani zahvati u proizvodnim pogonima i halama.' },
     en: { title: 'Industrial cutting', description: 'Controlled interventions in production facilities and halls.' },
+    de: { title: 'Industrielles Schneiden', description: 'Kontrollierte Eingriffe in Produktionsstätten und Hallen.' },
   },
   {
     slug: 'dijamantno-busenje-velikih-profila',
     icon: Wrench,
     hr: { title: 'Dijamantno bušenje velikih profila', description: 'Projektirani prolazi u armiranom betonu.' },
     en: { title: 'Large-diameter diamond drilling', description: 'Designed passages in reinforced concrete.' },
+    de: { title: 'Diamantbohren großer Profile', description: 'Projektierte Durchgänge in Stahlbeton.' },
   },
   {
     slug: 'rezanje-betonskih-ploca-i-temelja',
     icon: ClipboardList,
     hr: { title: 'Rezanje ploča i temelja', description: 'Kontrolirani zahvati u nosivoj konstrukciji.' },
     en: { title: 'Slab and foundation cutting', description: 'Controlled interventions in load-bearing structures.' },
+    de: { title: 'Platten- und Fundamentschneiden', description: 'Kontrollierte Eingriffe in tragende Konstruktionen.' },
   },
   {
     slug: 'probijanje-okna-dizala',
     icon: KeyRound,
     hr: { title: 'Probijanje okna dizala', description: 'Izrada okna dizala u postojećim objektima.' },
     en: { title: 'Lift shaft opening', description: 'Creating lift shafts in existing buildings.' },
+    de: { title: 'Aufzugsschacht-Öffnung', description: 'Erstellung von Aufzugsschächten in bestehenden Gebäuden.' },
   },
 ];
+
+const i18n: Record<string, Record<Language, string>> = {
+  heading: {
+    hr: 'Za izvođače, investitore i voditelje projekata',
+    en: 'For contractors, investors and project managers',
+    de: 'Für Auftragnehmer, Investoren und Projektleiter',
+  },
+  subheading: {
+    hr: 'PDC radi i kao specijalistički podizvođač za zahtjevne faze izvedbe, industrijske zahvate i tehnički osjetljive intervencije u armiranom betonu. Pogledajte stranice posvećene suradnji s izvođačima i investitorima.',
+    en: 'PDC also works as a specialist subcontractor for demanding execution phases, industrial interventions and technically sensitive work in reinforced concrete. Explore the pages dedicated to cooperation with contractors and investors.',
+    de: 'PDC arbeitet auch als spezialisierter Subunternehmer für anspruchsvolle Ausführungsphasen, industrielle Eingriffe und technisch sensible Arbeiten in Stahlbeton. Entdecken Sie die Seiten zur Zusammenarbeit mit Auftragnehmern und Investoren.',
+  },
+  badge: {
+    hr: 'B2B suradnja',
+    en: 'B2B cooperation',
+    de: 'B2B-Zusammenarbeit',
+  },
+  ctaLabel: {
+    hr: 'Otvori stranicu',
+    en: 'Open page',
+    de: 'Seite öffnen',
+  },
+};
 
 export function ContractorsCTA() {
   const { language } = useLanguage();
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
 
-  const heading = language === 'hr'
-    ? 'Za izvođače, investitore i voditelje projekata'
-    : 'For contractors, investors and project managers';
-  const subheading = language === 'hr'
-    ? 'PDC radi i kao specijalistički podizvođač za zahtjevne faze izvedbe, industrijske zahvate i tehnički osjetljive intervencije u armiranom betonu. Pogledajte stranice posvećene suradnji s izvođačima i investitorima.'
-    : 'PDC also works as a specialist subcontractor for demanding execution phases, industrial interventions and technically sensitive work in reinforced concrete. Explore the pages dedicated to cooperation with contractors and investors.';
-  const ctaLabel = language === 'hr' ? 'Otvori stranicu' : 'Open page';
+  const heading = i18n.heading[language];
+  const subheading = i18n.subheading[language];
+  const ctaLabel = i18n.ctaLabel[language];
 
   return (
     <section
@@ -79,7 +105,7 @@ export function ContractorsCTA() {
           >
             <HardHat className="h-4 w-4 text-[#E9B308]" />
             <span className="text-sm font-medium text-[#E9B308]">
-              {language === 'hr' ? 'B2B suradnja' : 'B2B cooperation'}
+              {i18n.badge[language]}
             </span>
           </motion.div>
           <h2 className="text-3xl md:text-5xl font-bold mb-4">{heading}</h2>
@@ -92,8 +118,8 @@ export function ContractorsCTA() {
           initial="hidden"
           animate={inView ? 'visible' : 'hidden'}
         >
-          {B2B_LINKS.map(({ slug, icon: Icon, hr, en }) => {
-            const copy = language === 'hr' ? hr : en;
+          {B2B_LINKS.map(({ slug, icon: Icon, ...langs }) => {
+            const copy = langs[language];
             return (
               <motion.div key={slug} variants={staggerItem}>
                 <Link

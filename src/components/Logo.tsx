@@ -8,7 +8,7 @@ export function Logo({ small = false }: LogoProps) {
   return (
     <img
       src="/logo.png"
-      alt="PDC Logo"
+      alt="PDC logotip"
       className={`${small ? 'h-8' : 'h-12 md:h-14'} w-auto object-contain hover:scale-105 transition-transform duration-300`}
     />
   );
