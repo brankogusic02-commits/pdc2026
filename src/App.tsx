@@ -24,6 +24,7 @@ import { B2BLandingPage } from './pages/B2BLandingPage';
 import { b2bLandingPageOrder } from './pages/b2bLandingPagesData';
 import { GalleryPage } from './pages/GalleryPage';
 import { ThemeShowcase } from './pages/ThemeShowcase';
+import { ChatWidget } from './components/chat/ChatWidget';
 import { LanguageProvider, useLanguage } from './i18n';
 
 function Root() {
@@ -31,6 +32,7 @@ function Root() {
     <>
       <ScrollRestoration />
       <Outlet />
+      <ChatWidget />
     </>
   );
 }
