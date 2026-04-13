@@ -1,15 +1,64 @@
-import { ShieldCheck, Gauge, Sparkles, Clock, Hammer, Wrench } from 'lucide-react';
-import { motion, useInView } from 'motion/react';
-import { useRef } from 'react';
+import { ShieldCheck, Gauge, Sparkles, Clock, Hammer, Wrench, Users, Ruler, ThumbsUp } from 'lucide-react';
+import { motion, useInView, useMotionValue, useTransform, animate } from 'motion/react';
+import { useRef, useEffect, useState } from 'react';
 import { useLanguage } from '../i18n';
+import type { Language } from '../i18n/translations';
 import { fadeInUp, staggerContainer, staggerItem } from '../lib/motion';
 
 const ICONS = [ShieldCheck, Gauge, Sparkles, Clock, Hammer, Wrench];
 
+interface CounterStat {
+  value: number;
+  suffix: string;
+  icon: typeof Users;
+  label: Record<Language, string>;
+}
+
+const STATS: CounterStat[] = [
+  {
+    value: 880,
+    suffix: '+',
+    icon: Users,
+    label: { hr: 'Zadovoljnih klijenata', en: 'Satisfied clients', de: 'Zufriedene Kunden' },
+  },
+  {
+    value: 4800,
+    suffix: '+',
+    icon: Ruler,
+    label: { hr: 'Metara izrezanih', en: 'Meters cut', de: 'Meter geschnitten' },
+  },
+  {
+    value: 200,
+    suffix: '+',
+    icon: ThumbsUp,
+    label: { hr: 'Uspješnih projekata', en: 'Successful projects', de: 'Erfolgreiche Projekte' },
+  },
+];
+
+function AnimatedCounter({ value, suffix, inView }: { value: number; suffix: string; inView: boolean }) {
+  const [display, setDisplay] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    const duration = 2000;
+    const start = Date.now();
+    const step = () => {
+      const elapsed = Date.now() - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(Math.floor(eased * value));
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, [inView, value]);
+
+  return <>{display.toLocaleString()}{suffix}</>;
+}
+
 type TrustItem = { title: string; description: string };
 
 export function TrustStrip() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
 
@@ -36,6 +85,29 @@ export function TrustStrip() {
             {trust.title}
           </h2>
           <p className="text-lg text-slate-600">{trust.subtitle}</p>
+        </motion.div>
+
+        {/* Animated counters */}
+        <motion.div
+          className="grid grid-cols-3 gap-4 md:gap-8 mb-12"
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          {STATS.map((stat) => {
+            const Icon = stat.icon;
+            return (
+              <div key={stat.label.hr} className="text-center">
+                <div className="flex items-center justify-center gap-2 mb-2">
+                  <Icon className="h-6 w-6 md:h-7 md:w-7 text-[#E9B308]" />
+                  <span className="text-3xl md:text-5xl font-bold text-slate-900">
+                    <AnimatedCounter value={stat.value} suffix={stat.suffix} inView={inView} />
+                  </span>
+                </div>
+                <p className="text-sm md:text-base text-slate-600 font-medium">{stat.label[language]}</p>
+              </div>
+            );
+          })}
         </motion.div>
 
         <motion.div
