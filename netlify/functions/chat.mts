@@ -156,6 +156,7 @@ export default async (req: Request, _context: Context) => {
           temperature: 0.7,
           maxOutputTokens: 512,
         },
+        service_tier: "FLEX",
       }),
     });
 
