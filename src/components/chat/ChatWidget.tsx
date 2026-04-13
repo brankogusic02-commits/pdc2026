@@ -248,11 +248,12 @@ export function ChatWidget() {
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3 overscroll-contain">
+            <div className="flex-1 overflow-y-auto px-4 py-3 overscroll-contain flex flex-col">
+              <div className="mt-auto" />
               {messages.map((msg) => (
                 <div
                   key={msg.id}
-                  className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                  className={`flex mb-3 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
                     className={`max-w-[85%] sm:max-w-[80%] px-3 py-2.5 sm:py-2 rounded-2xl text-sm leading-relaxed ${
@@ -267,7 +268,7 @@ export function ChatWidget() {
               ))}
 
               {isLoading && (
-                <div className="flex justify-start">
+                <div className="flex justify-start mb-3">
                   <div className="bg-slate-100 rounded-2xl rounded-bl-md px-4 py-3">
                     <div className="flex gap-1.5">
                       <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
