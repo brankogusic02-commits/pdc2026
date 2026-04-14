@@ -5,11 +5,6 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../i18n';
 import type { Language } from '../i18n/translations';
 
-const ITEM_WIDTH = 400;
-const ITEM_WIDTH_MOBILE = 280;
-const GAP = 30;
-const GAP_MOBILE = 15;
-
 interface GalleryItem {
   id: number;
   color: string;
@@ -69,6 +64,12 @@ const i18n = {
   viewAll: { hr: 'Pogledaj cijelu galeriju', en: 'View full gallery', de: 'Vollständige Galerie ansehen' } as Record<Language, string>,
 };
 
+// Card dimensions
+const CARD_W = 380;
+const CARD_W_SM = 260;
+const GAP = 20;
+const GAP_SM = 12;
+
 export function ScrollGallery() {
   const { language } = useLanguage();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -77,37 +78,43 @@ export function ScrollGallery() {
     offset: ['start start', 'end end'],
   });
 
-  const totalDistance = (items.length - 1) * (ITEM_WIDTH + GAP);
-  const x = useTransform(scrollYProgress, [0, 1], [0, -totalDistance]);
+  // Total strip width minus one viewport worth of cards ≈ how far we need to translate
+  const totalStrip = items.length * (CARD_W + GAP) - GAP;
+  // We want the last card's right edge to align with the right edge of the viewport
+  // so we translate by (totalStrip - 100vw). Using a large enough value here;
+  // the CSS clamp on the sticky wrapper handles the actual viewport.
+  const x = useTransform(scrollYProgress, [0, 1], [0, -(totalStrip - 300)]);
 
   return (
-    <section id="gallery">
-      {/* Section header */}
-      <div className="bg-gradient-to-b from-white to-slate-50 pt-20 pb-8">
-        <div className="container mx-auto px-4 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E9B308]/10 border border-[#E9B308]/30 mb-6">
-            <Camera className="h-4 w-4 text-[#E9B308]" />
-            <span className="text-sm font-medium text-slate-700">{i18n.badge[language]}</span>
-          </div>
-          <h2 className="text-4xl md:text-6xl font-bold bg-gradient-to-br from-slate-900 via-slate-700 to-slate-900 bg-clip-text text-transparent">
-            {i18n.sectionTitle[language]}
-          </h2>
+    <section id="gallery" className="overflow-hidden">
+      {/* Section header - compact */}
+      <div className="pt-16 md:pt-20 pb-6 md:pb-8 text-center">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E9B308]/10 border border-[#E9B308]/30 mb-4">
+          <Camera className="h-4 w-4 text-[#E9B308]" />
+          <span className="text-sm font-medium text-slate-700">{i18n.badge[language]}</span>
         </div>
+        <h2 className="text-3xl md:text-5xl font-bold bg-gradient-to-br from-slate-900 via-slate-700 to-slate-900 bg-clip-text text-transparent">
+          {i18n.sectionTitle[language]}
+        </h2>
       </div>
 
-      {/* Scroll container - 300vh creates the scroll distance */}
-      <div ref={containerRef} className="h-[300vh] relative">
-        {/* Sticky wrapper keeps gallery centered while scrolling */}
-        <div className="sticky top-0 h-screen w-[400px] max-sm:w-[280px] mx-auto flex items-center justify-start overflow-visible">
+      {/* Scroll-driven horizontal strip */}
+      <div ref={containerRef} className="h-[160vh] md:h-[200vh] relative">
+        <div className="sticky top-[10vh] md:top-[10vh] h-[60vh] md:h-[70vh] flex items-center overflow-visible">
           <motion.div
-            className="flex gap-[30px] max-sm:gap-[15px] will-change-transform"
-            style={{ x }}
+            className="flex pl-4 md:pl-12 will-change-transform"
+            style={{
+              x,
+              gap: `${GAP}px`,
+            }}
           >
             {items.map((item) => (
               <div
                 key={`gallery-${item.id}`}
-                className="flex-shrink-0 w-[400px] h-[500px] max-sm:w-[280px] max-sm:h-[350px] rounded-xl relative overflow-hidden bg-cover bg-center"
+                className="flex-shrink-0 rounded-2xl relative overflow-hidden bg-cover bg-center"
                 style={{
+                  width: `clamp(${CARD_W_SM}px, 30vw, ${CARD_W}px)`,
+                  height: 'clamp(260px, 45vh, 400px)',
                   backgroundImage: `url(${item.image})`,
                 }}
               >
@@ -115,22 +122,22 @@ export function ScrollGallery() {
                 <div
                   className="absolute inset-0"
                   style={{
-                    background: `linear-gradient(to bottom, transparent 60%, ${item.color})`,
+                    background: `linear-gradient(to bottom, transparent 50%, ${item.color}dd)`,
                     mixBlendMode: 'multiply',
                   }}
                 />
                 {/* Content */}
-                <div className="absolute bottom-8 left-8 z-10">
+                <div className="absolute bottom-5 left-5 md:bottom-7 md:left-7 z-10">
                   <span
-                    className="text-sm font-mono block mb-2"
+                    className="text-xs font-mono block mb-1.5 opacity-80"
                     style={{ color: item.color }}
                   >
                     0{item.id}
                   </span>
-                  <h3 className="text-[28px] font-semibold text-slate-50 mb-1">
+                  <h3 className="text-lg md:text-2xl font-semibold text-slate-50 mb-0.5 leading-tight">
                     {item.label[language]}
                   </h3>
-                  <p className="text-sm text-slate-200/80">
+                  <p className="text-xs md:text-sm text-slate-200/80">
                     {item.subtitle[language]}
                   </p>
                 </div>
@@ -140,11 +147,11 @@ export function ScrollGallery() {
         </div>
       </div>
 
-      {/* CTA below gallery */}
-      <div className="bg-slate-50 py-12 text-center">
+      {/* CTA below gallery - compact */}
+      <div className="py-8 md:py-10 text-center bg-slate-50/50">
         <Link
           to="/galerija"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 text-white font-semibold rounded-xl hover:bg-slate-800 transition-all duration-300 shadow-md hover:shadow-lg"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 text-white font-semibold rounded-xl hover:bg-slate-800 transition-all duration-300 shadow-md hover:shadow-lg text-sm"
         >
           <Camera className="h-4 w-4" />
           {i18n.viewAll[language]}
