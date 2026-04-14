@@ -22,34 +22,41 @@ const items: GalleryItem[] = [
   {
     id: 1,
     color: '#E9B308',
+    image: '/images/hero.jpg',
+    label: { hr: 'PDC na terenu', en: 'PDC on site', de: 'PDC vor Ort' },
+    subtitle: { hr: 'Profesionalno dijamantno rezanje', en: 'Professional diamond cutting', de: 'Professionelles Diamantschneiden' },
+  },
+  {
+    id: 2,
+    color: '#F97316',
     image: '/images/gallery/bs-980110.jpg',
     label: { hr: 'Dijamantna oprema', en: 'Diamond Equipment', de: 'Diamantausrüstung' },
     subtitle: { hr: 'Profesionalni set u punom sastavu', en: 'Full professional lineup', de: 'Professionelles Komplett-Set' },
   },
   {
-    id: 2,
-    color: '#F97316',
+    id: 3,
+    color: '#64748B',
     image: '/images/gallery/gq-741228.jpg',
     label: { hr: 'Dijamantno bušenje', en: 'Diamond Drilling', de: 'Diamantbohren' },
     subtitle: { hr: 'Priprema sustava za velike profile', en: 'System setup for large diameters', de: 'Systemvorbereitung für große Profile' },
   },
   {
-    id: 3,
-    color: '#64748B',
+    id: 4,
+    color: '#0369A1',
     image: '/images/gallery/rb-128844.jpg',
     label: { hr: 'Podna pila', en: 'Floor Saw', de: 'Bodensäge' },
     subtitle: { hr: 'Mobilni sustav na gradilištu', en: 'Mobile system on site', de: 'Mobiles System auf der Baustelle' },
   },
   {
-    id: 4,
-    color: '#0369A1',
+    id: 5,
+    color: '#1E293B',
     image: '/images/gallery/ut-737323.jpg',
     label: { hr: 'Precizni otvori', en: 'Precision Openings', de: 'Präzise Öffnungen' },
     subtitle: { hr: 'Čist rez u armiranom betonu', en: 'Clean cut in reinforced concrete', de: 'Sauberer Schnitt in Stahlbeton' },
   },
   {
-    id: 5,
-    color: '#1E293B',
+    id: 6,
+    color: '#334155',
     image: '/images/gallery/yt-174526.jpg',
     label: { hr: 'Zidna pila', en: 'Wall Saw', de: 'Wandsäge' },
     subtitle: { hr: 'Tračni vodeći sustav', en: 'Track guide system', de: 'Schienenführungssystem' },
@@ -98,7 +105,7 @@ export function ScrollGallery() {
           >
             {items.map((item) => (
               <div
-                key={item.id}
+                key={`gallery-${item.id}`}
                 className="flex-shrink-0 w-[400px] h-[500px] max-sm:w-[280px] max-sm:h-[350px] rounded-xl relative overflow-hidden bg-cover bg-center"
                 style={{
                   backgroundImage: `url(${item.image})`,

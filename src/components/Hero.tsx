@@ -82,7 +82,7 @@ export function Hero() {
           </motion.div>
         </motion.div>
         <motion.div
-          className="relative max-w-[320px] mx-auto md:max-w-none md:mx-0"
+          className="hidden md:block relative md:max-w-none md:mx-0"
           variants={slideInRight}
           initial="hidden"
           animate={inView ? 'visible' : 'hidden'}
