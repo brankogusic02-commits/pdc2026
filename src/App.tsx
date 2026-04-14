@@ -16,6 +16,7 @@ import { FAQ } from './components/faq/FAQ';
 import { Partners } from './components/Partners';
 import { AboutUs } from './components/AboutUs';
 import { ContractorsCTA } from './components/ContractorsCTA';
+import { ScrollGallery } from './components/ScrollGallery';
 import { PartnerPage } from './components/PartnerPage';
 import { HabitatGlass } from './components/HabitatGlass';
 import { BottomNav } from './components/navigation/BottomNav';
@@ -53,6 +54,7 @@ function HomePage() {
       <Header />
       <main>
         <Hero />
+        <ScrollGallery />
         <TrustStrip />
         <Services />
         <Contact />
