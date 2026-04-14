@@ -3,44 +3,43 @@ import { ArrowLeft, CheckCircle2, Globe, Building2, Phone } from 'lucide-react';
 import { useLanguage } from '../i18n';
 import { useState, useEffect } from 'react';
 import { Header } from './Header';
-import { AnimatedSection } from '../lib/AnimatedSection';
 
 const galleryImages = [
     {
         url: '/images/habitat/habitat_1.jpg',
-        caption: 'Luksuzna staklena fasada'
+        caption: 'Luxury Glass Facade'
     },
     {
         url: '/images/habitat/habitat_2.jpg',
-        caption: 'Moderna komercijalna zgrada'
+        caption: 'Modern Commercial Building'
     },
     {
         url: '/images/habitat/habitat_3.jpg',
-        caption: 'Arhitektonska staklena rješenja'
+        caption: 'Architectural Glass Solutions'
     },
     {
         url: '/images/habitat/habitat_4.jpg',
-        caption: 'Globalni projekti'
+        caption: 'Global Projects'
     },
     {
         url: '/images/habitat/habitat_5.jpg',
-        caption: 'Luksuzno visokogradnje ostakljivanje'
+        caption: 'Luxury High-Rise Glazing'
     },
     {
         url: '/images/habitat/habitat_6.png',
-        caption: 'Premium stambeni kompleksi'
+        caption: 'Premium Residential Complexes'
     },
     {
         url: '/images/habitat/habitat_7.jpg',
-        caption: 'Održiva arhitektura'
+        caption: 'Sustainable Architecture'
     },
     {
         url: '/images/habitat/habitat_8.jpg',
-        caption: 'Projekti urbanog razvoja'
+        caption: 'Urban Development Projects'
     },
     {
         url: '/images/habitat/habitat_spyder.jpg',
-        caption: 'Spyder stakleni sustav'
+        caption: 'Spyder Glass System'
     }
 ];
 
@@ -74,7 +73,7 @@ export function HabitatGlass() {
                     </button>
 
                     {/* Hero Section */}
-                    <AnimatedSection direction="scale" className="bg-white rounded-[2rem] p-8 md:p-16 shadow-xl shadow-slate-200/50 border border-slate-100 mb-12 overflow-hidden relative">
+                    <div className="bg-white rounded-[2rem] p-8 md:p-16 shadow-xl shadow-slate-200/50 border border-slate-100 mb-12 overflow-hidden relative">
                         <div className="absolute top-0 right-0 w-64 h-64 bg-[#E9B308]/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
 
                         <div className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto">
@@ -91,11 +90,11 @@ export function HabitatGlass() {
                                 {data.hero.subtitle}
                             </p>
                         </div>
-                    </AnimatedSection>
+                    </div>
 
                     <div className="grid lg:grid-cols-2 gap-12 items-start">
                         {/* Introduction & Services */}
-                        <AnimatedSection delay={0.1} className="space-y-12">
+                        <div className="space-y-12">
                             <section className="bg-white rounded-3xl p-8 md:p-10 shadow-lg shadow-slate-200/40 border border-slate-100">
                                 <h2 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
                                     <Building2 className="text-[#E9B308] h-6 w-6" />
@@ -121,10 +120,10 @@ export function HabitatGlass() {
                                     ))}
                                 </div>
                             </section>
-                        </AnimatedSection>
+                        </div>
 
                         {/* Portfolio & Gallery */}
-                        <AnimatedSection direction="right" delay={0.2} className="space-y-12">
+                        <div className="space-y-12">
                             {/* International Portfolio */}
                             <section className="bg-slate-900 rounded-3xl p-8 md:p-10 text-white shadow-2xl">
                                 <h2 className="text-2xl font-bold mb-8 flex items-center gap-2">
@@ -155,7 +154,7 @@ export function HabitatGlass() {
                                     </div>
                                 ))}
                                 <div className="absolute top-6 right-6 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-white text-xs font-medium">
-                                    Primjeri izvedenih radova
+                                    Primjeri izvedenih radova / Featured Work Samples
                                 </div>
                                 <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
                                     {galleryImages.map((_, i) => (
@@ -167,11 +166,11 @@ export function HabitatGlass() {
                                     ))}
                                 </div>
                             </section>
-                        </AnimatedSection>
+                        </div>
                     </div>
 
                     {/* CTA section */}
-                    <AnimatedSection direction="scale" delay={0.1} className="mt-20 bg-[#E9B308] rounded-[2.5rem] p-10 md:p-16 text-slate-900 text-center relative overflow-hidden">
+                    <div className="mt-20 bg-[#E9B308] rounded-[2.5rem] p-10 md:p-16 text-slate-900 text-center relative overflow-hidden">
                         <div className="absolute top-0 left-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
                         <div className="relative z-10">
                             <h2 className="text-2xl md:text-3xl font-bold mb-8 max-w-2xl mx-auto leading-tight">
@@ -185,7 +184,7 @@ export function HabitatGlass() {
                                 {t.nav.contact}
                             </a>
                         </div>
-                    </AnimatedSection>
+                    </div>
                 </div>
             </div>
         </>

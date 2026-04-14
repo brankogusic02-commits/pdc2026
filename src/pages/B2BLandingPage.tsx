@@ -12,7 +12,6 @@ import {
   Building2,
   ClipboardList,
 } from 'lucide-react';
-import { AnimatedSection, StaggerGrid, StaggerItem } from '../lib/AnimatedSection';
 import { Header } from '../components/Header';
 import { BottomNav } from '../components/navigation/BottomNav';
 import { FAQItem } from '../components/faq/FAQItem';
@@ -76,7 +75,7 @@ export function B2BLandingPage() {
           <ol className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
             <li>
               <Link to="/" className="hover:text-slate-900 transition-colors">
-                {({ hr: 'Početna', en: 'Home', de: 'Startseite' } as Record<string, string>)[language]}
+                {language === 'hr' ? 'Početna' : 'Home'}
               </Link>
             </li>
             <li aria-hidden="true">/</li>
@@ -93,7 +92,7 @@ export function B2BLandingPage() {
         {/* Hero */}
         <section className="container mx-auto px-4 py-12 md:py-24">
           <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
-            <AnimatedSection direction="left">
+            <div className="animate-fade-in-up">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E9B308]/10 border border-[#E9B308]/30 mb-6">
                 <HardHat className="h-4 w-4 text-[#E9B308]" />
                 <span className="text-sm font-medium text-slate-700">{content.hero.badge}</span>
@@ -137,12 +136,11 @@ export function B2BLandingPage() {
                   </li>
                 ))}
               </ul>
-            </AnimatedSection>
+            </div>
 
-            <AnimatedSection
-              direction="right"
-              delay={0.2}
-              className="relative max-w-[320px] mx-auto md:max-w-none md:mx-0"
+            <div
+              className="relative animate-fade-in-up max-w-[320px] mx-auto md:max-w-none md:mx-0"
+              style={{ animationDelay: '0.2s' }}
             >
               <div className="absolute inset-0 bg-gradient-to-br from-slate-900/20 to-slate-700/20 rounded-3xl blur-3xl"></div>
               <img
@@ -152,56 +150,58 @@ export function B2BLandingPage() {
               />
               <div className="absolute -bottom-4 right-0 md:-bottom-6 md:-right-6 bg-[#E9B308] text-slate-900 p-4 md:p-6 rounded-2xl shadow-xl">
                 <p className="text-xs md:text-sm font-semibold">
-                  {({ hr: 'Za izvođače i investitore', en: 'For contractors & investors', de: 'Für Auftragnehmer & Investoren' } as Record<string, string>)[language]}
+                  {language === 'hr' ? 'Za izvođače i investitore' : 'For contractors & investors'}
                 </p>
                 <p className="text-[10px] md:text-xs text-slate-700 mt-1">
-                  {({ hr: 'Rijeka · Kvarner · HR', en: 'Rijeka · Kvarner · HR', de: 'Rijeka · Kvarner · HR' } as Record<string, string>)[language]}
+                  {language === 'hr' ? 'Rijeka · Kvarner · HR' : 'Rijeka · Kvarner · HR'}
                 </p>
               </div>
-            </AnimatedSection>
+            </div>
           </div>
         </section>
 
         {/* Typical project scenarios */}
         <section className="py-20 md:py-24 border-y border-slate-200 bg-slate-50/50">
           <div className="container mx-auto px-4">
-            <AnimatedSection className="max-w-2xl mb-12">
+            <div className="max-w-2xl mb-12">
               <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-br from-slate-900 to-slate-600 bg-clip-text text-transparent font-bold">
                 {content.scenarios.title}
               </h2>
               <p className="text-lg text-slate-600">{content.scenarios.intro}</p>
-            </AnimatedSection>
+            </div>
 
-            <StaggerGrid className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" delay={0.1}>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {content.scenarios.items.map((item) => (
-                <StaggerItem key={item.title}>
-                  <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300">
-                    <div className="w-10 h-10 bg-[#E9B308]/10 rounded-xl flex items-center justify-center mb-4">
-                      <Wrench className="h-5 w-5 text-[#E9B308]" />
-                    </div>
-                    <h3 className="text-lg font-semibold text-slate-900 mb-2">{item.title}</h3>
-                    <p className="text-slate-600 leading-relaxed">{item.description}</p>
+                <div
+                  key={item.title}
+                  className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300"
+                >
+                  <div className="w-10 h-10 bg-[#E9B308]/10 rounded-xl flex items-center justify-center mb-4">
+                    <Wrench className="h-5 w-5 text-[#E9B308]" />
                   </div>
-                </StaggerItem>
+                  <h3 className="text-lg font-semibold text-slate-900 mb-2">{item.title}</h3>
+                  <p className="text-slate-600 leading-relaxed">{item.description}</p>
+                </div>
               ))}
-            </StaggerGrid>
+            </div>
           </div>
         </section>
 
         {/* Why specialist execution matters */}
         <section className="py-20 md:py-24">
           <div className="container mx-auto px-4">
-            <AnimatedSection className="max-w-2xl mb-12">
+            <div className="max-w-2xl mb-12">
               <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-br from-slate-900 to-slate-600 bg-clip-text text-transparent font-bold">
                 {content.whySpecialist.title}
               </h2>
               <p className="text-lg text-slate-600">{content.whySpecialist.intro}</p>
-            </AnimatedSection>
+            </div>
 
-            <StaggerGrid className="grid md:grid-cols-2 gap-6" delay={0.1}>
+            <div className="grid md:grid-cols-2 gap-6">
               {content.whySpecialist.items.map((item) => (
-                <StaggerItem key={item.title}>
-                  <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300"
+                <div
+                  key={item.title}
+                  className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300"
                 >
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-slate-900 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -213,24 +213,24 @@ export function B2BLandingPage() {
                     </div>
                   </div>
                 </div>
-                </StaggerItem>
               ))}
-            </StaggerGrid>
+            </div>
           </div>
         </section>
 
         {/* Why contractors choose PDC */}
         <section className="py-20 md:py-24 bg-slate-900 text-white">
           <div className="container mx-auto px-4">
-            <AnimatedSection className="max-w-2xl mb-12">
+            <div className="max-w-2xl mb-12">
               <h2 className="text-4xl md:text-5xl mb-4 font-bold text-white">
                 {content.whyChoose.title}
               </h2>
-            </AnimatedSection>
-            <StaggerGrid className="grid md:grid-cols-2 gap-6" delay={0.1}>
+            </div>
+            <div className="grid md:grid-cols-2 gap-6">
               {content.whyChoose.items.map((item) => (
-                <StaggerItem key={item.title}>
-                  <div className="bg-slate-800/60 rounded-2xl p-6 border border-slate-700"
+                <div
+                  key={item.title}
+                  className="bg-slate-800/60 rounded-2xl p-6 border border-slate-700"
                 >
                   <div className="flex items-center gap-3 mb-3">
                     <div className="w-10 h-10 bg-[#E9B308] rounded-xl flex items-center justify-center">
@@ -240,9 +240,8 @@ export function B2BLandingPage() {
                   </div>
                   <p className="text-slate-300 leading-relaxed">{item.description}</p>
                 </div>
-                </StaggerItem>
               ))}
-            </StaggerGrid>
+            </div>
           </div>
         </section>
 
@@ -254,7 +253,7 @@ export function B2BLandingPage() {
                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 text-white mb-4">
                   <ClipboardList className="h-4 w-4 text-[#E9B308]" />
                   <span className="text-xs font-semibold uppercase tracking-wide">
-                    {({ hr: 'Kooperacija', en: 'Cooperation', de: 'Kooperation' } as Record<string, string>)[language]}
+                    {language === 'hr' ? 'Kooperacija' : 'Cooperation'}
                   </span>
                 </div>
                 <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-br from-slate-900 to-slate-600 bg-clip-text text-transparent font-bold">
@@ -326,7 +325,7 @@ export function B2BLandingPage() {
         {/* Final CTA */}
         <section id="b2b-contact" className="py-20 md:py-24">
           <div className="container mx-auto px-4">
-            <AnimatedSection direction="scale" className="max-w-4xl mx-auto bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-10 md:p-14 text-center shadow-2xl">
+            <div className="max-w-4xl mx-auto bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-10 md:p-14 text-center shadow-2xl">
               <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
                 {content.finalCta.title}
               </h2>
@@ -349,7 +348,7 @@ export function B2BLandingPage() {
                   info@pdc.hr
                 </a>
               </div>
-            </AnimatedSection>
+            </div>
           </div>
         </section>
 
@@ -357,7 +356,9 @@ export function B2BLandingPage() {
         <section className="py-20 border-t border-slate-200 bg-slate-50/50">
           <div className="container mx-auto px-4">
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-8">
-              {({ hr: 'Povezane specijalističke stranice', en: 'Related specialist pages', de: 'Verwandte Fachseiten' } as Record<string, string>)[language]}
+              {language === 'hr'
+                ? 'Povezane specijalističke stranice'
+                : 'Related specialist pages'}
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
               {relatedB2B.map((r) => (
@@ -369,7 +370,7 @@ export function B2BLandingPage() {
                   <div className="flex items-center gap-2 mb-3">
                     <HardHat className="h-4 w-4 text-[#E9B308]" />
                     <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                      {({ hr: 'B2B usluga', en: 'B2B service', de: 'B2B-Dienstleistung' } as Record<string, string>)[language]}
+                      {language === 'hr' ? 'B2B usluga' : 'B2B service'}
                     </span>
                   </div>
                   <h3 className="text-lg font-semibold text-slate-900 group-hover:text-slate-700 transition-colors">
@@ -377,7 +378,7 @@ export function B2BLandingPage() {
                   </h3>
                   <p className="text-sm text-slate-600 mt-2 line-clamp-3">{r.hero.subtitle}</p>
                   <span className="inline-flex items-center gap-1 text-sm font-medium text-slate-900 mt-4">
-                    {({ hr: 'Otvori', en: 'Open', de: 'Öffnen' } as Record<string, string>)[language]}
+                    {language === 'hr' ? 'Otvori' : 'Open'}
                     <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                   </span>
                 </Link>
@@ -388,7 +389,7 @@ export function B2BLandingPage() {
               <div className="mt-10 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div>
                   <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">
-                    {({ hr: 'Vezana osnovna usluga', en: 'Related core service', de: 'Verwandte Kernleistung' } as Record<string, string>)[language]}
+                    {language === 'hr' ? 'Vezana osnovna usluga' : 'Related core service'}
                   </div>
                   <h3 className="text-lg font-semibold text-slate-900">
                     {relatedConsumer.breadcrumb}
@@ -401,7 +402,7 @@ export function B2BLandingPage() {
                   to={`/usluge/${relatedConsumer.slug}`}
                   className="inline-flex items-center gap-2 px-5 py-3 bg-slate-900 text-white font-medium rounded-xl hover:bg-slate-800 transition-all duration-300 shadow-sm hover:shadow-md"
                 >
-                  {({ hr: 'Otvori stranicu', en: 'Open page', de: 'Seite öffnen' } as Record<string, string>)[language]}
+                  {language === 'hr' ? 'Otvori stranicu' : 'Open page'}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>

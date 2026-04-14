@@ -16,7 +16,6 @@ import { FAQ } from './components/faq/FAQ';
 import { Partners } from './components/Partners';
 import { AboutUs } from './components/AboutUs';
 import { ContractorsCTA } from './components/ContractorsCTA';
-import { ScrollGallery } from './components/ScrollGallery';
 import { PartnerPage } from './components/PartnerPage';
 import { HabitatGlass } from './components/HabitatGlass';
 import { BottomNav } from './components/navigation/BottomNav';
@@ -24,7 +23,6 @@ import { ServiceLandingPage } from './pages/ServiceLandingPage';
 import { B2BLandingPage } from './pages/B2BLandingPage';
 import { b2bLandingPageOrder } from './pages/b2bLandingPagesData';
 import { GalleryPage } from './pages/GalleryPage';
-import { ThemeShowcase } from './pages/ThemeShowcase';
 import { ChatWidget } from './components/chat/ChatWidget';
 import { LanguageProvider, useLanguage } from './i18n';
 
@@ -54,7 +52,6 @@ function HomePage() {
       <Header />
       <main>
         <Hero />
-        <ScrollGallery />
         <TrustStrip />
         <Services />
         <Contact />
@@ -139,11 +136,7 @@ const router = createBrowserRouter([
         path: "/galerija",
         element: <GalleryPage />,
       },
-      {
-        path: "/teme",
-        element: <ThemeShowcase />,
-      },
-      // Root-level B2B landing pages. Each slug is explicit so the router
+// Root-level B2B landing pages. Each slug is explicit so the router
       // cleanly distinguishes them from the catch-all redirect below.
       ...b2bLandingPageOrder.map((slug) => ({
         path: `/${slug}`,
