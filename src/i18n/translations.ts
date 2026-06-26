@@ -26,13 +26,14 @@ export const translations = {
         // Services Section
         services: {
             title: 'Naše Usluge',
-            subtitle: 'Sveobuhvatna rješenja dijamantnog rezanja i bušenja betona prilagođena vašim građevinskim potrebama. Pružamo profesionalne usluge u Rijeci, Primorsko-goranskoj županiji i cijeloj Hrvatskoj.',
+            subtitle: 'Sveobuhvatna rješenja dijamantnog rezanja, bušenja te brušenja i poliranja betona prilagođena vašim građevinskim potrebama. Pružamo profesionalne usluge u Rijeci, Primorsko-goranskoj županiji i cijeloj Hrvatskoj.',
             learnMore: 'Saznajte više o usluzi',
             viewLandingPage: 'Pogledajte specijaliziranu stranicu',
             landingPageSlugs: {
                 'diamond-cutting': 'rezanje-betona-rijeka',
                 'concrete-drilling': 'busenje-betona-rijeka',
                 'opening-creation': 'izrada-otvora-rijeka',
+                'concrete-grinding': 'brusenje-i-poliranje-betona-rijeka',
             },
             items: [
                 {
@@ -75,6 +76,20 @@ export const translations = {
                         'Čisti završni rezovi bez dodatne obrade',
                         'Sveobuhvatni sigurnosni protokoli',
                         'Savjetovanje o optimalnom rješenju za vaš projekt'
+                    ]
+                },
+                {
+                    id: 'concrete-grinding',
+                    title: 'Brušenje i Poliranje Betona',
+                    description: 'Profesionalno strojno brušenje i poliranje betonskih podova za stanove, garaže, poslovne i industrijske prostore. Radimo Husqvarna PG 5 planetarnom brusilicom uz industrijski usisavač, pa brušenje izvodimo potpuno bez prašine – idealno za useljene prostore. Pripremamo podlogu za epoksid, mikrocement i druge obloge ili poliramo beton do visokog sjaja u Rijeci i cijelom Kvarneru.',
+                    features: [
+                        'Strojno brušenje i poliranje betonskih podova',
+                        'Rad potpuno bez prašine (Husqvarna PG 5 + industrijski usisavač)',
+                        'Priprema podloge za epoksid, mikrocement i obloge',
+                        'Uklanjanje starih premaza, ljepila i boje',
+                        'Izravnavanje neravnina i visokih točaka',
+                        'Polirani beton od mat do visokog sjaja',
+                        'Otporni industrijski podovi za garaže i skladišta'
                     ]
                 }
             ]
@@ -323,13 +338,14 @@ export const translations = {
         // Services Section
         services: {
             title: 'Our Services',
-            subtitle: 'Comprehensive diamond cutting and concrete drilling solutions tailored to your construction needs. Professional services available in Rijeka, Primorje-Gorski Kotar County, and throughout Croatia.',
+            subtitle: 'Comprehensive diamond cutting, concrete drilling, grinding and polishing solutions tailored to your construction needs. Professional services available in Rijeka, Primorje-Gorski Kotar County, and throughout Croatia.',
             learnMore: 'Learn more about this service',
             viewLandingPage: 'View the dedicated page',
             landingPageSlugs: {
                 'diamond-cutting': 'rezanje-betona-rijeka',
                 'concrete-drilling': 'busenje-betona-rijeka',
                 'opening-creation': 'izrada-otvora-rijeka',
+                'concrete-grinding': 'brusenje-i-poliranje-betona-rijeka',
             },
             items: [
                 {
@@ -372,6 +388,20 @@ export const translations = {
                         'Clean finishing cuts without additional processing',
                         'Comprehensive safety protocols',
                         'Consultation on optimal solution for your project'
+                    ]
+                },
+                {
+                    id: 'concrete-grinding',
+                    title: 'Concrete Grinding & Polishing',
+                    description: 'Professional machine grinding and polishing of concrete floors for apartments, garages, commercial and industrial spaces. We use a Husqvarna PG 5 planetary grinder with an industrial vacuum, so grinding is completely dust-free – ideal for occupied spaces. We prepare the base for epoxy, microcement and other coatings, or polish concrete to a high gloss in Rijeka and across the Kvarner region.',
+                    features: [
+                        'Machine grinding and polishing of concrete floors',
+                        'Completely dust-free (Husqvarna PG 5 + industrial vacuum)',
+                        'Surface preparation for epoxy, microcement and coatings',
+                        'Removal of old coatings, adhesives and paint',
+                        'Levelling of high spots and unevenness',
+                        'Polished concrete from matte to high gloss',
+                        'Hard-wearing industrial floors for garages and warehouses'
                     ]
                 }
             ]
@@ -620,13 +650,14 @@ export const translations = {
         // Services Section
         services: {
             title: 'Unsere Leistungen',
-            subtitle: 'Umfassende Lösungen für Diamantschneiden und Betonbohren, angepasst an Ihre Bauanforderungen. Professionelle Dienstleistungen in Rijeka, der Gespanschaft Primorje-Gorski Kotar und in ganz Kroatien.',
+            subtitle: 'Umfassende Lösungen für Diamantschneiden, Betonbohren sowie Schleifen und Polieren von Beton, angepasst an Ihre Bauanforderungen. Professionelle Dienstleistungen in Rijeka, der Gespanschaft Primorje-Gorski Kotar und in ganz Kroatien.',
             learnMore: 'Mehr über diese Leistung erfahren',
             viewLandingPage: 'Spezialisierte Seite ansehen',
             landingPageSlugs: {
                 'diamond-cutting': 'rezanje-betona-rijeka',
                 'concrete-drilling': 'busenje-betona-rijeka',
                 'opening-creation': 'izrada-otvora-rijeka',
+                'concrete-grinding': 'brusenje-i-poliranje-betona-rijeka',
             },
             items: [
                 {
@@ -669,6 +700,20 @@ export const translations = {
                         'Saubere Endschnitte ohne Nachbearbeitung',
                         'Umfassende Sicherheitsprotokolle',
                         'Beratung zur optimalen Lösung für Ihr Projekt'
+                    ]
+                },
+                {
+                    id: 'concrete-grinding',
+                    title: 'Beton schleifen & polieren',
+                    description: 'Professionelles maschinelles Schleifen und Polieren von Betonböden für Wohnungen, Garagen, Gewerbe- und Industrieflächen. Wir arbeiten mit dem Husqvarna PG 5 Planetenschleifer und einem Industriesauger, sodass das Schleifen komplett staubfrei erfolgt – ideal für bewohnte Räume. Wir bereiten den Untergrund für Epoxid, Mikrozement und andere Beläge vor oder polieren Beton bis zum Hochglanz in Rijeka und der gesamten Kvarner-Region.',
+                    features: [
+                        'Maschinelles Schleifen und Polieren von Betonböden',
+                        'Komplett staubfrei (Husqvarna PG 5 + Industriesauger)',
+                        'Untergrundvorbereitung für Epoxid, Mikrozement und Beläge',
+                        'Entfernen alter Beschichtungen, Kleber und Farbe',
+                        'Nivellieren von Unebenheiten und Hochpunkten',
+                        'Polierter Beton von matt bis Hochglanz',
+                        'Strapazierfähige Industrieböden für Garagen und Lager'
                     ]
                 }
             ]

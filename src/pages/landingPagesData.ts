@@ -2,6 +2,13 @@
 // Each landing page reuses the homepage design system (colors, typography, cards).
 // Content is written for Google Ads traffic and local SEO in the Rijeka / Kvarner area.
 
+export type ServiceImageKey =
+  | 'diamondCutting'
+  | 'concreteDrilling'
+  | 'openingCreation'
+  | 'concreteGrinder'
+  | 'concreteGrinderHeads';
+
 export type LandingPageContent = {
   slug: string;
   breadcrumb: string;
@@ -15,7 +22,10 @@ export type LandingPageContent = {
     subtitle: string;
     ctaPrimary: string;
     ctaSecondary: string;
-    imageKey: 'diamondCutting' | 'concreteDrilling' | 'openingCreation';
+    imageKey: ServiceImageKey;
+    // How the hero image fills its square frame. Product shots on a white
+    // background look best with 'contain'; defaults to 'cover'.
+    imageFit?: 'cover' | 'contain';
     trustPoints: string[]; // 3 short badges under the hero
   };
   useCases: {
@@ -45,6 +55,21 @@ export type LandingPageContent = {
     title: string;
     description: string;
   };
+  // Optional equipment showcase – rendered only when present (used by the
+  // concrete grinding pages to show the actual Husqvarna PG 5 machine).
+  equipment?: {
+    title: string;
+    intro: string;
+    items: { imageKey: ServiceImageKey; alt: string; caption: string }[];
+  };
+  // Optional grouping used for smart internal linking between pages that
+  // describe the same service across different cities (e.g. concrete polishing
+  // Rijeka / Opatija / Krk). Pages without a group are treated as standalone
+  // core services.
+  serviceGroup?: string;
+  // The canonical page of a group – the only grouped page surfaced inside the
+  // "other services" grid on pages outside the group.
+  isGroupPrimary?: boolean;
 };
 
 type LandingPagesByLang = {
@@ -54,6 +79,548 @@ type LandingPagesByLang = {
 };
 
 const KVARNER_CITIES = ['Rijeka', 'Viškovo', 'Kastav', 'Opatija', 'Crikvenica', 'Krk', 'Kvarner'];
+
+// --- Concrete grinding & polishing (city landing pages for Google Ads) ---------
+// One service ("brušenje i poliranje betona") promoted across several Kvarner
+// cities. Each city gets a unique title / H1 / meta / FAQ so the pages are not
+// thin duplicates, while the shared structure keeps them on-brand and easy to
+// maintain. Equipment focus: Husqvarna PG 5 planetary grinder + industrial
+// HEPA vacuum = fully dust-free execution.
+
+const POLISHING_GROUP = 'concrete-polishing';
+
+type PolishingCity = {
+  slug: string;
+  name: string;
+  hrLoc: string; // "u Rijeci" / "na Krku"
+  enLoc: string; // "in Rijeka" / "on Krk"
+  deLoc: string; // "in Rijeka" / "auf Krk"
+  primary?: boolean;
+};
+
+const POLISHING_CITIES: PolishingCity[] = [
+  { slug: 'rijeka', name: 'Rijeka', hrLoc: 'u Rijeci', enLoc: 'in Rijeka', deLoc: 'in Rijeka', primary: true },
+  { slug: 'opatija', name: 'Opatija', hrLoc: 'u Opatiji', enLoc: 'in Opatija', deLoc: 'in Opatija' },
+  { slug: 'krk', name: 'Krk', hrLoc: 'na Krku', enLoc: 'on Krk', deLoc: 'auf Krk' },
+  { slug: 'crikvenica', name: 'Crikvenica', hrLoc: 'u Crikvenici', enLoc: 'in Crikvenica', deLoc: 'in Crikvenica' },
+];
+
+const polishingSlug = (city: PolishingCity) => `brusenje-i-poliranje-betona-${city.slug}`;
+
+const polishingCities = (focus: string) => [focus, ...KVARNER_CITIES.filter((c) => c !== focus)];
+
+function makePolishingHr(city: PolishingCity): LandingPageContent {
+  return {
+    slug: polishingSlug(city),
+    breadcrumb: `Brušenje i poliranje betona ${city.name}`,
+    serviceGroup: POLISHING_GROUP,
+    isGroupPrimary: city.primary,
+    meta: {
+      title: `Brušenje i poliranje betona ${city.name} | Bez prašine – PDC`,
+      description: `Profesionalno strojno brušenje i poliranje betonskih podova ${city.hrLoc} i na Kvarneru. Husqvarna PG 5 i industrijski usisavač – rad potpuno bez prašine. Zatražite ponudu.`,
+    },
+    hero: {
+      badge: 'Brušenje i poliranje betona',
+      h1: `Brušenje i poliranje betona ${city.hrLoc} – ravni, čvrsti i sjajni podovi bez prašine`,
+      subtitle: `Strojno brušenje, izravnavanje i poliranje betonskih podova za stanove, garaže, poslovne i industrijske prostore ${city.hrLoc} i na cijelom Kvarneru. Radimo Husqvarna PG 5 planetarnom brusilicom uz industrijski usisavač – bez prašine i bez nereda.`,
+      ctaPrimary: 'Zatražite ponudu',
+      ctaSecondary: 'Nazovite odmah',
+      imageKey: 'concreteGrinder',
+      imageFit: 'contain',
+      trustPoints: [
+        'Rad potpuno bez prašine',
+        'Ravna i čvrsta površina',
+        'Husqvarna PG 5 + industrijski usisavač',
+      ],
+    },
+    useCases: {
+      title: 'Kada vam treba brušenje i poliranje betona',
+      intro: `Strojno brušenje betona koristi se kad je potrebno izravnati, očistiti ili oplemeniti betonsku podlogu – brzo, čisto i bez prašine. Najčešće situacije u kojima nas zovu ${city.hrLoc} i okolici:`,
+      items: [
+        {
+          title: 'Polirani betonski podovi',
+          description:
+            'Izrada poliranog betona za stanove, urede, kafiće, showroome i moderne interijere – od mat satenskog do visokog sjaja, bez dodatnih obloga.',
+        },
+        {
+          title: 'Priprema podloge prije obloga',
+          description:
+            'Brušenje i izravnavanje betona prije polaganja epoksida, mikrocementa, samorazlijevajućih masa, parketa ili pločica – za savršeno prianjanje završnog sloja.',
+        },
+        {
+          title: 'Uklanjanje starih premaza i ljepila',
+          description:
+            'Skidanje starih boja, epoksidnih premaza, ostataka ljepila, izravnavajućih masa i tankih estriha s betonske podloge.',
+        },
+        {
+          title: 'Izravnavanje neravnina i visokih točaka',
+          description:
+            'Uklanjanje visokih točaka, prijelaza i nepravilnosti na podu, zaglađivanje hrapavih ili oštećenih betonskih površina.',
+        },
+        {
+          title: 'Garaže, skladišta i industrijski podovi',
+          description:
+            'Brušenje i poliranje podova u garažama, radionicama, skladištima i proizvodnim halama – otporno na habanje i lako za održavanje.',
+        },
+      ],
+    },
+    whyPrecise: {
+      title: 'Zašto kvalitetno brušenje betona čini razliku',
+      intro:
+        'Razlika između dobrog i lošeg brušenja vidi se tek kasnije – u ravnini poda, trajnosti površine i tome hoće li završni sloj dobro prianjati.',
+      items: [
+        {
+          title: 'Ravna i izravnata podloga',
+          description:
+            'Planetarno brušenje daje ujednačeno ravnu podlogu, što je preduvjet za kvalitetno polaganje epoksida, mikrocementa, parketa ili pločica bez naknadnih problema.',
+        },
+        {
+          title: 'Trajna i otporna površina',
+          description:
+            'Brušenjem i poliranjem zatvaraju se pore betona i dobiva se gušća, tvrđa površina koja se manje pili i lakše održava.',
+        },
+        {
+          title: 'Estetika poliranog betona',
+          description:
+            'Polirani beton je moderno, izdržljivo i bezfugno rješenje – od mat do visokog sjaja, prilagođeno prostoru i namjeni.',
+        },
+        {
+          title: 'Rad bez prašine',
+          description:
+            'Brušenje uz industrijski usisavač znači rad u useljenim stanovima, uredima i poslovnim prostorima praktički bez prašine i bez nereda.',
+        },
+      ],
+    },
+    benefits: {
+      title: 'Što dobivate kad brušenje i poliranje betona povjerite PDC-u',
+      items: [
+        {
+          title: 'Rad bez prašine – Husqvarna PG 5 + usisavač',
+          description:
+            'Husqvarna PG 5 planetarnu brusilicu spajamo na snažan industrijski usisavač s finom filtracijom, pa prašina ide ravno u usisavač – bez oblaka prašine po prostoru.',
+        },
+        {
+          title: 'Profesionalna planetarna oprema',
+          description:
+            'Planetarno brušenje pokriva veće površine brzo i daje ujednačen, ravan rezultat – za razliku od ručnih brusilica koje ostavljaju tragove.',
+        },
+        {
+          title: 'Različite granulacije i poliranje',
+          description:
+            'Od grubog skidanja premaza i izravnavanja do finog poliranja u više koraka – sve do željenog stupnja sjaja i glatkoće.',
+        },
+        {
+          title: 'Brz izlazak na teren u Kvarneru',
+          description:
+            `Pokrivamo Rijeku, Viškovo, Kastav, Opatiju, Crikvenicu i Krk. Za radove ${city.hrLoc} i okolici termin dogovaramo brzo, uz besplatnu procjenu.`,
+        },
+      ],
+    },
+    serviceArea: {
+      title: `Područje rada – ${city.name} i Kvarner`,
+      intro: `Brušenje i poliranje betona izvodimo ${city.hrLoc} i okolici, ali redovito izlazimo i na područje cijelog Kvarnera.`,
+      cities: polishingCities(city.name),
+    },
+    faq: {
+      title: `Česta pitanja o brušenju i poliranju betona ${city.hrLoc}`,
+      items: [
+        {
+          question: 'Što je polirani beton i je li dovoljno otporan?',
+          answer:
+            'Polirani beton je betonska podloga mehanički brušena i polirana u više koraka do željenog sjaja. Vrlo je otporan na habanje i opterećenje, lako se održava i nema fuga, pa je idealan za garaže, poslovne prostore i moderne interijere.',
+        },
+        {
+          question: 'Radi li se brušenje betona bez prašine u useljenom prostoru?',
+          answer:
+            'Da. Husqvarna PG 5 brusilica spojena je na industrijski usisavač s finom filtracijom, tako da se prašina skuplja na izvoru. Zato radimo i u namještenim stanovima, uredima i aktivnim poslovnim prostorima.',
+        },
+        {
+          question: 'Možete li ukloniti staro ljepilo, epoksid ili boju s poda?',
+          answer:
+            'Možemo. Grubim dijamantnim segmentima skidamo stare premaze, ljepila, boje i tanke izravnavajuće slojeve, a zatim podlogu izbrusimo do željene ravnine i hrapavosti za novi pod ili premaz.',
+        },
+        {
+          question: 'Kolike neravnine se mogu ukloniti brušenjem?',
+          answer:
+            'Brušenjem se uklanjaju visoke točke, prijelazi i manje neravnine te se površina izravnava i zaglađuje. Za veće razlike u visini kombiniramo brušenje s izravnavajućim masama – rješenje predlažemo nakon uvida u stanje poda.',
+        },
+        {
+          question: 'Kako se određuje cijena brušenja i poliranja betona?',
+          answer:
+            'Cijena ovisi o kvadraturi, stanju i tvrdoći betona, željenom rezultatu (priprema podloge ili poliranje do sjaja) te pristupačnosti prostora. Ponudu dajemo nakon uvida ili izlaska na teren – procjena je besplatna.',
+        },
+      ],
+    },
+    finalCta: {
+      title: `Trebate brušenje i poliranje betona ${city.hrLoc} ili na Kvarneru?`,
+      description:
+        'Pošaljite nam kvadraturu, fotografije poda i kratak opis željenog rezultata. Javljamo se s prijedlogom izvedbe i ponudom.',
+    },
+    equipment: {
+      title: 'Oprema – Husqvarna PG 5 i industrijski usisavač',
+      intro:
+        'Brušenje i poliranje izvodimo profesionalnom Husqvarna PG 5 planetarnom brusilicom spojenom na snažan industrijski usisavač s finom filtracijom – prašina ide ravno u usisavač, a vi dobivate ravan i čist pod bez nereda.',
+      items: [
+        {
+          imageKey: 'concreteGrinder',
+          alt: 'Husqvarna PG 5 planetarna brusilica za beton',
+          caption: 'Husqvarna PG 5 – planetarna brusilica za ravnomjerno brušenje i poliranje većih površina.',
+        },
+        {
+          imageKey: 'concreteGrinderHeads',
+          alt: 'Brusne glave i zaštitni vijenac za usisavanje prašine na Husqvarna PG 5',
+          caption: 'Tri rotirajuće brusne glave i zaštitni vijenac spojen na usisavač – rad praktički bez prašine.',
+        },
+      ],
+    },
+  };
+}
+
+function makePolishingEn(city: PolishingCity): LandingPageContent {
+  return {
+    slug: polishingSlug(city),
+    breadcrumb: `Concrete Polishing ${city.name}`,
+    serviceGroup: POLISHING_GROUP,
+    isGroupPrimary: city.primary,
+    meta: {
+      title: `Concrete Grinding & Polishing ${city.name} | Dust-free – PDC`,
+      description: `Professional concrete floor grinding and polishing ${city.enLoc} and across Kvarner. Husqvarna PG 5 grinder with an industrial vacuum – completely dust-free. Request a quote.`,
+    },
+    hero: {
+      badge: 'Concrete grinding & polishing',
+      h1: `Concrete grinding and polishing ${city.enLoc} – flat, hard and glossy floors with no dust`,
+      subtitle: `Machine grinding, levelling and polishing of concrete floors for apartments, garages, commercial and industrial spaces ${city.enLoc} and across Kvarner. We use a Husqvarna PG 5 planetary grinder with an industrial vacuum – dust-free and mess-free.`,
+      ctaPrimary: 'Request a quote',
+      ctaSecondary: 'Call us',
+      imageKey: 'concreteGrinder',
+      imageFit: 'contain',
+      trustPoints: [
+        'Completely dust-free work',
+        'Flat, hard-wearing surface',
+        'Husqvarna PG 5 + industrial vacuum',
+      ],
+    },
+    useCases: {
+      title: 'When concrete grinding and polishing is the right choice',
+      intro: `Machine grinding is used whenever a concrete surface needs to be levelled, cleaned or refined – fast, clean and dust-free ${city.enLoc} and the surrounding area.`,
+      items: [
+        {
+          title: 'Polished concrete floors',
+          description:
+            'Polished concrete for apartments, offices, cafés, showrooms and modern interiors – from a matte satin finish to high gloss, with no extra coverings.',
+        },
+        {
+          title: 'Surface preparation before coatings',
+          description:
+            'Grinding and levelling concrete before epoxy, microcement, self-levelling compounds, parquet or tiles – for perfect adhesion of the finish.',
+        },
+        {
+          title: 'Removing old coatings and adhesives',
+          description:
+            'Removing old paint, epoxy coatings, glue residue, levelling compounds and thin screeds from the concrete base.',
+        },
+        {
+          title: 'Levelling high spots and unevenness',
+          description:
+            'Removing high spots, transitions and irregularities, smoothing rough or damaged concrete surfaces.',
+        },
+        {
+          title: 'Garages, warehouses and industrial floors',
+          description:
+            'Grinding and polishing floors in garages, workshops, warehouses and production halls – wear-resistant and easy to maintain.',
+        },
+      ],
+    },
+    whyPrecise: {
+      title: 'Why quality grinding makes the difference',
+      intro:
+        'The difference between good and bad grinding shows up later – in floor flatness, surface durability and whether the finish bonds well.',
+      items: [
+        {
+          title: 'Flat, levelled base',
+          description:
+            'Planetary grinding delivers an evenly flat base, which is a prerequisite for laying epoxy, microcement, parquet or tiles without later problems.',
+        },
+        {
+          title: 'Durable, hard-wearing surface',
+          description:
+            'Grinding and polishing close the pores of the concrete, creating a denser, harder surface that dusts less and is easier to maintain.',
+        },
+        {
+          title: 'The look of polished concrete',
+          description:
+            'Polished concrete is a modern, durable, seamless solution – from matte to high gloss, tailored to the space and its use.',
+        },
+        {
+          title: 'Dust-free work',
+          description:
+            'Grinding with an industrial vacuum means work in occupied apartments, offices and commercial spaces with practically no dust or mess.',
+        },
+      ],
+    },
+    benefits: {
+      title: 'What you get when PDC handles your concrete grinding',
+      items: [
+        {
+          title: 'Dust-free work – Husqvarna PG 5 + vacuum',
+          description:
+            'The Husqvarna PG 5 planetary grinder is connected to a powerful industrial vacuum with fine filtration, so dust goes straight into the vacuum – no dust clouds in the space.',
+        },
+        {
+          title: 'Professional planetary equipment',
+          description:
+            'Planetary grinding covers larger areas quickly and delivers an even, flat result – unlike hand grinders that leave marks.',
+        },
+        {
+          title: 'Different grits and polishing',
+          description:
+            'From coarse coating removal and levelling to fine multi-step polishing – all the way to the desired level of gloss and smoothness.',
+        },
+        {
+          title: 'Fast response across Kvarner',
+          description:
+            `We cover Rijeka, Viškovo, Kastav, Opatija, Crikvenica and Krk. For work ${city.enLoc} and nearby we schedule quickly, with a free assessment.`,
+        },
+      ],
+    },
+    serviceArea: {
+      title: `Service area – ${city.name} and Kvarner`,
+      intro: `We grind and polish concrete ${city.enLoc} and the surrounding area, with regular coverage across the whole Kvarner region.`,
+      cities: polishingCities(city.name),
+    },
+    faq: {
+      title: `FAQ about concrete grinding and polishing ${city.enLoc}`,
+      items: [
+        {
+          question: 'What is polished concrete and is it durable enough?',
+          answer:
+            'Polished concrete is a concrete base mechanically ground and polished in several steps to the desired gloss. It is highly wear-resistant, easy to maintain and seamless, making it ideal for garages, commercial spaces and modern interiors.',
+        },
+        {
+          question: 'Can concrete be ground dust-free in an occupied space?',
+          answer:
+            'Yes. The Husqvarna PG 5 grinder is connected to an industrial vacuum with fine filtration, so dust is captured at the source. That is why we can work in furnished apartments, offices and active commercial spaces.',
+        },
+        {
+          question: 'Can you remove old glue, epoxy or paint from the floor?',
+          answer:
+            'Yes. Using coarse diamond segments we remove old coatings, adhesives, paint and thin levelling layers, then grind the base to the required flatness and roughness for a new floor or coating.',
+        },
+        {
+          question: 'How much unevenness can grinding remove?',
+          answer:
+            'Grinding removes high spots, transitions and minor unevenness, levelling and smoothing the surface. For larger height differences we combine grinding with levelling compounds – we propose a solution after inspecting the floor.',
+        },
+        {
+          question: 'How is the price determined?',
+          answer:
+            'Price depends on the area, the condition and hardness of the concrete, the desired result (surface prep or polishing to a gloss) and accessibility. We provide a quote after an inspection or site visit – assessment is free.',
+        },
+      ],
+    },
+    finalCta: {
+      title: `Need concrete grinding and polishing ${city.enLoc} or in Kvarner?`,
+      description:
+        'Send us the floor area, photos and a short description of the result you want. We respond with an execution proposal and a quote.',
+    },
+    equipment: {
+      title: 'Equipment – Husqvarna PG 5 and industrial vacuum',
+      intro:
+        'We grind and polish with a professional Husqvarna PG 5 planetary grinder connected to a powerful industrial vacuum with fine filtration – dust goes straight into the vacuum, leaving you with a flat, clean floor and no mess.',
+      items: [
+        {
+          imageKey: 'concreteGrinder',
+          alt: 'Husqvarna PG 5 planetary concrete grinder',
+          caption: 'Husqvarna PG 5 – planetary grinder for even grinding and polishing of larger areas.',
+        },
+        {
+          imageKey: 'concreteGrinderHeads',
+          alt: 'Grinding heads and dust-extraction skirt on the Husqvarna PG 5',
+          caption: 'Three rotating grinding heads and a dust skirt connected to the vacuum – practically dust-free work.',
+        },
+      ],
+    },
+  };
+}
+
+function makePolishingDe(city: PolishingCity): LandingPageContent {
+  return {
+    slug: polishingSlug(city),
+    breadcrumb: `Betonschleifen ${city.name}`,
+    serviceGroup: POLISHING_GROUP,
+    isGroupPrimary: city.primary,
+    meta: {
+      title: `Beton schleifen & polieren ${city.name} | Staubfrei – PDC`,
+      description: `Professionelles Schleifen und Polieren von Betonböden ${city.deLoc} und in der Kvarner-Region. Husqvarna PG 5 mit Industriesauger – komplett staubfrei. Angebot anfordern.`,
+    },
+    hero: {
+      badge: 'Beton schleifen & polieren',
+      h1: `Beton schleifen und polieren ${city.deLoc} – ebene, harte und glänzende Böden ohne Staub`,
+      subtitle: `Maschinelles Schleifen, Nivellieren und Polieren von Betonböden für Wohnungen, Garagen, Gewerbe- und Industrieflächen ${city.deLoc} und in der gesamten Kvarner-Region. Wir arbeiten mit dem Husqvarna PG 5 Planetenschleifer und Industriesauger – staubfrei und ohne Schmutz.`,
+      ctaPrimary: 'Angebot anfordern',
+      ctaSecondary: 'Rufen Sie uns an',
+      imageKey: 'concreteGrinder',
+      imageFit: 'contain',
+      trustPoints: [
+        'Komplett staubfreie Arbeit',
+        'Ebene, strapazierfähige Oberfläche',
+        'Husqvarna PG 5 + Industriesauger',
+      ],
+    },
+    useCases: {
+      title: 'Wann Betonschleifen und -polieren die richtige Wahl ist',
+      intro: `Maschinelles Schleifen wird eingesetzt, wenn eine Betonfläche nivelliert, gereinigt oder veredelt werden muss – schnell, sauber und staubfrei ${city.deLoc} und Umgebung.`,
+      items: [
+        {
+          title: 'Polierte Betonböden',
+          description:
+            'Polierter Beton für Wohnungen, Büros, Cafés, Showrooms und moderne Innenräume – von mattem Satin bis Hochglanz, ohne zusätzliche Beläge.',
+        },
+        {
+          title: 'Untergrundvorbereitung vor Beschichtungen',
+          description:
+            'Schleifen und Nivellieren von Beton vor Epoxid, Mikrozement, Ausgleichsmassen, Parkett oder Fliesen – für perfekte Haftung der Beschichtung.',
+        },
+        {
+          title: 'Entfernen alter Beschichtungen und Kleber',
+          description:
+            'Entfernen alter Farben, Epoxidbeschichtungen, Kleberreste, Ausgleichsmassen und dünner Estriche vom Betonuntergrund.',
+        },
+        {
+          title: 'Nivellieren von Unebenheiten',
+          description:
+            'Entfernen von Hochpunkten, Übergängen und Unregelmäßigkeiten, Glätten rauer oder beschädigter Betonflächen.',
+        },
+        {
+          title: 'Garagen, Lager und Industrieböden',
+          description:
+            'Schleifen und Polieren von Böden in Garagen, Werkstätten, Lagern und Produktionshallen – abriebfest und pflegeleicht.',
+        },
+      ],
+    },
+    whyPrecise: {
+      title: 'Warum hochwertiges Schleifen den Unterschied macht',
+      intro:
+        'Der Unterschied zwischen gutem und schlechtem Schleifen zeigt sich später – in der Ebenheit des Bodens, der Haltbarkeit der Oberfläche und der Haftung der Beschichtung.',
+      items: [
+        {
+          title: 'Ebener, nivellierter Untergrund',
+          description:
+            'Planetenschleifen liefert einen gleichmäßig ebenen Untergrund – Voraussetzung für das Verlegen von Epoxid, Mikrozement, Parkett oder Fliesen ohne spätere Probleme.',
+        },
+        {
+          title: 'Strapazierfähige, harte Oberfläche',
+          description:
+            'Schleifen und Polieren schließen die Poren des Betons und erzeugen eine dichtere, härtere Oberfläche, die weniger staubt und leichter zu pflegen ist.',
+        },
+        {
+          title: 'Optik von poliertem Beton',
+          description:
+            'Polierter Beton ist eine moderne, langlebige, fugenlose Lösung – von matt bis hochglänzend, abgestimmt auf Raum und Nutzung.',
+        },
+        {
+          title: 'Staubfreie Arbeit',
+          description:
+            'Schleifen mit Industriesauger ermöglicht Arbeiten in bewohnten Wohnungen, Büros und Gewerberäumen praktisch ohne Staub und Schmutz.',
+        },
+      ],
+    },
+    benefits: {
+      title: 'Was Sie erhalten, wenn PDC Ihren Beton schleift',
+      items: [
+        {
+          title: 'Staubfrei – Husqvarna PG 5 + Sauger',
+          description:
+            'Der Husqvarna PG 5 Planetenschleifer ist an einen leistungsstarken Industriesauger mit Feinfilterung angeschlossen, sodass der Staub direkt in den Sauger geht – keine Staubwolken im Raum.',
+        },
+        {
+          title: 'Professionelle Planetentechnik',
+          description:
+            'Planetenschleifen deckt größere Flächen schnell ab und liefert ein gleichmäßiges, ebenes Ergebnis – anders als Handschleifer, die Spuren hinterlassen.',
+        },
+        {
+          title: 'Verschiedene Körnungen und Polieren',
+          description:
+            'Vom groben Entfernen von Beschichtungen und Nivellieren bis zum feinen mehrstufigen Polieren – bis zum gewünschten Glanz- und Glättegrad.',
+        },
+        {
+          title: 'Schnelle Einsätze in der Kvarner-Region',
+          description:
+            `Wir decken Rijeka, Viškovo, Kastav, Opatija, Crikvenica und Krk ab. Für Arbeiten ${city.deLoc} und Umgebung vereinbaren wir kurzfristig Termine, mit kostenloser Einschätzung.`,
+        },
+      ],
+    },
+    serviceArea: {
+      title: `Einsatzgebiet – ${city.name} und Kvarner`,
+      intro: `Wir schleifen und polieren Beton ${city.deLoc} und Umgebung, mit regelmäßiger Abdeckung der gesamten Kvarner-Region.`,
+      cities: polishingCities(city.name),
+    },
+    faq: {
+      title: `Häufige Fragen zum Betonschleifen und -polieren ${city.deLoc}`,
+      items: [
+        {
+          question: 'Was ist polierter Beton und ist er strapazierfähig genug?',
+          answer:
+            'Polierter Beton ist ein in mehreren Schritten mechanisch geschliffener und polierter Betonuntergrund. Er ist sehr abriebfest, pflegeleicht und fugenlos und damit ideal für Garagen, Gewerberäume und moderne Innenräume.',
+        },
+        {
+          question: 'Kann Beton in bewohnten Räumen staubfrei geschliffen werden?',
+          answer:
+            'Ja. Der Husqvarna PG 5 Schleifer ist an einen Industriesauger mit Feinfilterung angeschlossen, sodass der Staub an der Quelle erfasst wird. Deshalb können wir in möblierten Wohnungen, Büros und aktiven Gewerberäumen arbeiten.',
+        },
+        {
+          question: 'Können Sie alten Kleber, Epoxid oder Farbe vom Boden entfernen?',
+          answer:
+            'Ja. Mit groben Diamantsegmenten entfernen wir alte Beschichtungen, Kleber, Farbe und dünne Ausgleichsschichten und schleifen den Untergrund anschließend auf die erforderliche Ebenheit und Rauheit für einen neuen Boden oder Belag.',
+        },
+        {
+          question: 'Wie viel Unebenheit lässt sich durch Schleifen entfernen?',
+          answer:
+            'Schleifen entfernt Hochpunkte, Übergänge und kleinere Unebenheiten und glättet die Fläche. Bei größeren Höhenunterschieden kombinieren wir Schleifen mit Ausgleichsmassen – die Lösung schlagen wir nach Begutachtung des Bodens vor.',
+        },
+        {
+          question: 'Wie wird der Preis bestimmt?',
+          answer:
+            'Der Preis hängt von der Fläche, dem Zustand und der Härte des Betons, dem gewünschten Ergebnis (Vorbereitung oder Polieren bis zum Glanz) und der Zugänglichkeit ab. Wir erstellen ein Angebot nach Begutachtung oder Vor-Ort-Termin – die Einschätzung ist kostenlos.',
+        },
+      ],
+    },
+    finalCta: {
+      title: `Benötigen Sie Betonschleifen und -polieren ${city.deLoc} oder in Kvarner?`,
+      description:
+        'Senden Sie uns die Fläche, Fotos und eine kurze Beschreibung des gewünschten Ergebnisses. Wir melden uns mit einem Ausführungsvorschlag und einem Angebot.',
+    },
+    equipment: {
+      title: 'Ausrüstung – Husqvarna PG 5 und Industriesauger',
+      intro:
+        'Wir schleifen und polieren mit einem professionellen Husqvarna PG 5 Planetenschleifer, der an einen leistungsstarken Industriesauger mit Feinfilterung angeschlossen ist – der Staub geht direkt in den Sauger, und Sie erhalten einen ebenen, sauberen Boden ohne Schmutz.',
+      items: [
+        {
+          imageKey: 'concreteGrinder',
+          alt: 'Husqvarna PG 5 Planeten-Betonschleifer',
+          caption: 'Husqvarna PG 5 – Planetenschleifer für gleichmäßiges Schleifen und Polieren größerer Flächen.',
+        },
+        {
+          imageKey: 'concreteGrinderHeads',
+          alt: 'Schleifköpfe und Absaugschürze am Husqvarna PG 5',
+          caption: 'Drei rotierende Schleifköpfe und eine an den Sauger angeschlossene Absaugschürze – praktisch staubfreies Arbeiten.',
+        },
+      ],
+    },
+  };
+}
+
+function polishingPagesFor(make: (city: PolishingCity) => LandingPageContent): Record<string, LandingPageContent> {
+  return Object.fromEntries(
+    POLISHING_CITIES.map((city) => [polishingSlug(city), make(city)] as [string, LandingPageContent]),
+  );
+}
+
+const polishingPages = {
+  hr: polishingPagesFor(makePolishingHr),
+  en: polishingPagesFor(makePolishingEn),
+  de: polishingPagesFor(makePolishingDe),
+};
 
 export const landingPages: LandingPagesByLang = {
   hr: {
@@ -801,6 +1368,7 @@ export const landingPages: LandingPagesByLang = {
           'Opišite što treba ukloniti i u kojem roku – javljamo se s prijedlogom izvedbe, koordinacijom i ponudom.',
       },
     },
+    ...polishingPages.hr,
   },
 
   en: {
@@ -1230,6 +1798,7 @@ export const landingPages: LandingPagesByLang = {
         description: 'Describe what needs to be removed and by when – we respond with an execution proposal, coordination plan and quote.',
       },
     },
+    ...polishingPages.en,
   },
 
   de: {
@@ -1657,6 +2226,7 @@ export const landingPages: LandingPagesByLang = {
         description: 'Beschreiben Sie, was entfernt werden muss und bis wann \u2013 wir melden uns mit einem Ausf\u00fchrungsvorschlag, einer Koordinationsplanung und einem Angebot.',
       },
     },
+    ...polishingPages.de,
   },
 };
 
@@ -1667,6 +2237,10 @@ export const landingPageOrder = [
   'dijamantno-busenje-rijeka',
   'izrada-otvora-rijeka',
   'selektivno-rusenje-rijeka',
+  'brusenje-i-poliranje-betona-rijeka',
+  'brusenje-i-poliranje-betona-opatija',
+  'brusenje-i-poliranje-betona-krk',
+  'brusenje-i-poliranje-betona-crikvenica',
 ] as const;
 
 export type LandingPageSlug = (typeof landingPageOrder)[number];

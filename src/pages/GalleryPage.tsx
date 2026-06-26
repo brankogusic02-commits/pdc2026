@@ -14,6 +14,9 @@ type GalleryItem = {
   id: string;
   src: string;
   aspect: 'landscape' | 'portrait';
+  // 'cover' (default) fills the frame; 'contain' shows the whole image on a
+  // white background – used for product shots photographed on white.
+  fit?: 'cover' | 'contain';
   hr: {
     title: string;
     description: string;
@@ -112,6 +115,42 @@ const gallery: GalleryItem[] = [
       alt: 'Operator setting up a professional wall saw on a track guide system for concrete cutting',
     },
   },
+  {
+    id: 'pg5-grinder',
+    src: '/images/husqvarna-pg5.png',
+    aspect: 'portrait',
+    fit: 'contain',
+    hr: {
+      title: 'Husqvarna PG 5 – planetarna brusilica za beton',
+      description:
+        'Profesionalna planetarna brusilica kojom brusimo i poliramo betonske podove u stanovima, garažama te poslovnim i industrijskim prostorima. Pokriva veće površine brzo i daje ravnomjeran, ravan rezultat.',
+      alt: 'Husqvarna PG 5 planetarna brusilica za brušenje i poliranje betona',
+    },
+    en: {
+      title: 'Husqvarna PG 5 – planetary concrete grinder',
+      description:
+        'Professional planetary grinder we use to grind and polish concrete floors in apartments, garages, commercial and industrial spaces. It covers larger areas quickly with an even, flat result.',
+      alt: 'Husqvarna PG 5 planetary grinder for concrete grinding and polishing',
+    },
+  },
+  {
+    id: 'pg5-heads',
+    src: '/images/husqvarna-pg5-heads.png',
+    aspect: 'landscape',
+    fit: 'contain',
+    hr: {
+      title: 'Brusne glave i sustav za usisavanje prašine',
+      description:
+        'Tri rotirajuće brusne glave i zaštitni vijenac spojen na industrijski usisavač. Prašina se skuplja na izvoru, pa brušenje izvodimo praktički bez prašine – idealno za useljene prostore.',
+      alt: 'Brusne glave i zaštitni vijenac za usisavanje prašine na Husqvarna PG 5',
+    },
+    en: {
+      title: 'Grinding heads and dust-extraction system',
+      description:
+        'Three rotating grinding heads and a protective skirt connected to an industrial vacuum. Dust is captured at the source, so grinding is practically dust-free – ideal for occupied spaces.',
+      alt: 'Grinding heads and dust-extraction skirt on the Husqvarna PG 5',
+    },
+  },
 ];
 
 export function GalleryPage() {
@@ -124,8 +163,8 @@ export function GalleryPage() {
         : 'Gallery – Diamond Equipment and Execution | PDC',
     description:
       language === 'hr'
-        ? 'Galerija profesionalne dijamantne opreme PDC-a i primjera izvedbe rezanja i bušenja armiranog betona u Rijeci i Kvarneru.'
-        : 'Gallery of PDC professional diamond equipment and examples of concrete cutting and drilling work in Rijeka and Kvarner.',
+        ? 'Galerija profesionalne opreme PDC-a i primjera izvedbe – dijamantno rezanje i bušenje te brušenje i poliranje betona (Husqvarna PG 5) u Rijeci i Kvarneru.'
+        : 'Gallery of PDC professional equipment and work examples – diamond cutting and drilling plus concrete grinding and polishing (Husqvarna PG 5) in Rijeka and Kvarner.',
     canonicalPath: '/galerija',
   });
 
@@ -165,8 +204,8 @@ export function GalleryPage() {
             </h1>
             <p className="text-lg md:text-xl text-slate-600 leading-relaxed">
               {language === 'hr'
-                ? 'Profesionalna oprema i primjeri izvedbe dijamantnog rezanja i bušenja armiranog betona. Svaki prikaz kratko opisuje što vidite i u kojoj se fazi rada primjenjuje.'
-                : 'Professional equipment and examples of diamond cutting and drilling work in reinforced concrete. Each item briefly describes what you see and where it is used on site.'}
+                ? 'Profesionalna oprema i primjeri izvedbe – dijamantno rezanje i bušenje armiranog betona te brušenje i poliranje betonskih podova. Svaki prikaz kratko opisuje što vidite i u kojoj se fazi rada primjenjuje.'
+                : 'Professional equipment and examples of work – diamond cutting and drilling of reinforced concrete plus grinding and polishing of concrete floors. Each item briefly describes what you see and where it is used on site.'}
             </p>
           </div>
         </section>
@@ -183,16 +222,18 @@ export function GalleryPage() {
                     className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300"
                   >
                     <div
-                      className={`relative overflow-hidden bg-slate-100 ${
-                        item.aspect === 'portrait' ? 'aspect-[3/4]' : 'aspect-[3/2]'
-                      }`}
+                      className={`relative overflow-hidden ${
+                        item.fit === 'contain' ? 'bg-white p-6' : 'bg-slate-100'
+                      } ${item.aspect === 'portrait' ? 'aspect-[3/4]' : 'aspect-[3/2]'}`}
                     >
                       <img
                         src={item.src}
                         alt={copy.alt}
                         loading="lazy"
                         decoding="async"
-                        className="w-full h-full object-cover"
+                        className={`w-full h-full ${
+                          item.fit === 'contain' ? 'object-contain' : 'object-cover'
+                        }`}
                       />
                     </div>
                     <figcaption className="p-6 md:p-8">

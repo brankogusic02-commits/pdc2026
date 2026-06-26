@@ -8,6 +8,7 @@ const serviceImages: Record<string, string> = {
   'diamond-cutting': images.services.diamondCutting,
   'concrete-drilling': images.services.concreteDrilling,
   'opening-creation': images.services.openingCreation,
+  'concrete-grinding': images.services.diamondCutting,
 };
 
 export function ServiceAccordion() {

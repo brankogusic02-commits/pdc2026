@@ -50,11 +50,23 @@ export function ServiceLandingPage() {
   }
 
   const heroImage = images.services[content.hero.imageKey];
+  const heroFit = content.hero.imageFit ?? 'cover';
 
-  // Related services = the other 4 landing pages, in order, excluding the current one.
-  const related = landingPageOrder
+  // Related services grid. For grouped services (e.g. concrete polishing across
+  // several cities) we surface the sibling city pages first, then one entry per
+  // other service (the group's primary page), so the grid never fills up with
+  // near-identical city variants.
+  const currentGroup = content.serviceGroup;
+  const allOthers = landingPageOrder
     .filter((s) => s !== content.slug)
     .map((s) => landingPages[language][s]);
+  const sameGroup = allOthers.filter((p) => currentGroup && p.serviceGroup === currentGroup);
+  const otherServices = allOthers.filter((p) => {
+    if (currentGroup && p.serviceGroup === currentGroup) return false;
+    if (p.serviceGroup && !p.isGroupPrimary) return false;
+    return true;
+  });
+  const related = [...sameGroup, ...otherServices];
 
   // Related B2B pages whose relatedConsumerSlug matches this page.
   // Surfaces the project / contractor / investor oriented versions.
@@ -144,7 +156,11 @@ export function ServiceLandingPage() {
               <img
                 src={heroImage}
                 alt={content.hero.h1}
-                className="relative w-full aspect-square object-cover rounded-3xl shadow-2xl shadow-slate-900/20"
+                className={`relative w-full aspect-square rounded-3xl shadow-2xl shadow-slate-900/20 ${
+                  heroFit === 'contain'
+                    ? 'object-contain bg-white p-6 border border-slate-200'
+                    : 'object-cover'
+                }`}
               />
               <div className="absolute -bottom-4 right-0 md:-bottom-6 md:-right-6 bg-[#E9B308] text-slate-900 p-4 md:p-6 rounded-2xl shadow-xl">
                 <p className="text-xs md:text-sm font-semibold">
@@ -157,6 +173,40 @@ export function ServiceLandingPage() {
             </div>
           </div>
         </section>
+
+        {/* Equipment showcase — only rendered when the page provides it */}
+        {content.equipment && (
+          <section className="py-20 md:py-24 border-t border-slate-200 bg-slate-50/50">
+            <div className="container mx-auto px-4">
+              <div className="max-w-2xl mb-12">
+                <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-br from-slate-900 to-slate-600 bg-clip-text text-transparent font-bold">
+                  {content.equipment.title}
+                </h2>
+                <p className="text-lg text-slate-600">{content.equipment.intro}</p>
+              </div>
+              <div className="grid sm:grid-cols-2 gap-6 md:gap-8 max-w-4xl">
+                {content.equipment.items.map((item) => (
+                  <figure
+                    key={item.imageKey}
+                    className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden hover:shadow-md transition-all duration-300"
+                  >
+                    <div className="aspect-square bg-white flex items-center justify-center p-6">
+                      <img
+                        src={images.services[item.imageKey]}
+                        alt={item.alt}
+                        className="w-full h-full object-contain"
+                        loading="lazy"
+                      />
+                    </div>
+                    <figcaption className="px-6 py-4 border-t border-slate-100 text-sm text-slate-600 leading-relaxed">
+                      {item.caption}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Use cases */}
         <section className="py-20 md:py-24 border-y border-slate-200 bg-slate-50/50">
