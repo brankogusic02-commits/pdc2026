@@ -91,7 +91,7 @@ export function Header() {
       </div>
 
       {isMenuOpen && (
-        <div className="absolute w-full border-b border-graphite-200 bg-concrete-50/98 shadow-xl backdrop-blur-lg md:hidden">
+        <div className="absolute inset-x-0 top-full z-50 w-full border-b border-graphite-200 bg-concrete-100 shadow-xl md:hidden">
           <nav className="container-pdc flex flex-col gap-1 py-5 font-display text-lg font-semibold">
             {navLinks.map((link) => (
               <a
