@@ -65,9 +65,10 @@ export function Contact() {
           <div className="overflow-hidden rounded-2xl border border-white/10">
             <iframe
               title="PDC lokacija — Lučinići 19, Marinići, Viškovo"
-              src="https://www.google.com/maps?q=Lu%C4%8Dini%C4%87i%2019%2C%20Marini%C4%87i%2C%20Vi%C5%A1kovo&output=embed"
-              className="h-full min-h-[320px] w-full"
+              src="https://maps.google.com/maps?q=Lu%C4%8Dini%C4%87i%2019%2C%20Marini%C4%87i%2C%20Vi%C5%A1kovo%2051216&z=14&hl=hr&output=embed"
+              className="h-full min-h-[320px] w-full border-0"
               loading="lazy"
+              allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
