@@ -217,10 +217,9 @@ export default async (req: Request, _context: Context) => {
         contents,
         generationConfig: {
           // gemini-3.5-flash is a reasoning model: "thinking" tokens count
-          // toward maxOutputTokens. Keep thinking low and give the reply ample
-          // room so short FAQ answers are never truncated.
-          thinkingLevel: "low",
-          maxOutputTokens: 1500,
+          // toward maxOutputTokens, so give the reply ample room to avoid
+          // truncated answers on short FAQ responses.
+          maxOutputTokens: 2048,
         },
       }),
     });
