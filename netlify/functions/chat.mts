@@ -103,6 +103,7 @@ PRAVILA:
 - Budi ljubazan i profesionalan
 - Ako korisnik pita nešto što ne znaš, predloži da nazove +385 91 945 1637 ili pošalje email na info@pdc.hr
 - Nikada ne izmišljaj cijene — uvijek uputi na besplatnu procjenu
+- NE koristi Markdown ni bilo kakvo formatiranje. Piši isključivo običan tekst — bez zvjezdica (** ili *), bez podebljavanja, kurziva, povlaka za nabrajanje (-), zaglavlja (#) ili emoji-bulleta. Telefon i email piši kao običan tekst, npr.: +385 91 945 1637 i info@pdc.hr (bez zvjezdica oko njih)
 
 STROGI OPSEG (vrlo važno):
 - Odgovaraj ISKLJUČIVO na pitanja vezana uz PDC, dijamantno rezanje/bušenje/brušenje betona, građevinske zahvate u betonu, opremu, područje rada, cijene/procjene i kontakt.
@@ -237,9 +238,16 @@ export default async (req: Request, _context: Context) => {
     }
 
     const data = await response.json();
-    const reply =
+    const rawReply =
       data.candidates?.[0]?.content?.parts?.[0]?.text ??
       "Žao mi je, nisam uspio generirati odgovor.";
+    // Safety net: the UI renders plain text, so strip any markdown emphasis
+    // the model might still add (e.g. **bold**) to avoid literal asterisks.
+    const reply = rawReply
+      .replace(/\*+/g, "")
+      .replace(/_{2,}/g, "")
+      .replace(/^#{1,6}\s+/gm, "")
+      .trim();
 
     return new Response(JSON.stringify({ reply }), {
       status: 200,
