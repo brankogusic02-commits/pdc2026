@@ -56,9 +56,9 @@ const tDe = {
   bubble: 'Haben Sie eine Frage? Fragen Sie uns!',
 };
 
-const COOLDOWN_MS = 3000;
+const COOLDOWN_MS = 4000;
 const MAX_MESSAGE_LENGTH = 500;
-const MAX_SESSION_MESSAGES = 20;
+const MAX_SESSION_MESSAGES = 15;
 
 export function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
@@ -198,7 +198,7 @@ export function ChatWidget() {
               {ct.bubble}
             </motion.span>
             <button
-              className="w-14 h-14 bg-[#E9B308] text-slate-900 rounded-full shadow-lg hover:shadow-xl hover:bg-yellow-400 active:scale-95 transition-all flex items-center justify-center"
+              className="w-14 h-14 bg-[#F5B301] text-slate-900 rounded-full shadow-lg hover:shadow-xl hover:bg-yellow-400 active:scale-95 transition-all flex items-center justify-center"
               aria-label={ct.openChat}
             >
               <MessageCircle className="w-6 h-6" />
@@ -235,7 +235,7 @@ export function ChatWidget() {
                   aria-label={ct.callUs}
                   title={ct.callUs}
                 >
-                  <Phone className="w-5 h-5 sm:w-4 sm:h-4 text-[#E9B308]" />
+                  <Phone className="w-5 h-5 sm:w-4 sm:h-4 text-[#F5B301]" />
                 </a>
                 <button
                   onClick={() => setIsOpen(false)}
@@ -258,7 +258,7 @@ export function ChatWidget() {
                   <div
                     className={`max-w-[85%] sm:max-w-[80%] px-3 py-2.5 sm:py-2 rounded-2xl text-sm leading-relaxed ${
                       msg.role === 'user'
-                        ? 'bg-[#E9B308] text-slate-900 rounded-br-md'
+                        ? 'bg-[#F5B301] text-slate-900 rounded-br-md'
                         : 'bg-slate-100 text-slate-800 rounded-bl-md'
                     }`}
                   >
@@ -294,12 +294,12 @@ export function ChatWidget() {
                   placeholder={ct.placeholder}
                   maxLength={MAX_MESSAGE_LENGTH}
                   disabled={isLoading || sessionLimitReached}
-                  className="flex-1 px-3 py-3 sm:py-2 text-base sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#E9B308]/50 focus:border-[#E9B308] disabled:opacity-50 placeholder:text-slate-400"
+                  className="flex-1 px-3 py-3 sm:py-2 text-base sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F5B301]/50 focus:border-[#F5B301] disabled:opacity-50 placeholder:text-slate-400"
                 />
                 <button
                   onClick={sendMessage}
                   disabled={!input.trim() || isLoading || cooldown}
-                  className="p-3 sm:p-2 bg-[#E9B308] text-slate-900 rounded-xl hover:bg-yellow-400 active:scale-95 transition-all disabled:opacity-40 disabled:hover:bg-[#E9B308]"
+                  className="p-3 sm:p-2 bg-[#F5B301] text-slate-900 rounded-xl hover:bg-yellow-400 active:scale-95 transition-all disabled:opacity-40 disabled:hover:bg-[#F5B301]"
                   aria-label={ct.sendMessage}
                 >
                   <Send className="w-5 h-5 sm:w-4 sm:h-4" />

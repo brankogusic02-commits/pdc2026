@@ -82,39 +82,37 @@ export function ContractorsCTA() {
   return (
     <section
       aria-label={heading}
-      className="py-20 md:py-24 border-t border-slate-200 bg-gradient-to-br from-slate-900 to-slate-800 text-white"
+      className="bg-blueprint py-20 text-white md:py-28"
     >
-      <div className="container mx-auto px-4">
-        <div className="max-w-3xl mb-10">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E9B308]/20 border border-[#E9B308]/40 mb-4">
-            <HardHat className="h-4 w-4 text-[#E9B308]" />
-            <span className="text-sm font-medium text-[#E9B308]">
-              {i18n.badge[language]}
-            </span>
-          </div>
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">{heading}</h2>
-          <p className="text-slate-300 text-lg leading-relaxed">{subheading}</p>
+      <div className="container-pdc">
+        <div className="mb-12 max-w-3xl">
+          <span className="eyebrow mb-4 text-amber-400">
+            <HardHat className="h-4 w-4" />
+            {i18n.badge[language]}
+          </span>
+          <h2 className="text-3xl font-bold text-white md:text-5xl">{heading}</h2>
+          <p className="mt-5 text-lg leading-relaxed text-graphite-200">{subheading}</p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {B2B_LINKS.map(({ slug, icon: Icon, ...langs }) => {
             const copy = langs[language];
             return (
               <Link
                 key={slug}
                 to={`/${slug}`}
-                className="group bg-slate-800/60 rounded-2xl p-6 border border-slate-700 hover:bg-slate-800 hover:border-[#E9B308]/40 transition-all duration-300"
+                className="group rounded-2xl border border-white/10 bg-white/5 p-6 transition-all duration-300 hover:border-amber-500/40 hover:bg-white/10"
               >
-                <div className="w-10 h-10 bg-[#E9B308]/15 rounded-xl flex items-center justify-center mb-4">
-                  <Icon className="h-5 w-5 text-[#E9B308]" />
+                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-amber-500/15">
+                  <Icon className="h-5 w-5 text-amber-400" />
                 </div>
-                <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-[#E9B308] transition-colors">
+                <h3 className="mb-2 font-display text-lg font-semibold text-white transition-colors group-hover:text-amber-400">
                   {copy.title}
                 </h3>
-                <p className="text-sm text-slate-300 leading-relaxed">{copy.description}</p>
-                <span className="inline-flex items-center gap-1 text-sm font-medium text-white mt-4">
+                <p className="text-sm leading-relaxed text-graphite-300">{copy.description}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-white">
                   {ctaLabel}
-                  <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
             );

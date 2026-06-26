@@ -80,47 +80,49 @@ export function TrustStrip() {
     <section
       ref={ref}
       aria-label={trust.title}
-      className="py-20 md:py-24 border-t border-slate-200 bg-slate-50/50"
+      className="border-y border-graphite-200 bg-concrete-50 py-20 md:py-28"
     >
-      <div className="container mx-auto px-4">
-        <div className="max-w-2xl mb-12">
-          <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-br from-slate-900 to-slate-600 bg-clip-text text-transparent font-bold">
-            {trust.title}
-          </h2>
-          <p className="text-lg text-slate-600">{trust.subtitle}</p>
-        </div>
-
-        {/* Animated counters */}
-        <div className="grid grid-cols-3 gap-4 md:gap-8 mb-12">
+      <div className="container-pdc">
+        {/* Animated counters — datasheet band */}
+        <div className="mb-16 grid grid-cols-3 gap-4 rounded-2xl border border-graphite-200 bg-white px-4 py-8 shadow-card md:gap-8 md:px-10 md:py-10">
           {STATS.map((stat) => {
             const Icon = stat.icon;
             return (
               <div key={stat.label.hr} className="text-center">
-                <div className="flex items-center justify-center gap-2 mb-2">
-                  <Icon className="h-6 w-6 md:h-7 md:w-7 text-[#E9B308]" />
-                  <span className="text-3xl md:text-5xl font-bold text-slate-900">
-                    <AnimatedCounter value={stat.value} suffix={stat.suffix} inView={inView} />
-                  </span>
-                </div>
-                <p className="text-sm md:text-base text-slate-600 font-medium">{stat.label[language]}</p>
+                <Icon className="mx-auto mb-2 h-6 w-6 text-amber-600 md:h-7 md:w-7" />
+                <span className="block font-display text-3xl font-bold tracking-tightest text-graphite-950 md:text-5xl">
+                  <AnimatedCounter value={stat.value} suffix={stat.suffix} inView={inView} />
+                </span>
+                <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-graphite-500 md:text-xs">
+                  {stat.label[language]}
+                </p>
               </div>
             );
           })}
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mb-12 max-w-2xl">
+          <span className="eyebrow eyebrow-amber mb-4">
+            <span className="kerf-bar !w-6" />
+            PDC
+          </span>
+          <h2 className="heading-kerf text-3xl font-bold text-graphite-950 md:text-4xl">{trust.title}</h2>
+          <p className="mt-5 text-lg text-graphite-600">{trust.subtitle}</p>
+        </div>
+
+        <div className="grid gap-px overflow-hidden rounded-2xl border border-graphite-200 bg-graphite-200 md:grid-cols-2 lg:grid-cols-3">
           {trust.items.map((item, index) => {
             const Icon = ICONS[index % ICONS.length];
             return (
               <div
                 key={item.title}
-                className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300"
+                className="group bg-white p-7 transition-colors duration-300 hover:bg-concrete-50"
               >
-                <div className="w-12 h-12 bg-[#E9B308]/10 rounded-xl flex items-center justify-center mb-4">
-                  <Icon className="h-6 w-6 text-[#E9B308]" />
+                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-graphite-950 transition-colors group-hover:bg-amber-500">
+                  <Icon className="h-5 w-5 text-amber-400 transition-colors group-hover:text-graphite-950" />
                 </div>
-                <h3 className="text-lg font-semibold text-slate-900 mb-2">{item.title}</h3>
-                <p className="text-slate-600 leading-relaxed">{item.description}</p>
+                <h3 className="mb-2 font-display text-lg font-semibold text-graphite-950">{item.title}</h3>
+                <p className="leading-relaxed text-graphite-600">{item.description}</p>
               </div>
             );
           })}

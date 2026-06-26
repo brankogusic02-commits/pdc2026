@@ -16,15 +16,15 @@ export function LanguageToggle() {
     return (
         <button
             onClick={nextLanguage}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 transition-colors text-sm font-medium text-slate-700"
-            aria-label="Promijeni jezik"
+            className="flex items-center gap-1.5 rounded-lg border border-graphite-200 bg-white/60 px-3 py-1.5 font-mono text-xs font-medium tracking-wider text-graphite-500 transition-colors hover:bg-white"
+            aria-label="Promijeni jezik / Change language"
         >
             {languageOrder.map((lang, i) => (
                 <span key={lang}>
-                    <span className={language === lang ? 'font-bold text-slate-900' : ''}>
+                    <span className={language === lang ? 'font-semibold text-graphite-950' : ''}>
                         {lang.toUpperCase()}
                     </span>
-                    {i < languageOrder.length - 1 && <span className="text-slate-400 ml-1.5">/</span>}
+                    {i < languageOrder.length - 1 && <span className="ml-1.5 text-graphite-300">/</span>}
                 </span>
             ))}
         </button>

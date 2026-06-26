@@ -8,7 +8,7 @@ const serviceImages: Record<string, string> = {
   'diamond-cutting': images.services.diamondCutting,
   'concrete-drilling': images.services.concreteDrilling,
   'opening-creation': images.services.openingCreation,
-  'concrete-grinding': images.services.diamondCutting,
+  'concrete-grinding': images.services.concreteGrinder,
 };
 
 export function ServiceAccordion() {
@@ -20,6 +20,7 @@ export function ServiceAccordion() {
       {t.services.items.map((service, index) => (
         <ServiceItem
           key={service.id}
+          index={index}
           service={{
             ...service,
             image: serviceImages[service.id] || ''

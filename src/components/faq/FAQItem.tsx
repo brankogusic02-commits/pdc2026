@@ -10,24 +10,29 @@ interface FAQItemProps {
 
 export function FAQItem({ item, isActive, onClick }: FAQItemProps) {
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden transition-all duration-300 hover:shadow-md">
+    <div
+      className={`overflow-hidden rounded-xl border transition-colors duration-300 ${
+        isActive ? 'border-amber-500/60 bg-white shadow-card' : 'border-graphite-200 bg-white hover:border-graphite-300'
+      }`}
+    >
       <button
         onClick={onClick}
-        className="w-full flex items-center justify-between p-6 text-left group"
+        className="group flex w-full items-center justify-between gap-4 p-5 text-left md:p-6"
+        aria-expanded={isActive}
       >
-        <h3 className="text-lg font-semibold pr-8 text-slate-900 group-hover:text-slate-700 transition-colors">{item.question}</h3>
-        <div className={`flex-shrink-0 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center transition-all duration-300 ${isActive ? 'bg-[#E9B308] rotate-180' : 'group-hover:bg-slate-200'}`}>
-          {isActive ? (
-            <Minus className="h-4 w-4 text-slate-900" />
-          ) : (
-            <Plus className="h-4 w-4 text-slate-900" />
-          )}
-        </div>
+        <h3 className="font-display text-base font-semibold text-graphite-950 md:text-lg">{item.question}</h3>
+        <span
+          className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+            isActive ? 'bg-amber-500 text-graphite-950' : 'bg-graphite-100 text-graphite-900 group-hover:bg-graphite-200'
+          }`}
+        >
+          {isActive ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+        </span>
       </button>
 
-      <div className={`overflow-hidden transition-all duration-300 ${isActive ? 'max-h-96' : 'max-h-0'}`}>
-        <div className="px-6 pb-6">
-          <p className="text-slate-600 leading-relaxed">{item.answer}</p>
+      <div className={`grid transition-all duration-300 ease-out ${isActive ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+        <div className="overflow-hidden">
+          <p className="px-5 pb-6 leading-relaxed text-graphite-600 md:px-6">{item.answer}</p>
         </div>
       </div>
     </div>

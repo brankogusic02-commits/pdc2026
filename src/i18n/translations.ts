@@ -14,9 +14,9 @@ export const translations = {
 
         // Hero Section
         hero: {
-            badge: 'Profesionalno Dijamantno Rezanje',
-            title: 'PDC.hr | Profesionalno dijamantno rezanje i bušenje',
-            description: 'Napredna dijamantna tehnologija za nenadmašnu točnost i učinkovitost vaših projekata.',
+            badge: 'Profesionalna dijamantna tehnika',
+            title: 'Dijamantno rezanje, brušenje i bušenje betona',
+            description: 'Čisti, kontrolirani rezovi, brušenje i bušenje armiranog betona — bez udarnih vibracija i bez nepotrebne štete. Brz izlazak na teren u Rijeci i cijelom Kvarneru.',
             cta: 'Zatražite ponudu',
             secondary: 'Naše usluge',
             certified: 'Certificirani profesionalci',
@@ -326,9 +326,9 @@ export const translations = {
 
         // Hero Section
         hero: {
-            badge: 'Professional Diamond Cutting',
-            title: 'PDC.hr | Professional Diamond Cutting & Drilling',
-            description: 'Advanced diamond technology delivering unmatched accuracy and efficiency for your projects.',
+            badge: 'Professional Diamond Techniques',
+            title: 'Diamond cutting, grinding & drilling of concrete',
+            description: 'Clean, controlled cutting, grinding and drilling of reinforced concrete — no impact vibration, no unnecessary damage. Fast on-site response across Rijeka and the Kvarner region.',
             cta: 'Get a Quote',
             secondary: 'Our Services',
             certified: 'Certified Professionals',
@@ -638,9 +638,9 @@ export const translations = {
 
         // Hero Section
         hero: {
-            badge: 'Professionelles Diamantschneiden',
-            title: 'PDC.hr | Professionelles Diamantschneiden & Bohren',
-            description: 'Fortschrittliche Diamanttechnologie für unübertroffene Genauigkeit und Effizienz Ihrer Projekte.',
+            badge: 'Professionelle Diamanttechnik',
+            title: 'Diamantschneiden, Schleifen und Bohren von Beton',
+            description: 'Saubere, kontrollierte Schnitte, Schleifen und Bohren in Stahlbeton — ohne Schlagvibrationen und ohne unnötige Schäden. Schneller Vor-Ort-Einsatz in Rijeka und der gesamten Kvarner-Region.',
             cta: 'Angebot anfordern',
             secondary: 'Unsere Leistungen',
             certified: 'Zertifizierte Fachleute',

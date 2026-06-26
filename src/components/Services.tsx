@@ -5,11 +5,15 @@ export function Services() {
   const { t } = useLanguage();
 
   return (
-    <section id="services" className="py-24 border-y border-slate-200">
-      <div className="container mx-auto px-4">
-        <div className="max-w-2xl mb-16">
-          <h2 className="text-5xl md:text-6xl mb-6 bg-gradient-to-br from-slate-900 to-slate-600 bg-clip-text text-transparent">{t.services.title}</h2>
-          <p className="text-xl text-slate-600">{t.services.subtitle}</p>
+    <section id="services" className="bg-concrete-100 py-20 md:py-28">
+      <div className="container-pdc">
+        <div className="mb-14 max-w-3xl">
+          <span className="eyebrow eyebrow-amber mb-4">
+            <span className="kerf-bar !w-6" />
+            {t.nav.services}
+          </span>
+          <h2 className="heading-kerf text-4xl font-bold text-graphite-950 md:text-5xl">{t.services.title}</h2>
+          <p className="mt-5 text-lg text-graphite-600 md:text-xl">{t.services.subtitle}</p>
         </div>
         <ServiceAccordion />
       </div>

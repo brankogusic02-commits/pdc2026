@@ -8,14 +8,18 @@ export function AboutUs() {
     const reasonIcons = [Zap, Shield, Users];
 
     return (
-        <section id="about" className="py-20 bg-white border-t border-slate-200">
-            <div className="container mx-auto px-4">
+        <section id="about" className="border-t border-graphite-200 bg-concrete-100 py-20 md:py-28">
+            <div className="container-pdc">
                 {/* Header */}
-                <div className="max-w-4xl mx-auto text-center mb-16">
-                    <h2 className="text-3xl md:text-4xl font-bold mb-6 text-slate-900">
+                <div className="mx-auto mb-16 max-w-3xl text-center">
+                    <span className="eyebrow eyebrow-amber mb-4 justify-center">
+                        <span className="kerf-bar !w-6" />
+                        PDC
+                    </span>
+                    <h2 className="text-3xl font-bold text-graphite-950 md:text-4xl">
                         {data.title}
                     </h2>
-                    <div className="space-y-4 text-lg text-slate-600 leading-relaxed">
+                    <div className="mt-6 space-y-4 text-lg leading-relaxed text-graphite-600">
                         {data.intro.map((paragraph: string, i: number) => (
                             <p key={i}>{paragraph}</p>
                         ))}
@@ -23,36 +27,39 @@ export function AboutUs() {
                 </div>
 
                 {/* Expertise Section */}
-                <div className="max-w-4xl mx-auto mb-16 bg-slate-50 rounded-3xl p-8 md:p-12">
-                    <div className="flex items-center gap-3 mb-6">
-                        <div className="p-3 bg-[#E9B308]/10 rounded-xl">
-                            <Award className="h-6 w-6 text-[#E9B308]" />
+                <div className="mx-auto mb-16 max-w-4xl rounded-2xl border border-graphite-200 bg-white p-8 shadow-card md:p-12">
+                    <div className="mb-6 flex items-center gap-3">
+                        <div className="rounded-lg bg-amber-500/15 p-3">
+                            <Award className="h-6 w-6 text-amber-700" />
                         </div>
-                        <h3 className="text-2xl font-bold text-slate-900">{data.expertiseTitle}</h3>
+                        <h3 className="font-display text-2xl font-bold text-graphite-950">{data.expertiseTitle}</h3>
                     </div>
-                    <p className="text-slate-600 leading-relaxed text-lg">{data.expertiseText}</p>
+                    <p className="text-lg leading-relaxed text-graphite-600">{data.expertiseText}</p>
                 </div>
 
                 {/* Why Choose PDC */}
-                <div className="max-w-5xl mx-auto mb-16">
-                    <h3 className="text-2xl md:text-3xl font-bold text-slate-900 text-center mb-12">
+                <div className="mx-auto mb-16 max-w-6xl">
+                    <h3 className="mb-12 text-center font-display text-2xl font-bold text-graphite-950 md:text-3xl">
                         {data.whyChooseTitle}
                     </h3>
-                    <div className="grid md:grid-cols-3 gap-8">
+                    <div className="grid gap-6 md:grid-cols-3">
                         {data.reasons.map((reason: { title: string; description: string }, index: number) => {
                             const IconComponent = reasonIcons[index] || Building2;
                             return (
                                 <div
                                     key={index}
-                                    className="group p-8 rounded-2xl bg-slate-50 hover:bg-[#E9B308]/10 transition-all duration-300 border border-slate-100 hover:border-[#E9B308]/30"
+                                    className="group relative overflow-hidden rounded-2xl border border-graphite-200 bg-white p-8 shadow-card transition-shadow duration-300 hover:shadow-card-hover"
                                 >
-                                    <div className="inline-flex p-4 bg-white rounded-xl shadow-sm mb-6 group-hover:shadow-md transition-shadow">
-                                        <IconComponent className="h-8 w-8 text-[#E9B308]" />
+                                    <span className="absolute right-6 top-6 font-mono text-sm font-medium text-graphite-300">
+                                        {String(index + 1).padStart(2, '0')}
+                                    </span>
+                                    <div className="mb-6 inline-flex rounded-xl bg-graphite-950 p-4 transition-colors group-hover:bg-amber-500">
+                                        <IconComponent className="h-7 w-7 text-amber-400 transition-colors group-hover:text-graphite-950" />
                                     </div>
-                                    <h4 className="text-xl font-bold text-slate-900 mb-3">
+                                    <h4 className="mb-3 font-display text-xl font-bold text-graphite-950">
                                         {reason.title}
                                     </h4>
-                                    <p className="text-slate-600 leading-relaxed">
+                                    <p className="leading-relaxed text-graphite-600">
                                         {reason.description}
                                     </p>
                                 </div>
@@ -62,12 +69,12 @@ export function AboutUs() {
                 </div>
 
                 {/* Mission */}
-                <div className="max-w-4xl mx-auto bg-slate-900 rounded-3xl p-8 md:p-12 text-center">
-                    <div className="inline-flex p-4 bg-[#E9B308] rounded-xl mb-6">
-                        <Target className="h-8 w-8 text-slate-900" />
+                <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl bg-blueprint p-8 text-center md:p-14">
+                    <div className="mb-6 inline-flex rounded-xl bg-amber-500 p-4">
+                        <Target className="h-8 w-8 text-graphite-950" />
                     </div>
-                    <h3 className="text-2xl font-bold text-white mb-4">{data.missionTitle}</h3>
-                    <p className="text-slate-300 leading-relaxed text-lg">{data.missionText}</p>
+                    <h3 className="mb-4 font-display text-2xl font-bold text-white">{data.missionTitle}</h3>
+                    <p className="mx-auto max-w-2xl text-lg leading-relaxed text-graphite-200">{data.missionText}</p>
                 </div>
             </div>
         </section>

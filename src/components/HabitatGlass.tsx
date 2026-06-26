@@ -62,60 +62,60 @@ export function HabitatGlass() {
     return (
         <>
             <Header />
-            <div className="min-h-screen bg-slate-50 pb-20">
-                <div className="container mx-auto px-4">
+            <div className="min-h-screen bg-concrete-100 pb-16">
+                <div className="container-pdc pt-8">
                     <button
                         onClick={() => navigate(-1)}
-                        className="flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors mb-12 group"
+                        className="group mb-12 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-graphite-500 transition-colors hover:text-graphite-900"
                     >
-                        <ArrowLeft className="h-5 w-5 group-hover:-translate-x-1 transition-transform" />
+                        <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
                         {t.nav.services}
                     </button>
 
                     {/* Hero Section */}
-                    <div className="bg-white rounded-[2rem] p-8 md:p-16 shadow-xl shadow-slate-200/50 border border-slate-100 mb-12 overflow-hidden relative">
-                        <div className="absolute top-0 right-0 w-64 h-64 bg-[#E9B308]/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+                    <div className="relative mb-12 overflow-hidden rounded-2xl border border-graphite-200 bg-white p-8 shadow-card md:p-16">
+                        <div className="absolute right-0 top-0 h-64 w-64 -translate-y-1/2 translate-x-1/2 rounded-full bg-amber-500/10 blur-3xl"></div>
 
-                        <div className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto">
-                            <div className="flex items-center gap-6 mb-8">
-                                <span className="text-3xl font-bold text-slate-900">PDC</span>
-                                <div className="h-10 w-[2px] bg-slate-200"></div>
-                                <span className="text-2xl font-semibold text-slate-400">HABITAT GLASS</span>
+                        <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center">
+                            <div className="mb-8 flex items-center gap-6">
+                                <span className="font-display text-3xl font-bold text-graphite-950">PDC</span>
+                                <div className="h-10 w-[2px] bg-amber-500"></div>
+                                <span className="font-mono text-xl font-semibold uppercase tracking-wider text-graphite-400">HABITAT GLASS</span>
                             </div>
 
-                            <h1 className="text-4xl md:text-6xl font-bold text-slate-900 mb-6 leading-tight">
+                            <h1 className="mb-6 font-display text-4xl font-bold leading-tight tracking-tightest text-graphite-950 md:text-6xl">
                                 {data.hero.title}
                             </h1>
-                            <p className="text-xl text-slate-600 italic">
+                            <p className="text-xl italic text-graphite-600">
                                 {data.hero.subtitle}
                             </p>
                         </div>
                     </div>
 
-                    <div className="grid lg:grid-cols-2 gap-12 items-start">
+                    <div className="grid items-start gap-12 lg:grid-cols-2">
                         {/* Introduction & Services */}
                         <div className="space-y-12">
-                            <section className="bg-white rounded-3xl p-8 md:p-10 shadow-lg shadow-slate-200/40 border border-slate-100">
-                                <h2 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
-                                    <Building2 className="text-[#E9B308] h-6 w-6" />
+                            <section className="rounded-2xl border border-graphite-200 bg-white p-8 shadow-card md:p-10">
+                                <h2 className="mb-6 flex items-center gap-2 font-display text-2xl font-bold text-graphite-950">
+                                    <Building2 className="h-6 w-6 text-amber-600" />
                                     {t.nav.about}
                                 </h2>
-                                <div className="space-y-4 text-slate-600 leading-relaxed text-lg">
+                                <div className="space-y-4 text-lg leading-relaxed text-graphite-600">
                                     {data.intro.map((p: string, i: number) => (
                                         <p key={i}>{p}</p>
                                     ))}
                                 </div>
                             </section>
 
-                            <section className="bg-white rounded-3xl p-8 md:p-10 shadow-lg shadow-slate-200/40 border border-slate-100">
-                                <h2 className="text-2xl font-bold text-slate-900 mb-8">{t.nav.services}</h2>
+                            <section className="rounded-2xl border border-graphite-200 bg-white p-8 shadow-card md:p-10">
+                                <h2 className="mb-8 font-display text-2xl font-bold text-graphite-950">{t.nav.services}</h2>
                                 <div className="grid gap-4">
                                     {data.services.map((service: string, i: number) => (
-                                        <div key={i} className="flex items-start gap-4 group">
-                                            <div className="mt-1 bg-[#E9B308]/10 p-1 rounded-full group-hover:bg-[#E9B308] transition-colors duration-300">
-                                                <CheckCircle2 className="h-5 w-5 text-[#E9B308] group-hover:text-white" />
+                                        <div key={i} className="group flex items-start gap-4">
+                                            <div className="mt-1 rounded-full bg-amber-500/15 p-1 transition-colors duration-300 group-hover:bg-amber-500">
+                                                <CheckCircle2 className="h-5 w-5 text-amber-600 group-hover:text-graphite-950" />
                                             </div>
-                                            <span className="text-slate-700 font-medium text-lg leading-snug">{service}</span>
+                                            <span className="text-lg font-medium leading-snug text-graphite-700">{service}</span>
                                         </div>
                                     ))}
                                 </div>
@@ -125,43 +125,44 @@ export function HabitatGlass() {
                         {/* Portfolio & Gallery */}
                         <div className="space-y-12">
                             {/* International Portfolio */}
-                            <section className="bg-slate-900 rounded-3xl p-8 md:p-10 text-white shadow-2xl">
-                                <h2 className="text-2xl font-bold mb-8 flex items-center gap-2">
-                                    <Globe className="text-[#E9B308] h-6 w-6" />
+                            <section className="overflow-hidden rounded-2xl bg-blueprint p-8 text-white shadow-card-hover md:p-10">
+                                <h2 className="mb-8 flex items-center gap-2 font-display text-2xl font-bold">
+                                    <Globe className="h-6 w-6 text-amber-400" />
                                     {data.portfolioTitle}
                                 </h2>
-                                <div className="space-y-6">
+                                <div className="space-y-2">
                                     {data.portfolio.map((item: { project: string; location: string }, i: number) => (
-                                        <div key={i} className="flex justify-between items-center py-4 border-b border-white/10 last:border-0 hover:bg-white/5 transition-colors rounded-lg px-2">
-                                            <span className="font-semibold text-lg">{item.project}</span>
-                                            <span className="text-slate-400 text-sm whitespace-nowrap">{item.location}</span>
+                                        <div key={i} className="flex items-center justify-between rounded-lg border-b border-white/10 px-2 py-4 transition-colors last:border-0 hover:bg-white/5">
+                                            <span className="text-lg font-semibold">{item.project}</span>
+                                            <span className="whitespace-nowrap font-mono text-xs uppercase tracking-wider text-graphite-400">{item.location}</span>
                                         </div>
                                     ))}
                                 </div>
                             </section>
 
                             {/* Image Gallery Carousel */}
-                            <section className="relative rounded-3xl overflow-hidden aspect-[4/3] shadow-2xl group">
+                            <section className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-graphite-200 shadow-card-hover">
                                 {galleryImages.map((img, i) => (
                                     <div
                                         key={i}
                                         className={`absolute inset-0 transition-opacity duration-1000 ${i === currentImage ? 'opacity-100' : 'opacity-0'}`}
                                     >
-                                        <img src={img.url} alt={img.caption} className="w-full h-full object-cover" />
-                                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-8">
-                                            <p className="text-white text-lg font-medium">{img.caption}</p>
+                                        <img src={img.url} alt={img.caption} className="h-full w-full object-cover" />
+                                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-graphite-950/85 to-transparent p-8">
+                                            <p className="text-lg font-medium text-white">{img.caption}</p>
                                         </div>
                                     </div>
                                 ))}
-                                <div className="absolute top-6 right-6 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-white text-xs font-medium">
+                                <div className="absolute right-6 top-6 rounded-full bg-white/20 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-white backdrop-blur-md">
                                     Primjeri izvedenih radova / Featured Work Samples
                                 </div>
-                                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+                                <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
                                     {galleryImages.map((_, i) => (
                                         <button
                                             key={i}
                                             onClick={() => setCurrentImage(i)}
-                                            className={`w-2 h-2 rounded-full transition-all ${i === currentImage ? 'bg-[#E9B308] w-6' : 'bg-white/50 hover:bg-white'}`}
+                                            aria-label={`Slide ${i + 1}`}
+                                            className={`h-2 rounded-full transition-all ${i === currentImage ? 'w-6 bg-amber-500' : 'w-2 bg-white/50 hover:bg-white'}`}
                                         />
                                     ))}
                                 </div>
@@ -170,15 +171,15 @@ export function HabitatGlass() {
                     </div>
 
                     {/* CTA section */}
-                    <div className="mt-20 bg-[#E9B308] rounded-[2.5rem] p-10 md:p-16 text-slate-900 text-center relative overflow-hidden">
-                        <div className="absolute top-0 left-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
+                    <div className="relative mt-20 overflow-hidden rounded-2xl bg-amber-500 p-10 text-center text-graphite-950 md:p-16">
+                        <div className="absolute left-0 top-0 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/15 blur-3xl"></div>
                         <div className="relative z-10">
-                            <h2 className="text-2xl md:text-3xl font-bold mb-8 max-w-2xl mx-auto leading-tight">
+                            <h2 className="mx-auto mb-8 max-w-2xl font-display text-2xl font-bold leading-tight md:text-3xl">
                                 {data.cta}
                             </h2>
                             <a
                                 href="mailto:info@pdc.hr"
-                                className="inline-flex items-center gap-3 px-10 py-5 bg-slate-900 text-white font-bold rounded-2xl hover:bg-slate-800 transition-all shadow-xl hover:-translate-y-1 active:translate-y-0"
+                                className="inline-flex items-center gap-3 rounded-lg bg-graphite-950 px-10 py-5 font-bold text-white shadow-card transition-all hover:-translate-y-0.5 hover:bg-graphite-800 active:translate-y-0"
                             >
                                 <Phone className="h-5 w-5" />
                                 {t.nav.contact}

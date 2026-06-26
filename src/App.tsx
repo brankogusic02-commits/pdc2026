@@ -48,62 +48,62 @@ function HomePage() {
   };
 
   return (
-    <div className="min-h-screen pb-20">
+    <div className="min-h-screen pb-16">
       <Header />
       <main>
         <Hero />
         <TrustStrip />
         <Services />
-        <Contact />
-        <FAQ />
         <Partners />
         <AboutUs />
         <ContractorsCTA />
+        <FAQ />
+        <Contact />
       </main>
       <BottomNav />
 
-      <footer className="py-12 border-t border-slate-200 bg-slate-50" role="contentinfo">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-8">
-            <p className="text-slate-600">
-              © 2026 <span className="font-semibold text-slate-900">PDC</span>. {t.footer.rights}
-            </p>
-
-            <a
-              href="tel:+385919451637"
-              className="px-6 py-3 bg-white text-slate-900 font-semibold rounded-xl hover:bg-slate-100 transition-all duration-300 shadow-sm hover:shadow-md active:translate-y-0 text-center flex items-center justify-center gap-2 border border-slate-200"
-            >
-              <Phone className="h-4 w-4 text-[#E9B308]" />
-              {t.contact.callUs.replace(' →', '')}
-            </a>
-
-            <nav className="flex flex-wrap justify-center gap-x-8 gap-y-4 text-sm" aria-label="Footer navigation">
+      <footer className="bg-graphite-950 py-14 text-graphite-300" role="contentinfo">
+        <div className="container-pdc">
+          <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+            <div className="max-w-sm">
+              <span className="font-display text-2xl font-bold tracking-tightest text-white">PDC</span>
+              <p className="mt-3 text-sm leading-relaxed text-graphite-400">
+                Professional Diamond Cutting — Lučinići 19, Marinići, Viškovo 51216, Hrvatska.
+              </p>
               <a
-                href="#services"
-                onClick={(e) => scrollToSection(e, 'services')}
-                className="text-slate-600 hover:text-slate-900 transition-colors"
+                href="tel:+385919451637"
+                className="mt-5 inline-flex items-center gap-2 font-mono text-sm text-white transition-colors hover:text-amber-400"
               >
+                <Phone className="h-4 w-4 text-amber-400" />
+                +385 91 945 1637
+              </a>
+            </div>
+
+            <nav className="grid grid-cols-2 gap-x-10 gap-y-3 font-mono text-xs uppercase tracking-wider sm:grid-cols-3" aria-label="Footer navigation">
+              <a href="#services" onClick={(e) => scrollToSection(e, 'services')} className="text-graphite-400 transition-colors hover:text-white">
                 {t.nav.services}
               </a>
-              <a
-                href="#contact"
-                onClick={(e) => scrollToSection(e, 'contact')}
-                className="text-slate-600 hover:text-slate-900 transition-colors"
-              >
-                {t.nav.contact}
+              <a href="#about" onClick={(e) => scrollToSection(e, 'about')} className="text-graphite-400 transition-colors hover:text-white">
+                {t.nav.about}
               </a>
-              <a
-                href="#partners"
-                onClick={(e) => scrollToSection(e, 'partners')}
-                className="text-slate-600 hover:text-slate-900 transition-colors"
-              >
+              <a href="#partners" onClick={(e) => scrollToSection(e, 'partners')} className="text-graphite-400 transition-colors hover:text-white">
                 {t.nav.partners}
               </a>
-              <Link to="/galerija" className="text-slate-600 hover:text-slate-900 transition-colors">
+              <Link to="/galerija" className="text-graphite-400 transition-colors hover:text-white">
                 {t.nav.gallery}
               </Link>
-              <a href="mailto:info@pdc.hr" className="text-slate-600 hover:text-slate-900 transition-colors">E-pošta</a>
+              <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')} className="text-graphite-400 transition-colors hover:text-white">
+                {t.nav.contact}
+              </a>
+              <a href="mailto:info@pdc.hr" className="text-graphite-400 transition-colors hover:text-white">
+                info@pdc.hr
+              </a>
             </nav>
+          </div>
+
+          <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-graphite-500 sm:flex-row sm:items-center sm:justify-between">
+            <p>© 2026 PDC. {t.footer.rights}</p>
+            <p className="font-mono uppercase tracking-wider">Dijamantno rezanje · bušenje · brušenje betona</p>
           </div>
         </div>
       </footer>

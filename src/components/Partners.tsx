@@ -12,28 +12,33 @@ export function Partners() {
     ];
 
     return (
-        <section id="partners" className="py-16 bg-slate-50 border-t border-slate-200">
-            <div className="container mx-auto px-4">
-                <div className="text-center mb-12 max-w-2xl mx-auto">
-                    <h2 className="text-3xl md:text-4xl font-bold mb-4 text-slate-900">{t.partners.title}</h2>
-                    <p className="text-slate-600">{t.partners.subtitle}</p>
+        <section id="partners" className="border-t border-graphite-200 bg-concrete-50 py-20 md:py-28">
+            <div className="container-pdc">
+                <div className="mb-12 max-w-2xl">
+                    <span className="eyebrow eyebrow-amber mb-4">
+                        <span className="kerf-bar !w-6" />
+                        {t.nav.partners}
+                    </span>
+                    <h2 className="heading-kerf text-3xl font-bold text-graphite-950 md:text-4xl">{t.partners.title}</h2>
+                    <p className="mt-5 text-lg text-graphite-600">{t.partners.subtitle}</p>
                 </div>
 
-                <div className="flex flex-wrap justify-center items-center gap-12 md:gap-24">
+                <div className="grid gap-px overflow-hidden rounded-2xl border border-graphite-200 bg-graphite-200 sm:grid-cols-2 lg:grid-cols-4">
                     {partners.map((partner) => (
                         <Link
                             key={partner.name}
                             to={`/partners/${partner.id}`}
-                            className="group relative transition-all duration-300 hover:scale-105"
+                            className="group flex flex-col justify-between bg-white p-7 transition-colors duration-300 hover:bg-graphite-950"
                         >
-                            <div className="flex flex-col items-center">
-                                <span className="text-xl md:text-2xl font-bold text-slate-400 group-hover:text-slate-900 transition-colors duration-300">
-                                    {partner.name}
-                                </span>
-                                <span className="text-[10px] text-slate-400 group-hover:text-[#E9B308] font-bold tracking-widest mt-1 transition-colors duration-300">
-                                    {partner.subtitle}
-                                </span>
-                            </div>
+                            <span className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-graphite-400 transition-colors group-hover:text-amber-400">
+                                {partner.subtitle}
+                            </span>
+                            <span className="mt-8 font-display text-xl font-bold tracking-tight text-graphite-950 transition-colors group-hover:text-white md:text-2xl">
+                                {partner.name}
+                            </span>
+                            <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs text-graphite-400 transition-colors group-hover:text-amber-400">
+                                →
+                            </span>
                         </Link>
                     ))}
                 </div>

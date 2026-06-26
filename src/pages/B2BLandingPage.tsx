@@ -34,16 +34,12 @@ function isKnownSlug(slug: string | undefined): slug is B2BLandingPageSlug {
 
 export function B2BLandingPage() {
   const location = useLocation();
-  // Routes are registered with explicit paths (one per slug) so that React
-  // Router cleanly distinguishes them from other root-level routes. The slug
-  // is the first path segment.
   const slug = location.pathname.replace(/^\/+/, '').split('/')[0];
   const { t, language } = useLanguage();
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
   const validSlug = isKnownSlug(slug) ? slug : null;
-  const content =
-    b2bLandingPages[language][validSlug ?? b2bLandingPageOrder[0]];
+  const content = b2bLandingPages[language][validSlug ?? b2bLandingPageOrder[0]];
 
   useSeo({
     title: content.meta.title,
@@ -60,127 +56,120 @@ export function B2BLandingPage() {
     ? landingPages[language][content.relatedConsumerSlug]
     : undefined;
 
-  // Related B2B pages (the other 4).
   const relatedB2B = b2bLandingPageOrder
     .filter((s) => s !== content.slug)
     .map((s) => b2bLandingPages[language][s]);
 
   return (
-    <div className="min-h-screen pb-20 bg-white">
+    <div className="min-h-screen bg-concrete-100 pb-16">
       <Header />
 
       <main>
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="container mx-auto px-4 pt-6">
-          <ol className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
+        <nav aria-label="Breadcrumb" className="container-pdc pt-6">
+          <ol className="flex flex-wrap items-center gap-2 font-mono text-xs text-graphite-500">
             <li>
-              <Link to="/" className="hover:text-slate-900 transition-colors">
+              <Link to="/" className="transition-colors hover:text-graphite-900">
                 {language === 'hr' ? 'Početna' : 'Home'}
               </Link>
             </li>
-            <li aria-hidden="true">/</li>
+            <li aria-hidden="true" className="text-graphite-300">/</li>
             <li>
-              <Link to="/#services" className="hover:text-slate-900 transition-colors">
+              <Link to="/#services" className="transition-colors hover:text-graphite-900">
                 {t.nav.services}
               </Link>
             </li>
-            <li aria-hidden="true">/</li>
-            <li className="text-slate-900 font-medium">{content.breadcrumb}</li>
+            <li aria-hidden="true" className="text-graphite-300">/</li>
+            <li className="font-medium text-graphite-900">{content.breadcrumb}</li>
           </ol>
         </nav>
 
         {/* Hero */}
-        <section className="container mx-auto px-4 py-12 md:py-24">
-          <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+        <section className="container-pdc py-12 md:py-20">
+          <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
             <div className="animate-fade-in-up">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E9B308]/10 border border-[#E9B308]/30 mb-6">
-                <HardHat className="h-4 w-4 text-[#E9B308]" />
-                <span className="text-sm font-medium text-slate-700">{content.hero.badge}</span>
-              </div>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-[0.95] bg-gradient-to-br from-slate-900 via-slate-700 to-slate-900 bg-clip-text text-transparent">
+              <span className="eyebrow eyebrow-amber mb-5">
+                <HardHat className="h-4 w-4" />
+                {content.hero.badge}
+              </span>
+              <h1 className="font-display text-4xl font-bold leading-[1.03] tracking-tightest text-graphite-950 sm:text-5xl md:text-6xl">
                 {content.hero.h1}
               </h1>
-              <p className="text-lg md:text-xl mb-8 max-w-xl text-slate-600 leading-relaxed">
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-graphite-600 md:text-xl">
                 {content.hero.subtitle}
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4 mb-10">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a
                   href="#b2b-contact"
                   onClick={(e) => {
                     e.preventDefault();
                     document.getElementById('b2b-contact')?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="neo-button text-center group"
+                  className="btn-amber group"
                 >
                   {content.hero.ctaPrimary}
-                  <ArrowRight className="inline-block ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
                 </a>
-                <a
-                  href={`tel:${PHONE_NUMBER}`}
-                  className="px-8 py-4 bg-slate-100 text-slate-900 font-semibold rounded-xl hover:bg-slate-200 transition-all duration-300 shadow-md hover:shadow-lg text-center flex items-center justify-center gap-2"
-                >
-                  <Phone className="h-5 w-5 text-[#E9B308]" />
+                <a href={`tel:${PHONE_NUMBER}`} className="btn-ghost">
+                  <Phone className="h-5 w-5 text-amber-700" />
                   {content.hero.ctaSecondary}
                 </a>
               </div>
 
-              <ul className="grid sm:grid-cols-3 gap-3">
+              <ul className="mt-9 grid gap-3 sm:grid-cols-3">
                 {content.hero.trustPoints.map((point) => (
                   <li
                     key={point}
-                    className="flex items-start gap-2 text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"
+                    className="flex items-start gap-2 rounded-lg border border-graphite-200 bg-white px-3 py-2.5 text-sm text-graphite-700"
                   >
-                    <ShieldCheck className="h-4 w-4 text-[#E9B308] flex-shrink-0 mt-0.5" />
+                    <ShieldCheck className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-600" />
                     <span>{point}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div
-              className="relative animate-fade-in-up max-w-[320px] mx-auto md:max-w-none md:mx-0"
-              style={{ animationDelay: '0.2s' }}
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-slate-900/20 to-slate-700/20 rounded-3xl blur-3xl"></div>
-              <img
-                src={heroImage}
-                alt={content.hero.h1}
-                className="relative w-full aspect-square object-cover rounded-3xl shadow-2xl shadow-slate-900/20"
-              />
-              <div className="absolute -bottom-4 right-0 md:-bottom-6 md:-right-6 bg-[#E9B308] text-slate-900 p-4 md:p-6 rounded-2xl shadow-xl">
-                <p className="text-xs md:text-sm font-semibold">
-                  {language === 'hr' ? 'Za izvođače i investitore' : 'For contractors & investors'}
-                </p>
-                <p className="text-[10px] md:text-xs text-slate-700 mt-1">
-                  {language === 'hr' ? 'Rijeka · Kvarner · HR' : 'Rijeka · Kvarner · HR'}
-                </p>
+            <div className="animate-fade-in-up [animation-delay:0.15s]">
+              <div className="relative mx-auto max-w-md md:max-w-none">
+                <div className="relative overflow-hidden rounded-2xl border border-graphite-200 shadow-card-hover">
+                  <img
+                    src={heroImage}
+                    alt={content.hero.h1}
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                </div>
+                <div className="absolute -bottom-5 left-4 rounded-xl border border-graphite-200 bg-white px-5 py-4 shadow-card md:left-auto md:-right-5">
+                  <p className="font-display text-sm font-semibold text-graphite-950">
+                    {language === 'hr' ? 'Za izvođače i investitore' : 'For contractors & investors'}
+                  </p>
+                  <p className="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-graphite-500">
+                    Rijeka · Kvarner · HR
+                  </p>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
         {/* Typical project scenarios */}
-        <section className="py-20 md:py-24 border-y border-slate-200 bg-slate-50/50">
-          <div className="container mx-auto px-4">
-            <div className="max-w-2xl mb-12">
-              <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-br from-slate-900 to-slate-600 bg-clip-text text-transparent font-bold">
+        <section className="border-y border-graphite-200 bg-concrete-50 py-20 md:py-24">
+          <div className="container-pdc">
+            <div className="mb-12 max-w-2xl">
+              <h2 className="heading-kerf text-3xl font-bold text-graphite-950 md:text-4xl">
                 {content.scenarios.title}
               </h2>
-              <p className="text-lg text-slate-600">{content.scenarios.intro}</p>
+              <p className="mt-5 text-lg text-graphite-600">{content.scenarios.intro}</p>
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid gap-px overflow-hidden rounded-2xl border border-graphite-200 bg-graphite-200 md:grid-cols-2 lg:grid-cols-3">
               {content.scenarios.items.map((item) => (
-                <div
-                  key={item.title}
-                  className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300"
-                >
-                  <div className="w-10 h-10 bg-[#E9B308]/10 rounded-xl flex items-center justify-center mb-4">
-                    <Wrench className="h-5 w-5 text-[#E9B308]" />
+                <div key={item.title} className="group bg-white p-7 transition-colors hover:bg-concrete-50">
+                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-graphite-950 transition-colors group-hover:bg-amber-500">
+                    <Wrench className="h-5 w-5 text-amber-400 transition-colors group-hover:text-graphite-950" />
                   </div>
-                  <h3 className="text-lg font-semibold text-slate-900 mb-2">{item.title}</h3>
-                  <p className="text-slate-600 leading-relaxed">{item.description}</p>
+                  <h3 className="mb-2 font-display text-lg font-semibold text-graphite-950">{item.title}</h3>
+                  <p className="leading-relaxed text-graphite-600">{item.description}</p>
                 </div>
               ))}
             </div>
@@ -188,28 +177,28 @@ export function B2BLandingPage() {
         </section>
 
         {/* Why specialist execution matters */}
-        <section className="py-20 md:py-24">
-          <div className="container mx-auto px-4">
-            <div className="max-w-2xl mb-12">
-              <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-br from-slate-900 to-slate-600 bg-clip-text text-transparent font-bold">
+        <section className="bg-concrete-100 py-20 md:py-24">
+          <div className="container-pdc">
+            <div className="mb-12 max-w-2xl">
+              <h2 className="heading-kerf text-3xl font-bold text-graphite-950 md:text-4xl">
                 {content.whySpecialist.title}
               </h2>
-              <p className="text-lg text-slate-600">{content.whySpecialist.intro}</p>
+              <p className="mt-5 text-lg text-graphite-600">{content.whySpecialist.intro}</p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid gap-5 md:grid-cols-2">
               {content.whySpecialist.items.map((item) => (
                 <div
                   key={item.title}
-                  className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300"
+                  className="rounded-2xl border border-graphite-200 bg-white p-8 shadow-card transition-shadow duration-300 hover:shadow-card-hover"
                 >
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-slate-900 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <ShieldCheck className="h-6 w-6 text-[#E9B308]" />
+                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-graphite-950">
+                      <ShieldCheck className="h-6 w-6 text-amber-400" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-semibold text-slate-900 mb-2">{item.title}</h3>
-                      <p className="text-slate-600 leading-relaxed">{item.description}</p>
+                      <h3 className="mb-2 font-display text-xl font-semibold text-graphite-950">{item.title}</h3>
+                      <p className="leading-relaxed text-graphite-600">{item.description}</p>
                     </div>
                   </div>
                 </div>
@@ -219,26 +208,25 @@ export function B2BLandingPage() {
         </section>
 
         {/* Why contractors choose PDC */}
-        <section className="py-20 md:py-24 bg-slate-900 text-white">
-          <div className="container mx-auto px-4">
-            <div className="max-w-2xl mb-12">
-              <h2 className="text-4xl md:text-5xl mb-4 font-bold text-white">
-                {content.whyChoose.title}
-              </h2>
+        <section className="bg-blueprint py-20 text-white md:py-24">
+          <div className="container-pdc">
+            <div className="mb-12 max-w-2xl">
+              <span className="eyebrow mb-4 text-amber-400">
+                <span className="kerf-bar !w-6" />
+                PDC
+              </span>
+              <h2 className="text-3xl font-bold text-white md:text-4xl">{content.whyChoose.title}</h2>
             </div>
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid gap-5 md:grid-cols-2">
               {content.whyChoose.items.map((item) => (
-                <div
-                  key={item.title}
-                  className="bg-slate-800/60 rounded-2xl p-6 border border-slate-700"
-                >
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-10 h-10 bg-[#E9B308] rounded-xl flex items-center justify-center">
-                      <Gauge className="h-5 w-5 text-slate-900" />
+                <div key={item.title} className="rounded-2xl border border-white/10 bg-white/5 p-6">
+                  <div className="mb-3 flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-500">
+                      <Gauge className="h-5 w-5 text-graphite-950" />
                     </div>
-                    <h3 className="text-lg font-semibold text-white">{item.title}</h3>
+                    <h3 className="font-display text-lg font-semibold text-white">{item.title}</h3>
                   </div>
-                  <p className="text-slate-300 leading-relaxed">{item.description}</p>
+                  <p className="leading-relaxed text-graphite-300">{item.description}</p>
                 </div>
               ))}
             </div>
@@ -246,30 +234,28 @@ export function B2BLandingPage() {
         </section>
 
         {/* Cooperation / subcontractor block */}
-        <section className="py-20 md:py-24 border-b border-slate-200">
-          <div className="container mx-auto px-4">
-            <div className="grid lg:grid-cols-3 gap-12 items-start">
+        <section className="border-b border-graphite-200 bg-concrete-100 py-20 md:py-24">
+          <div className="container-pdc">
+            <div className="grid items-start gap-12 lg:grid-cols-3">
               <div className="lg:col-span-1">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 text-white mb-4">
-                  <ClipboardList className="h-4 w-4 text-[#E9B308]" />
-                  <span className="text-xs font-semibold uppercase tracking-wide">
-                    {language === 'hr' ? 'Kooperacija' : 'Cooperation'}
-                  </span>
-                </div>
-                <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-br from-slate-900 to-slate-600 bg-clip-text text-transparent font-bold">
+                <span className="eyebrow mb-4 text-graphite-700">
+                  <ClipboardList className="h-4 w-4 text-amber-600" />
+                  {language === 'hr' ? 'Kooperacija' : 'Cooperation'}
+                </span>
+                <h2 className="heading-kerf text-3xl font-bold text-graphite-950 md:text-4xl">
                   {content.cooperation.title}
                 </h2>
-                <p className="text-lg text-slate-600">{content.cooperation.intro}</p>
+                <p className="mt-5 text-lg text-graphite-600">{content.cooperation.intro}</p>
               </div>
               <div className="lg:col-span-2">
-                <ul className="grid sm:grid-cols-2 gap-4">
+                <ul className="grid gap-4 sm:grid-cols-2">
                   {content.cooperation.bullets.map((bullet) => (
                     <li
                       key={bullet}
-                      className="flex items-start gap-3 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"
+                      className="flex items-start gap-3 rounded-xl border border-graphite-200 bg-white p-5 shadow-sm"
                     >
-                      <CheckCircle2 className="h-5 w-5 text-[#E9B308] flex-shrink-0 mt-0.5" />
-                      <span className="text-slate-700 leading-relaxed">{bullet}</span>
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-amber-600" />
+                      <span className="leading-relaxed text-graphite-700">{bullet}</span>
                     </li>
                   ))}
                 </ul>
@@ -279,22 +265,22 @@ export function B2BLandingPage() {
         </section>
 
         {/* Relevant site / project types */}
-        <section className="py-20 md:py-24 border-b border-slate-200 bg-slate-50/50">
-          <div className="container mx-auto px-4">
-            <div className="max-w-3xl mb-10">
-              <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-br from-slate-900 to-slate-600 bg-clip-text text-transparent font-bold">
+        <section className="border-b border-graphite-200 bg-concrete-50 py-20 md:py-24">
+          <div className="container-pdc">
+            <div className="mb-10 max-w-3xl">
+              <h2 className="heading-kerf text-3xl font-bold text-graphite-950 md:text-4xl">
                 {content.siteTypes.title}
               </h2>
-              <p className="text-lg text-slate-600">{content.siteTypes.intro}</p>
+              <p className="mt-5 text-lg text-graphite-600">{content.siteTypes.intro}</p>
             </div>
-            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {content.siteTypes.items.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"
+                  className="flex items-start gap-3 rounded-xl border border-graphite-200 bg-white p-5 shadow-sm"
                 >
-                  <Building2 className="h-5 w-5 text-[#E9B308] flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-800 font-medium">{item}</span>
+                  <Building2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-amber-600" />
+                  <span className="font-medium text-graphite-800">{item}</span>
                 </li>
               ))}
             </ul>
@@ -302,14 +288,14 @@ export function B2BLandingPage() {
         </section>
 
         {/* FAQ */}
-        <section className="py-20 md:py-24 border-b border-slate-200">
-          <div className="container mx-auto px-4">
-            <div className="max-w-2xl mb-12">
-              <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-br from-slate-900 to-slate-600 bg-clip-text text-transparent font-bold">
+        <section className="border-b border-graphite-200 bg-concrete-100 py-20 md:py-24">
+          <div className="container-pdc">
+            <div className="mb-12 max-w-2xl">
+              <h2 className="heading-kerf text-3xl font-bold text-graphite-950 md:text-4xl">
                 {content.faq.title}
               </h2>
             </div>
-            <div className="space-y-4 max-w-3xl">
+            <div className="max-w-3xl space-y-3">
               {content.faq.items.map((item, index) => (
                 <FAQItem
                   key={item.question}
@@ -323,26 +309,23 @@ export function B2BLandingPage() {
         </section>
 
         {/* Final CTA */}
-        <section id="b2b-contact" className="py-20 md:py-24">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-10 md:p-14 text-center shadow-2xl">
-              <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
+        <section id="b2b-contact" className="bg-concrete-100 py-20 md:py-24">
+          <div className="container-pdc">
+            <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl bg-blueprint p-10 text-center shadow-card-hover md:p-14">
+              <h2 className="font-display text-3xl font-bold text-white md:text-5xl">
                 {content.finalCta.title}
               </h2>
-              <p className="text-lg md:text-xl text-slate-300 mb-8 max-w-2xl mx-auto">
+              <p className="mx-auto mt-4 mb-8 max-w-2xl text-lg text-graphite-200 md:text-xl">
                 {content.finalCta.description}
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a
-                  href={`tel:${PHONE_NUMBER}`}
-                  className="px-8 py-4 bg-[#E9B308] text-slate-900 font-semibold rounded-xl hover:bg-yellow-400 transition-all duration-300 shadow-lg flex items-center justify-center gap-2"
-                >
+              <div className="flex flex-col justify-center gap-4 sm:flex-row">
+                <a href={`tel:${PHONE_NUMBER}`} className="btn-amber">
                   <Phone className="h-5 w-5" />
                   {PHONE_DISPLAY}
                 </a>
                 <a
                   href="mailto:info@pdc.hr?subject=Upit%20za%20kooperaciju%20%E2%80%93%20PDC"
-                  className="px-8 py-4 bg-white/10 text-white font-semibold rounded-xl hover:bg-white/20 transition-all duration-300 border border-white/20 flex items-center justify-center gap-2"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 px-6 py-3.5 font-semibold text-white transition-all duration-200 hover:bg-white/10"
                 >
                   <Mail className="h-5 w-5" />
                   info@pdc.hr
@@ -353,55 +336,48 @@ export function B2BLandingPage() {
         </section>
 
         {/* Related B2B + consumer cross-link */}
-        <section className="py-20 border-t border-slate-200 bg-slate-50/50">
-          <div className="container mx-auto px-4">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-8">
-              {language === 'hr'
-                ? 'Povezane specijalističke stranice'
-                : 'Related specialist pages'}
+        <section className="border-t border-graphite-200 bg-concrete-50 py-20">
+          <div className="container-pdc">
+            <h2 className="mb-8 font-display text-2xl font-bold text-graphite-950 md:text-3xl">
+              {language === 'hr' ? 'Povezane specijalističke stranice' : 'Related specialist pages'}
             </h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
               {relatedB2B.map((r) => (
                 <Link
                   key={r.slug}
                   to={`/${r.slug}`}
-                  className="group bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300"
+                  className="group rounded-2xl border border-graphite-200 bg-white p-6 shadow-card transition-shadow duration-300 hover:shadow-card-hover"
                 >
-                  <div className="flex items-center gap-2 mb-3">
-                    <HardHat className="h-4 w-4 text-[#E9B308]" />
-                    <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  <div className="mb-3 flex items-center gap-2">
+                    <HardHat className="h-4 w-4 text-amber-600" />
+                    <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-graphite-500">
                       {language === 'hr' ? 'B2B usluga' : 'B2B service'}
                     </span>
                   </div>
-                  <h3 className="text-lg font-semibold text-slate-900 group-hover:text-slate-700 transition-colors">
+                  <h3 className="font-display text-lg font-semibold text-graphite-950 transition-colors group-hover:text-graphite-700">
                     {r.breadcrumb}
                   </h3>
-                  <p className="text-sm text-slate-600 mt-2 line-clamp-3">{r.hero.subtitle}</p>
-                  <span className="inline-flex items-center gap-1 text-sm font-medium text-slate-900 mt-4">
+                  <p className="mt-2 line-clamp-3 text-sm text-graphite-600">{r.hero.subtitle}</p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-graphite-900">
                     {language === 'hr' ? 'Otvori' : 'Open'}
-                    <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
                 </Link>
               ))}
             </div>
 
             {relatedConsumer && (
-              <div className="mt-10 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl border border-graphite-200 bg-white p-6 shadow-card md:flex-row md:items-center">
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">
+                  <div className="mb-1 font-mono text-[11px] font-medium uppercase tracking-wider text-graphite-500">
                     {language === 'hr' ? 'Vezana osnovna usluga' : 'Related core service'}
                   </div>
-                  <h3 className="text-lg font-semibold text-slate-900">
+                  <h3 className="font-display text-lg font-semibold text-graphite-950">
                     {relatedConsumer.breadcrumb}
                   </h3>
-                  <p className="text-slate-600 text-sm mt-1 max-w-xl">
-                    {relatedConsumer.hero.subtitle}
-                  </p>
+                  <p className="mt-1 max-w-xl text-sm text-graphite-600">{relatedConsumer.hero.subtitle}</p>
                 </div>
-                <Link
-                  to={`/usluge/${relatedConsumer.slug}`}
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-slate-900 text-white font-medium rounded-xl hover:bg-slate-800 transition-all duration-300 shadow-sm hover:shadow-md"
-                >
+                <Link to={`/usluge/${relatedConsumer.slug}`} className="btn-dark text-sm">
                   {language === 'hr' ? 'Otvori stranicu' : 'Open page'}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -413,9 +389,9 @@ export function B2BLandingPage() {
 
       <BottomNav />
 
-      <footer className="py-12 border-t border-slate-200 bg-slate-50" role="contentinfo">
-        <div className="container mx-auto px-4 text-center text-slate-600">
-          © 2026 <span className="font-semibold text-slate-900">PDC</span>. {t.footer.rights}
+      <footer className="bg-graphite-950 py-12 text-center text-sm text-graphite-400" role="contentinfo">
+        <div className="container-pdc">
+          © 2026 <span className="font-semibold text-white">PDC</span>. {t.footer.rights}
         </div>
       </footer>
     </div>
