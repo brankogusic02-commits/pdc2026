@@ -1,0 +1,107 @@
+import { useState, type FormEvent } from 'react';
+import { useLanguage } from '../i18n';
+import { homeCopy } from '../content/home';
+import { SITE } from '../site';
+import { trackLead } from '../lib/track';
+
+type State = 'idle' | 'sending' | 'ok' | 'err';
+
+/**
+ * Enquiry form handled by Netlify Forms (detected in the prerendered HTML).
+ * Submissions appear in Netlify > Forms > "upit" and can be forwarded by e-mail.
+ */
+export function QuoteForm({ source, dark }: { source: string; dark?: boolean }) {
+  const { language } = useLanguage();
+  const f = homeCopy[language].form;
+  const [state, setState] = useState<State>('idle');
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setState('sending');
+    try {
+      const res = await fetch('/', { method: 'POST', body: new FormData(form) });
+      if (!res.ok) throw new Error(String(res.status));
+      setState('ok');
+      trackLead('lead', { form_source: source });
+      form.reset();
+    } catch {
+      setState('err');
+    }
+  }
+
+  const labelCls = `label mb-2 block ${dark ? 'text-ink-soft' : 'text-ink-mute'}`;
+
+  if (state === 'ok') {
+    return (
+      <div className={`border-l-4 border-signal p-6 text-lg ${dark ? 'bg-ink-2 text-paper-light' : 'bg-paper-light'}`} role="status">
+        {f.ok}
+      </div>
+    );
+  }
+
+  return (
+    <form
+      name="upit"
+      method="POST"
+      data-netlify="true"
+      netlify-honeypot="company"
+      encType="multipart/form-data"
+      onSubmit={onSubmit}
+      className="grid gap-5 sm:grid-cols-2"
+    >
+      <input type="hidden" name="form-name" value="upit" />
+      <input type="hidden" name="izvor" value={source} />
+      <p className="hidden">
+        <label>
+          Ne ispunjavati <input name="company" tabIndex={-1} autoComplete="off" />
+        </label>
+      </p>
+      <div>
+        <label htmlFor={`n-${source}`} className={labelCls}>{f.name}</label>
+        <input id={`n-${source}`} name="ime" required autoComplete="name" className="field" />
+      </div>
+      <div>
+        <label htmlFor={`p-${source}`} className={labelCls}>{f.phone}</label>
+        <input id={`p-${source}`} name="telefon" type="tel" required autoComplete="tel" inputMode="tel" className="field" />
+      </div>
+      <div>
+        <label htmlFor={`l-${source}`} className={labelCls}>{f.location}</label>
+        <input id={`l-${source}`} name="mjesto" className="field" />
+      </div>
+      <div>
+        <label htmlFor={`s-${source}`} className={labelCls}>{f.service}</label>
+        <select id={`s-${source}`} name="usluga" className="field">
+          {f.serviceOptions.map((o) => (
+            <option key={o}>{o}</option>
+          ))}
+        </select>
+      </div>
+      <div className="sm:col-span-2">
+        <label htmlFor={`m-${source}`} className={labelCls}>{f.message}</label>
+        <textarea id={`m-${source}`} name="poruka" rows={4} className="field resize-y" />
+      </div>
+      <div className="sm:col-span-2">
+        <label htmlFor={`f-${source}`} className={labelCls}>{f.photo}</label>
+        <input
+          id={`f-${source}`}
+          name="fotografija"
+          type="file"
+          accept="image/*"
+          className={`block w-full text-sm file:mr-4 file:border-0 file:bg-ink file:px-4 file:py-2.5 file:font-semibold file:text-paper-light ${dark ? 'text-paper-3' : 'text-ink-3'}`}
+        />
+      </div>
+      <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+        <p className={`text-sm ${dark ? 'text-ink-soft' : 'text-ink-mute'}`}>{f.privacy}</p>
+        <button type="submit" className="btn-signal min-w-[200px]" disabled={state === 'sending'}>
+          {state === 'sending' ? f.sending : f.submit}
+        </button>
+      </div>
+      {state === 'err' && (
+        <p className="text-sm font-semibold text-red-700 sm:col-span-2" role="alert">
+          {f.err} <a href={`tel:${SITE.phone}`} className="underline">{SITE.phoneDisplay}</a>
+        </p>
+      )}
+    </form>
+  );
+}

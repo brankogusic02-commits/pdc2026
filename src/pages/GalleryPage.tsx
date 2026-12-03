@@ -1,14 +1,9 @@
-import { Link } from 'react-router-dom';
-import { ArrowLeft, Camera, Phone } from 'lucide-react';
-import { Header } from '../components/Header';
-import { BottomNav } from '../components/navigation/BottomNav';
 import { useLanguage } from '../i18n';
-import { useSeo } from '../hooks/useSeo';
+import { Pic, type PicName } from '../ui/Pic';
+import { SectionHead } from '../ui/bits';
+import { ContactSection } from './HomePage';
 
-// Gallery page – photo gallery of PDC equipment and on-site work.
-// Reuses the site's existing design system (same cards, typography, palette).
-
-const PHONE_NUMBER = '+385919451637';
+// Gallery: equipment and on-site work. Replace these with PDC's own job photos when available.
 
 type GalleryItem = {
   id: string;
@@ -153,139 +148,52 @@ const gallery: GalleryItem[] = [
   },
 ];
 
+const PIC: Record<string, PicName> = {
+  '/images/gallery/bs-980110.jpg': 'lineup',
+  '/images/gallery/gq-741228.jpg': 'drill-setup',
+  '/images/gallery/rb-128844.jpg': 'saw-cart',
+  '/images/gallery/ut-737323.jpg': 'hero-wall',
+  '/images/gallery/yt-174526.jpg': 'blade',
+  '/images/husqvarna-pg5.png': 'grinder',
+  '/images/husqvarna-pg5-heads.png': 'grinder-heads',
+};
+
+const COPY = {
+  hr: { title: 'Galerija', lead: 'Oprema kojom radimo i prizori s gradilišta.' },
+  en: { title: 'Gallery', lead: 'The equipment we use and scenes from site.' },
+  de: { title: 'Galerie', lead: 'Unsere Ausrüstung und Eindrücke von der Baustelle.' },
+};
+
 export function GalleryPage() {
-  const { language, t } = useLanguage();
-
-  useSeo({
-    title:
-      language === 'hr'
-        ? 'Galerija – dijamantna oprema i izvedba | PDC'
-        : 'Gallery – Diamond Equipment and Execution | PDC',
-    description:
-      language === 'hr'
-        ? 'Galerija profesionalne opreme PDC-a i primjera izvedbe – dijamantno rezanje i bušenje te brušenje i poliranje betona (Husqvarna PG 5) u Rijeci i Kvarneru.'
-        : 'Gallery of PDC professional equipment and work examples – diamond cutting and drilling plus concrete grinding and polishing (Husqvarna PG 5) in Rijeka and Kvarner.',
-    canonicalPath: '/galerija',
-  });
-
+  const { language } = useLanguage();
+  const c = COPY[language];
+  const lang = language === 'hr' ? 'hr' : 'en';
   return (
-    <div className="min-h-screen bg-concrete-100 pb-16">
-      <Header />
-
-      <main>
-        {/* Breadcrumb + back link */}
-        <nav aria-label="Breadcrumb" className="container-pdc pt-6">
-          <ol className="flex flex-wrap items-center gap-2 font-mono text-xs text-graphite-500">
-            <li>
-              <Link to="/" className="transition-colors hover:text-graphite-900">
-                {language === 'hr' ? 'Početna' : 'Home'}
-              </Link>
-            </li>
-            <li aria-hidden="true" className="text-graphite-300">/</li>
-            <li className="font-medium text-graphite-900">
-              {language === 'hr' ? 'Galerija' : 'Gallery'}
-            </li>
-          </ol>
-        </nav>
-
-        {/* Hero header */}
-        <section className="container-pdc py-12 md:py-20">
-          <div className="max-w-3xl">
-            <span className="eyebrow eyebrow-amber mb-5">
-              <Camera className="h-4 w-4" />
-              {language === 'hr' ? 'Galerija opreme i izvedbe' : 'Equipment and work gallery'}
-            </span>
-            <h1 className="font-display text-4xl font-bold leading-[1.03] tracking-tightest text-graphite-950 sm:text-5xl md:text-6xl">
-              {language === 'hr'
-                ? 'Dijamantna oprema i izvedba – uvid u naš rad'
-                : 'Diamond equipment and execution – a look at our work'}
-            </h1>
-            <p className="mt-6 text-lg leading-relaxed text-graphite-600 md:text-xl">
-              {language === 'hr'
-                ? 'Profesionalna oprema i primjeri izvedbe – dijamantno rezanje i bušenje armiranog betona te brušenje i poliranje betonskih podova. Svaki prikaz kratko opisuje što vidite i u kojoj se fazi rada primjenjuje.'
-                : 'Professional equipment and examples of work – diamond cutting and drilling of reinforced concrete plus grinding and polishing of concrete floors. Each item briefly describes what you see and where it is used on site.'}
-            </p>
+    <>
+      <section className="py-16 md:py-24">
+        <div className="wrap">
+          <SectionHead as="h1" title={c.title} lead={c.lead} />
+          <div className="mt-12 grid gap-x-8 gap-y-14 md:ml-[16.666%] md:grid-cols-2">
+            {gallery.map((g, i) => (
+              <figure key={g.id} className={g.aspect === 'portrait' ? 'md:row-span-2' : ''}>
+                <Pic
+                  name={PIC[g.src]}
+                  alt={g[lang].alt}
+                  priority={i < 2}
+                  sizes="(min-width: 768px) 40vw, 100vw"
+                  className={`w-full ${g.fit === 'contain' ? 'aspect-[4/3] bg-paper-light object-contain p-6' : g.aspect === 'portrait' ? 'aspect-[4/5] object-cover' : 'aspect-[3/2] object-cover'}`}
+                />
+                <figcaption className="mt-4 border-t border-ink pt-3">
+                  <span className="label text-ink-mute">{String(i + 1).padStart(2, '0')}</span>
+                  <h2 className="mt-1 text-xl font-bold">{g[lang].title}</h2>
+                  <p className="mt-1 text-ink-3">{g[lang].description}</p>
+                </figcaption>
+              </figure>
+            ))}
           </div>
-        </section>
-
-        {/* Gallery grid */}
-        <section className="border-y border-graphite-200 bg-concrete-50 py-10 md:py-16">
-          <div className="container-pdc">
-            <div className="grid gap-8 md:grid-cols-2 md:gap-10">
-              {gallery.map((item) => {
-                const copy = language === 'hr' ? item.hr : item.en;
-                return (
-                  <figure
-                    key={item.id}
-                    className="overflow-hidden rounded-2xl border border-graphite-200 bg-white shadow-card transition-shadow duration-300 hover:shadow-card-hover"
-                  >
-                    <div
-                      className={`relative overflow-hidden ${
-                        item.fit === 'contain' ? 'bg-white p-6' : 'bg-graphite-100'
-                      } ${item.aspect === 'portrait' ? 'aspect-[3/4]' : 'aspect-[3/2]'}`}
-                    >
-                      <img
-                        src={item.src}
-                        alt={copy.alt}
-                        loading="lazy"
-                        decoding="async"
-                        className={`h-full w-full ${
-                          item.fit === 'contain' ? 'object-contain' : 'object-cover'
-                        }`}
-                      />
-                    </div>
-                    <figcaption className="p-6 md:p-8">
-                      <h2 className="mb-2 font-display text-xl font-semibold text-graphite-950">
-                        {copy.title}
-                      </h2>
-                      <p className="leading-relaxed text-graphite-600">{copy.description}</p>
-                    </figcaption>
-                  </figure>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Final CTA */}
-        <section className="bg-concrete-100 py-20 md:py-24">
-          <div className="container-pdc">
-            <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl bg-blueprint p-10 text-center shadow-card-hover md:p-14">
-              <h2 className="font-display text-3xl font-bold text-white md:text-5xl">
-                {language === 'hr'
-                  ? 'Trebate sličnu izvedbu na svom projektu?'
-                  : 'Need similar execution on your project?'}
-              </h2>
-              <p className="mx-auto mt-4 mb-8 max-w-2xl text-lg text-graphite-200 md:text-xl">
-                {language === 'hr'
-                  ? 'Javite nam opis zahvata ili pošaljite nacrt. Javljamo se s prijedlogom izvedbe i ponudom.'
-                  : 'Send us a description or drawings. We respond with an execution proposal and quote.'}
-              </p>
-              <div className="flex flex-col justify-center gap-4 sm:flex-row">
-                <a href={`tel:${PHONE_NUMBER}`} className="btn-amber">
-                  <Phone className="h-5 w-5" />
-                  +385 91 945 1637
-                </a>
-                <Link
-                  to="/#contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 px-6 py-3.5 font-semibold text-white transition-all duration-200 hover:bg-white/10"
-                >
-                  <ArrowLeft className="h-5 w-5" />
-                  {t.contact.title}
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <BottomNav />
-
-      <footer className="bg-graphite-950 py-12 text-center text-sm text-graphite-400" role="contentinfo">
-        <div className="container-pdc">
-          © 2026 <span className="font-semibold text-white">PDC</span>. {t.footer.rights}
         </div>
-      </footer>
-    </div>
+      </section>
+      <ContactSection source="galerija" />
+    </>
   );
 }

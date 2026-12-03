@@ -1,0 +1,252 @@
+import type { Language } from '../i18n/translations';
+
+// Homepage copy. Facts only: every number here is also stated on the
+// equipment pages (WS 482 HF 730 mm, DD 250-E Ø 500 mm, QES 40 67 dB).
+
+const hr = {
+  nav: { services: 'Usluge', contractors: 'Za izvođače', gallery: 'Galerija', contact: 'Kontakt', call: 'Nazovite' },
+  hero: {
+    kicker: 'Dijamantno rezanje · bušenje · brušenje betona',
+    titleA: 'Režemo beton.',
+    titleB: 'Ne zgradu.',
+    lead:
+      'Otvori za vrata i prozore, rupe za napu i instalacije, ravni podovi. Dijamantnim alatom, bez udaraca u konstrukciju i bez prašine po stanu. Rijeka, Opatija, Krk i cijeli Kvarner.',
+    call: 'Nazovite',
+    whatsapp: 'Pošaljite fotografiju na WhatsApp',
+    note: 'Besplatna procjena · odgovor isti dan',
+  },
+  facts: [
+    { value: '730', unit: 'mm', label: 'dubina reza zidnom pilom u jednom prolazu' },
+    { value: 'Ø 500', unit: 'mm', label: 'najveći promjer dijamantnog bušenja' },
+    { value: '24–48', unit: 'h', label: 'izlazak na teren za hitne radove' },
+    { value: '15+', unit: 'god.', label: 'iskustva s armiranim betonom' },
+  ],
+  services: {
+    num: '01',
+    title: 'Što radimo',
+    lead: 'Svaka usluga ima svoju stranicu s detaljima, primjerima i čestim pitanjima.',
+    more: 'Detalji',
+    items: [
+      { slug: 'rezanje-betona-rijeka', name: 'Rezanje betona', use: 'Zidovi, ploče i podovi. Otvori za vrata, prozore i prolaze.', spec: 'do 730 mm' },
+      { slug: 'busenje-betona-rijeka', name: 'Bušenje betona', use: 'Rupe za napu, klimu, odvod, struju i vodu.', spec: 'Ø 32–202 mm' },
+      { slug: 'dijamantno-busenje-rijeka', name: 'Dijamantno bušenje velikih profila', use: 'Ventilacija, kanalizacija i prolazi kroz debeli armirani beton.', spec: 'do Ø 500 mm' },
+      { slug: 'izrada-otvora-rijeka', name: 'Izrada otvora', use: 'Novi otvor u nosivom zidu ili ploči, rezan na mjeru i izvađen u blokovima.', spec: 'po projektu' },
+      { slug: 'selektivno-rusenje-rijeka', name: 'Selektivno rušenje', use: 'Uklanjanje dijela konstrukcije bez štete na onome što ostaje.', spec: 'bez udaraca' },
+      { slug: 'brusenje-i-poliranje-betona-rijeka', name: 'Brušenje i poliranje betona', use: 'Izravnavanje, priprema za epoksid i mikrocement, polirani beton.', spec: 'bez prašine' },
+    ],
+    cities: 'Brušenje i poliranje i u:',
+  },
+  process: {
+    num: '02',
+    title: 'Kako to ide',
+    steps: [
+      { t: 'Pošaljite fotografiju', d: 'Slikajte zid ili ploču i napišite približne mjere. WhatsApp, e-mail ili obrazac ispod.' },
+      { t: 'Procjena i ponuda', d: 'Javimo se isti dan. Kad treba, dođemo izmjeriti na licu mjesta, bez naplate.' },
+      { t: 'Rez ili bušenje', d: 'Dijamantni alat s vodenim hlađenjem i usisom. Bez čekića, bez vibracija u konstrukciji.' },
+      { t: 'Odvoz i čišćenje', d: 'Izrezane blokove odnosimo, prostor ostavljamo spreman za sljedeće radove.' },
+    ],
+  },
+  equipment: {
+    num: '03',
+    title: 'Oprema',
+    lead: 'Radimo vlastitim strojevima. Kad na gradilištu nema struje, donosimo i agregat.',
+    items: [
+      { name: 'Husqvarna WS 482 HF', role: 'Zidna pila', spec: 'rez do 730 mm', href: '/partners/husqvarna' },
+      { name: 'Hilti DD 250-E / DD 150-U', role: 'Dijamantno bušenje', spec: 'krune Ø 8–500 mm', href: '/partners/hilti' },
+      { name: 'Husqvarna PG 5', role: 'Planetarna brusilica', spec: 'uz industrijski usisavač', href: '/usluge/brusenje-i-poliranje-betona-rijeka' },
+      { name: 'Atlas Copco QES 40', role: 'Tihi agregat', spec: '40 kVA · 67 dB', href: '/partners/atlas-copco' },
+    ],
+  },
+  contractors: {
+    num: '04',
+    title: 'Za izvođače i investitore',
+    lead: 'Radimo kao specijalistički kooperant na gradilištima: rezanje po projektu, koordinacija s nadzorom, rad u fazama i izvan radnog vremena kad treba.',
+    more: 'Otvori',
+  },
+  area: {
+    num: '05',
+    title: 'Gdje radimo',
+    lead: 'Sjedište je u Viškovu, pa smo u Rijeci i okolici najbrže. Za veće projekte dolazimo bilo gdje u Hrvatskoj.',
+    places: ['Rijeka', 'Viškovo', 'Kastav', 'Opatija', 'Matulji', 'Kostrena', 'Bakar', 'Crikvenica', 'Novi Vinodolski', 'Krk', 'Gorski kotar', 'Istra'],
+  },
+  faq: { num: '06', title: 'Česta pitanja' },
+  contact: {
+    num: '07',
+    title: 'Pošaljite upit',
+    lead: 'Najbrže je telefonom ili WhatsAppom. Ako vam je lakše pisati, ispunite obrazac i javit ćemo se isti radni dan.',
+    phone: 'Telefon',
+    whatsapp: 'WhatsApp',
+    email: 'E-mail',
+    address: 'Adresa',
+    hours: 'Radno vrijeme',
+    hoursValue: 'Pon–Pet 07–17 h, hitno i izvan toga',
+  },
+  form: {
+    name: 'Ime i prezime',
+    phone: 'Telefon',
+    location: 'Mjesto radova',
+    service: 'Što treba',
+    serviceOptions: ['Rezanje betona', 'Bušenje rupa', 'Izrada otvora', 'Brušenje / poliranje', 'Nešto drugo'],
+    message: 'Opis posla (debljina zida, mjere, kat...)',
+    photo: 'Fotografija (nije obavezno)',
+    submit: 'Pošalji upit',
+    sending: 'Šaljem…',
+    ok: 'Hvala! Upit je stigao, javit ćemo se danas ili prvi sljedeći radni dan.',
+    err: 'Slanje nije uspjelo. Nazovite nas na',
+    privacy: 'Podatke koristimo samo za odgovor na ovaj upit.',
+  },
+  footer: { services: 'Usluge', contractors: 'Za izvođače', company: 'PDC', rights: 'Sva prava pridržana.' },
+};
+
+type HomeCopy = typeof hr;
+
+const en: HomeCopy = {
+  nav: { services: 'Services', contractors: 'Contractors', gallery: 'Gallery', contact: 'Contact', call: 'Call' },
+  hero: {
+    kicker: 'Diamond cutting · core drilling · concrete grinding',
+    titleA: 'We cut concrete.',
+    titleB: 'Not the building.',
+    lead:
+      'Openings for doors and windows, holes for extractor hoods and services, level floors. Diamond tools, no impact on the structure, no dust in your home. Rijeka, Opatija, Krk and all of Kvarner.',
+    call: 'Call',
+    whatsapp: 'Send a photo on WhatsApp',
+    note: 'Free estimate · same-day reply',
+  },
+  facts: [
+    { value: '730', unit: 'mm', label: 'wall saw cutting depth in one pass' },
+    { value: 'Ø 500', unit: 'mm', label: 'largest core drilling diameter' },
+    { value: '24–48', unit: 'h', label: 'on site for urgent jobs' },
+    { value: '15+', unit: 'yrs', label: 'working with reinforced concrete' },
+  ],
+  services: {
+    num: '01',
+    title: 'What we do',
+    lead: 'Each service has its own page with details, examples and common questions.',
+    more: 'Details',
+    items: [
+      { slug: 'rezanje-betona-rijeka', name: 'Concrete cutting', use: 'Walls, slabs and floors. Openings for doors, windows and passages.', spec: 'up to 730 mm' },
+      { slug: 'busenje-betona-rijeka', name: 'Concrete drilling', use: 'Holes for hoods, AC, drains, power and water.', spec: 'Ø 32–202 mm' },
+      { slug: 'dijamantno-busenje-rijeka', name: 'Large-diameter core drilling', use: 'Ventilation, sewage and passages through thick reinforced concrete.', spec: 'up to Ø 500 mm' },
+      { slug: 'izrada-otvora-rijeka', name: 'Openings', use: 'A new opening in a load-bearing wall or slab, cut to size and lifted out in blocks.', spec: 'to drawings' },
+      { slug: 'selektivno-rusenje-rijeka', name: 'Selective demolition', use: 'Removing part of a structure without harming what stays.', spec: 'no impact' },
+      { slug: 'brusenje-i-poliranje-betona-rijeka', name: 'Concrete grinding & polishing', use: 'Levelling, prep for epoxy and microcement, polished concrete.', spec: 'dust-free' },
+    ],
+    cities: 'Grinding & polishing also in:',
+  },
+  process: {
+    num: '02',
+    title: 'How it works',
+    steps: [
+      { t: 'Send a photo', d: 'Snap the wall or slab and add rough dimensions. WhatsApp, e-mail or the form below.' },
+      { t: 'Estimate and quote', d: 'We reply the same day. If needed we measure on site, free of charge.' },
+      { t: 'Cut or drill', d: 'Water-cooled diamond tools with extraction. No hammering, no vibration in the structure.' },
+      { t: 'Removal and clean-up', d: 'We take the cut blocks away and leave the space ready for the next trade.' },
+    ],
+  },
+  equipment: {
+    num: '03',
+    title: 'Equipment',
+    lead: 'We work with our own machines. Where there is no power on site, we bring a generator.',
+    items: [
+      { name: 'Husqvarna WS 482 HF', role: 'Wall saw', spec: 'cuts up to 730 mm', href: '/partners/husqvarna' },
+      { name: 'Hilti DD 250-E / DD 150-U', role: 'Core drilling', spec: 'bits Ø 8–500 mm', href: '/partners/hilti' },
+      { name: 'Husqvarna PG 5', role: 'Planetary grinder', spec: 'with industrial vacuum', href: '/usluge/brusenje-i-poliranje-betona-rijeka' },
+      { name: 'Atlas Copco QES 40', role: 'Silent generator', spec: '40 kVA · 67 dB', href: '/partners/atlas-copco' },
+    ],
+  },
+  contractors: {
+    num: '04',
+    title: 'For contractors and developers',
+    lead: 'We work as a specialist subcontractor: cutting to drawings, coordination with supervision, phased work and off-hours when needed.',
+    more: 'Open',
+  },
+  area: {
+    num: '05',
+    title: 'Where we work',
+    lead: 'We are based in Viškovo, so Rijeka and surroundings are fastest. For larger projects we travel anywhere in Croatia.',
+    places: hr.area.places,
+  },
+  faq: { num: '06', title: 'Common questions' },
+  contact: {
+    num: '07',
+    title: 'Send an enquiry',
+    lead: 'Phone or WhatsApp is fastest. If you prefer writing, fill in the form and we will reply the same working day.',
+    phone: 'Phone',
+    whatsapp: 'WhatsApp',
+    email: 'E-mail',
+    address: 'Address',
+    hours: 'Hours',
+    hoursValue: 'Mon–Fri 07–17, urgent jobs outside hours',
+  },
+  form: {
+    name: 'Name',
+    phone: 'Phone',
+    location: 'Job location',
+    service: 'What you need',
+    serviceOptions: ['Concrete cutting', 'Drilling holes', 'New opening', 'Grinding / polishing', 'Something else'],
+    message: 'Describe the job (wall thickness, size, floor...)',
+    photo: 'Photo (optional)',
+    submit: 'Send enquiry',
+    sending: 'Sending…',
+    ok: 'Thank you! We received your enquiry and will reply today or the next working day.',
+    err: 'Sending failed. Please call us on',
+    privacy: 'We only use your details to answer this enquiry.',
+  },
+  footer: { services: 'Services', contractors: 'Contractors', company: 'PDC', rights: 'All rights reserved.' },
+};
+
+const de: HomeCopy = {
+  ...en,
+  nav: { services: 'Leistungen', contractors: 'Für Bauunternehmen', gallery: 'Galerie', contact: 'Kontakt', call: 'Anrufen' },
+  hero: {
+    kicker: 'Diamantschneiden · Kernbohrung · Betonschleifen',
+    titleA: 'Wir schneiden Beton.',
+    titleB: 'Nicht das Haus.',
+    lead:
+      'Öffnungen für Türen und Fenster, Bohrungen für Dunstabzug und Leitungen, ebene Böden. Mit Diamantwerkzeug, ohne Schläge in die Konstruktion und ohne Staub in der Wohnung. Rijeka, Opatija, Krk und die ganze Kvarner-Bucht.',
+    call: 'Anrufen',
+    whatsapp: 'Foto per WhatsApp senden',
+    note: 'Kostenlose Einschätzung · Antwort am selben Tag',
+  },
+  facts: [
+    { value: '730', unit: 'mm', label: 'Schnitttiefe der Wandsäge in einem Durchgang' },
+    { value: 'Ø 500', unit: 'mm', label: 'größter Kernbohrdurchmesser' },
+    { value: '24–48', unit: 'h', label: 'vor Ort bei dringenden Aufträgen' },
+    { value: '15+', unit: 'J.', label: 'Erfahrung mit Stahlbeton' },
+  ],
+  services: {
+    ...en.services,
+    title: 'Leistungen',
+    lead: 'Jede Leistung hat eine eigene Seite mit Details, Beispielen und häufigen Fragen.',
+    more: 'Details',
+    items: [
+      { slug: 'rezanje-betona-rijeka', name: 'Betonschneiden', use: 'Wände, Decken und Böden. Öffnungen für Türen, Fenster und Durchgänge.', spec: 'bis 730 mm' },
+      { slug: 'busenje-betona-rijeka', name: 'Betonbohren', use: 'Bohrungen für Dunstabzug, Klima, Abfluss, Strom und Wasser.', spec: 'Ø 32–202 mm' },
+      { slug: 'dijamantno-busenje-rijeka', name: 'Kernbohrung großer Durchmesser', use: 'Lüftung, Kanal und Durchbrüche durch dicken Stahlbeton.', spec: 'bis Ø 500 mm' },
+      { slug: 'izrada-otvora-rijeka', name: 'Wandöffnungen', use: 'Neue Öffnung in tragender Wand oder Decke, maßgenau geschnitten und in Blöcken entfernt.', spec: 'nach Plan' },
+      { slug: 'selektivno-rusenje-rijeka', name: 'Selektiver Rückbau', use: 'Teile der Konstruktion entfernen, ohne den Rest zu beschädigen.', spec: 'erschütterungsfrei' },
+      { slug: 'brusenje-i-poliranje-betona-rijeka', name: 'Betonschleifen & Polieren', use: 'Nivellieren, Vorbereitung für Epoxid und Mikrozement, polierter Beton.', spec: 'staubfrei' },
+    ],
+    cities: 'Schleifen & Polieren auch in:',
+  },
+  process: {
+    num: '02',
+    title: 'Ablauf',
+    steps: [
+      { t: 'Foto senden', d: 'Wand oder Decke fotografieren und ungefähre Maße angeben. WhatsApp, E-Mail oder Formular.' },
+      { t: 'Einschätzung und Angebot', d: 'Antwort am selben Tag. Bei Bedarf messen wir kostenlos vor Ort.' },
+      { t: 'Schneiden oder Bohren', d: 'Wassergekühltes Diamantwerkzeug mit Absaugung. Kein Stemmen, keine Erschütterung.' },
+      { t: 'Abtransport und Reinigung', d: 'Wir entfernen die Blöcke und hinterlassen den Raum bereit für das nächste Gewerk.' },
+    ],
+  },
+  equipment: { ...en.equipment, title: 'Ausrüstung', lead: 'Wir arbeiten mit eigenen Maschinen. Ohne Strom auf der Baustelle bringen wir einen Generator mit.' },
+  contractors: { ...en.contractors, title: 'Für Bauunternehmen und Investoren', lead: 'Wir arbeiten als spezialisierter Subunternehmer: Schneiden nach Plan, Abstimmung mit der Bauleitung, Arbeit in Phasen und außerhalb der Arbeitszeit.' },
+  area: { ...en.area, title: 'Einsatzgebiet', lead: 'Unser Sitz ist in Viškovo, daher sind wir in Rijeka und Umgebung am schnellsten. Größere Projekte in ganz Kroatien.' },
+  faq: { num: '06', title: 'Häufige Fragen' },
+  contact: { ...en.contact, title: 'Anfrage senden', lead: 'Am schnellsten per Telefon oder WhatsApp. Oder füllen Sie das Formular aus, wir antworten am selben Arbeitstag.', phone: 'Telefon', email: 'E-Mail', address: 'Adresse', hours: 'Arbeitszeit', hoursValue: 'Mo–Fr 07–17 Uhr, dringende Fälle auch außerhalb' },
+  form: { ...en.form, name: 'Name', phone: 'Telefon', location: 'Ort der Arbeiten', service: 'Was wird benötigt', serviceOptions: ['Betonschneiden', 'Bohrungen', 'Neue Öffnung', 'Schleifen / Polieren', 'Etwas anderes'], message: 'Beschreibung (Wandstärke, Maße, Stockwerk...)', photo: 'Foto (optional)', submit: 'Anfrage senden', sending: 'Wird gesendet…', ok: 'Danke! Ihre Anfrage ist angekommen, wir melden uns heute oder am nächsten Arbeitstag.', err: 'Senden fehlgeschlagen. Rufen Sie uns an:', privacy: 'Ihre Daten nutzen wir nur zur Beantwortung dieser Anfrage.' },
+  footer: { services: 'Leistungen', contractors: 'Für Bauunternehmen', company: 'PDC', rights: 'Alle Rechte vorbehalten.' },
+};
+
+export const homeCopy: Record<Language, HomeCopy> = { hr, en, de };
+export type { HomeCopy };

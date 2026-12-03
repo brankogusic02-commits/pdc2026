@@ -1,1 +1,9 @@
-/*  /index.html  200
+# Canonical host
+https://www.pdc.hr/*  https://pdc.hr/:splat  301!
+http://www.pdc.hr/*   https://pdc.hr/:splat  301!
+
+# Old URLs
+/partners/atlasCopco  /partners/atlas-copco  301
+/index.html           /                      301
+
+# Every page is prerendered to its own HTML file; unknown URLs get dist/404.html with status 404.
