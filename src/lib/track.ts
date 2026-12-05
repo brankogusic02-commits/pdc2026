@@ -12,6 +12,7 @@ declare global {
 }
 
 const ADS_ID = 'AW-11553437567';
+const LEGACY_ADS_EVENT = 'ads_conversion_busenje_betona_rijeka_1';
 
 type LeadKind = 'call' | 'whatsapp' | 'email' | 'lead';
 
@@ -27,6 +28,9 @@ export function trackLead(kind: LeadKind, params: Record<string, unknown> = {}) 
   if (typeof window === 'undefined') return;
   const page = window.location.pathname;
   window.gtag?.('event', GA_EVENT[kind], { page_path: page, ...params });
+  // The existing Google Ads conversion action listens for this event name.
+  // It used to fire on page load; now it fires only on a real call or enquiry.
+  if (kind === 'call' || kind === 'lead') window.gtag?.('event', LEGACY_ADS_EVENT, { page_path: page });
   const sendTo = ADS_CONVERSIONS[kind];
   if (sendTo) window.gtag?.('event', 'conversion', { send_to: sendTo });
   window.fbq?.('track', kind === 'lead' ? 'Lead' : 'Contact', { content_name: kind, page });
