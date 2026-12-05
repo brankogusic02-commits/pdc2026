@@ -1,131 +1,68 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --accent: #f5b301;
-    --ink: #141619;
-    --concrete: #f4f3f0;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    @apply bg-concrete-100 text-graphite-900 antialiased font-sans;
-    font-feature-settings: 'ss01', 'cv01';
+    @apply bg-paper font-sans text-ink antialiased;
+    font-stretch: 100%;
   }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    @apply font-display tracking-tightest text-graphite-950;
-    text-wrap: balance;
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: #f6c11f; color: #121315; }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible,
+  select:focus-visible, summary:focus-visible {
+    outline: 2px solid #f6c11f;
+    outline-offset: 3px;
   }
-
-  ::selection {
-    background-color: var(--accent);
-    color: #141619;
-  }
-
-  /* Visible keyboard focus everywhere */
-  a:focus-visible,
-  button:focus-visible,
-  [tabindex]:focus-visible {
-    @apply outline-none ring-2 ring-amber-500 ring-offset-2 ring-offset-concrete-100;
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
   }
 }
 
 @layer components {
-  /* Eyebrow / kicker label — datasheet styling */
-  .eyebrow {
-    @apply inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.22em] text-graphite-500;
+  .wrap { @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-10; }
+
+  /* Condensed display type, the face of the brand */
+  .display {
+    @apply font-extrabold leading-[0.92] tracking-tightest;
+    font-stretch: 72%;
+  }
+  .display-md {
+    @apply font-bold leading-[1.0] tracking-tight;
+    font-stretch: 80%;
   }
 
-  .eyebrow-amber {
-    @apply text-amber-700;
+  /* Technical label: section numbers, specs, captions */
+  .label {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.14em];
   }
 
-  /* Monospace technical spec chip: Ø 202 mm, 700 mm, 67 dB ... */
-  .spec-tag {
-    @apply inline-flex items-center gap-1.5 rounded-md border border-graphite-200 bg-white/70 px-2.5 py-1 font-mono text-xs font-medium text-graphite-700;
+  /* Buttons */
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 px-5 text-[15px] font-semibold transition-colors duration-150;
   }
+  .btn-signal { @apply btn bg-signal text-ink hover:bg-signal-hover; }
+  .btn-ink { @apply btn bg-ink text-paper-light hover:bg-ink-3; }
+  .btn-line { @apply btn border border-ink/80 text-ink hover:bg-ink hover:text-paper-light; }
+  .btn-line-light { @apply btn border border-paper-light/40 text-paper-light hover:bg-paper-light hover:text-ink; }
 
-  .spec-tag-dark {
-    @apply border-white/15 bg-white/5 text-graphite-100;
-  }
-
-  /* Primary CTA — "the cut" amber */
-  .btn-amber {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-amber-500 px-6 py-3.5 font-semibold text-graphite-950 shadow-amber transition-all duration-200 hover:bg-amber-400 hover:-translate-y-0.5 active:translate-y-0;
-  }
-
-  .btn-dark {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-graphite-900 px-6 py-3.5 font-semibold text-white transition-all duration-200 hover:bg-graphite-800 hover:-translate-y-0.5 active:translate-y-0;
-  }
-
-  .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-graphite-300 bg-transparent px-6 py-3.5 font-semibold text-graphite-800 transition-all duration-200 hover:border-graphite-400 hover:bg-white;
-  }
-
-  /* Backwards-compatible alias used by older landing-page markup */
-  .neo-button {
-    @apply btn-amber;
-  }
-
-  /* Signature: the kerf — a precise diamond-cut hairline */
-  .cut-line {
-    @apply relative h-px w-full bg-graphite-200;
-  }
-
-  .cut-line::after {
-    content: '';
-    @apply absolute left-0 top-1/2 h-[3px] w-24 -translate-y-1/2 bg-amber-500;
-  }
-
-  .kerf-bar {
-    @apply h-[3px] w-16 origin-left bg-amber-500;
-  }
-
-  /* Section heading underline accent */
-  .heading-kerf {
-    @apply relative inline-block pb-3;
-  }
-
-  .heading-kerf::after {
-    content: '';
-    @apply absolute bottom-0 left-0 h-[3px] w-14 bg-amber-500;
-  }
-}
-
-@layer utilities {
-  .container-pdc {
-    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
-  }
-
-  /* Subtle blueprint / concrete grid texture for dark sections */
-  .bg-blueprint {
-    background-color: #141619;
+  /* The kerf: a thin cut line with millimetre ticks */
+  .ruler {
+    height: 10px;
     background-image:
-      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-    background-size: 28px 28px;
+      linear-gradient(to right, currentColor 1px, transparent 1px),
+      linear-gradient(to right, currentColor 1px, transparent 1px);
+    background-size: 10px 4px, 50px 10px;
+    background-repeat: repeat-x;
+    background-position: left bottom, left bottom;
+    opacity: 0.55;
   }
-}
 
-/* Respect reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  .field {
+    @apply w-full border border-line bg-paper-light px-3.5 py-3 text-[15px] text-ink placeholder:text-ink-soft focus:border-ink;
   }
+
+  .prose-pdc p + p { @apply mt-4; }
 }
