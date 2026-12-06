@@ -13,6 +13,8 @@ export const ECO_DATA = [
 ] as const;
 
 const hr = {
+  trainedTitle: 'Husqvarna Superfloor™ izvođač',
+  trainedText: 'Školovani u Husqvarna Experience Centru u Athu, Belgija (2026.): brušenje, poliranje i priprema betonskih podova po Husqvarna Superfloor™ postupku.',
   before: 'Prije',
   after: 'Poslije',
   beforeAfterCaption: 'Isto skladište prije i nakon brušenja i poliranja.',
@@ -59,6 +61,8 @@ const hr = {
 type ProofCopy = typeof hr;
 
 const en: ProofCopy = {
+  trainedTitle: 'Husqvarna Superfloor™ contractor',
+  trainedText: 'Trained at the Husqvarna Experience Center in Ath, Belgium (2026): grinding, polishing and preparing concrete floors the Husqvarna Superfloor™ way.',
   before: 'Before',
   after: 'After',
   beforeAfterCaption: 'The same warehouse before and after grinding and polishing.',
@@ -98,6 +102,8 @@ const en: ProofCopy = {
 };
 
 const de: ProofCopy = {
+  trainedTitle: 'Husqvarna Superfloor™ Verarbeiter',
+  trainedText: 'Geschult im Husqvarna Experience Center in Ath, Belgien (2026): Schleifen, Polieren und Vorbereiten von Betonböden nach dem Husqvarna-Superfloor™-Verfahren.',
   before: 'Vorher',
   after: 'Nachher',
   beforeAfterCaption: 'Dieselbe Lagerhalle vor und nach dem Schleifen und Polieren.',

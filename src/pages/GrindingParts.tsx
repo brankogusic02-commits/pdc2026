@@ -96,6 +96,20 @@ function Meter({ n, label }: { n: number; label: string }) {
   );
 }
 
+function TrainedBadge() {
+  const { language } = useLanguage();
+  const p = proofCopy[language];
+  return (
+    <div className="flex items-start gap-4 border-l-4 border-signal bg-ink px-5 py-4 text-paper-light">
+      <span className="label mt-1 shrink-0 text-signal">✓</span>
+      <div>
+        <div className="font-bold">{p.trainedTitle}</div>
+        <div className="mt-1 text-sm text-paper-3">{p.trainedText}</div>
+      </div>
+    </div>
+  );
+}
+
 /** Homepage feature: before/after, benefits, key numbers, eco chart. */
 export function GrindingFeature() {
   const { language } = useLanguage();
@@ -107,6 +121,9 @@ export function GrindingFeature() {
         <div className="wrap">
           <SectionHead num={g.num} title={g.title} lead={g.lead} />
           <p className="label mt-6 text-ink-mute md:ml-[16.666%]">{g.kicker}</p>
+          <div className="mt-6 md:ml-[16.666%] lg:max-w-3xl">
+            <TrainedBadge />
+          </div>
           <div className="mt-10 md:ml-[16.666%]">
             <BeforeAfter />
           </div>
@@ -166,6 +183,9 @@ export function GrindingDetails() {
       <section className="py-20 md:py-28">
         <div className="wrap">
           <SectionHead title={g.finishTitle} lead={g.finishLead} />
+          <div className="mt-8 md:ml-[16.666%] lg:max-w-3xl">
+            <TrainedBadge />
+          </div>
           <div className="mt-12 grid gap-10 md:ml-[16.666%] lg:grid-cols-2">
             <figure>
               <Pic name="sf-finishes" sizes="(min-width: 1024px) 40vw, 100vw" alt={p.finishesCaption} className="w-full" />
