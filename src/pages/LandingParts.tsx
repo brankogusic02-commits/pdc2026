@@ -12,6 +12,21 @@ export const IMAGE_FOR: Record<string, PicName> = {
   concreteGrinderHeads: 'grinder-heads',
 };
 
+/** Describes what each photo actually shows (manufacturer photos). */
+export const PIC_ALT: Partial<Record<PicName, Record<'hr' | 'en' | 'de', string>>> = {
+  blade: { hr: 'Zidna pila i hidraulički agregat na gradilištu (foto: Husqvarna)', en: 'Wall saw and power pack on site (photo: Husqvarna)', de: 'Wandsäge und Hydraulikaggregat auf der Baustelle (Foto: Husqvarna)' },
+  cutting: { hr: 'Radnik drži dijamantni list zidne pile (foto: Husqvarna)', en: 'Worker holding a wall saw diamond blade (photo: Husqvarna)', de: 'Arbeiter mit Diamantblatt der Wandsäge (Foto: Husqvarna)' },
+  'saw-cart': { hr: 'Zidna pila na kolicima na gradilištu (foto: Husqvarna)', en: 'Wall saw on its cart on site (photo: Husqvarna)', de: 'Wandsäge auf dem Transportwagen (Foto: Husqvarna)' },
+  drilling: { hr: 'Dijamantno bušenje betona bušilicom na stalku (foto: Husqvarna)', en: 'Core drilling concrete with a stand-mounted drill (photo: Husqvarna)', de: 'Kernbohrung in Beton mit Bohrständer (Foto: Husqvarna)' },
+  opening: { hr: 'Radnik postavlja veliki list zidne pile na tračnicu na zidu (foto: Husqvarna)', en: 'Fitting a large blade to a track-mounted wall saw (photo: Husqvarna)', de: 'Großes Blatt wird an der Wandsäge auf der Schiene montiert (Foto: Husqvarna)' },
+  lineup: { hr: 'Zidna pila, bušilica i ručne rezačice na gradilištu (foto: Husqvarna)', en: 'Wall saw, core drill and hand saws on site (photo: Husqvarna)', de: 'Wandsäge, Kernbohrgerät und Handtrennschleifer (Foto: Husqvarna)' },
+  'drill-setup': { hr: 'Zidna pila i ručna rezačica pripremljene na gradilištu (foto: Husqvarna)', en: 'Wall saw and hand saw set up on site (photo: Husqvarna)', de: 'Wandsäge und Trennschleifer auf der Baustelle (Foto: Husqvarna)' },
+  dm400: { hr: 'Husqvarna DM 400 bušilica na stalku s dijamantnom krunom (foto: Husqvarna)', en: 'Husqvarna DM 400 core drill on its stand with a diamond core bit (photo: Husqvarna)', de: 'Husqvarna DM 400 Kernbohrgerät im Bohrständer mit Diamantbohrkrone (Foto: Husqvarna)' },
+  ws482: { hr: 'Zidna pila s velikim listom uz betonski zid (foto: Husqvarna)', en: 'Husqvarna WS 482 HF wall saw with a large blade (photo: Husqvarna)', de: 'Husqvarna WS 482 HF Wandsäge mit großem Blatt (Foto: Husqvarna)' },
+  'sf-hall': { hr: 'Brušeni i polirani betonski pod u hali (foto: Husqvarna Superfloor™)', en: 'Ground and polished concrete floor in a hall (photo: Husqvarna Superfloor™)', de: 'Geschliffener und polierter Betonboden in einer Halle (Foto: Husqvarna Superfloor™)' },
+  grinder: { hr: 'Husqvarna PG 5 planetarna brusilica (foto: Husqvarna)', en: 'Husqvarna PG 5 planetary grinder (photo: Husqvarna)', de: 'Husqvarna PG 5 Planetenschleifer (Foto: Husqvarna)' },
+};
+
 export function Breadcrumb({ current }: { current: string }) {
   return (
     <nav aria-label="Breadcrumb" className="wrap pt-6">
@@ -51,7 +66,14 @@ export function LandingHero({
     <section className="wrap grid gap-10 pb-16 pt-8 lg:grid-cols-12 lg:gap-14 lg:pb-24">
       <div className="lg:col-span-7">
         <p className="label inline-block bg-signal px-2 py-1 text-ink">{badge}</p>
-        <h1 className="display mt-6 text-[2.6rem] sm:text-6xl xl:text-[4.6rem]">{h1}</h1>
+        <h1 className="display mt-6 text-[2.3rem] leading-[1.02] sm:text-6xl xl:text-[4.6rem]">
+          {h1.split(' – ')[0]}
+          {h1.includes(' – ') && (
+            <span className="mt-3 block font-sans text-xl font-semibold normal-case leading-snug tracking-normal text-ink-3 sm:text-2xl">
+              {((t) => t.charAt(0).toUpperCase() + t.slice(1))(h1.split(' – ').slice(1).join(' – '))}
+            </span>
+          )}
+        </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-3">{subtitle}</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <a href={`tel:${SITE.phone}`} data-track="landing-hero" className="btn-signal">
@@ -79,7 +101,7 @@ export function LandingHero({
           priority
           sizes="(min-width: 1024px) 40vw, 100vw"
           alt={alt}
-          className={`aspect-[4/5] w-full ${fit === 'contain' ? 'bg-paper-light object-contain p-6' : 'object-cover'}`}
+          className={`aspect-[4/3] w-full lg:aspect-[4/5] ${fit === 'contain' ? 'bg-paper-light object-contain p-6' : 'object-cover'}`}
         />
       </div>
     </section>

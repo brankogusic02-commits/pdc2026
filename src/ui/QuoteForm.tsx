@@ -1,21 +1,23 @@
 import { useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { useLanguage } from '../i18n';
 import { homeCopy } from '../content/home';
 import { SITE } from '../site';
 import { trackLead } from '../lib/track';
 
-type State = 'idle' | 'sending' | 'ok' | 'err';
+type State = 'idle' | 'sending' | 'ok' | 'err' | 'big';
 
 /**
  * Enquiry form handled by Netlify Forms (detected in the prerendered HTML).
  * Submissions appear in Netlify > Forms > "upit" and can be forwarded by e-mail.
  */
-/** Index into form.serviceOptions: 0 cutting, 1 drilling, 2 opening, 3 grinding, 4 other. */
+/** Index into form.serviceOptions: 0 cutting, 1 drilling, 2 opening, 3 grinding, 4 selective demolition, 5 other. */
 export function serviceIndexFor(path: string): number | undefined {
   if (/brusenje|poliranje/.test(path)) return 3;
   if (/otvor|okna/.test(path)) return 2;
   if (/busenje/.test(path)) return 1;
-  if (/rezanje|rusenje/.test(path)) return 0;
+  if (/rusenje/.test(path)) return 4;
+  if (/rezanje/.test(path)) return 0;
   return undefined;
 }
 
@@ -27,6 +29,13 @@ export function QuoteForm({ source, dark, service }: { source: string; dark?: bo
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
+    const bytes = [...form.querySelectorAll<HTMLInputElement>('input[type=file]')]
+      .flatMap((i) => [...(i.files ?? [])])
+      .reduce((sum, f) => sum + f.size, 0);
+    if (bytes > 8 * 1024 * 1024) {
+      setState('big');
+      return;
+    }
     setState('sending');
     try {
       const res = await fetch('/', { method: 'POST', body: new FormData(form) });
@@ -40,6 +49,12 @@ export function QuoteForm({ source, dark, service }: { source: string; dark?: bo
   }
 
   const labelCls = `label mb-2 block ${dark ? 'text-ink-soft' : 'text-ink-mute'}`;
+  const req = (
+    <span className={dark ? 'text-signal' : 'text-signal-ink'} title={f.required}>
+      {' '}*<span className="sr-only"> ({f.required})</span>
+    </span>
+  );
+  const fileCls = `block w-full text-sm file:mr-4 file:border-0 file:bg-ink file:px-4 file:py-2.5 file:font-semibold file:text-paper-light ${dark ? 'text-paper-3' : 'text-ink-3'}`;
 
   if (state === 'ok') {
     return (
@@ -67,15 +82,15 @@ export function QuoteForm({ source, dark, service }: { source: string; dark?: bo
         </label>
       </p>
       <div>
-        <label htmlFor={`n-${source}`} className={labelCls}>{f.name}</label>
+        <label htmlFor={`n-${source}`} className={labelCls}>{f.name}{req}</label>
         <input id={`n-${source}`} name="ime" required autoComplete="name" className="field" />
       </div>
       <div>
-        <label htmlFor={`p-${source}`} className={labelCls}>{f.phone}</label>
+        <label htmlFor={`p-${source}`} className={labelCls}>{f.phone}{req}</label>
         <input id={`p-${source}`} name="telefon" type="tel" required autoComplete="tel" inputMode="tel" className="field" />
       </div>
       <div>
-        <label htmlFor={`e-${source}`} className={labelCls}>{f.email}</label>
+        <label htmlFor={`e-${source}`} className={labelCls}>{f.email}{req}</label>
         <input id={`e-${source}`} name="email" type="email" required autoComplete="email" inputMode="email" className="field" />
       </div>
       <div>
@@ -84,7 +99,7 @@ export function QuoteForm({ source, dark, service }: { source: string; dark?: bo
       </div>
       <div className="sm:col-span-2">
         <label htmlFor={`s-${source}`} className={labelCls}>{f.service}</label>
-        <select id={`s-${source}`} name="usluga" className="field" defaultValue={service === undefined ? '' : f.serviceOptions[service]}>
+        <select key={language} id={`s-${source}`} name="usluga" className="field" defaultValue={service === undefined ? '' : f.serviceOptions[service]}>
           {service === undefined && <option value="">{f.servicePick}</option>}
           {f.serviceOptions.map((o) => (
             <option key={o}>{o}</option>
@@ -97,20 +112,27 @@ export function QuoteForm({ source, dark, service }: { source: string; dark?: bo
       </div>
       <div className="sm:col-span-2">
         <label htmlFor={`f-${source}`} className={labelCls}>{f.photo}</label>
-        <input
-          id={`f-${source}`}
-          name="fotografija"
-          type="file"
-          accept="image/*"
-          className={`block w-full text-sm file:mr-4 file:border-0 file:bg-ink file:px-4 file:py-2.5 file:font-semibold file:text-paper-light ${dark ? 'text-paper-3' : 'text-ink-3'}`}
-        />
+        <div className="grid gap-3">
+          <input id={`f-${source}`} name="fotografija" type="file" accept="image/*" className={fileCls} />
+          <input name="fotografija2" type="file" accept="image/*" aria-label={`${f.photo} 2`} className={fileCls} />
+          <input name="fotografija3" type="file" accept="image/*" aria-label={`${f.photo} 3`} className={fileCls} />
+        </div>
       </div>
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className={`text-sm ${dark ? 'text-ink-soft' : 'text-ink-mute'}`}>{f.privacy}</p>
+        <p className={`text-sm ${dark ? 'text-ink-soft' : 'text-ink-mute'}`}>
+          <span aria-hidden="true">* {f.required} · </span>
+          {f.privacy}{' '}
+          <Link to="/privatnost" className="underline underline-offset-2">{f.privacyLink}</Link>
+        </p>
         <button type="submit" className="btn-signal min-w-[200px]" disabled={state === 'sending'}>
           {state === 'sending' ? f.sending : f.submit}
         </button>
       </div>
+      {state === 'big' && (
+        <p className="text-sm font-semibold text-red-700 sm:col-span-2" role="alert">
+          {f.tooBig} <a href={SITE.whatsapp} target="_blank" rel="noopener" className="underline">WhatsApp</a>
+        </p>
+      )}
       {state === 'err' && (
         <p className="text-sm font-semibold text-red-700 sm:col-span-2" role="alert">
           {f.err} <a href={`tel:${SITE.phone}`} className="underline">{SITE.phoneDisplay}</a>

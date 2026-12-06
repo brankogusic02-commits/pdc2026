@@ -65,176 +65,85 @@ export const b2bLandingPages: B2BPagesByLang = {
   hr: {
     'kooperanti-za-rezanje-betona': {
       slug: 'kooperanti-za-rezanje-betona',
-      breadcrumb: 'Kooperanti za rezanje betona',
+      breadcrumb: 'PDC kao kooperant',
       meta: {
-        title: 'Kooperanti za rezanje betona | Specijalistički podizvođač – PDC',
+        title: 'PDC kao kooperant za rezanje i bušenje betona | Rijeka, Kvarner',
         description:
-          'PDC kao specijalistički kooperant za rezanje betona i armiranog betona na zahtjevnim gradilištima. Brza mobilizacija, kontrolirana izvedba, koordinacija s izvođačima.',
+          'PDC radi kao kooperant (podizvođač) za dijamantno rezanje i bušenje armiranog betona. Zidna pila do 430 mm, bušenje Ø 32–160 mm. Hitni radovi najčešće u roku 24–48 sati.',
       },
       hero: {
-        badge: 'Kooperanti i podizvođači',
-        h1: 'Specijalistički kooperant za rezanje betona na zahtjevnim gradilištima',
+        badge: 'Za izvođače i investitore',
+        h1: 'PDC kao kooperant za rezanje i bušenje betona',
         subtitle:
-          'PDC se uključuje u projekte kao fokusirani podizvođač za dijamantno rezanje armiranog betona – za planirane faze, urgentne intervencije i tehnički osjetljive zahvate na aktivnim gradilištima.',
-        ctaPrimary: 'Pošaljite opis projekta',
-        ctaSecondary: 'Nazovite voditelja',
+          'Glavni izvođač nas angažira za dio posla u armiranom betonu: rezanje zidnom pilom do 430 mm debljine, bušenje Ø 32–160 mm, selektivno rušenje i brušenje podova. Ostale radove ne preuzimamo.',
+        ctaPrimary: 'Pošaljite opis posla',
+        ctaSecondary: 'Nazovite',
         imageKey: 'diamondCutting',
-        trustPoints: [
-          'Brza mobilizacija tima i opreme',
-          'Koordinacija s ostalim izvođačima',
-          'Izvedba prema projektu i statici',
-        ],
+        trustPoints: ['Hitni radovi najčešće u roku 24–48 h', 'Rezanje do 430 mm, bušenje do Ø 160 mm', 'Rad prema projektu i statici'],
       },
       scenarios: {
-        title: 'Tipične situacije za angažman kooperanta',
-        intro:
-          'Izvođači i investitori angažiraju PDC ondje gdje je potrebna specijalizirana dijamantna tehnika koju vlastiti resursi ne pokrivaju – bilo zbog opreme, iskustva ili vremenskih rokova.',
+        title: 'Kada nas izvođači zovu',
+        intro: 'Kad za posao treba dijamantna oprema koju nemaju ili kad im ponestane ljudi.',
         items: [
-          {
-            title: 'Tehnički osjetljive faze izvedbe',
-            description:
-              'Rezanje armiranog betona u fazama gdje udarne tehnike nisu opcija – u naseljenim zgradama, aktivnim poslovnim prostorima ili u blizini osjetljive opreme.',
-          },
-          {
-            title: 'Pokrivanje vršnog opterećenja gradilišta',
-            description:
-              'Dolazimo kao dodatni resurs kad se termini stežu i vlastiti tim ne može istovremeno pokriti sve betonske intervencije.',
-          },
-          {
-            title: 'Urgentne intervencije i sanacije',
-            description:
-              'Brza mobilizacija za hitna rezanja zbog izmjena projekta, grešaka u izvedbi ili otkrivenih problema tijekom građevinskih radova.',
-          },
-          {
-            title: 'Specijalizirani zahvati izvan standardnog repertoara',
-            description:
-              'Rezovi do 430 mm debljine, zahtjevne pozicije, rad u visinama, suženim prostorima i drugim uvjetima koji zahtijevaju dijamantnu opremu i iskusne operatere.',
-          },
-          {
-            title: 'Dugoročna podrška kao stalni kooperant',
-            description:
-              'Kontinuirana suradnja s građevinskim tvrtkama koje redovito trebaju dijamantno rezanje i bušenje kao dio svojih projekata.',
-          },
-          {
-            title: 'Brušenje i priprema betonskih podova',
-            description:
-              'Brušenje podova i priprema podloge za epoksid, mikrocement ili završne obloge, te polirani beton po Husqvarna Superfloor™ postupku za skladišta, garaže i poslovne prostore.',
-          },
+          { title: 'Zgrade koje se koriste', description: 'Rezanje i bušenje bez udaraca, tiše od štemanja, u stanovima, uredima i trgovinama koji rade.' },
+          { title: 'Kad vašem timu fale ljudi', description: 'Preuzimamo rezanje i bušenje dok vaš tim radi ostalo.' },
+          { title: 'Hitne intervencije', description: 'Izmjena projekta ili greška u izvedbi: za hitne radove dolazimo najčešće u roku 24–48 sati.' },
+          { title: 'Zahtjevne pozicije', description: 'Rezovi do 430 mm debljine, rad na visini i u skučenim prostorima.' },
+          { title: 'Brušenje betonskih podova', description: 'Priprema podloge za epoksid, mikrocement ili završne obloge te polirani beton. Husqvarna Superfloor™ izvođač, školovani u Husqvarna Experience Centru u Athu, Belgija (2026.).' },
         ],
       },
       whySpecialist: {
-        title: 'Zašto specijalistička izvedba smanjuje rizik projekta',
-        intro:
-          'Rezanje armiranog betona je jedan od onih zahvata gdje se posljedice loše izvedbe vide tek kasnije – u statici, rokovima i dodatnim troškovima sanacije.',
+        title: 'Zašto dijamantna tehnika',
+        intro: 'Pila i kruna režu beton i armaturu bez udaraca, pa se vibracije ne prenose na ostatak konstrukcije.',
         items: [
-          {
-            title: 'Kontrolirani utjecaj na konstrukciju',
-            description:
-              'Dijamantna tehnika ne prenosi udarne vibracije na okolne elemente, što je ključno kod zahvata na aktivnim objektima, u blizini opreme ili na starijim konstrukcijama.',
-          },
-          {
-            title: 'Precizna izvedba prema dokumentaciji',
-            description:
-              'Rezovi se izvode prema izvedbenom projektu i statičkim crtežima – bez improvizacije koja bi kasnije komplicirala oslonce, armaturu ili nastavak radova.',
-          },
-          {
-            title: 'Manje zastoja na gradilištu',
-            description:
-              'Čisti, precizni rezovi znače manje dodatne obrade i manje blokiranja ostalih struka – stolarija, instalateri i zidari nastavljaju rad bez čekanja.',
-          },
-          {
-            title: 'Predvidiv ishod za voditelja projekta',
-            description:
-              'Specijalist donosi iskustvo u procjeni rizika i vremena izvedbe, što voditeljima projekta olakšava planiranje termina i resursa drugih izvođača.',
-          },
+          { title: 'Bez udarnih vibracija', description: 'Važno u starijim zgradama i blizu osjetljive opreme.' },
+          { title: 'Ravni rubovi', description: 'Manje dorade, pa stolari, instalateri i zidari mogu odmah nastaviti.' },
         ],
       },
       whyChoose: {
-        title: 'Zašto izvođači i investitori odabiru PDC',
+        title: 'Zašto PDC',
         items: [
-          {
-            title: 'Fokus na dijamantnu tehniku',
-            description:
-              'PDC ne radi sve. Bavimo se dijamantnim rezanjem, bušenjem i brušenjem betona, pa su oprema i iskustvo posvećeni točno tome.',
-          },
-          {
-            title: 'Brza mobilizacija na Kvarneru',
-            description:
-              'Pokrivamo Rijeku, Viškovo, Kastav, Opatiju, Crikvenicu i Krk. Za urgentne intervencije najčešće izlazimo u roku od 24–48 sati.',
-          },
-          {
-            title: 'Koordinacija s ostalim izvođačima',
-            description:
-              'Navikli smo raditi kao dio većeg tima – termin izlaska, pristup, zaštita okolnih elemenata i čišćenje usklađuju se s voditeljem gradilišta.',
-          },
-          {
-            title: 'Profesionalna oprema za zahtjevne zadatke',
-            description:
-              'Husqvarna zidne pile i Hilti sustavi dijamantnog bušenja za rad u armiranom betonu, uz aktivnu kontrolu momenta i vodeno hlađenje.',
-          },
+          { title: 'Specijalizirani podizvođač', description: 'Bavimo se rezanjem, bušenjem i brušenjem betona te selektivnim rušenjem.' },
+          { title: 'Rijeka i Kvarner', description: 'Rijeka, Viškovo, Kastav, Opatija, Crikvenica i Krk. Hitni radovi najčešće u roku 24–48 sati.' },
+          { title: 'Oprema', description: 'Zidna pila Husqvarna WS 482 HF (do 430 mm), bušilice Hilti DD 250-E, DD 150-U i Husqvarna DM 400 sa stalkom. Režemo i bušimo s vodenim hlađenjem.' },
+          { title: 'Dogovor s voditeljem gradilišta', description: 'Termin, pristup, zaštitu i čišćenje dogovaramo s voditeljem gradilišta. Odvoz otpada po dogovoru.' },
         ],
       },
       cooperation: {
-        title: 'PDC kao specijalistički podizvođač',
-        intro:
-          'PDC se angažira kao fokusirani kooperant za betonske intervencije – bez preuzimanja dijelova posla koji ne spadaju u specijalnost. Time se zadržava jasna odgovornost između izvođača, specijalista i nadzora.',
+        title: 'Kako surađujemo',
+        intro: 'Radimo kao podizvođač glavnog izvođača ili izravno za investitora, za točno dogovoreni dio posla.',
         bullets: [
-          'Jasno definiran opseg rada i odgovornost',
-          'Ugovorni model prilagođen podizvođačkoj suradnji',
-          'Koordinacija s voditeljem gradilišta i ostalim strukama',
-          'Fleksibilnost kod planiranih i neplaniranih termina',
-          'Pridržavanje HSE standarda i sigurnosnih protokola gradilišta',
-          'Dokumentacija izvedbe na zahtjev investitora ili nadzora',
+          'Opseg posla i odgovornost dogovaramo unaprijed',
+          'Termine usklađujemo s voditeljem gradilišta',
+          'Radimo prema pravilima zaštite na radu gradilišta',
+          'Fotografije i kratak opis izvedenih radova na zahtjev',
         ],
       },
       siteTypes: {
-        title: 'Tipovi gradilišta na kojima PDC redovito radi',
-        intro:
-          'Projekti na kojima nas angažiraju kreću se od stambenih višekatnica do industrijskih pogona i infrastrukture.',
+        title: 'Na kakvim gradilištima možemo raditi',
+        intro: 'Stambeni, poslovni i industrijski objekti.',
         items: [
-          'Stambene višekatnice u rekonstrukciji i nadogradnji',
-          'Poslovni i trgovački objekti u adaptaciji',
-          'Industrijski pogoni i proizvodne hale',
-          'Podzemne garaže i logistički centri',
-          'Javni i institucionalni objekti',
-          'Infrastrukturni objekti i tehnički prostori',
-          'Hotelski i turistički kompleksi',
+          'Stambene zgrade u obnovi i nadogradnji',
+          'Poslovni i trgovački prostori',
+          'Hoteli i turistički objekti',
+          'Proizvodne hale i skladišta',
+          'Podzemne garaže',
+          'Javni objekti',
         ],
       },
       faq: {
         title: 'Česta pitanja izvođača i investitora',
         items: [
-          {
-            question: 'Možete li doći na gradilište samo za specifičnu fazu?',
-            answer:
-              'Da. Angažiramo se točno za onaj dio posla koji zahtijeva specijalističku dijamantnu tehniku – bez preuzimanja drugih struka. Opseg i termin definiraju se s voditeljem gradilišta.',
-          },
-          {
-            question: 'Kako se dogovara suradnja i ugovorni odnos?',
-            answer:
-              'Radimo i kao direktni podizvođač glavnom izvođaču i kao specijalistički kooperant prema potpisanom ugovoru s investitorom. Ugovorni model se prilagođava projektu.',
-          },
-          {
-            question: 'Koliko brzo možete mobilizirati tim?',
-            answer:
-              'Za projekte u Rijeci i na Kvarneru najčešće u roku od 24–48 sati za urgentne intervencije. Veći planirani zahvati usuglašavaju se prema terminu gradilišta.',
-          },
-          {
-            question: 'Radite li po izvedbenom projektu i statici?',
-            answer:
-              'Da. Rezovi se planiraju prema projektnoj dokumentaciji i statičkim crtežima. Po potrebi se koordiniramo s projektantom i nadzornim inženjerom prije početka zahvata.',
-          },
-          {
-            question: 'Pružate li dokumentaciju izvedbe?',
-            answer:
-              'Na zahtjev investitora ili nadzora dostavljamo izvještaj o izvedenim radovima, fotografije i osnovne zapise o opsegu zahvata.',
-          },
+          { question: 'Možete li doći samo za jednu fazu?', answer: 'Da. Dolazimo za dogovoreno rezanje, bušenje ili brušenje; ostale radove ne preuzimamo.' },
+          { question: 'Kako se dogovara suradnja?', answer: 'Radimo kao podizvođač glavnog izvođača ili izravno za investitora. Opseg i termin upisujemo u ponudu ili ugovor.' },
+          { question: 'Koliko brzo možete doći?', answer: 'Za hitne radove u Rijeci i na Kvarneru najčešće u roku 24–48 sati. Planirane radove usklađujemo s rasporedom gradilišta.' },
+          { question: 'Što ako je beton deblji od 430 mm?', answer: 'Zidnom pilom režemo do 430 mm debljine. Za deblje elemente pošaljite mjere i fotografije, predložit ćemo rješenje.' },
+          { question: 'Radite li prema projektu i statici?', answer: 'Da. Za otvore u nosivim zidovima rješenje i nadvoj određuje statičar (projektant); mi režemo prema tom rješenju.' },
         ],
       },
       finalCta: {
-        title: 'Trebate specijalističkog kooperanta za rezanje betona?',
-        description:
-          'Pošaljite opis projekta, projektnu dokumentaciju ili kratki opis faze u kojoj nas trebate. Javljamo se s prijedlogom izvedbe, terminom i ponudom.',
+        title: 'Trebate kooperanta za rezanje ili bušenje betona?',
+        description: 'Pošaljite opis posla, nacrt ili fotografije. Javljamo se s prijedlogom izvedbe, terminom i ponudom.',
       },
       relatedConsumerSlug: 'rezanje-betona-rijeka',
     },
@@ -243,169 +152,80 @@ export const b2bLandingPages: B2BPagesByLang = {
       slug: 'industrijsko-rezanje-armiranog-betona',
       breadcrumb: 'Industrijsko rezanje armiranog betona',
       meta: {
-        title: 'Industrijsko rezanje armiranog betona | Specijalistička izvedba – PDC',
+        title: 'Industrijsko rezanje armiranog betona | PDC Rijeka',
         description:
-          'Industrijsko dijamantno rezanje armiranog betona u proizvodnim pogonima, halama i infrastrukturnim objektima. Bez prekidanja susjednih procesa.',
+          'Dijamantno rezanje armiranog betona u halama, skladištima i garažama, do 430 mm debljine. Bez udaraca, s vodenim hlađenjem, prema pravilima zaštite na radu objekta.',
       },
       hero: {
-        badge: 'Industrijsko rezanje',
-        h1: 'Industrijsko rezanje armiranog betona – kontrolirana izvedba na aktivnim pogonima',
+        badge: 'Industrijski objekti',
+        h1: 'Industrijsko rezanje armiranog betona u objektima koji rade',
         subtitle:
-          'Dijamantno rezanje armiranog betona u proizvodnim halama, industrijskim pogonima, logističkim centrima i infrastrukturnim objektima – uz kontrolirani utjecaj na susjedne procese i opremu.',
-        ctaPrimary: 'Pošaljite projekt',
-        ctaSecondary: 'Nazovite voditelja',
+          'Režemo podove, zidove i ploče u halama, skladištima i garažama. Radimo bez udaraca, s vodenim hlađenjem i prema pravilima zaštite na radu objekta.',
+        ctaPrimary: 'Pošaljite opis posla',
+        ctaSecondary: 'Nazovite',
         imageKey: 'diamondCutting',
-        trustPoints: [
-          'Rad bez udarnih vibracija',
-          'Minimalan utjecaj na pogon',
-          'Dokumentirana izvedba',
-        ],
+        trustPoints: ['Bez udarnih vibracija', 'Rezanje do 430 mm debljine', 'Termini izvan smjene po dogovoru'],
       },
       scenarios: {
-        title: 'Kada je potrebno industrijsko rezanje betona',
-        intro:
-          'Industrijsko rezanje traži kontrolirani pristup – pogon često radi, oprema je osjetljiva, a svaki prekid proizvodnje stvara štetu. Tipične situacije:',
+        title: 'Tipični zahvati',
+        intro: 'Hala ili skladište često radi dok režemo, pa posao planiramo s voditeljem objekta.',
         items: [
-          {
-            title: 'Rezanje industrijskih podova i ploča',
-            description:
-              'Otvori i rezovi u debelim armiranim industrijskim podovima za nove temelje, kanale, revizione otvore i instalacijske prolaze.',
-          },
-          {
-            title: 'Modifikacije proizvodnih hala',
-            description:
-              'Zahvati u armiranom betonu prilikom preuređenja proizvodnih linija, dodavanja nove opreme ili preraspodjele prostora.',
-          },
-          {
-            title: 'Infrastrukturne intervencije',
-            description:
-              'Rezanje betona u energetskim, vodoopskrbnim i prometnim objektima, uz poštivanje ograničenja i sigurnosnih pravila operatera.',
-          },
-          {
-            title: 'Logistički centri i garaže',
-            description:
-              'Zahvati u podzemnim garažama, skladištima i logističkim centrima, često u uvjetima ograničene visine i pristupa.',
-          },
-          {
-            title: 'Zahvati u fazama bez prekida pogona',
-            description:
-              'Izvedba u smjenama, vikendom ili noćnim terminima kako bi se zadržala proizvodnja u okolnim zonama.',
-          },
+          { title: 'Otvori u industrijskim podovima', description: 'Za temelje strojeva, kanale, revizijske otvore i prolaze instalacija.' },
+          { title: 'Preuređenje proizvodnje', description: 'Rezovi u zidovima i pločama kod premještanja linija ili ugradnje nove opreme.' },
+          { title: 'Garaže i skladišta', description: 'Radimo i ondje gdje je strop nizak, a pristup ograničen.' },
+          { title: 'Rad po fazama', description: 'Po zonama, u smjenama, vikendom ili noću, po dogovoru, da ostatak objekta radi.' },
         ],
       },
       whySpecialist: {
-        title: 'Zašto industrijski zahvati traže specijalističku izvedbu',
-        intro:
-          'U industrijskim uvjetima trošak pogreške nije samo građevinski – mjeri se i u zastoju proizvodnje, opreme i logistike.',
+        title: 'Zašto dijamantna tehnika u industriji',
+        intro: 'Ovdje greška ne košta samo popravak, nego i zastoj proizvodnje.',
         items: [
-          {
-            title: 'Minimalan utjecaj na okolnu opremu',
-            description:
-              'Dijamantna tehnika ne generira udarne vibracije koje bi mogle utjecati na osjetljive strojeve, mjernu opremu ili susjedne betonske konstrukcije.',
-          },
-          {
-            title: 'Predvidiva izvedba prema rasporedu',
-            description:
-              'Planira se točan vremenski okvir zahvata, uključujući mobilizaciju, izvedbu, čišćenje i dokumentaciju – što je ključno za voditelje pogona.',
-          },
-          {
-            title: 'Kontrola prašine i mulja',
-            description:
-              'Vodeno hlađenje i prihvat mulja omogućuju rad u zonama gdje čistoća prostora ima operativni i higijenski značaj.',
-          },
-          {
-            title: 'Sigurnost u kompleksnim uvjetima',
-            description:
-              'Rad u blizini opreme, cjevovoda, kabela i medijskih vodova zahtijeva iskustvo i discipliniran pristup sigurnosnim pravilima pogona.',
-          },
+          { title: 'Bez udarnih vibracija', description: 'Strojevi, mjerna oprema i susjedne konstrukcije ne trpe udarce.' },
+          { title: 'Vodeno hlađenje i prihvat mulja', description: 'Manje prašine nego kod štemanja, a mulj skupljamo tijekom rada.' },
+          { title: 'Dogovoren termin', description: 'Trajanje, zaštitu opreme i čišćenje dogovaramo unaprijed.' },
         ],
       },
       whyChoose: {
-        title: 'Zašto voditelji industrijskih projekata biraju PDC',
+        title: 'Zašto PDC',
         items: [
-          {
-            title: 'Oprema za armirani beton velike debljine',
-            description:
-              'Husqvarna zidne pile visoke frekvencije za rezove do 430 mm dubine, za realne industrijske debljine konstrukcije.',
-          },
-          {
-            title: 'Rad prema HSE pravilima pogona',
-            description:
-              'Navikli smo raditi u pogonima s jasnim sigurnosnim protokolima, dozvolama za rad i koordinacijom s operaterom.',
-          },
-          {
-            title: 'Fleksibilnost kod smjena i noćnog rada',
-            description:
-              'Kad proizvodnja ne smije stati, izvedbu organiziramo u dogovorenim terminima izvan redovne smjene.',
-          },
-          {
-            title: 'Čist završetak radnog mjesta',
-            description:
-              'Nakon izvedbe prostor ostaje spreman za nastavak operacija – bez šute, bez mulja i bez naknadnog čišćenja na teret operatera.',
-          },
+          { title: 'Zidna pila do 430 mm', description: 'Husqvarna WS 482 HF reže armirani beton do 430 mm debljine. Za deblje elemente pošaljite mjere i fotografije, predložit ćemo rješenje.' },
+          { title: 'Pravila objekta', description: 'Radimo prema pravilima zaštite na radu i internim pravilima objekta, uz dozvole za rad i zaštitnu opremu.' },
+          { title: 'Čišćenje nakon rada', description: 'Radno mjesto čistimo od mulja. Odvoz otpada po dogovoru.' },
         ],
       },
       cooperation: {
-        title: 'PDC kao kooperant na industrijskim projektima',
-        intro:
-          'Na industrijskim zahvatima PDC se najčešće angažira kao specijalistički kooperant glavnog izvođača ili direktno od operatera pogona, za jasno definirani segment rada.',
+        title: 'Kako surađujemo na industrijskim projektima',
+        intro: 'Angažira nas glavni izvođač ili izravno korisnik objekta, za dogovoreni dio posla.',
         bullets: [
-          'Tehničko usklađivanje s voditeljem pogona i glavnim izvođačem',
-          'Rad u dogovorenim terminima bez prekida proizvodnje',
-          'Poštivanje sigurnosnih protokola i dozvola za rad',
-          'Priprema prostora, zaštita opreme i čišćenje nakon izvedbe',
-          'Dokumentacija izvedbe i fotografije po potrebi',
-          'Jasna podjela odgovornosti u ugovornom odnosu',
+          'Dogovor s voditeljem objekta i glavnim izvođačem',
+          'Termini koji ne zaustavljaju proizvodnju',
+          'Zaštita okolne opreme dogovorena prije početka',
+          'Fotografije izvedenih radova na zahtjev',
         ],
       },
       siteTypes: {
-        title: 'Tipovi industrijskih objekata',
-        intro:
-          'Na ovakvim projektima redovito surađujemo s voditeljima održavanja, projektnim timovima i glavnim izvođačima.',
+        title: 'U kojim objektima možemo raditi',
+        intro: 'U svakom objektu radimo prema njegovim pravilima zaštite na radu.',
         items: [
-          'Proizvodne hale i industrijski pogoni',
-          'Logistički centri i skladišta',
-          'Podzemne garaže i javni parkinzi',
-          'Energetski i infrastrukturni objekti',
-          'Prehrambena i farmaceutska industrija',
-          'Prometni objekti (luke, terminali)',
-          'Postrojenja za tretman voda',
+          'Proizvodne hale',
+          'Skladišta i logistički centri',
+          'Podzemne garaže i parkirališta',
+          'Tehnički prostori i strojarnice',
+          'Radionice i servisi',
         ],
       },
       faq: {
-        title: 'Česta pitanja za industrijske zahvate',
+        title: 'Česta pitanja o industrijskim zahvatima',
         items: [
-          {
-            question: 'Možete li raditi u pogonu koji ne smije stati?',
-            answer:
-              'Da. Zahvate planiramo u dogovorenim terminima, uključujući smjene izvan radnog vremena, vikend i noćne termine, u skladu s rasporedom operatera.',
-          },
-          {
-            question: 'Kako štitite okolnu opremu tijekom izvedbe?',
-            answer:
-              'Prije početka pripremamo zaštitu okolne opreme, koristimo prihvat mulja i vodenog hlađenja, te odabiremo tehniku reza koja minimizira utjecaj na susjedne strojeve i konstrukcije.',
-          },
-          {
-            question: 'Možete li raditi prema HSE pravilima pogona?',
-            answer:
-              'Radimo prema pravilima pogona, uključujući dozvole za rad, upotrebu osobne zaštitne opreme i koordinaciju s voditeljem sigurnosti na projektu.',
-          },
-          {
-            question: 'Dostavljate li dokumentaciju izvedbe?',
-            answer:
-              'Na zahtjev pripremamo fotografije i sažetak izvedenih radova za potrebe investitora, operatera i nadzora.',
-          },
-          {
-            question: 'Radite li izvan Rijeke?',
-            answer:
-              'Za veće industrijske projekte izlazimo i izvan Kvarnera, uz dogovor oko termina i uvjeta mobilizacije.',
-          },
+          { question: 'Možete li raditi u pogonu koji ne smije stati?', answer: 'Da. Radimo u dogovorenim terminima, i izvan radnog vremena, vikendom ili noću, prema rasporedu objekta.' },
+          { question: 'Kako štitite opremu oko mjesta rezanja?', answer: 'Zaštitu okolne opreme dogovaramo prije početka. Režemo s vodenim hlađenjem i prihvatom mulja.' },
+          { question: 'Radite li prema pravilima zaštite na radu objekta?', answer: 'Da: dozvole za rad, osobna zaštitna oprema i dogovor s osobom zaduženom za sigurnost.' },
+          { question: 'Radite li izvan Rijeke?', answer: 'Za veće projekte i izvan Kvarnera, po dogovoru.' },
         ],
       },
       finalCta: {
-        title: 'Planirate industrijski zahvat u betonu?',
-        description:
-          'Pošaljite osnovne informacije o projektu – tip objekta, debljine konstrukcije, očekivani termin. Javljamo se s prijedlogom izvedbe, terminima i ponudom.',
+        title: 'Planirate rezanje betona u industrijskom objektu?',
+        description: 'Pošaljite vrstu objekta, debljinu betona i željeni termin. Javljamo se s prijedlogom izvedbe i ponudom.',
       },
       relatedConsumerSlug: 'rezanje-betona-rijeka',
     },
@@ -416,167 +236,81 @@ export const b2bLandingPages: B2BPagesByLang = {
       meta: {
         title: 'Dijamantno bušenje prolaza do Ø 160 mm | Armirani beton – PDC',
         description:
-          'Dijamantno bušenje prolaza do Ø 160 mm u armiranom betonu za instalacije, odvodnju, ventilaciju i sidrenja. Serije rupa prema projektu i statici. Veći prolazi rezanjem zidnom pilom.',
+          'Dijamantno bušenje prolaza Ø 32–160 mm, dubine do 60 cm, u armiranom betonu za instalacije, odvodnju, ventilaciju i sidrenja. Veće otvore režemo zidnom pilom.',
       },
       hero: {
         badge: 'Bušenje do Ø 160 mm',
         h1: 'Dijamantno bušenje prolaza do Ø 160 mm u armiranom betonu',
         subtitle:
-          'Serije rupa do Ø 160 mm za instalacije, odvodnju, ventilaciju i sidrenja, prema izvedbenom projektu i statičkim crtežima. Veće otvore izvodimo rezanjem zidnom pilom.',
+          'Bušimo serije rupa Ø 32–160 mm, dubine do 60 cm, za instalacije, odvodnju, ventilaciju i sidrenja. Veće otvore režemo zidnom pilom.',
         ctaPrimary: 'Pošaljite nacrt',
-        ctaSecondary: 'Nazovite voditelja',
+        ctaSecondary: 'Nazovite',
         imageKey: 'concreteDrilling',
-        trustPoints: [
-          'Aktivna kontrola momenta',
-          'Izvedba prema statičkoj dokumentaciji',
-          'Rad bez udarnih vibracija',
-        ],
+        trustPoints: ['Ø 32–160 mm, dubina do 60 cm', 'Vodeno hlađenje, bez udaraca', 'Bušenje prema projektu'],
       },
       scenarios: {
-        title: 'Kada izvođači trebaju serije dijamantnih bušenja',
-        intro:
-          'Instalacije u novogradnji i rekonstrukciji traže mnogo točno postavljenih rupa kroz ploče i zidove, bez oštećenja armature i okolnog betona.',
+        title: 'Za što bušimo',
+        intro: 'Instalacije traže mnogo točno postavljenih rupa kroz ploče i zidove.',
         items: [
-          {
-            title: 'Ventilacija i protupožarni sustavi',
-            description:
-              'Prolazi do Ø 160 mm kroz ploče i zidove za ventilacijske cijevi, odvod i protupožarne sustave. Veće kanale izvodimo rezanjem.',
-          },
-          {
-            title: 'Kanalizacija i odvodnja',
-            description:
-              'Prolazi za vertikale kanalizacije, oborinske odvodnje i tehničke spojeve u novogradnji i rekonstrukciji.',
-          },
-          {
-            title: 'Energetski i telekom prolazi',
-            description:
-              'Prolazi za kabele, zaštitne cijevi i instalacijske trase u poslovnim i infrastrukturnim objektima.',
-          },
-          {
-            title: 'Konstrukcijski spojevi i sidrenja',
-            description:
-              'Bušenje za ugradnju čeličnih konstrukcija, sidara i prolaznih elemenata između postojećih i novih dijelova konstrukcije.',
-          },
-          {
-            title: 'Sanacije i dogradnje',
-            description:
-              'Prolazi između postojećih i novih dijelova objekta prilikom sanacije, dogradnje i dodavanja novih funkcionalnih cjelina.',
-          },
+          { title: 'Ventilacija i protupožarni sustavi', description: 'Prolazi do Ø 160 mm kroz ploče i zidove. Veće kanale režemo zidnom pilom.' },
+          { title: 'Kanalizacija i odvodnja', description: 'Prolazi za vertikale kanalizacije i oborinsku odvodnju.' },
+          { title: 'Struja i telekomunikacije', description: 'Prolazi za kabele i zaštitne cijevi.' },
+          { title: 'Sidrenja i spojevi', description: 'Rupe za sidra i čelične konstrukcije te za spojeve starog i novog dijela objekta.' },
         ],
       },
       whySpecialist: {
-        title: 'Zašto bušenje u nosivom betonu traži specijalista',
-        intro:
-          'Bušenja u nosivim elementima imaju dvostruku težinu – ne samo tehničku, nego i statičku. Izvedba se ne improvizira na gradilištu.',
+        title: 'Bušenje u nosivom betonu',
+        intro: 'Rupa u nosivoj ploči ili zidu slabi presjek, pa položaj i promjer određuje projekt.',
         items: [
-          {
-            title: 'Izvedba prema statičkoj analizi',
-            description:
-              'Pozicija, promjer i kut bušenja slijede izvedbeni projekt i statičke proračune – kako ne bi došlo do nedopuštenog slabljenja nosivog presjeka.',
-          },
-          {
-            title: 'Čisto presijecanje armature',
-            description:
-              'Dijamantna kruna reže armaturu bez udaraca. Ne nastaje ispucavanje betona oko šipki, a nosivost presjeka ostaje predvidiva.',
-          },
-          {
-            title: 'Kontrolirani utjecaj na okolnu konstrukciju',
-            description:
-              'Nema udarnih vibracija koje bi se prenijele na susjedne elemente, što je posebno važno kod zahvata u postojećoj konstrukciji pod opterećenjem.',
-          },
-          {
-            title: 'Točnost u seriji',
-            description:
-              'Kad se u nizu buše deseci rupa, svaka mora biti na mjestu i pod pravim kutom. Bušilicu sidrimo na stalak i kontroliramo moment, pa serija ostaje ujednačena.',
-          },
+          { title: 'Položaj prema projektu', description: 'Položaj, promjer i kut bušenja slijede izvedbeni projekt i statičke crteže.' },
+          { title: 'Armatura', description: 'Prije bušenja u nosivim elementima provjerimo položaj; kruna armaturu reže čisto, bez lomljenja betona oko rupe.' },
+          { title: 'Bez udaraca', description: 'Vibracije se ne prenose na ostatak konstrukcije.' },
+          { title: 'Ujednačena serija', description: 'Bušilicu učvrstimo na stalak, pa su rupe u seriji ravne i pod istim kutom.' },
         ],
       },
       whyChoose: {
-        title: 'Zašto voditelji projekata biraju PDC za dijamantno bušenje',
+        title: 'Zašto PDC za bušenje',
         items: [
-          {
-            title: 'Hilti dijamantne bušilice',
-            description:
-              'Profesionalne Hilti bušilice s kontrolom momenta i stabilnim stalkom, za rupe do Ø 160 mm u armiranom betonu.',
-          },
-          {
-            title: 'Rad prema projektnoj dokumentaciji',
-            description:
-              'Bušenja se izvode prema nacrtima, izvedbenim detaljima i statičkim crtežima. Koordiniramo se s projektantom i nadzorom prije početka zahvata.',
-          },
-          {
-            title: 'Iskustvo u zahtjevnim pozicijama',
-            description:
-              'Radimo i u suženim prostorima, na visini, u podrumima i tehničkim prostorijama – ondje gdje je pristup ograničen, a zahtjev tehnički složen.',
-          },
-          {
-            title: 'Tih rad u urbanim zonama',
-            description:
-              'Razina buke omogućuje izvedbu u naseljenim zgradama i u zonama gdje druge struke paralelno rade.',
-          },
+          { title: 'Oprema', description: 'Hilti DD 250-E i DD 150-U te Husqvarna DM 400 sa stalkom. Bušimo s vodenim hlađenjem.' },
+          { title: 'Rad prema dokumentaciji', description: 'Bušimo prema nacrtima i statičkim crtežima; po potrebi se prije početka dogovaramo s projektantom i nadzorom.' },
+          { title: 'Skučeni prostori i rad na visini', description: 'Podrumi, tehničke prostorije i pozicije s ograničenim pristupom.' },
+          { title: 'Tiše od štemanja', description: 'Možemo bušiti u zgradama koje se koriste i dok druge struke rade.' },
         ],
       },
       cooperation: {
-        title: 'PDC kao kooperant za dijamantno bušenje',
-        intro:
-          'Serijska bušenja najčešće su dio zahtjevnijih izvedbenih faza, gdje glavni izvođač angažira specijalista upravo zbog opreme i iskustva u armiranom betonu.',
+        title: 'PDC kao kooperant za bušenje',
+        intro: 'Glavni izvođač nas angažira za bušenje, a mi odgovaramo za taj dio posla.',
         bullets: [
-          'Izvedba po izvedbenom projektu i statičkim crtežima',
-          'Koordinacija s projektantom, nadzorom i glavnim izvođačem',
-          'Priprema pristupa i zaštita okolnih elemenata',
-          'Dokumentacija izvedbe na zahtjev investitora',
-          'Jasna odgovornost za segment rada u okviru podizvođačkog odnosa',
-          'Brza reakcija na izmjene na gradilištu',
+          'Bušenje prema izvedbenom projektu',
+          'Dogovor s projektantom, nadzorom i glavnim izvođačem',
+          'Zaštita okolnih elemenata',
+          'Brza prilagodba izmjenama na gradilištu',
         ],
       },
       siteTypes: {
-        title: 'Tipovi zahvata i objekata',
-        intro:
-          'Dijamantna bušenja potrebna su u najrazličitijim projektima – od stambene višekatnice do infrastrukture.',
+        title: 'Gdje bušimo',
+        intro: 'Bušenja su potrebna gotovo u svakom projektu s instalacijama.',
         items: [
-          'Stambene i poslovne višekatnice',
-          'Hotelski i turistički objekti',
-          'Industrijska postrojenja',
-          'Podzemne garaže i logistika',
-          'Objekti za tretman voda i medija',
-          'Infrastrukturni i tehnički prostori',
-          'Sanacije i dogradnje starijih objekata',
+          'Stambene i poslovne zgrade',
+          'Hoteli',
+          'Industrijski objekti',
+          'Podzemne garaže',
+          'Tehnički prostori',
+          'Sanacije i dogradnje starijih zgrada',
         ],
       },
       faq: {
         title: 'Česta pitanja o dijamantnom bušenju',
         items: [
-          {
-            question: 'Koji promjeri bušenja su mogući?',
-            answer:
-              'Bušimo rupe do Ø 160 mm u armiranom betonu, cigli i kamenu. Za veće prolaze režemo otvor zidnom pilom (do 430 mm debljine) ili kombiniramo rezanje i niz bušenja.',
-          },
-          {
-            question: 'Radite li prema projektu i statici?',
-            answer:
-              'Da. Pozicija, promjer i kut bušenja slijede izvedbeni projekt i statičke crteže. Po potrebi koordiniramo s projektantom i nadzorom prije početka zahvata.',
-          },
-          {
-            question: 'Može li se bušiti u nosivim elementima?',
-            answer:
-              'Može, ali isključivo u okviru statičke analize i prema projektnoj dokumentaciji. Kod zahvata u ključnim nosivim elementima obavezna je suglasnost projektanta.',
-          },
-          {
-            question: 'Kako osiguravate točnost pozicije?',
-            answer:
-              'Prije bušenja provodimo precizno mjerenje i označavanje, stabiliziramo postolje i kontroliramo proces aktivnom kontrolom momenta na opremi.',
-          },
-          {
-            question: 'Koliko traje izvedba kod većih projekata?',
-            answer:
-              'Izvedba se planira prema broju bušenja, promjerima i pristupu lokaciji. Termini se definiraju u dogovoru s voditeljem gradilišta.',
-          },
+          { question: 'Koji promjeri i dubine su mogući?', answer: 'Promjeri Ø 32–160 mm, dubina do 60 cm, u armiranom betonu, opeci i kamenu. Za veće prolaze otvor režemo zidnom pilom (do 430 mm debljine).' },
+          { question: 'Što ako je element deblji?', answer: 'Bušimo do 60 cm dubine, a zidnom pilom režemo do 430 mm debljine. Za deblje elemente pošaljite mjere i fotografije, predložit ćemo rješenje.' },
+          { question: 'Može li se bušiti u nosivim elementima?', answer: 'Može, prema projektu i statičkim crtežima. Prije bušenja u nosivim elementima provjerimo položaj; kruna armaturu reže čisto, bez lomljenja betona oko rupe.' },
+          { question: 'Koliko traje posao?', answer: 'Ovisi o broju rupa, promjerima i pristupu. Termin dogovaramo s voditeljem gradilišta.' },
         ],
       },
       finalCta: {
-        title: 'Planirate prolaze za instalacije u armiranom betonu?',
-        description:
-          'Pošaljite projektnu dokumentaciju i opis zahvata. Javljamo se s prijedlogom izvedbe, procjenom trajanja i ponudom.',
+        title: 'Trebate prolaze za instalacije kroz armirani beton?',
+        description: 'Pošaljite nacrt ili popis rupa s promjerima. Javljamo se s prijedlogom izvedbe, trajanjem i ponudom.',
       },
       relatedConsumerSlug: 'dijamantno-busenje-rijeka',
     },
@@ -587,167 +321,80 @@ export const b2bLandingPages: B2BPagesByLang = {
       meta: {
         title: 'Rezanje betonskih ploča i temelja | Armirani beton – PDC',
         description:
-          'Dijamantno rezanje betonskih ploča i armiranih temelja u Rijeci i na Kvarneru. Kontrolirani zahvati u temeljnim konstrukcijama, podovima i nosivim pločama.',
+          'Dijamantno rezanje betonskih ploča i armiranih temelja do 430 mm debljine u Rijeci i na Kvarneru. Otvori, sanacije i prolazi instalacija prema projektu.',
       },
       hero: {
         badge: 'Ploče i temelji',
-        h1: 'Rezanje betonskih ploča i armiranih temelja – kontrolirani zahvati u nosivoj konstrukciji',
+        h1: 'Rezanje betonskih ploča i armiranih temelja',
         subtitle:
-          'Dijamantno rezanje debelih betonskih ploča, podnih konstrukcija i armiranih temelja za otvore, sanacije, nove oslonce i instalacijske prolaze.',
+          'Režemo ploče, podove i temelje do 430 mm debljine za otvore, sanacije i prolaze instalacija. Za deblji beton pošaljite mjere i fotografije, predložit ćemo rješenje.',
         ctaPrimary: 'Pošaljite opis zahvata',
-        ctaSecondary: 'Nazovite voditelja',
+        ctaSecondary: 'Nazovite',
         imageKey: 'diamondCutting',
-        trustPoints: [
-          'Precizni rezovi u debelom betonu',
-          'Kontroliran utjecaj na statiku',
-          'Čista izvedba bez udara',
-        ],
+        trustPoints: ['Rezanje do 430 mm debljine', 'Rad prema projektu i statici', 'Bez udarnih vibracija'],
       },
       scenarios: {
-        title: 'Kada je potrebno rezanje ploča i temelja',
-        intro:
-          'Rezanje u pločama i temeljima traži iskustvo i dijamantnu opremu – klasične tehnike ovdje jednostavno ne rade. Tipične situacije:',
+        title: 'Kada režemo ploče i temelje',
+        intro: 'U pločama i temeljima ima mnogo armature, a klasične tehnike ovdje ne daju rezultat.',
         items: [
-          {
-            title: 'Novi otvori u međukatnim pločama',
-            description:
-              'Rezanje otvora za dizala, stepeništa, tehničke kanale i velike instalacijske prolaze u postojećim međukatnim konstrukcijama.',
-          },
-          {
-            title: 'Zahvati u armiranim temeljima',
-            description:
-              'Kontrolirano rezanje dijelova temeljnih konstrukcija kod sanacija, dogradnji i promjena koncepta temeljenja.',
-          },
-          {
-            title: 'Industrijski podovi velikih debljina',
-            description:
-              'Rezanje u debelim armiranim industrijskim podovima za nove temelje strojeva, kanale i revizione otvore.',
-          },
-          {
-            title: 'Sanacije oštećenih ploča',
-            description:
-              'Uklanjanje samo oštećenog dijela ploče ili temelja, uz zadržavanje i reintegraciju zdravog dijela konstrukcije.',
-          },
-          {
-            title: 'Instalacijski prolazi u temeljnim zonama',
-            description:
-              'Precizni prolazi za kanalizaciju, vodovod, grijanje i ostale medije u podrumskim i temeljnim zonama.',
-          },
+          { title: 'Otvori u međukatnim pločama', description: 'Za dizala, stubišta, tehničke kanale i prolaze instalacija.' },
+          { title: 'Zahvati u temeljima', description: 'Rezanje dijelova temelja kod sanacija, dogradnji i promjene načina temeljenja.' },
+          { title: 'Industrijski podovi', description: 'Za nove temelje strojeva, kanale i revizijske otvore.' },
+          { title: 'Sanacija oštećene ploče', description: 'Izrežemo samo oštećeni dio, a zdravi dio ostaje.' },
         ],
       },
       whySpecialist: {
-        title: 'Zašto su ploče i temelji poseban izazov',
-        intro:
-          'Ploče i temelji su najosjetljiviji dijelovi konstrukcije – svaka greška ovdje direktno utječe na ukupnu statiku objekta.',
+        title: 'Zašto su ploče i temelji zahtjevni',
+        intro: 'Svaki otvor u nosivoj ploči ili temelju mijenja prijenos opterećenja.',
         items: [
-          {
-            title: 'Velike debljine i puno armature',
-            description:
-              'Ploče i temelji često imaju više redova armature i značajnu debljinu – bez specijalizirane dijamantne opreme zahvat je dug i neprecizan.',
-          },
-          {
-            title: 'Izravan utjecaj na statiku',
-            description:
-              'Svaki otvor u nosivoj ploči ili temelju mijenja način prijenosa opterećenja. Pozicija i dimenzije moraju biti usklađene s projektom.',
-          },
-          {
-            title: 'Kontrolirana izvedba bez udaraca',
-            description:
-              'Udarne tehnike u temeljima stvaraju rizik od mikropukotina i prijenosa vibracija na okolne elemente. Dijamantno rezanje eliminira taj problem.',
-          },
-          {
-            title: 'Priprema za daljnje radove',
-            description:
-              'Čisti rezovi pojednostavljuju pripremu novih betonskih elemenata, armature i spojeva sa zdravim dijelom postojeće konstrukcije.',
-          },
+          { title: 'Statika', description: 'Položaj i mjere otvora određuje statičar (projektant); mi režemo prema tom rješenju.' },
+          { title: 'Puno armature', description: 'Dijamantna pila reže beton i armaturu u istom rezu.' },
+          { title: 'Bez udaraca', description: 'Nema udarnih vibracija koje bi se prenijele na okolne elemente.' },
+          { title: 'Ravni rubovi', description: 'Lakše je nastaviti armaturu i betonirati nove elemente.' },
         ],
       },
       whyChoose: {
-        title: 'Zašto se investitori i projektanti oslanjaju na PDC',
+        title: 'Zašto PDC',
         items: [
-          {
-            title: 'Oprema za velike debljine',
-            description:
-              'Zidne pile visoke frekvencije omogućuju rezove do 430 mm dubine, što pokriva najveći dio realnih ploča i temelja.',
-          },
-          {
-            title: 'Planirana izvedba prema projektu',
-            description:
-              'Radimo prema izvedbenoj dokumentaciji, u koordinaciji s projektantom i nadzornim inženjerom, kad to zahtjev projekta nalaže.',
-          },
-          {
-            title: 'Iskustvo u zahtjevnim zonama',
-            description:
-              'Radimo i u podrumskim prostorijama, tehničkim nivoima i skučenim uvjetima gdje je pristup ograničen.',
-          },
-          {
-            title: 'Jasna koordinacija s glavnim izvođačem',
-            description:
-              'Termini izlaska, pristup i predaja radnog mjesta usklađuju se s voditeljem gradilišta za predvidiv tijek radova.',
-          },
+          { title: 'Rezovi do 430 mm', description: 'Zidna pila Husqvarna WS 482 HF reže do 430 mm debljine. Za deblje ploče i temelje pošaljite mjere i fotografije, predložit ćemo rješenje.' },
+          { title: 'Podrumi i skučeni prostori', description: 'Radimo i ondje gdje je pristup ograničen.' },
+          { title: 'Dogovor s glavnim izvođačem', description: 'Termin, pristup i predaju radnog mjesta usklađujemo s voditeljem gradilišta.' },
         ],
       },
       cooperation: {
-        title: 'PDC kao kooperant za zahvate u nosivoj konstrukciji',
-        intro:
-          'Kod zahvata u pločama i temeljima obično smo angažirani od strane glavnog izvođača ili direktno od investitora, za jasno definirani opseg specijalističkog rada.',
+        title: 'PDC kao kooperant za ploče i temelje',
+        intro: 'Angažira nas glavni izvođač ili izravno investitor, za dogovoreni dio posla.',
         bullets: [
-          'Izvedba prema izvedbenom projektu i statičkim crtežima',
-          'Koordinacija s projektantom i nadzornim inženjerom',
-          'Jasna podjela odgovornosti u ugovornom odnosu',
-          'Dokumentacija izvedbe na zahtjev investitora',
-          'Fleksibilnost u fazama rada na gradilištu',
-          'Rad u skladu s HSE pravilima projekta',
+          'Rezanje prema izvedbenom projektu i statičkim crtežima',
+          'Dogovor s projektantom i nadzornim inženjerom',
+          'Rad po fazama gradilišta',
+          'Rad prema pravilima zaštite na radu gradilišta',
         ],
       },
       siteTypes: {
-        title: 'Tipovi zahvata',
-        intro:
-          'Na kojim projektima najčešće radimo rezove u pločama i temeljima:',
+        title: 'Tipični zahvati',
+        intro: 'Ploče i temelji režu se najčešće kod:',
         items: [
-          'Sanacije starih zgrada i infrastrukturnih objekata',
-          'Dogradnje i nadogradnje postojećih objekata',
-          'Dodavanje novih dizala i stepeništa',
-          'Industrijske preinake i novi temelji strojeva',
+          'Sanacija starijih zgrada',
+          'Dogradnji i nadogradnji',
+          'Ugradnje dizala i stubišta',
+          'Novih temelja strojeva',
           'Prenamjene poslovnih prostora',
-          'Podrumske i tehničke zone',
-          'Pripreme za nove instalacijske magistrale',
+          'Novih glavnih vodova instalacija',
         ],
       },
       faq: {
         title: 'Česta pitanja o rezanju ploča i temelja',
         items: [
-          {
-            question: 'Do koje dubine možete rezati ploču?',
-            answer:
-              'Našom zidnom pilom izvodimo rezove do 430 mm. Za veće debljine koristimo kombinaciju rezanja i dijamantnog bušenja.',
-          },
-          {
-            question: 'Je li potrebna statička analiza prije zahvata?',
-            answer:
-              'Kod zahvata u nosivim pločama i temeljima – da. Radimo isključivo prema projektu i statičkim crtežima, a po potrebi uključujemo projektanta u koordinaciju.',
-          },
-          {
-            question: 'Možete li raditi u podrumskim i tehničkim prostorima?',
-            answer:
-              'Možemo. Navikli smo na skučene uvjete, ograničen pristup i paralelni rad drugih struka.',
-          },
-          {
-            question: 'Kako izgleda rub reza?',
-            answer:
-              'Dijamantno rezanje daje ravne, čiste rubove bez izlomljenog betona, što olakšava pripremu armature i novih spojeva sa zdravim dijelom konstrukcije.',
-          },
-          {
-            question: 'Koliko traje izvedba?',
-            answer:
-              'Termini ovise o debljini, količini armature i broju rezova. Prijedlog termina dajemo nakon pregleda dokumentacije ili uvida u gradilište.',
-          },
+          { question: 'Koliko debelu ploču možete prerezati?', answer: 'Do 430 mm. Za deblje ploče i temelje pošaljite mjere i fotografije, predložit ćemo rješenje.' },
+          { question: 'Treba li statička analiza?', answer: 'Za nosive ploče i temelje treba. Rješenje određuje statičar (projektant); mi režemo prema tom rješenju.' },
+          { question: 'Možete li raditi u podrumima?', answer: 'Možemo, i u skučenim prostorima i dok druge struke rade.' },
+          { question: 'Koliko traje posao?', answer: 'Ovisi o debljini, armaturi i broju rezova. Termin predlažemo nakon pregleda nacrta ili gradilišta.' },
         ],
       },
       finalCta: {
-        title: 'Trebate rezanje u ploči ili temeljima?',
-        description:
-          'Pošaljite opis zahvata i projektnu dokumentaciju – javljamo se s procjenom izvedbe, terminom i ponudom.',
+        title: 'Trebate rezanje ploče ili temelja?',
+        description: 'Pošaljite opis, mjere i nacrt. Javljamo se s prijedlogom izvedbe, terminom i ponudom.',
       },
       relatedConsumerSlug: 'rezanje-betona-rijeka',
     },
@@ -758,1065 +405,922 @@ export const b2bLandingPages: B2BPagesByLang = {
       meta: {
         title: 'Probijanje okna dizala | Dijamantno rezanje – PDC',
         description:
-          'Probijanje i izrada okna dizala u postojećim objektima. Kontrolirano rezanje međukatnih ploča i zidova uz očuvanje nosive konstrukcije.',
+          'Izrada okna dizala u postojećim zgradama: dijamantno rezanje međukatnih ploča i zidova do 430 mm debljine, prema projektu i rješenju statičara.',
       },
       hero: {
-        badge: 'Okno dizala u postojećem objektu',
-        h1: 'Probijanje okna dizala – kontrolirani zahvat u postojećoj konstrukciji',
+        badge: 'Okno dizala u postojećoj zgradi',
+        h1: 'Probijanje okna dizala u postojećoj zgradi',
         subtitle:
-          'Dijamantno rezanje međukatnih ploča i zidova za izradu okna dizala u postojećim stambenim, poslovnim i javnim objektima, uz jasan plan i koordinaciju s projektantom.',
+          'Režemo međukatne ploče i zidove za okno dizala u stambenim, poslovnim i javnim zgradama, prema projektu dizala i rješenju statičara.',
         ctaPrimary: 'Pošaljite projekt okna',
-        ctaSecondary: 'Nazovite voditelja',
+        ctaSecondary: 'Nazovite',
         imageKey: 'openingCreation',
-        trustPoints: [
-          'Očuvanje nosive konstrukcije',
-          'Rezovi prema izvedbenom projektu',
-          'Rad u naseljenim zgradama',
-        ],
+        trustPoints: ['Rezanje prema projektu i statici', 'Rezovi do 430 mm debljine', 'Tiše od štemanja'],
       },
       scenarios: {
-        title: 'Kada je potrebno probijanje okna dizala',
-        intro:
-          'Dodavanje dizala u postojeći objekt jedan je od tehnički najzahtjevnijih zahvata u građevini – svaki centimetar otvora u ploči mora biti dobro planiran.',
+        title: 'Kada se probija okno dizala',
+        intro: 'Okno prolazi kroz sve etaže, pa otvori na svakom katu moraju biti točno jedan iznad drugoga.',
         items: [
-          {
-            title: 'Dogradnja dizala u stambenim zgradama',
-            description:
-              'Izrada okna u postojećim višekatnicama kao dio energetske obnove, prilagodbe osobama s invaliditetom ili podizanja standarda zgrade.',
-          },
-          {
-            title: 'Dodavanje dizala u poslovne objekte',
-            description:
-              'Zahvati u uredskim i trgovačkim objektima prilikom prenamjene prostora ili proširenja kapaciteta vertikalne komunikacije.',
-          },
-          {
-            title: 'Javni i institucionalni objekti',
-            description:
-              'Škole, domovi zdravlja, javne ustanove – izrada okna dizala u objektima koji često ostaju u funkciji tijekom zahvata.',
-          },
-          {
-            title: 'Hotelski i turistički objekti',
-            description:
-              'Prenamjene, preuređenja i dogradnje hotelskih objekata u kojima je potrebno dodati dizalo ili proširiti postojeće okno.',
-          },
-          {
-            title: 'Rekonstrukcije starih zgrada',
-            description:
-              'Zahvati u starijim betonskim konstrukcijama gdje je statička osjetljivost visoka, a svaki otvor zahtijeva pažljivu pripremu.',
-          },
+          { title: 'Stambene zgrade', description: 'Dogradnja dizala u postojeće višekatnice, npr. uz energetsku obnovu ili radi pristupačnosti.' },
+          { title: 'Poslovne zgrade', description: 'Kod prenamjene prostora ili kad zgradi treba novo dizalo.' },
+          { title: 'Javne zgrade i hoteli', description: 'Škole, domovi zdravlja i hoteli, često dok se zgrada koristi.' },
+          { title: 'Starije zgrade', description: 'U starijim konstrukcijama svaki otvor traži pažljivu pripremu.' },
         ],
       },
       whySpecialist: {
-        title: 'Zašto je izrada okna dizala poseban slučaj',
-        intro:
-          'Okno dizala prolazi kroz cijelu visinu objekta – to znači višestruke otvore u pločama i zidovima, u strogo definiranim pozicijama.',
+        title: 'Zašto je okno dizala poseban slučaj',
+        intro: 'Okno znači otvor u ploči na svakoj etaži, na strogo određenom mjestu.',
         items: [
-          {
-            title: 'Očuvanje nosive konstrukcije',
-            description:
-              'Otvori u pločama direktno utječu na statiku objekta. Pozicija, dimenzije i priprema oslonaca moraju biti usklađeni s projektom.',
-          },
-          {
-            title: 'Precizno poravnanje više razina',
-            description:
-              'Otvori na različitim katovima moraju se točno poklapati da bi se okno dizala moglo sastaviti. Dijamantno rezanje omogućuje upravo tu preciznost.',
-          },
-          {
-            title: 'Kontrolirana izvedba u naseljenoj zgradi',
-            description:
-              'Zgrada najčešće ostaje u funkciji tijekom zahvata – rad mora biti tih, čist i organiziran tako da minimalno smeta korisnicima.',
-          },
-          {
-            title: 'Čisti rubovi za nastavak radova',
-            description:
-              'Čisti, pravokutni rubovi otvora pojednostavljuju ugradnju vodilica dizala, opšava i dorade, bez naknadnog saniranja izlomljenog betona.',
-          },
+          { title: 'Nosiva konstrukcija', description: 'Za otvore u nosivim pločama i zidovima rješenje i nadvoj određuje statičar (projektant); mi režemo prema tom rješenju.' },
+          { title: 'Otvori jedan iznad drugoga', description: 'Položaj mjerimo i označavamo na svakoj etaži prije rezanja.' },
+          { title: 'Zgrada u uporabi', description: 'Režemo bez udaraca i tiše od štemanja, a raspored rada dogovaramo sa stanarima ili korisnicima.' },
+          { title: 'Ravni rubovi', description: 'Olakšavaju ugradnju vodilica i opšava te doradu, bez popravljanja izlomljenog betona.' },
         ],
       },
       whyChoose: {
-        title: 'Zašto izvođači biraju PDC za okna dizala',
+        title: 'Zašto PDC za okna dizala',
         items: [
-          {
-            title: 'Iskustvo u vertikalnim zahvatima',
-            description:
-              'Godine rada na zahvatima u stambenim i poslovnim višekatnicama, uključujući zahvate u postojećim pločama i zidovima okna dizala.',
-          },
-          {
-            title: 'Oprema za debele armirane ploče',
-            description:
-              'Husqvarna zidne pile i Hilti sustavi dijamantnog bušenja za rad u realnim debljinama konstrukcije bez udarnih vibracija.',
-          },
-          {
-            title: 'Rad u koordinaciji s projektantom',
-            description:
-              'Radimo prema izvedbenom projektu dizala, u dogovoru s projektantom konstrukcije i nadzornim inženjerom.',
-          },
-          {
-            title: 'Tih rad i čist prostor',
-            description:
-              'Razina buke i prašine omogućuje zahvate u zgradama koje ostaju u funkciji tijekom radova.',
-          },
+          { title: 'Oprema', description: 'Zidna pila Husqvarna WS 482 HF (do 430 mm debljine) i dijamantne bušilice. Za deblje elemente pošaljite mjere i fotografije, predložit ćemo rješenje.' },
+          { title: 'Rad s projektantom', description: 'Režemo prema projektu dizala, u dogovoru s projektantom konstrukcije i nadzornim inženjerom.' },
+          { title: 'Manje prašine, tiše od štemanja', description: 'Vodeno hlađenje i rad bez udaraca omogućuju rad u zgradi koja se koristi.' },
         ],
       },
       cooperation: {
-        title: 'PDC kao kooperant za izradu okna dizala',
-        intro:
-          'Projekti okna dizala su timski rad – projektant, glavni izvođač, isporučitelj dizala i specijalist za dijamantnu tehniku moraju raditi usklađeno. PDC ulazi u taj tim kao fokusirani specijalist za rezanje ploča i zidova.',
+        title: 'PDC kao kooperant za okno dizala',
+        intro: 'Na oknu rade projektant, glavni izvođač i isporučitelj dizala. Mi režemo ploče i zidove.',
         bullets: [
-          'Koordinacija s projektantom i isporučiteljem dizala',
-          'Izvedba prema izvedbenom projektu okna',
-          'Planiranje zahvata u fazama, po etažama',
-          'Zaštita zajedničkih prostora u naseljenim zgradama',
-          'Dokumentacija izvedbe po potrebi',
-          'Jasna odgovornost za segment rada',
+          'Dogovor s projektantom i isporučiteljem dizala',
+          'Rezanje prema izvedbenom projektu okna',
+          'Rad etažu po etažu',
+          'Zaštita zajedničkih prostora po dogovoru',
         ],
       },
       siteTypes: {
-        title: 'Tipovi objekata s oknima dizala',
-        intro:
-          'Projekti u kojima redovito radimo na oknima dizala:',
+        title: 'Zgrade u koje se ugrađuju dizala',
+        intro: 'Tipični objekti:',
         items: [
-          'Stambene višekatnice u energetskoj obnovi',
-          'Poslovni i uredski objekti',
-          'Trgovački centri i trgovine',
-          'Hotelski i turistički objekti',
+          'Stambene zgrade u energetskoj obnovi',
+          'Poslovne i uredske zgrade',
+          'Trgovine i trgovački centri',
+          'Hoteli',
           'Škole, domovi i javne ustanove',
-          'Rekonstrukcije starih zgrada',
-          'Prilagodbe objekata pristupačnosti',
+          'Zgrade koje se prilagođavaju radi pristupačnosti',
         ],
       },
       faq: {
         title: 'Česta pitanja o oknima dizala',
         items: [
-          {
-            question: 'Možete li raditi u zgradi koja je u funkciji?',
-            answer:
-              'Da. Rezanje se planira u fazama, uz zaštitu zajedničkih prostora i koordinaciju s korisnicima. Koristimo tehnike s niskom razinom prašine i bez udarnih vibracija.',
-          },
-          {
-            question: 'Radite li prema izvedbenom projektu dizala?',
-            answer:
-              'Da. Rezovi se izvode prema izvedbenom projektu, u koordinaciji s projektantom konstrukcije, nadzornim inženjerom i isporučiteljem dizala.',
-          },
-          {
-            question: 'Kako se osigurava poravnanje otvora na svim katovima?',
-            answer:
-              'Prije početka radova provodi se precizno mjerenje i označavanje po etažama. Dijamantno rezanje daje ravne i točne rubove, što osigurava poravnanje okna po visini.',
-          },
-          {
-            question: 'Je li zahvat opasan za ostatak konstrukcije?',
-            answer:
-              'Uz ispravnu izvedbu i statičku analizu – nije. Ne koristimo udarne tehnike, a pozicija otvora slijedi projekt kako bi se očuvala nosivost zgrade.',
-          },
-          {
-            question: 'Koliko traje izrada okna dizala?',
-            answer:
-              'Ovisi o broju etaža, debljini ploča i pristupu. Detaljan raspored definira se u koordinaciji s glavnim izvođačem i isporučiteljem dizala.',
-          },
+          { question: 'Možete li raditi u zgradi koja se koristi?', answer: 'Da. Režemo po fazama, bez udaraca i tiše od štemanja. Zaštitu zajedničkih prostora dogovaramo unaprijed.' },
+          { question: 'Radite li prema projektu dizala?', answer: 'Da, u dogovoru s projektantom konstrukcije, nadzornim inženjerom i isporučiteljem dizala.' },
+          { question: 'Kako se poklapaju otvori na svim katovima?', answer: 'Prije rezanja mjerimo i označavamo položaj na svakoj etaži. Dijamantni rez daje ravne rubove.' },
+          { question: 'Koliko traje izrada okna?', answer: 'Ovisi o broju etaža, debljini ploča i pristupu. Raspored dogovaramo s glavnim izvođačem i isporučiteljem dizala.' },
         ],
       },
       finalCta: {
-        title: 'Planirate ugradnju dizala u postojeći objekt?',
-        description:
-          'Pošaljite izvedbeni projekt dizala ili opis zahvata – javljamo se s prijedlogom izvedbe okna, koordinacijom i ponudom.',
+        title: 'Planirate ugradnju dizala u postojeću zgradu?',
+        description: 'Pošaljite projekt dizala ili opis zahvata. Javljamo se s prijedlogom izvedbe, terminom i ponudom.',
       },
       relatedConsumerSlug: 'izrada-otvora-rijeka',
     },
   },
-
   en: {
     'kooperanti-za-rezanje-betona': {
       slug: 'kooperanti-za-rezanje-betona',
-      breadcrumb: 'Concrete cutting subcontractor',
+      breadcrumb: 'PDC as a subcontractor',
       meta: {
-        title: 'Concrete Cutting Subcontractor | Specialist Execution Partner – PDC',
+        title: 'PDC as a Subcontractor for Concrete Cutting and Drilling | Rijeka, Kvarner',
         description:
-          'PDC as a specialist subcontractor for concrete and reinforced concrete cutting on demanding construction sites. Fast mobilization, controlled execution.',
+          'PDC works as a subcontractor for diamond cutting and drilling of reinforced concrete. Wall saw up to 430 mm, core drilling Ø 32–160 mm. Urgent jobs usually within 24–48 hours.',
       },
       hero: {
-        badge: 'Subcontractor cooperation',
-        h1: 'Specialist subcontractor for concrete cutting on demanding construction sites',
+        badge: 'For contractors and investors',
+        h1: 'PDC as a subcontractor for concrete cutting and drilling',
         subtitle:
-          'PDC joins projects as a focused subcontractor for diamond cutting of reinforced concrete – for planned phases, urgent interventions and technically sensitive works on active sites.',
-        ctaPrimary: 'Send project details',
-        ctaSecondary: 'Call the site manager',
+          'Main contractors hire us for one part of the reinforced concrete work: wall sawing up to 430 mm thick, core drilling Ø 32–160 mm, selective demolition and floor grinding. We do not take over other trades.',
+        ctaPrimary: 'Send job details',
+        ctaSecondary: 'Call',
         imageKey: 'diamondCutting',
-        trustPoints: ['Fast team and equipment mobilization', 'Coordination with other trades', 'Execution per drawings and statics'],
+        trustPoints: ['Urgent jobs usually within 24–48 h', 'Cutting up to 430 mm, drilling up to Ø 160 mm', 'Work per drawings and statics'],
       },
       scenarios: {
-        title: 'Typical situations for subcontractor engagement',
-        intro: 'Contractors and investors hire PDC where specialist diamond techniques exceed their own resources – due to equipment, experience or tight schedules.',
+        title: 'When contractors call us',
+        intro: 'When the job needs diamond equipment they do not have, or when they run short of people.',
         items: [
-          { title: 'Technically sensitive execution phases', description: 'Reinforced concrete cutting in phases where impact techniques are not an option – in occupied buildings, active commercial spaces or near sensitive equipment.' },
-          { title: 'Peak load coverage on site', description: 'We come as an additional resource when deadlines are tight and the main team cannot cover all concrete interventions simultaneously.' },
-          { title: 'Urgent interventions and repairs', description: 'Fast mobilization for urgent cutting due to project changes, execution errors or issues discovered during construction.' },
-          { title: 'Specialized work outside standard scope', description: 'Large cutting depths, demanding positions, work at heights and in tight spaces that require diamond equipment and experienced operators.' },
-          { title: 'Long-term cooperation as a regular subcontractor', description: 'Continuous cooperation with construction companies that regularly need diamond cutting and drilling as part of their projects.' },
-          { title: 'Floor grinding and preparation', description: 'Floor grinding and substrate preparation for epoxy, microcement or final finishes, and polished concrete the Husqvarna Superfloor™ way for warehouses, garages and commercial spaces.' },
+          { title: 'Buildings in use', description: 'Cutting and drilling without impact, quieter than jackhammering, in flats, offices and shops that stay open.' },
+          { title: 'When your team is short-handed', description: 'We take over cutting and drilling while your team does the rest.' },
+          { title: 'Urgent jobs', description: 'Design change or execution error: for urgent work we usually arrive within 24–48 hours.' },
+          { title: 'Difficult positions', description: 'Cuts up to 430 mm thick, work at height and in tight spaces.' },
+          { title: 'Concrete floor grinding', description: 'Substrate preparation for epoxy, microcement or final finishes, and polished concrete. Husqvarna Superfloor™ contractor, trained at the Husqvarna Experience Center in Ath, Belgium (2026).' },
         ],
       },
       whySpecialist: {
-        title: 'Why specialist execution reduces project risk',
-        intro: 'Reinforced concrete cutting is the kind of work where a bad approach only shows its full cost later – in statics, deadlines and repair costs.',
+        title: 'Why diamond technique',
+        intro: 'The saw and core bit cut concrete and rebar without impact, so no vibration is passed on to the rest of the structure.',
         items: [
-          { title: 'Controlled impact on structure', description: 'Diamond technique does not transfer impact vibrations to surrounding elements, which is critical in active buildings, near equipment and in older structures.' },
-          { title: 'Execution per documentation', description: 'Cuts are executed per construction drawings and static drawings – no improvisation that would complicate supports, rebar or next trades.' },
-          { title: 'Less site delays', description: 'Clean, precise cuts mean less rework and less blocking of other trades.' },
-          { title: 'Predictable outcome for project managers', description: 'A specialist brings experience in risk assessment and execution time, which makes scheduling easier for project managers.' },
+          { title: 'No impact vibration', description: 'Important in older buildings and near sensitive equipment.' },
+          { title: 'Straight edges', description: 'Less finishing work, so carpenters, installers and masons can continue straight away.' },
         ],
       },
       whyChoose: {
-        title: 'Why contractors and investors choose PDC',
+        title: 'Why PDC',
         items: [
-          { title: 'Focus on diamond technique', description: 'PDC does not do everything. We do diamond cutting, drilling and grinding of concrete, so our equipment and experience are dedicated to exactly that.' },
-          { title: 'Fast mobilization in Kvarner', description: 'We cover Rijeka, Viškovo, Kastav, Opatija, Crikvenica and Krk. For urgent interventions, we typically come within 24–48 hours.' },
-          { title: 'Coordination with other trades', description: 'We are used to working as part of a larger team – schedule, access, protection and cleanup are coordinated with the site manager.' },
-          { title: 'Professional equipment for demanding tasks', description: 'Husqvarna wall saws and Hilti diamond drilling systems, with active torque control and water cooling.' },
+          { title: 'Specialist subcontractor', description: 'We do concrete cutting, drilling, grinding and selective demolition.' },
+          { title: 'Rijeka and Kvarner', description: 'Rijeka, Viškovo, Kastav, Opatija, Crikvenica and Krk. Urgent jobs usually within 24–48 hours.' },
+          { title: 'Equipment', description: 'Husqvarna WS 482 HF wall saw (up to 430 mm), Hilti DD 250-E and DD 150-U drills and a Husqvarna DM 400 with stand. Cutting and drilling are water-cooled.' },
+          { title: 'Agreed with the site manager', description: 'Schedule, access, protection and cleanup are agreed with the site manager. Waste removal by arrangement.' },
         ],
       },
       cooperation: {
-        title: 'PDC as a specialist subcontractor',
-        intro: 'PDC is engaged as a focused subcontractor for concrete interventions – without taking over work outside the specialty. This keeps clear responsibility between the main contractor, specialist and supervision.',
+        title: 'How we work with you',
+        intro: 'We work as a subcontractor to the main contractor or directly for the investor, for an exactly agreed part of the job.',
         bullets: [
-          'Clearly defined scope and responsibility',
-          'Contractual model adapted to subcontractor cooperation',
-          'Coordination with the site manager and other trades',
-          'Flexibility for planned and unplanned schedules',
-          'Compliance with HSE standards and site safety protocols',
-          'Execution documentation on request',
+          'Scope and responsibility agreed in advance',
+          'Schedule coordinated with the site manager',
+          'We follow the site health and safety rules',
+          'Photos and a short work summary on request',
         ],
       },
       siteTypes: {
-        title: 'Types of sites where PDC regularly works',
-        intro: 'Projects range from residential high-rises to industrial facilities and infrastructure.',
+        title: 'Sites where we can work',
+        intro: 'Residential, commercial and industrial buildings.',
         items: [
-          'Residential high-rises under reconstruction',
-          'Commercial and retail buildings under adaptation',
-          'Industrial facilities and production halls',
-          'Underground garages and logistics centers',
-          'Public and institutional buildings',
-          'Infrastructure and technical spaces',
-          'Hotel and tourism complexes',
+          'Residential buildings under renovation or extension',
+          'Offices and retail spaces',
+          'Hotels and tourist buildings',
+          'Production halls and warehouses',
+          'Underground garages',
+          'Public buildings',
         ],
       },
       faq: {
         title: 'FAQ from contractors and investors',
         items: [
-          { question: 'Can you come to site only for a specific phase?', answer: 'Yes. We engage for exactly the part of the job that requires specialist diamond technique – without taking over other trades.' },
-          { question: 'How is the cooperation contractually organized?', answer: 'We work both as a direct subcontractor to the main contractor and as a specialist partner with a contract directly with the investor.' },
-          { question: 'How fast can you mobilize the team?', answer: 'For projects in Rijeka and Kvarner, usually within 24–48 hours for urgent jobs. Larger planned interventions are scheduled per the site program.' },
-          { question: 'Do you work from construction drawings and statics?', answer: 'Yes. Cuts are planned per project documentation and static drawings, with coordination with designers and supervising engineers when needed.' },
-          { question: 'Do you provide execution documentation?', answer: 'On request, we provide an execution report, photos and basic records of the scope of work.' },
+          { question: 'Can you come for one phase only?', answer: 'Yes. We come for the agreed cutting, drilling or grinding; we do not take over other trades.' },
+          { question: 'How is the cooperation arranged?', answer: 'We work as a subcontractor to the main contractor or directly for the investor. Scope and schedule go into the quote or contract.' },
+          { question: 'How fast can you come?', answer: 'For urgent jobs in Rijeka and Kvarner, usually within 24–48 hours. Planned work follows the site schedule.' },
+          { question: 'What if the concrete is thicker than 430 mm?', answer: 'Our wall saw cuts up to 430 mm. For thicker elements, send dimensions and photos and we will propose a solution.' },
+          { question: 'Do you work per drawings and statics?', answer: 'Yes. For openings in load-bearing walls, the structural engineer (designer) specifies the solution and the lintel; we cut according to that solution.' },
         ],
       },
       finalCta: {
-        title: 'Need a specialist subcontractor for concrete cutting?',
-        description: 'Send project details, drawings or a description of the phase where you need us. We respond with an execution proposal, schedule and quote.',
+        title: 'Need a subcontractor for concrete cutting or drilling?',
+        description: 'Send a job description, drawing or photos. We reply with an execution proposal, schedule and quote.',
       },
       relatedConsumerSlug: 'rezanje-betona-rijeka',
     },
+
     'industrijsko-rezanje-armiranog-betona': {
       slug: 'industrijsko-rezanje-armiranog-betona',
       breadcrumb: 'Industrial reinforced concrete cutting',
       meta: {
-        title: 'Industrial Reinforced Concrete Cutting | Specialist Execution – PDC',
+        title: 'Industrial Reinforced Concrete Cutting | PDC Rijeka',
         description:
-          'Industrial diamond cutting of reinforced concrete in production facilities, halls and infrastructure objects. Controlled execution without stopping operations.',
+          'Diamond cutting of reinforced concrete in halls, warehouses and garages, up to 430 mm thick. No impact, water-cooled, following the facility’s health and safety rules.',
       },
       hero: {
-        badge: 'Industrial cutting',
-        h1: 'Industrial reinforced concrete cutting – controlled execution in active facilities',
+        badge: 'Industrial facilities',
+        h1: 'Industrial reinforced concrete cutting in operating facilities',
         subtitle:
-          'Diamond cutting of reinforced concrete in production halls, industrial facilities, logistics centers and infrastructure objects – with controlled impact on surrounding processes and equipment.',
-        ctaPrimary: 'Send the project',
-        ctaSecondary: 'Call the site manager',
+          'We cut floors, walls and slabs in halls, warehouses and garages. No impact, water-cooled, following the facility’s health and safety rules.',
+        ctaPrimary: 'Send job details',
+        ctaSecondary: 'Call',
         imageKey: 'diamondCutting',
-        trustPoints: ['No impact vibrations', 'Minimal impact on operations', 'Documented execution'],
+        trustPoints: ['No impact vibration', 'Cutting up to 430 mm thick', 'Off-shift work by arrangement'],
       },
       scenarios: {
-        title: 'When industrial concrete cutting is needed',
-        intro: 'Industrial cutting requires a controlled approach – the facility is often operational, equipment is sensitive and every downtime has a clear cost.',
+        title: 'Typical jobs',
+        intro: 'The hall or warehouse often keeps running while we cut, so we plan the job with the facility manager.',
         items: [
-          { title: 'Industrial floor and slab cutting', description: 'Openings and cuts in thick reinforced industrial floors for new foundations, channels, inspection openings and installation passages.' },
-          { title: 'Production hall modifications', description: 'Reinforced concrete interventions during production line rearrangement, adding new equipment or redistributing space.' },
-          { title: 'Infrastructure interventions', description: 'Concrete cutting in energy, water supply and transport facilities, respecting operator limitations and safety rules.' },
-          { title: 'Logistics centers and garages', description: 'Work in underground garages, warehouses and logistics centers, often in conditions of limited height and access.' },
-          { title: 'Phased work without stopping operations', description: 'Execution in shifts, weekends or night slots to keep production running in surrounding zones.' },
+          { title: 'Openings in industrial floors', description: 'For machine foundations, channels, inspection openings and service penetrations.' },
+          { title: 'Production changes', description: 'Cuts in walls and slabs when lines are moved or new equipment is installed.' },
+          { title: 'Garages and warehouses', description: 'We also work where ceilings are low and access is limited.' },
+          { title: 'Work in phases', description: 'Zone by zone, in shifts, at weekends or at night, by arrangement, so the rest of the facility keeps running.' },
         ],
       },
       whySpecialist: {
-        title: 'Why industrial work requires specialist execution',
-        intro: 'In industrial conditions the cost of a mistake is not only construction – it is measured in production, equipment and logistics downtime.',
+        title: 'Why diamond technique in industry',
+        intro: 'Here a mistake costs not only the repair but also production downtime.',
         items: [
-          { title: 'Minimal impact on surrounding equipment', description: 'Diamond technique does not generate impact vibrations that could affect sensitive machines, measurement equipment or surrounding concrete structures.' },
-          { title: 'Predictable execution per schedule', description: 'A precise time frame is planned, including mobilization, execution, cleanup and documentation – critical for facility managers.' },
-          { title: 'Dust and slurry control', description: 'Water cooling and slurry collection allow work in zones where cleanliness has operational and hygiene significance.' },
-          { title: 'Safety in complex conditions', description: 'Work near equipment, pipelines, cables and media lines requires experience and disciplined adherence to facility safety rules.' },
+          { title: 'No impact vibration', description: 'Machines, measuring equipment and adjacent structures are not hit by impact.' },
+          { title: 'Water cooling and slurry collection', description: 'Less dust than jackhammering, and slurry is collected as we work.' },
+          { title: 'Agreed schedule', description: 'Duration, equipment protection and cleanup are agreed in advance.' },
         ],
       },
       whyChoose: {
-        title: 'Why industrial project managers choose PDC',
+        title: 'Why PDC',
         items: [
-          { title: 'Equipment for thick reinforced concrete', description: 'Husqvarna high-frequency wall saws for cuts up to 430 mm in a single pass, matching real industrial structural thicknesses.' },
-          { title: 'Work per HSE rules of the facility', description: 'We are used to working in facilities with strict safety protocols, work permits and coordination with operators.' },
-          { title: 'Flexibility for shifts and night work', description: 'When production cannot stop, execution is organized in agreed slots outside regular shifts.' },
-          { title: 'Clean handover of the workspace', description: 'After execution, the space is ready for resumed operations – no debris, no slurry, no cleanup burden for the operator.' },
+          { title: 'Wall saw up to 430 mm', description: 'The Husqvarna WS 482 HF cuts reinforced concrete up to 430 mm thick. For thicker elements, send dimensions and photos and we will propose a solution.' },
+          { title: 'Facility rules', description: 'We follow the facility’s health and safety and internal rules, with work permits and protective equipment.' },
+          { title: 'Cleanup after work', description: 'We clean slurry from the work area. Waste removal by arrangement.' },
         ],
       },
       cooperation: {
-        title: 'PDC as a subcontractor on industrial projects',
-        intro: 'On industrial projects, PDC is typically engaged as a specialist subcontractor of the main contractor, or directly by the facility operator, for a clearly defined segment of work.',
+        title: 'How we work on industrial projects',
+        intro: 'We are hired by the main contractor or directly by the facility owner, for an agreed part of the job.',
         bullets: [
-          'Technical alignment with the facility and main contractor',
-          'Work at agreed times without production downtime',
-          'Compliance with safety protocols and work permits',
-          'Workspace preparation, equipment protection and cleanup',
-          'Execution documentation and photos on request',
-          'Clear responsibility split in the contractual relationship',
+          'Coordination with the facility manager and main contractor',
+          'Work times that do not stop production',
+          'Protection of nearby equipment agreed before start',
+          'Photos of completed work on request',
         ],
       },
       siteTypes: {
-        title: 'Types of industrial facilities',
-        intro: 'On such projects we regularly cooperate with maintenance managers, project teams and main contractors.',
+        title: 'Facilities where we can work',
+        intro: 'In every facility we follow its health and safety rules.',
         items: [
-          'Production halls and industrial facilities',
-          'Logistics centers and warehouses',
-          'Underground garages and public parking',
-          'Energy and infrastructure objects',
-          'Food and pharmaceutical industry',
-          'Transport facilities (ports, terminals)',
-          'Water treatment plants',
+          'Production halls',
+          'Warehouses and logistics centres',
+          'Underground garages and car parks',
+          'Plant rooms and technical spaces',
+          'Workshops and service centres',
         ],
       },
       faq: {
-        title: 'FAQ for industrial interventions',
+        title: 'FAQ on industrial work',
         items: [
-          { question: 'Can you work in a facility that cannot stop?', answer: 'Yes. Interventions are planned in agreed slots, including shifts outside working hours, weekends and night slots.' },
-          { question: 'How do you protect surrounding equipment during execution?', answer: 'We prepare equipment protection, use slurry collection and water cooling, and select cutting techniques that minimize impact on surrounding machines and structures.' },
-          { question: 'Can you work per facility HSE rules?', answer: 'We work under facility rules, including work permits, PPE usage and coordination with the project safety officer.' },
-          { question: 'Do you deliver execution documentation?', answer: 'On request we prepare photos and a summary of the executed works for the investor, operator and supervision.' },
-          { question: 'Do you work outside Rijeka?', answer: 'For larger industrial projects we also work outside Kvarner, by agreement on timing and mobilization conditions.' },
+          { question: 'Can you work in a plant that cannot stop?', answer: 'Yes. We work at agreed times, including outside working hours, at weekends or at night, following the facility schedule.' },
+          { question: 'How do you protect equipment near the cut?', answer: 'Protection of nearby equipment is agreed before we start. We cut with water cooling and slurry collection.' },
+          { question: 'Do you follow the facility’s health and safety rules?', answer: 'Yes: work permits, personal protective equipment and coordination with the person responsible for safety.' },
+          { question: 'Do you work outside Rijeka?', answer: 'For larger projects also outside Kvarner, by arrangement.' },
         ],
       },
       finalCta: {
-        title: 'Planning an industrial concrete intervention?',
-        description: 'Send basic information about the project – facility type, structural thickness, expected schedule. We respond with an execution proposal, timing and quote.',
+        title: 'Planning concrete cutting in an industrial facility?',
+        description: 'Send the type of facility, concrete thickness and preferred dates. We reply with an execution proposal and quote.',
       },
       relatedConsumerSlug: 'rezanje-betona-rijeka',
     },
+
     'dijamantno-busenje-velikih-profila': {
       slug: 'dijamantno-busenje-velikih-profila',
       breadcrumb: 'Diamond drilling up to Ø 160 mm',
       meta: {
         title: 'Diamond Drilling up to Ø 160 mm | Reinforced Concrete – PDC',
         description:
-          'Diamond drilling up to Ø 160 mm in reinforced concrete for services, drainage, ventilation and anchors. Series of holes per drawings and statics. Larger openings are cut with a wall saw.',
+          'Diamond core drilling Ø 32–160 mm, up to 60 cm deep, in reinforced concrete for services, drainage, ventilation and anchoring. Larger openings are cut with a wall saw.',
       },
       hero: {
         badge: 'Drilling up to Ø 160 mm',
         h1: 'Diamond drilling up to Ø 160 mm in reinforced concrete',
         subtitle:
-          'Series of holes up to Ø 160 mm for services, drainage, ventilation and anchors, based on construction drawings and static documentation. Larger openings are cut with a wall saw.',
-        ctaPrimary: 'Send drawings',
-        ctaSecondary: 'Call the site manager',
+          'We drill series of holes Ø 32–160 mm, up to 60 cm deep, for services, drainage, ventilation and anchoring. Larger openings are cut with a wall saw.',
+        ctaPrimary: 'Send a drawing',
+        ctaSecondary: 'Call',
         imageKey: 'concreteDrilling',
-        trustPoints: ['Active torque control', 'Execution per static documentation', 'No impact vibrations'],
+        trustPoints: ['Ø 32–160 mm, up to 60 cm deep', 'Water-cooled, no impact', 'Drilling per design'],
       },
       scenarios: {
-        title: 'When contractors need series of diamond-drilled holes',
-        intro: 'Services in new builds and refurbishments need many accurately placed holes through slabs and walls, without damaging rebar or the surrounding concrete.',
+        title: 'What we drill for',
+        intro: 'Building services need many accurately placed holes through slabs and walls.',
         items: [
-          { title: 'Ventilation and fire protection systems', description: 'Holes up to Ø 160 mm through slabs and walls for ventilation pipes, drainage and fire protection. Larger ducts are cut.' },
-          { title: 'Sewage and drainage', description: 'Passages for sewage risers, storm drainage and technical connections in new construction and reconstruction.' },
-          { title: 'Energy and telecom passages', description: 'Passages for cables, conduits and service routes in commercial and infrastructure buildings.' },
-          { title: 'Structural connections and anchoring', description: 'Drilling for steel structures, anchors and transition elements between existing and new structural parts.' },
-          { title: 'Repairs and extensions', description: 'Passages between existing and new parts of the building during repair, extension and addition of new functional units.' },
+          { title: 'Ventilation and fire protection', description: 'Penetrations up to Ø 160 mm through slabs and walls. Larger ducts are cut with a wall saw.' },
+          { title: 'Sewage and drainage', description: 'Penetrations for sewage stacks and stormwater drainage.' },
+          { title: 'Power and telecom', description: 'Penetrations for cables and conduits.' },
+          { title: 'Anchoring and connections', description: 'Holes for anchors and steel structures, and for connecting old and new parts of a building.' },
         ],
       },
       whySpecialist: {
-        title: 'Why drilling load-bearing concrete needs a specialist',
-        intro: 'Drilling in load-bearing elements has both technical and static weight. Execution is not improvised on site.',
+        title: 'Drilling in load-bearing concrete',
+        intro: 'A hole in a load-bearing slab or wall weakens the section, so position and diameter follow the design.',
         items: [
-          { title: 'Execution per static analysis', description: 'Position, diameter and angle follow the construction project and static calculations – to prevent unacceptable weakening of the load-bearing cross-section.' },
-          { title: 'Clean rebar cutting', description: 'Diamond core bits cut rebar without impact. No concrete chipping around the bars, and section load-bearing remains predictable.' },
-          { title: 'Controlled impact on surrounding structure', description: 'No impact vibrations transferred to surrounding elements, critical in existing structures under load.' },
-          { title: 'Accuracy across a series', description: 'When dozens of holes are drilled in a row, each must be in place and at the right angle. The drill is anchored to a stand with torque control, so the series stays consistent.' },
+          { title: 'Position per design', description: 'Position, diameter and angle follow the construction drawings and structural drawings.' },
+          { title: 'Rebar', description: 'Before drilling in load-bearing elements we check the position; the core bit cuts rebar cleanly, without breaking the concrete around the hole.' },
+          { title: 'No impact', description: 'No vibration is passed on to the rest of the structure.' },
+          { title: 'Consistent series', description: 'The drill is fixed to a stand, so holes in a series are straight and at the same angle.' },
         ],
       },
       whyChoose: {
-        title: 'Why project managers choose PDC for diamond drilling',
+        title: 'Why PDC for drilling',
         items: [
-          { title: 'Hilti diamond drills', description: 'Professional Hilti drills with torque control and a rigid stand, for holes up to Ø 160 mm in reinforced concrete.' },
-          { title: 'Work per project documentation', description: 'Drilling is executed per drawings, construction details and static drawings. We coordinate with the designer and supervision before the job.' },
-          { title: 'Experience in demanding positions', description: 'We work in tight spaces, at heights, in basements and technical rooms – where access is limited and the task is technically complex.' },
-          { title: 'Quiet operation in urban areas', description: 'Noise levels allow execution in occupied buildings and in zones where other trades work in parallel.' },
+          { title: 'Equipment', description: 'Hilti DD 250-E and DD 150-U and a Husqvarna DM 400 with stand. All drilling is water-cooled.' },
+          { title: 'Work per documentation', description: 'We drill per drawings and structural drawings; where needed we coordinate with the designer and supervision before starting.' },
+          { title: 'Tight spaces and work at height', description: 'Basements, plant rooms and positions with limited access.' },
+          { title: 'Quieter than jackhammering', description: 'We can drill in occupied buildings and while other trades are working.' },
         ],
       },
       cooperation: {
-        title: 'PDC as a subcontractor for diamond drilling',
-        intro: 'Series drilling is usually part of demanding execution phases, where the main contractor engages a specialist precisely for equipment and experience in reinforced concrete.',
+        title: 'PDC as a drilling subcontractor',
+        intro: 'The main contractor hires us for the drilling, and we are responsible for that part of the job.',
         bullets: [
-          'Execution per construction and static drawings',
+          'Drilling per construction drawings',
           'Coordination with designer, supervision and main contractor',
-          'Access preparation and protection of surrounding elements',
-          'Execution documentation on investor request',
-          'Clear responsibility for the work segment',
-          'Fast response to site changes',
+          'Protection of surrounding elements',
+          'Quick response to changes on site',
         ],
       },
       siteTypes: {
-        title: 'Types of interventions and facilities',
-        intro: 'Diamond drilling is needed in the most diverse project types – from residential high-rises to infrastructure.',
+        title: 'Where we drill',
+        intro: 'Almost every project with building services needs drilling.',
         items: [
-          'Residential and commercial high-rises',
-          'Hotels and tourism buildings',
-          'Industrial facilities',
-          'Underground garages and logistics',
-          'Water and media treatment facilities',
-          'Infrastructure and technical spaces',
+          'Residential and office buildings',
+          'Hotels',
+          'Industrial buildings',
+          'Underground garages',
+          'Plant rooms',
           'Repairs and extensions of older buildings',
         ],
       },
       faq: {
-        title: 'FAQ about diamond drilling',
+        title: 'FAQ on diamond drilling',
         items: [
-          { question: 'What drilling diameters are possible?', answer: 'We drill holes up to Ø 160 mm in reinforced concrete, brick and stone. Larger passages are cut with a wall saw (up to 430 mm thick) or made by combining cutting with a series of holes.' },
-          { question: 'Do you work from drawings and statics?', answer: 'Yes. Position, diameter and angle follow the construction project and static drawings, with coordination with designer and supervision as needed.' },
-          { question: 'Can you drill in load-bearing elements?', answer: 'Yes, but only within static analysis and per project documentation. For interventions in critical elements, designer approval is required.' },
-          { question: 'How do you ensure position accuracy?', answer: 'Before drilling we perform precise measurement and marking, stabilize the base mounting and control the process with active torque control.' },
-          { question: 'How long does execution take on bigger projects?', answer: 'Execution is planned by number of holes, diameters and site access. Timing is defined in coordination with the site manager.' },
+          { question: 'What diameters and depths are possible?', answer: 'Diameters Ø 32–160 mm, depth up to 60 cm, in reinforced concrete, brick and stone. For larger openings we cut with a wall saw (up to 430 mm thick).' },
+          { question: 'What if the element is thicker?', answer: 'We drill up to 60 cm deep and saw up to 430 mm thick. For thicker elements, send dimensions and photos and we will propose a solution.' },
+          { question: 'Can you drill in load-bearing elements?', answer: 'Yes, per design and structural drawings. Before drilling in load-bearing elements we check the position; the core bit cuts rebar cleanly, without breaking the concrete around the hole.' },
+          { question: 'How long does the job take?', answer: 'It depends on the number of holes, diameters and access. The schedule is agreed with the site manager.' },
         ],
       },
       finalCta: {
-        title: 'Planning service holes in reinforced concrete?',
-        description: 'Send project documentation and a description of the job. We respond with an execution proposal, duration estimate and quote.',
+        title: 'Need service penetrations through reinforced concrete?',
+        description: 'Send a drawing or a list of holes with diameters. We reply with an execution proposal, duration and quote.',
       },
       relatedConsumerSlug: 'dijamantno-busenje-rijeka',
     },
+
     'rezanje-betonskih-ploca-i-temelja': {
       slug: 'rezanje-betonskih-ploca-i-temelja',
       breadcrumb: 'Slab and foundation cutting',
       meta: {
         title: 'Concrete Slab and Foundation Cutting | Reinforced Concrete – PDC',
         description:
-          'Diamond cutting of concrete slabs and reinforced foundations in Rijeka and Kvarner. Controlled interventions in foundations, floors and load-bearing slabs.',
+          'Diamond cutting of concrete slabs and reinforced foundations up to 430 mm thick in Rijeka and Kvarner. Openings, repairs and service penetrations per design.',
       },
       hero: {
         badge: 'Slabs and foundations',
-        h1: 'Concrete slab and foundation cutting – controlled work in load-bearing structures',
+        h1: 'Cutting concrete slabs and reinforced foundations',
         subtitle:
-          'Diamond cutting of thick concrete slabs, floor structures and reinforced foundations for openings, repairs, new supports and installation passages.',
-        ctaPrimary: 'Send the job description',
-        ctaSecondary: 'Call the site manager',
+          'We cut slabs, floors and foundations up to 430 mm thick for openings, repairs and service penetrations. For thicker concrete, send dimensions and photos and we will propose a solution.',
+        ctaPrimary: 'Send job details',
+        ctaSecondary: 'Call',
         imageKey: 'diamondCutting',
-        trustPoints: ['Precise cuts in thick concrete', 'Controlled impact on statics', 'Clean execution without impact'],
+        trustPoints: ['Cutting up to 430 mm thick', 'Work per design and statics', 'No impact vibration'],
       },
       scenarios: {
-        title: 'When slab and foundation cutting is needed',
-        intro: 'Cutting slabs and foundations requires experience and diamond equipment – classic techniques simply do not work here.',
+        title: 'When we cut slabs and foundations',
+        intro: 'Slabs and foundations are heavily reinforced, and conventional methods do not give results here.',
         items: [
-          { title: 'New openings in intermediate slabs', description: 'Cutting openings for lifts, staircases, technical channels and large installation passages in existing intermediate structures.' },
-          { title: 'Work in reinforced foundations', description: 'Controlled cutting of parts of foundation structures during repairs, extensions and foundation concept changes.' },
-          { title: 'Thick industrial floors', description: 'Cutting in thick reinforced industrial floors for new machine foundations, channels and inspection openings.' },
-          { title: 'Damaged slab repairs', description: 'Removing only the damaged part of a slab or foundation, while keeping and reintegrating the healthy part.' },
-          { title: 'Installation passages in foundation zones', description: 'Precise passages for sewage, water, heating and other media in basement and foundation zones.' },
+          { title: 'Openings in floor slabs', description: 'For lifts, stairs, technical shafts and service penetrations.' },
+          { title: 'Work on foundations', description: 'Cutting parts of foundations for repairs, extensions and changes to the foundation design.' },
+          { title: 'Industrial floors', description: 'For new machine foundations, channels and inspection openings.' },
+          { title: 'Repairing a damaged slab', description: 'We cut out only the damaged part; the sound part stays.' },
         ],
       },
       whySpecialist: {
-        title: 'Why slabs and foundations are a special case',
-        intro: 'Slabs and foundations are the most sensitive parts of the structure – every mistake here directly affects the overall building statics.',
+        title: 'Why slabs and foundations are demanding',
+        intro: 'Every opening in a load-bearing slab or foundation changes how loads are carried.',
         items: [
-          { title: 'Large thickness and heavy rebar', description: 'Slabs and foundations often have multiple layers of rebar and significant thickness – without specialized diamond equipment the work is slow and imprecise.' },
-          { title: 'Direct impact on statics', description: 'Every opening in a load-bearing slab or foundation changes how loads are transferred. Position and dimensions must be aligned with the project.' },
-          { title: 'Controlled execution without impact', description: 'Impact techniques in foundations create risk of micro-cracks and vibration transfer. Diamond cutting eliminates that problem.' },
-          { title: 'Preparation for next works', description: 'Clean cuts simplify preparation of new concrete elements, rebar and connections with the healthy part of the existing structure.' },
+          { title: 'Statics', description: 'The structural engineer (designer) specifies the position and size of the opening; we cut according to that solution.' },
+          { title: 'Heavy reinforcement', description: 'The diamond saw cuts concrete and rebar in the same cut.' },
+          { title: 'No impact', description: 'No impact vibration is passed on to surrounding elements.' },
+          { title: 'Straight edges', description: 'Easier to extend rebar and cast new elements.' },
         ],
       },
       whyChoose: {
-        title: 'Why investors and designers rely on PDC',
+        title: 'Why PDC',
         items: [
-          { title: 'Equipment for large thicknesses', description: 'High-frequency wall saws deliver cuts up to 430 mm in a single pass, covering most real slabs and foundations.' },
-          { title: 'Planned execution per drawings', description: 'We work to construction documentation, coordinating with the designer and supervising engineer when the project requires it.' },
-          { title: 'Experience in demanding zones', description: 'We work in basements, technical levels and tight conditions with limited access.' },
-          { title: 'Clear coordination with the main contractor', description: 'Schedule, access and handover are aligned with the site manager for a predictable flow of works.' },
+          { title: 'Cuts up to 430 mm', description: 'The Husqvarna WS 482 HF wall saw cuts up to 430 mm thick. For thicker slabs and foundations, send dimensions and photos and we will propose a solution.' },
+          { title: 'Basements and tight spaces', description: 'We also work where access is limited.' },
+          { title: 'Coordination with the main contractor', description: 'Schedule, access and handover of the work area are agreed with the site manager.' },
         ],
       },
       cooperation: {
-        title: 'PDC as a subcontractor for load-bearing interventions',
-        intro: 'For work in slabs and foundations, we are usually engaged by the main contractor or directly by the investor, for a clearly defined segment of specialist work.',
+        title: 'PDC as a subcontractor for slabs and foundations',
+        intro: 'We are hired by the main contractor or directly by the investor, for an agreed part of the job.',
         bullets: [
-          'Execution per construction and static drawings',
-          'Coordination with the designer and supervision',
-          'Clear responsibility split in the contract',
-          'Execution documentation on investor request',
-          'Flexibility across site work phases',
-          'Compliance with project HSE rules',
+          'Cutting per construction and structural drawings',
+          'Coordination with designer and supervising engineer',
+          'Work in site phases',
+          'We follow the site health and safety rules',
         ],
       },
       siteTypes: {
-        title: 'Types of interventions',
-        intro: 'Projects where we most often cut slabs and foundations:',
+        title: 'Typical jobs',
+        intro: 'Slabs and foundations are most often cut for:',
         items: [
-          'Repairs of old buildings and infrastructure',
-          'Extensions and additions to existing buildings',
-          'Adding new lifts and staircases',
-          'Industrial modifications and new machine foundations',
-          'Repurposing of commercial spaces',
-          'Basement and technical zones',
-          'Preparation for new installation backbones',
+          'Repairs of older buildings',
+          'Extensions and added storeys',
+          'New lifts and stairs',
+          'New machine foundations',
+          'Change of use of commercial spaces',
+          'New main service lines',
         ],
       },
       faq: {
-        title: 'FAQ about slab and foundation cutting',
+        title: 'FAQ on slab and foundation cutting',
         items: [
-          { question: 'What depth can you cut in a slab?', answer: 'Our wall saw delivers cuts up to 430 mm in a single pass. For larger thicknesses we combine cutting and diamond drilling.' },
-          { question: 'Is a static analysis required before the work?', answer: 'For interventions in load-bearing slabs and foundations – yes. We work only per project and static drawings, with designer coordination when needed.' },
-          { question: 'Can you work in basements and technical rooms?', answer: 'Yes. We are used to tight conditions, limited access and parallel work of other trades.' },
-          { question: 'What do the cut edges look like?', answer: 'Diamond cutting delivers straight, clean edges without broken concrete, making preparation of rebar and new connections easier.' },
-          { question: 'How long does execution take?', answer: 'Timing depends on thickness, amount of rebar and number of cuts. We provide a schedule proposal after reviewing documentation or visiting the site.' },
+          { question: 'How thick a slab can you cut?', answer: 'Up to 430 mm. For thicker slabs and foundations, send dimensions and photos and we will propose a solution.' },
+          { question: 'Is a structural analysis needed?', answer: 'For load-bearing slabs and foundations, yes. The structural engineer (designer) specifies the solution; we cut according to it.' },
+          { question: 'Can you work in basements?', answer: 'Yes, including tight spaces and while other trades are working.' },
+          { question: 'How long does the job take?', answer: 'It depends on thickness, reinforcement and number of cuts. We propose a schedule after reviewing the drawings or the site.' },
         ],
       },
       finalCta: {
-        title: 'Need cutting in a slab or foundation?',
-        description: 'Send a description of the job and project documentation – we respond with an execution estimate, timing and quote.',
+        title: 'Need a slab or foundation cut?',
+        description: 'Send a description, dimensions and drawing. We reply with an execution proposal, schedule and quote.',
       },
       relatedConsumerSlug: 'rezanje-betona-rijeka',
     },
+
     'probijanje-okna-dizala': {
       slug: 'probijanje-okna-dizala',
       breadcrumb: 'Lift shaft opening',
       meta: {
-        title: 'Lift Shaft Opening | Diamond Cutting in Existing Buildings – PDC',
+        title: 'Lift Shaft Openings | Diamond Cutting – PDC',
         description:
-          'Creating lift shaft openings in existing buildings. Controlled cutting of intermediate slabs and walls while preserving the load-bearing structure.',
+          'Lift shafts in existing buildings: diamond cutting of floor slabs and walls up to 430 mm thick, per design and the structural engineer’s solution.',
       },
       hero: {
-        badge: 'Lift shaft in existing building',
-        h1: 'Lift shaft opening – controlled intervention in existing structures',
+        badge: 'Lift shaft in an existing building',
+        h1: 'Cutting a lift shaft in an existing building',
         subtitle:
-          'Diamond cutting of intermediate slabs and walls to create lift shafts in existing residential, commercial and public buildings, with clear planning and designer coordination.',
-        ctaPrimary: 'Send the lift shaft project',
-        ctaSecondary: 'Call the site manager',
+          'We cut floor slabs and walls for lift shafts in residential, commercial and public buildings, per the lift design and the structural engineer’s solution.',
+        ctaPrimary: 'Send the shaft design',
+        ctaSecondary: 'Call',
         imageKey: 'openingCreation',
-        trustPoints: ['Load-bearing structure preserved', 'Cuts per construction drawings', 'Work in occupied buildings'],
+        trustPoints: ['Cutting per design and statics', 'Cuts up to 430 mm thick', 'Quieter than jackhammering'],
       },
       scenarios: {
-        title: 'When lift shaft openings are needed',
-        intro: 'Adding a lift to an existing building is one of the most demanding interventions in construction – every centimeter of the slab opening must be well planned.',
+        title: 'When a lift shaft is cut',
+        intro: 'The shaft runs through all floors, so the openings on each floor must line up exactly.',
         items: [
-          { title: 'Adding lifts to residential buildings', description: 'Creating lift shafts in existing high-rises as part of energy renovation, accessibility upgrades or raising the building standard.' },
-          { title: 'Adding lifts to commercial buildings', description: 'Work in office and retail buildings during repurposing or expansion of vertical circulation capacity.' },
-          { title: 'Public and institutional buildings', description: 'Schools, health centers and public institutions – creating lift shafts in buildings that often remain operational during the work.' },
-          { title: 'Hotels and tourism buildings', description: 'Repurposing, refurbishments and extensions of hotels that need to add a lift or extend an existing shaft.' },
-          { title: 'Reconstruction of older buildings', description: 'Work in older concrete structures with high static sensitivity, where every opening requires careful preparation.' },
+          { title: 'Residential buildings', description: 'Adding a lift to existing apartment blocks, e.g. with an energy renovation or for accessibility.' },
+          { title: 'Commercial buildings', description: 'When the use changes or the building needs a new lift.' },
+          { title: 'Public buildings and hotels', description: 'Schools, health centres and hotels, often while the building is in use.' },
+          { title: 'Older buildings', description: 'In older structures every opening needs careful preparation.' },
         ],
       },
       whySpecialist: {
-        title: 'Why creating a lift shaft is a special case',
-        intro: 'A lift shaft goes through the entire height of the building – multiple slab and wall openings in strictly defined positions.',
+        title: 'Why a lift shaft is a special case',
+        intro: 'A shaft means an opening in the slab on every floor, in an exactly defined position.',
         items: [
-          { title: 'Load-bearing structure preserved', description: 'Openings in slabs directly affect statics. Position, dimensions and support preparation must be aligned with the project.' },
-          { title: 'Precise alignment across levels', description: 'Openings on different floors must match exactly so the lift shaft can be assembled. Diamond cutting enables exactly that precision.' },
-          { title: 'Controlled execution in occupied buildings', description: 'The building usually stays operational during the work – execution must be quiet, clean and organized to minimize disturbance.' },
-          { title: 'Clean edges for next trades', description: 'Clean, rectangular opening edges simplify the installation of lift guides, finishing and detailing without patching broken concrete.' },
+          { title: 'Load-bearing structure', description: 'For openings in load-bearing slabs and walls, the structural engineer (designer) specifies the solution and the lintel; we cut according to that solution.' },
+          { title: 'Openings aligned', description: 'We measure and mark the position on every floor before cutting.' },
+          { title: 'Building in use', description: 'We cut without impact and quieter than jackhammering, and agree the work schedule with residents or users.' },
+          { title: 'Straight edges', description: 'They make it easier to install guide rails and cladding and to finish, with no broken concrete to repair.' },
         ],
       },
       whyChoose: {
-        title: 'Why contractors choose PDC for lift shafts',
+        title: 'Why PDC for lift shafts',
         items: [
-          { title: 'Experience in vertical interventions', description: 'Years of work on interventions in residential and commercial high-rises, including work in existing slabs and walls of lift shafts.' },
-          { title: 'Equipment for thick reinforced slabs', description: 'Husqvarna wall saws and Hilti diamond drilling systems for work in real structural thicknesses without impact vibrations.' },
-          { title: 'Coordination with the designer', description: 'We work per construction project of the lift, in coordination with the structural designer and supervising engineer.' },
-          { title: 'Quiet operation and clean space', description: 'Noise and dust levels allow work in buildings that stay operational during execution.' },
+          { title: 'Equipment', description: 'Husqvarna WS 482 HF wall saw (up to 430 mm thick) and diamond core drills. For thicker elements, send dimensions and photos and we will propose a solution.' },
+          { title: 'Work with the designer', description: 'We cut per the lift design, in coordination with the structural designer and supervising engineer.' },
+          { title: 'Less dust, quieter than jackhammering', description: 'Water cooling and impact-free cutting allow work in a building that is in use.' },
         ],
       },
       cooperation: {
         title: 'PDC as a subcontractor for lift shafts',
-        intro: 'Lift shaft projects are team work – designer, main contractor, lift supplier and diamond technique specialist must work in sync. PDC joins that team as a focused specialist for slab and wall cutting.',
+        intro: 'The designer, main contractor and lift supplier all work on the shaft. We cut the slabs and walls.',
         bullets: [
-          'Coordination with designer and lift supplier',
-          'Execution per the lift shaft construction project',
-          'Phased work planning by floor',
-          'Protection of common areas in occupied buildings',
-          'Execution documentation on request',
-          'Clear responsibility for the work segment',
+          'Coordination with the designer and lift supplier',
+          'Cutting per the shaft construction drawings',
+          'Work floor by floor',
+          'Protection of common areas by arrangement',
         ],
       },
       siteTypes: {
-        title: 'Types of buildings with lift shafts',
-        intro: 'Projects where we regularly work on lift shafts:',
+        title: 'Buildings that get new lifts',
+        intro: 'Typical buildings:',
         items: [
-          'Residential high-rises in energy renovation',
-          'Office buildings',
-          'Shopping centers and retail',
-          'Hotels and tourism buildings',
-          'Schools, homes and public institutions',
-          'Reconstruction of older buildings',
-          'Accessibility adaptations',
+          'Apartment blocks under energy renovation',
+          'Office and commercial buildings',
+          'Shops and shopping centres',
+          'Hotels',
+          'Schools, care homes and public institutions',
+          'Accessibility upgrades',
         ],
       },
       faq: {
-        title: 'FAQ about lift shafts',
+        title: 'FAQ on lift shafts',
         items: [
-          { question: 'Can you work in a building that is in use?', answer: 'Yes. Cutting is planned in phases, with protection of common areas and coordination with users. We use low-dust techniques without impact vibrations.' },
-          { question: 'Do you work per the lift construction project?', answer: 'Yes. Cuts are executed per the construction project, in coordination with the structural designer, supervising engineer and lift supplier.' },
-          { question: 'How do you ensure alignment of openings across floors?', answer: 'Before the work we perform precise measurement and marking per floor. Diamond cutting delivers straight and exact edges, which ensures shaft alignment over the full height.' },
-          { question: 'Is the intervention dangerous for the rest of the structure?', answer: 'With correct execution and static analysis – no. We do not use impact techniques, and the opening position follows the project to preserve building load-bearing capacity.' },
-          { question: 'How long does the lift shaft take?', answer: 'Depends on number of floors, slab thickness and access. A detailed schedule is defined in coordination with the main contractor and lift supplier.' },
+          { question: 'Can you work in a building that is in use?', answer: 'Yes. We cut in phases, without impact and quieter than jackhammering. Protection of common areas is agreed in advance.' },
+          { question: 'Do you work per the lift design?', answer: 'Yes, in coordination with the structural designer, supervising engineer and lift supplier.' },
+          { question: 'How do the openings line up on every floor?', answer: 'Before cutting we measure and mark the position on each floor. Diamond cutting gives straight edges.' },
+          { question: 'How long does a shaft take?', answer: 'It depends on the number of floors, slab thickness and access. The schedule is agreed with the main contractor and lift supplier.' },
         ],
       },
       finalCta: {
-        title: 'Planning to add a lift to an existing building?',
-        description: 'Send the lift construction project or a description of the intervention – we respond with a shaft execution proposal, coordination plan and quote.',
+        title: 'Planning a lift in an existing building?',
+        description: 'Send the lift design or a description of the work. We reply with an execution proposal, schedule and quote.',
       },
       relatedConsumerSlug: 'izrada-otvora-rijeka',
     },
   },
-
   de: {
     'kooperanti-za-rezanje-betona': {
       slug: 'kooperanti-za-rezanje-betona',
-      breadcrumb: 'Subunternehmer für Betonschneiden',
+      breadcrumb: 'PDC als Subunternehmer',
       meta: {
-        title: 'Subunternehmer für Betonschneiden | Spezialisierter Ausführungspartner – PDC',
+        title: 'PDC als Subunternehmer für Betonschneiden und Kernbohren | Rijeka, Kvarner',
         description:
-          'PDC als spezialisierter Subunternehmer für das Schneiden von Beton und Stahlbeton auf anspruchsvollen Baustellen. Schnelle Mobilisierung, kontrollierte Ausführung.',
+          'PDC arbeitet als Subunternehmer für Diamantschneiden und Kernbohren in Stahlbeton. Wandsäge bis 430 mm, Kernbohrungen Ø 32–160 mm. Dringende Arbeiten meist innerhalb von 24–48 Stunden.',
       },
       hero: {
-        badge: 'Subunternehmer-Kooperation',
-        h1: 'Spezialisierter Subunternehmer für Betonschneiden auf anspruchsvollen Baustellen',
+        badge: 'Für Bauunternehmen und Bauherren',
+        h1: 'PDC als Subunternehmer für Betonschneiden und Kernbohren',
         subtitle:
-          'PDC beteiligt sich an Projekten als fokussierter Subunternehmer für das Diamantschneiden von Stahlbeton – für geplante Phasen, dringende Einsätze und technisch sensible Arbeiten auf aktiven Baustellen.',
-        ctaPrimary: 'Projektbeschreibung senden',
-        ctaSecondary: 'Bauleiter anrufen',
+          'Generalunternehmer beauftragen uns mit einem Teil der Stahlbetonarbeiten: Wandsägen bis 430 mm Stärke, Kernbohrungen Ø 32–160 mm, selektiven Rückbau und Bodenschleifen. Andere Gewerke übernehmen wir nicht.',
+        ctaPrimary: 'Auftrag beschreiben',
+        ctaSecondary: 'Anrufen',
         imageKey: 'diamondCutting',
-        trustPoints: ['Schnelle Team- und Gerätemobilisierung', 'Koordination mit anderen Gewerken', 'Ausführung nach Plänen und Statik'],
+        trustPoints: ['Dringende Arbeiten meist in 24–48 h', 'Schneiden bis 430 mm, Bohren bis Ø 160 mm', 'Nach Plan und Statik'],
       },
       scenarios: {
-        title: 'Typische Situationen für den Einsatz eines Subunternehmers',
-        intro: 'Auftragnehmer und Investoren beauftragen PDC dort, wo spezialisierte Diamanttechnik die eigenen Ressourcen übersteigt – aufgrund von Ausrüstung, Erfahrung oder knappen Terminen.',
+        title: 'Wann Bauunternehmen uns rufen',
+        intro: 'Wenn für die Arbeit Diamanttechnik nötig ist, die sie nicht haben, oder wenn Leute fehlen.',
         items: [
-          { title: 'Technisch sensible Ausführungsphasen', description: 'Stahlbetonschneiden in Phasen, in denen Schlagtechniken keine Option sind – in bewohnten Gebäuden, aktiven Geschäftsräumen oder in der Nähe empfindlicher Geräte.' },
-          { title: 'Abdeckung von Spitzenlasten auf der Baustelle', description: 'Wir kommen als zusätzliche Ressource, wenn Termine eng sind und das Hauptteam nicht alle Betonarbeiten gleichzeitig abdecken kann.' },
-          { title: 'Dringende Einsätze und Sanierungen', description: 'Schnelle Mobilisierung für dringende Schnitte aufgrund von Projektänderungen, Ausführungsfehlern oder während der Bauarbeiten entdeckten Problemen.' },
-          { title: 'Spezialarbeiten außerhalb des Standardumfangs', description: 'Große Schnitttiefen, anspruchsvolle Positionen, Arbeiten in der Höhe und in engen Räumen, die Diamantausrüstung und erfahrene Bediener erfordern.' },
-          { title: 'Langfristige Zusammenarbeit als fester Subunternehmer', description: 'Kontinuierliche Zusammenarbeit mit Baufirmen, die regelmäßig Diamantschneiden und -bohren als Teil ihrer Projekte benötigen.' },
-          { title: 'Bodenschleifen und Untergrundvorbereitung', description: 'Schleifen von Betonböden und Vorbereitung für Epoxid, Mikrozement oder Beläge, sowie polierter Beton nach dem Husqvarna-Superfloor™-Verfahren für Lager, Garagen und Gewerbeflächen.' },
+          { title: 'Genutzte Gebäude', description: 'Schneiden und Bohren ohne Schläge, leiser als Stemmen, in Wohnungen, Büros und Geschäften im laufenden Betrieb.' },
+          { title: 'Wenn Ihrem Team Leute fehlen', description: 'Wir übernehmen Schneiden und Bohren, Ihr Team erledigt den Rest.' },
+          { title: 'Dringende Einsätze', description: 'Planänderung oder Ausführungsfehler: Bei dringenden Arbeiten sind wir meist innerhalb von 24–48 Stunden vor Ort.' },
+          { title: 'Schwierige Positionen', description: 'Schnitte bis 430 mm Stärke, Arbeit in der Höhe und auf engem Raum.' },
+          { title: 'Betonbodenschleifen', description: 'Untergrundvorbereitung für Epoxid, Mikrozement oder Beläge sowie polierter Beton. Husqvarna Superfloor™ Ausführer, geschult im Husqvarna Experience Center in Ath, Belgien (2026).' },
         ],
       },
       whySpecialist: {
-        title: 'Warum spezialisierte Ausführung das Projektrisiko reduziert',
-        intro: 'Das Schneiden von Stahlbeton ist eine Arbeit, bei der ein schlechter Ansatz seine vollen Kosten erst später zeigt – in der Statik, bei Terminen und Sanierungskosten.',
+        title: 'Warum Diamanttechnik',
+        intro: 'Säge und Bohrkrone schneiden Beton und Bewehrung ohne Schläge, daher werden keine Vibrationen auf das übrige Bauwerk übertragen.',
         items: [
-          { title: 'Kontrollierte Auswirkung auf die Konstruktion', description: 'Diamanttechnik überträgt keine Schlagvibrationen auf umliegende Elemente, was bei aktiven Gebäuden, in der Nähe von Geräten und bei älteren Konstruktionen entscheidend ist.' },
-          { title: 'Ausführung nach Dokumentation', description: 'Schnitte werden nach Ausführungsplänen und Statikzeichnungen durchgeführt – ohne Improvisation, die Auflager, Bewehrung oder Folgegewerke komplizieren würde.' },
-          { title: 'Weniger Verzögerungen auf der Baustelle', description: 'Saubere, präzise Schnitte bedeuten weniger Nacharbeit und weniger Blockierung anderer Gewerke.' },
-          { title: 'Vorhersagbares Ergebnis für Projektleiter', description: 'Ein Spezialist bringt Erfahrung in der Risikobewertung und Zeitplanung mit, was die Terminplanung für Projektleiter erleichtert.' },
+          { title: 'Keine Schlagvibrationen', description: 'Wichtig in älteren Gebäuden und in der Nähe empfindlicher Anlagen.' },
+          { title: 'Gerade Kanten', description: 'Weniger Nacharbeit, sodass Tischler, Installateure und Maurer sofort weiterarbeiten können.' },
         ],
       },
       whyChoose: {
-        title: 'Warum Auftragnehmer und Investoren PDC wählen',
+        title: 'Warum PDC',
         items: [
-          { title: 'Fokus auf Diamanttechnik', description: 'PDC macht nicht alles. Wir schneiden, bohren und schleifen Beton mit Diamantwerkzeug, Ausrüstung und Erfahrung sind genau darauf ausgerichtet.' },
-          { title: 'Schnelle Mobilisierung in Kvarner', description: 'Wir decken Rijeka, Viškovo, Kastav, Opatija, Crikvenica und Krk ab. Bei dringenden Einsätzen sind wir in der Regel innerhalb von 24–48 Stunden vor Ort.' },
-          { title: 'Koordination mit anderen Gewerken', description: 'Wir sind es gewohnt, als Teil eines größeren Teams zu arbeiten – Zeitplan, Zugang, Schutz und Reinigung werden mit dem Bauleiter koordiniert.' },
-          { title: 'Professionelle Ausrüstung für anspruchsvolle Aufgaben', description: 'Husqvarna Wandsägen und Hilti Diamantbohrsysteme mit aktiver Drehmomentkontrolle und Wasserkühlung.' },
+          { title: 'Spezialisierter Subunternehmer', description: 'Wir machen Betonschneiden, Kernbohren, Betonschleifen und selektiven Rückbau.' },
+          { title: 'Rijeka und Kvarner', description: 'Rijeka, Viškovo, Kastav, Opatija, Crikvenica und Krk. Dringende Arbeiten meist innerhalb von 24–48 Stunden.' },
+          { title: 'Ausrüstung', description: 'Wandsäge Husqvarna WS 482 HF (bis 430 mm), Bohrgeräte Hilti DD 250-E und DD 150-U sowie Husqvarna DM 400 mit Ständer. Schneiden und Bohren mit Wasserkühlung.' },
+          { title: 'Abstimmung mit der Bauleitung', description: 'Termin, Zugang, Schutz und Reinigung stimmen wir mit der Bauleitung ab. Abfallentsorgung nach Vereinbarung.' },
         ],
       },
       cooperation: {
-        title: 'PDC als spezialisierter Subunternehmer',
-        intro: 'PDC wird als fokussierter Subunternehmer für Betonarbeiten eingesetzt – ohne Übernahme von Arbeiten außerhalb der Spezialisierung. Dies gewährleistet klare Verantwortlichkeiten zwischen Hauptauftragnehmer, Spezialist und Bauüberwachung.',
+        title: 'So arbeiten wir zusammen',
+        intro: 'Wir arbeiten als Subunternehmer des Generalunternehmers oder direkt für den Bauherrn, für einen genau vereinbarten Teil der Arbeit.',
         bullets: [
-          'Klar definierter Arbeitsumfang und Verantwortlichkeit',
-          'Vertragsmodell angepasst an die Subunternehmer-Kooperation',
-          'Koordination mit dem Bauleiter und anderen Gewerken',
-          'Flexibilität bei geplanten und ungeplanten Terminen',
-          'Einhaltung von HSE-Standards und Sicherheitsprotokollen der Baustelle',
-          'Ausführungsdokumentation auf Anfrage',
+          'Umfang und Verantwortung vorab vereinbart',
+          'Termine abgestimmt mit der Bauleitung',
+          'Wir halten die Arbeitsschutzregeln der Baustelle ein',
+          'Fotos und kurze Leistungsbeschreibung auf Anfrage',
         ],
       },
       siteTypes: {
-        title: 'Baustellentypen, auf denen PDC regelmäßig arbeitet',
-        intro: 'Projekte reichen von Wohnhochhäusern bis zu Industrieanlagen und Infrastruktur.',
+        title: 'Wo wir arbeiten können',
+        intro: 'Wohn-, Gewerbe- und Industriegebäude.',
         items: [
-          'Wohnhochhäuser bei Sanierung und Aufstockung',
-          'Geschäfts- und Einzelhandelsgebäude bei Umbau',
-          'Industrieanlagen und Produktionshallen',
-          'Tiefgaragen und Logistikzentren',
-          'Öffentliche und institutionelle Gebäude',
-          'Infrastruktur und technische Räume',
-          'Hotel- und Tourismuskomplexe',
+          'Wohngebäude in Sanierung oder Aufstockung',
+          'Büro- und Ladenflächen',
+          'Hotels und touristische Gebäude',
+          'Produktionshallen und Lager',
+          'Tiefgaragen',
+          'Öffentliche Gebäude',
         ],
       },
       faq: {
-        title: 'Häufige Fragen von Auftragnehmern und Investoren',
+        title: 'Häufige Fragen von Bauunternehmen und Bauherren',
         items: [
-          { question: 'Können Sie nur für eine bestimmte Phase auf die Baustelle kommen?', answer: 'Ja. Wir übernehmen genau den Teil der Arbeit, der spezialisierte Diamanttechnik erfordert – ohne Übernahme anderer Gewerke.' },
-          { question: 'Wie wird die Zusammenarbeit vertraglich organisiert?', answer: 'Wir arbeiten sowohl als direkter Subunternehmer des Hauptauftragnehmers als auch als Kooperationspartner mit einem Vertrag direkt mit dem Investor.' },
-          { question: 'Wie schnell können Sie das Team mobilisieren?', answer: 'Für Projekte in Rijeka und Kvarner in der Regel innerhalb von 24–48 Stunden bei dringenden Aufträgen. Größere geplante Einsätze werden nach Bauzeitplan terminiert.' },
-          { question: 'Arbeiten Sie nach Ausführungsplänen und Statik?', answer: 'Ja. Schnitte werden nach Projektdokumentation und Statikzeichnungen geplant, bei Bedarf in Abstimmung mit Planern und prüfenden Ingenieuren.' },
-          { question: 'Stellen Sie Ausführungsdokumentation bereit?', answer: 'Auf Anfrage liefern wir einen Ausführungsbericht, Fotos und grundlegende Aufzeichnungen zum Arbeitsumfang.' },
+          { question: 'Können Sie nur für eine Phase kommen?', answer: 'Ja. Wir kommen für das vereinbarte Schneiden, Bohren oder Schleifen; andere Gewerke übernehmen wir nicht.' },
+          { question: 'Wie wird die Zusammenarbeit geregelt?', answer: 'Wir arbeiten als Subunternehmer des Generalunternehmers oder direkt für den Bauherrn. Umfang und Termin stehen im Angebot oder Vertrag.' },
+          { question: 'Wie schnell können Sie kommen?', answer: 'Bei dringenden Arbeiten in Rijeka und im Kvarner meist innerhalb von 24–48 Stunden. Geplante Arbeiten richten sich nach dem Bauzeitenplan.' },
+          { question: 'Was, wenn der Beton dicker als 430 mm ist?', answer: 'Mit der Wandsäge schneiden wir bis 430 mm. Bei dickeren Bauteilen senden Sie uns Maße und Fotos, wir schlagen eine Lösung vor.' },
+          { question: 'Arbeiten Sie nach Plan und Statik?', answer: 'Ja. Bei Öffnungen in tragenden Wänden legt der Statiker (Planer) Lösung und Sturz fest; wir schneiden nach dieser Lösung.' },
         ],
       },
       finalCta: {
-        title: 'Benötigen Sie einen spezialisierten Subunternehmer für Betonschneiden?',
-        description: 'Senden Sie Projektdetails, Zeichnungen oder eine Beschreibung der Phase, in der Sie uns benötigen. Wir melden uns mit einem Ausführungsvorschlag, Zeitplan und Angebot.',
+        title: 'Brauchen Sie einen Subunternehmer für Betonschneiden oder Kernbohren?',
+        description: 'Senden Sie eine Beschreibung, einen Plan oder Fotos. Wir melden uns mit Ausführungsvorschlag, Termin und Angebot.',
       },
       relatedConsumerSlug: 'rezanje-betona-rijeka',
     },
+
     'industrijsko-rezanje-armiranog-betona': {
       slug: 'industrijsko-rezanje-armiranog-betona',
       breadcrumb: 'Industrielles Stahlbetonschneiden',
       meta: {
-        title: 'Industrielles Stahlbetonschneiden | Spezialisierte Ausführung – PDC',
+        title: 'Industrielles Stahlbetonschneiden | PDC Rijeka',
         description:
-          'Industrielles Diamantschneiden von Stahlbeton in Produktionsanlagen, Hallen und Infrastrukturobjekten. Kontrollierte Ausführung ohne Betriebsunterbrechung.',
+          'Diamantschneiden von Stahlbeton in Hallen, Lagern und Garagen, bis 430 mm Stärke. Ohne Schläge, wassergekühlt, nach den Arbeitsschutzregeln des Betriebs.',
       },
       hero: {
-        badge: 'Industrielles Schneiden',
-        h1: 'Industrielles Stahlbetonschneiden – kontrollierte Ausführung in aktiven Anlagen',
+        badge: 'Industriegebäude',
+        h1: 'Industrielles Stahlbetonschneiden im laufenden Betrieb',
         subtitle:
-          'Diamantschneiden von Stahlbeton in Produktionshallen, Industrieanlagen, Logistikzentren und Infrastrukturobjekten – mit kontrollierter Auswirkung auf umliegende Prozesse und Geräte.',
-        ctaPrimary: 'Projekt senden',
-        ctaSecondary: 'Bauleiter anrufen',
+          'Wir schneiden Böden, Wände und Decken in Hallen, Lagern und Garagen. Ohne Schläge, wassergekühlt und nach den Arbeitsschutzregeln des Betriebs.',
+        ctaPrimary: 'Auftrag beschreiben',
+        ctaSecondary: 'Anrufen',
         imageKey: 'diamondCutting',
-        trustPoints: ['Keine Schlagvibrationen', 'Minimale Betriebsbeeinträchtigung', 'Dokumentierte Ausführung'],
+        trustPoints: ['Keine Schlagvibrationen', 'Schneiden bis 430 mm Stärke', 'Arbeit außerhalb der Schicht nach Vereinbarung'],
       },
       scenarios: {
-        title: 'Wann industrielles Betonschneiden erforderlich ist',
-        intro: 'Industrielles Schneiden erfordert einen kontrollierten Ansatz – die Anlage ist oft in Betrieb, die Ausrüstung ist empfindlich und jeder Stillstand hat einen klaren Preis.',
+        title: 'Typische Arbeiten',
+        intro: 'Halle oder Lager laufen oft weiter, während wir schneiden. Deshalb planen wir die Arbeit mit der Betriebsleitung.',
         items: [
-          { title: 'Industrie-Boden- und Deckenschnitte', description: 'Öffnungen und Schnitte in dicken armieren Industrieböden für neue Fundamente, Kanäle, Revisionsöffnungen und Installationsdurchführungen.' },
-          { title: 'Modifikationen an Produktionshallen', description: 'Stahlbetonarbeiten bei Neuanordnung von Produktionslinien, Einbau neuer Geräte oder Neuaufteilung von Flächen.' },
-          { title: 'Infrastruktureingriffe', description: 'Betonschneiden in Energie-, Wasserversorgungs- und Verkehrsanlagen unter Einhaltung der Betreibervorgaben und Sicherheitsregeln.' },
-          { title: 'Logistikzentren und Garagen', description: 'Arbeiten in Tiefgaragen, Lagerhallen und Logistikzentren, oft unter Bedingungen mit begrenzter Höhe und Zugang.' },
-          { title: 'Phasenweise Arbeiten ohne Betriebsunterbrechung', description: 'Ausführung in Schichten, an Wochenenden oder in Nachtschichten, um die Produktion in umliegenden Bereichen aufrechtzuerhalten.' },
+          { title: 'Öffnungen in Industrieböden', description: 'Für Maschinenfundamente, Kanäle, Revisionsöffnungen und Leitungsdurchführungen.' },
+          { title: 'Umbau der Produktion', description: 'Schnitte in Wänden und Decken beim Verlegen von Linien oder Einbau neuer Anlagen.' },
+          { title: 'Garagen und Lager', description: 'Wir arbeiten auch bei niedriger Deckenhöhe und eingeschränktem Zugang.' },
+          { title: 'Arbeit in Phasen', description: 'Zone für Zone, im Schichtbetrieb, am Wochenende oder nachts, nach Vereinbarung, damit der übrige Betrieb weiterläuft.' },
         ],
       },
       whySpecialist: {
-        title: 'Warum industrielle Arbeiten spezialisierte Ausführung erfordern',
-        intro: 'Unter industriellen Bedingungen sind die Kosten eines Fehlers nicht nur baulicher Art – sie werden auch in Produktions-, Geräte- und Logistikausfallzeiten gemessen.',
+        title: 'Warum Diamanttechnik in der Industrie',
+        intro: 'Hier kostet ein Fehler nicht nur die Reparatur, sondern auch Produktionsausfall.',
         items: [
-          { title: 'Minimale Auswirkung auf umliegende Geräte', description: 'Diamanttechnik erzeugt keine Schlagvibrationen, die empfindliche Maschinen, Messgeräte oder umliegende Betonkonstruktionen beeinträchtigen könnten.' },
-          { title: 'Planbare Ausführung nach Zeitplan', description: 'Ein präziser Zeitrahmen wird geplant, einschließlich Mobilisierung, Ausführung, Reinigung und Dokumentation – entscheidend für Anlagenleiter.' },
-          { title: 'Staub- und Schlammkontrolle', description: 'Wasserkühlung und Schlammaufnahme ermöglichen Arbeiten in Bereichen, wo Sauberkeit betriebliche und hygienische Bedeutung hat.' },
-          { title: 'Sicherheit unter komplexen Bedingungen', description: 'Arbeiten in der Nähe von Geräten, Rohrleitungen, Kabeln und Medienleitungen erfordern Erfahrung und disziplinierte Einhaltung der Sicherheitsregeln der Anlage.' },
+          { title: 'Keine Schlagvibrationen', description: 'Maschinen, Messgeräte und angrenzende Bauteile bekommen keine Schläge ab.' },
+          { title: 'Wasserkühlung und Schlammauffang', description: 'Weniger Staub als beim Stemmen; der Schlamm wird während der Arbeit aufgefangen.' },
+          { title: 'Vereinbarter Termin', description: 'Dauer, Schutz der Anlagen und Reinigung werden vorab vereinbart.' },
         ],
       },
       whyChoose: {
-        title: 'Warum industrielle Projektleiter PDC wählen',
+        title: 'Warum PDC',
         items: [
-          { title: 'Ausrüstung für dicken Stahlbeton', description: 'Husqvarna Hochfrequenz-Wandsägen für Schnitte bis 430 mm, passend für reale industrielle Konstruktionsstärken.' },
-          { title: 'Arbeit nach HSE-Regeln der Anlage', description: 'Wir sind es gewohnt, in Anlagen mit strengen Sicherheitsprotokollen, Arbeitserlaubnissen und Koordination mit dem Betreiber zu arbeiten.' },
-          { title: 'Flexibilität bei Schicht- und Nachtarbeit', description: 'Wenn die Produktion nicht stoppen darf, organisieren wir die Ausführung in vereinbarten Zeitfenstern außerhalb der regulären Schichten.' },
-          { title: 'Saubere Übergabe des Arbeitsplatzes', description: 'Nach der Ausführung ist der Bereich bereit für die Wiederaufnahme des Betriebs – ohne Schutt, ohne Schlamm und ohne Reinigungsaufwand für den Betreiber.' },
+          { title: 'Wandsäge bis 430 mm', description: 'Die Husqvarna WS 482 HF schneidet Stahlbeton bis 430 mm Stärke. Bei dickeren Bauteilen senden Sie uns Maße und Fotos, wir schlagen eine Lösung vor.' },
+          { title: 'Regeln des Betriebs', description: 'Wir arbeiten nach den Arbeitsschutz- und internen Regeln des Betriebs, mit Arbeitsfreigaben und Schutzausrüstung.' },
+          { title: 'Reinigung nach der Arbeit', description: 'Den Arbeitsbereich reinigen wir vom Schlamm. Abfallentsorgung nach Vereinbarung.' },
         ],
       },
       cooperation: {
-        title: 'PDC als Subunternehmer bei Industrieprojekten',
-        intro: 'Bei industriellen Projekten wird PDC typischerweise als spezialisierter Subunternehmer des Hauptauftragnehmers oder direkt vom Anlagenbetreiber für ein klar definiertes Arbeitssegment beauftragt.',
+        title: 'So arbeiten wir bei Industrieprojekten',
+        intro: 'Uns beauftragt der Generalunternehmer oder direkt der Betreiber, für einen vereinbarten Teil der Arbeit.',
         bullets: [
-          'Technische Abstimmung mit Anlagenleitung und Hauptauftragnehmer',
-          'Arbeit zu vereinbarten Zeiten ohne Produktionsunterbrechung',
-          'Einhaltung von Sicherheitsprotokollen und Arbeitserlaubnissen',
-          'Arbeitsplatzvorbereitung, Geräteschutz und Reinigung nach Ausführung',
-          'Ausführungsdokumentation und Fotos auf Anfrage',
-          'Klare Verantwortungsaufteilung im Vertragsverhältnis',
+          'Abstimmung mit Betriebsleitung und Generalunternehmer',
+          'Arbeitszeiten, die die Produktion nicht stoppen',
+          'Schutz benachbarter Anlagen vor Beginn vereinbart',
+          'Fotos der ausgeführten Arbeiten auf Anfrage',
         ],
       },
       siteTypes: {
-        title: 'Typen von Industrieanlagen',
-        intro: 'Bei solchen Projekten arbeiten wir regelmäßig mit Instandhaltungsleitern, Projektteams und Hauptauftragnehmern zusammen.',
+        title: 'Wo wir arbeiten können',
+        intro: 'In jedem Betrieb arbeiten wir nach dessen Arbeitsschutzregeln.',
         items: [
-          'Produktionshallen und Industrieanlagen',
-          'Logistikzentren und Lagerhäuser',
-          'Tiefgaragen und öffentliche Parkplätze',
-          'Energie- und Infrastrukturobjekte',
-          'Lebensmittel- und Pharmaindustrie',
-          'Verkehrsanlagen (Häfen, Terminals)',
-          'Wasseraufbereitungsanlagen',
+          'Produktionshallen',
+          'Lager und Logistikzentren',
+          'Tiefgaragen und Parkhäuser',
+          'Technikräume',
+          'Werkstätten',
         ],
       },
       faq: {
-        title: 'Häufige Fragen zu industriellen Einsätzen',
+        title: 'Häufige Fragen zu Industriearbeiten',
         items: [
-          { question: 'Können Sie in einer Anlage arbeiten, die nicht stoppen kann?', answer: 'Ja. Einsätze werden in vereinbarten Zeitfenstern geplant, einschließlich Schichten außerhalb der Arbeitszeit, Wochenenden und Nachtschichten.' },
-          { question: 'Wie schützen Sie umliegende Geräte während der Ausführung?', answer: 'Wir bereiten den Geräteschutz vor, verwenden Schlammaufnahme und Wasserkühlung und wählen Schnitttechniken, die die Auswirkung auf umliegende Maschinen und Konstruktionen minimieren.' },
-          { question: 'Können Sie nach den HSE-Regeln der Anlage arbeiten?', answer: 'Wir arbeiten nach den Regeln der Anlage, einschließlich Arbeitserlaubnissen, Verwendung persönlicher Schutzausrüstung und Koordination mit dem Sicherheitsbeauftragten des Projekts.' },
-          { question: 'Liefern Sie Ausführungsdokumentation?', answer: 'Auf Anfrage erstellen wir Fotos und eine Zusammenfassung der ausgeführten Arbeiten für Investor, Betreiber und Bauüberwachung.' },
-          { question: 'Arbeiten Sie auch außerhalb von Rijeka?', answer: 'Für größere Industrieprojekte arbeiten wir auch außerhalb von Kvarner, nach Vereinbarung über Termine und Mobilisierungsbedingungen.' },
+          { question: 'Können Sie in einem Betrieb arbeiten, der nicht stehen darf?', answer: 'Ja. Wir arbeiten zu vereinbarten Zeiten, auch außerhalb der Arbeitszeit, am Wochenende oder nachts, nach dem Plan des Betriebs.' },
+          { question: 'Wie schützen Sie Anlagen in der Nähe des Schnitts?', answer: 'Den Schutz benachbarter Anlagen vereinbaren wir vor Beginn. Wir schneiden mit Wasserkühlung und Schlammauffang.' },
+          { question: 'Halten Sie die Arbeitsschutzregeln des Betriebs ein?', answer: 'Ja: Arbeitsfreigaben, persönliche Schutzausrüstung und Abstimmung mit der für Sicherheit zuständigen Person.' },
+          { question: 'Arbeiten Sie auch außerhalb von Rijeka?', answer: 'Bei größeren Projekten auch außerhalb des Kvarner, nach Vereinbarung.' },
         ],
       },
       finalCta: {
-        title: 'Planen Sie einen industriellen Eingriff in Beton?',
-        description: 'Senden Sie grundlegende Informationen zum Projekt – Anlagentyp, Konstruktionsstärken, erwarteter Zeitplan. Wir melden uns mit einem Ausführungsvorschlag, Terminen und Angebot.',
+        title: 'Planen Sie Betonschneiden in einem Industriegebäude?',
+        description: 'Senden Sie Art des Gebäudes, Betonstärke und Wunschtermin. Wir melden uns mit Ausführungsvorschlag und Angebot.',
       },
       relatedConsumerSlug: 'rezanje-betona-rijeka',
     },
+
     'dijamantno-busenje-velikih-profila': {
       slug: 'dijamantno-busenje-velikih-profila',
       breadcrumb: 'Diamantbohren bis Ø 160 mm',
       meta: {
         title: 'Diamantbohren bis Ø 160 mm | Stahlbeton – PDC',
         description:
-          'Diamantbohren bis Ø 160 mm in Stahlbeton für Installationen, Entwässerung, Lüftung und Verankerungen. Bohrserien nach Plänen und Statik. Größere Öffnungen schneiden wir mit der Wandsäge.',
+          'Kernbohrungen Ø 32–160 mm, bis 60 cm tief, in Stahlbeton für Installationen, Entwässerung, Lüftung und Verankerungen. Größere Öffnungen schneiden wir mit der Wandsäge.',
       },
       hero: {
-        badge: 'Bohrungen bis Ø 160 mm',
+        badge: 'Bohren bis Ø 160 mm',
         h1: 'Diamantbohren bis Ø 160 mm in Stahlbeton',
         subtitle:
-          'Bohrserien bis Ø 160 mm für Installationen, Entwässerung, Lüftung und Verankerungen, nach Ausführungsplänen und Statik. Größere Öffnungen schneiden wir mit der Wandsäge.',
-        ctaPrimary: 'Zeichnungen senden',
-        ctaSecondary: 'Bauleiter anrufen',
+          'Wir bohren Serien von Löchern Ø 32–160 mm, bis 60 cm tief, für Installationen, Entwässerung, Lüftung und Verankerungen. Größere Öffnungen schneiden wir mit der Wandsäge.',
+        ctaPrimary: 'Plan senden',
+        ctaSecondary: 'Anrufen',
         imageKey: 'concreteDrilling',
-        trustPoints: ['Aktive Drehmomentkontrolle', 'Ausführung nach Statikdokumentation', 'Keine Schlagvibrationen'],
+        trustPoints: ['Ø 32–160 mm, bis 60 cm tief', 'Wassergekühlt, ohne Schläge', 'Bohren nach Plan'],
       },
       scenarios: {
-        title: 'Wann Bauunternehmen Bohrserien brauchen',
-        intro: 'Installationen in Neubau und Sanierung brauchen viele exakt gesetzte Bohrungen durch Decken und Wände, ohne Bewehrung und Beton zu beschädigen.',
+        title: 'Wofür wir bohren',
+        intro: 'Haustechnik braucht viele genau gesetzte Löcher durch Decken und Wände.',
         items: [
-          { title: 'Lüftungs- und Brandschutzsysteme', description: 'Bohrungen bis Ø 160 mm durch Decken und Wände für Lüftungsrohre, Entwässerung und Brandschutz. Größere Kanäle werden geschnitten.' },
-          { title: 'Kanalisation und Entwässerung', description: 'Durchführungen für Kanalisationssteigleitungen, Regenwasserabfluss und technische Anschlüsse bei Neubau und Sanierung.' },
-          { title: 'Energie- und Telekommunikationsdurchführungen', description: 'Durchführungen für Kabel, Schutzrohre und Installationstrassen in Gewerbe- und Infrastrukturbauten.' },
-          { title: 'Konstruktionsverbindungen und Verankerungen', description: 'Bohrungen für Stahlkonstruktionen, Anker und Übergangselemente zwischen bestehenden und neuen Konstruktionsteilen.' },
-          { title: 'Sanierungen und Erweiterungen', description: 'Durchführungen zwischen bestehenden und neuen Gebäudeteilen bei Sanierung, Erweiterung und Hinzufügung neuer Funktionseinheiten.' },
+          { title: 'Lüftung und Brandschutz', description: 'Durchführungen bis Ø 160 mm durch Decken und Wände. Größere Kanäle schneiden wir mit der Wandsäge.' },
+          { title: 'Abwasser und Entwässerung', description: 'Durchführungen für Fallleitungen und Regenentwässerung.' },
+          { title: 'Strom und Telekommunikation', description: 'Durchführungen für Kabel und Schutzrohre.' },
+          { title: 'Verankerungen und Anschlüsse', description: 'Löcher für Anker und Stahlkonstruktionen sowie für Verbindungen zwischen Alt- und Neubau.' },
         ],
       },
       whySpecialist: {
-        title: 'Warum Bohren in tragendem Beton einen Spezialisten braucht',
-        intro: 'Bohrungen in tragenden Elementen haben sowohl technisches als auch statisches Gewicht. Die Ausführung wird nicht auf der Baustelle improvisiert.',
+        title: 'Bohren in tragendem Beton',
+        intro: 'Ein Loch in einer tragenden Decke oder Wand schwächt den Querschnitt, daher bestimmt der Plan Lage und Durchmesser.',
         items: [
-          { title: 'Ausführung nach statischer Analyse', description: 'Position, Durchmesser und Winkel folgen dem Ausführungsprojekt und den statischen Berechnungen – um eine unzulässige Schwächung des tragenden Querschnitts zu verhindern.' },
-          { title: 'Sauberes Schneiden der Bewehrung', description: 'Diamantbohrkronen schneiden Bewehrung ohne Schlag. Kein Betonabplatzen um die Stäbe, und die Tragfähigkeit des Querschnitts bleibt vorhersagbar.' },
-          { title: 'Kontrollierte Auswirkung auf die umgebende Konstruktion', description: 'Keine Schlagvibrationen, die auf umliegende Elemente übertragen werden, besonders wichtig bei Eingriffen in bestehende Konstruktionen unter Last.' },
-          { title: 'Genauigkeit in der Serie', description: 'Bei Dutzenden Bohrungen in Reihe muss jede an ihrem Platz und im richtigen Winkel sitzen. Die Bohrmaschine wird auf einem Ständer verankert, das Drehmoment kontrolliert.' },
+          { title: 'Lage nach Plan', description: 'Lage, Durchmesser und Winkel folgen den Ausführungs- und Statikplänen.' },
+          { title: 'Bewehrung', description: 'Vor dem Bohren in tragenden Bauteilen prüfen wir die Lage; die Bohrkrone schneidet die Bewehrung sauber, ohne den Beton um das Loch auszubrechen.' },
+          { title: 'Ohne Schläge', description: 'Es werden keine Vibrationen auf das übrige Bauwerk übertragen.' },
+          { title: 'Gleichmäßige Serie', description: 'Das Bohrgerät wird auf einem Ständer befestigt, sodass die Löcher einer Serie gerade und im gleichen Winkel sind.' },
         ],
       },
       whyChoose: {
-        title: 'Warum Projektleiter PDC für Diamantbohrungen wählen',
+        title: 'Warum PDC zum Bohren',
         items: [
-          { title: 'Hilti-Diamantbohrgeräte', description: 'Professionelle Hilti-Bohrgeräte mit Drehmomentkontrolle und stabilem Ständer, für Bohrungen bis Ø 160 mm in Stahlbeton.' },
-          { title: 'Arbeit nach Projektdokumentation', description: 'Bohrungen werden nach Zeichnungen, Ausführungsdetails und Statikplänen durchgeführt. Wir stimmen uns vor Arbeitsbeginn mit Planer und Bauüberwachung ab.' },
-          { title: 'Erfahrung in anspruchsvollen Positionen', description: 'Wir arbeiten in engen Räumen, in der Höhe, in Kellern und Technikräumen – dort, wo der Zugang begrenzt und die Aufgabe technisch komplex ist.' },
-          { title: 'Leiser Betrieb in städtischen Gebieten', description: 'Der Geräuschpegel ermöglicht die Ausführung in bewohnten Gebäuden und in Bereichen, wo andere Gewerke parallel arbeiten.' },
+          { title: 'Ausrüstung', description: 'Hilti DD 250-E und DD 150-U sowie Husqvarna DM 400 mit Ständer. Wir bohren mit Wasserkühlung.' },
+          { title: 'Arbeit nach Unterlagen', description: 'Wir bohren nach Plänen und Statikplänen; bei Bedarf stimmen wir uns vorab mit Planer und Bauüberwachung ab.' },
+          { title: 'Enge Räume und Arbeit in der Höhe', description: 'Keller, Technikräume und Positionen mit eingeschränktem Zugang.' },
+          { title: 'Leiser als Stemmen', description: 'Wir können in genutzten Gebäuden bohren und während andere Gewerke arbeiten.' },
         ],
       },
       cooperation: {
-        title: 'PDC als Subunternehmer für Diamantbohrungen',
-        intro: 'Bohrserien sind meist Teil anspruchsvoller Ausführungsphasen, in denen der Hauptauftragnehmer einen Spezialisten genau wegen Ausrüstung und Erfahrung in Stahlbeton beauftragt.',
+        title: 'PDC als Subunternehmer für Kernbohrungen',
+        intro: 'Der Generalunternehmer beauftragt uns mit den Bohrungen, und wir verantworten diesen Teil der Arbeit.',
         bullets: [
-          'Ausführung nach Ausführungs- und Statikplänen',
-          'Koordination mit Planer, Bauüberwachung und Hauptauftragnehmer',
-          'Zugangsvorbereitung und Schutz umliegender Elemente',
-          'Ausführungsdokumentation auf Anfrage des Investors',
-          'Klare Verantwortung für das Arbeitssegment',
+          'Bohren nach Ausführungsplan',
+          'Abstimmung mit Planer, Bauüberwachung und Generalunternehmer',
+          'Schutz umliegender Bauteile',
           'Schnelle Reaktion auf Änderungen auf der Baustelle',
         ],
       },
       siteTypes: {
-        title: 'Typen von Eingriffen und Objekten',
-        intro: 'Diamantbohrungen werden in den unterschiedlichsten Projekttypen auf – von Wohnhochhäusern bis zur Infrastruktur.',
+        title: 'Wo wir bohren',
+        intro: 'Fast jedes Projekt mit Haustechnik braucht Kernbohrungen.',
         items: [
-          'Wohn- und Geschäftshochhäuser',
-          'Hotel- und Tourismusgebäude',
-          'Industrieanlagen',
-          'Tiefgaragen und Logistik',
-          'Wasser- und Medienaufbereitungsanlagen',
-          'Infrastruktur und technische Räume',
-          'Sanierungen und Erweiterungen älterer Gebäude',
+          'Wohn- und Bürogebäude',
+          'Hotels',
+          'Industriegebäude',
+          'Tiefgaragen',
+          'Technikräume',
+          'Sanierung und Erweiterung älterer Gebäude',
         ],
       },
       faq: {
         title: 'Häufige Fragen zum Diamantbohren',
         items: [
-          { question: 'Welche Bohrdurchmesser sind möglich?', answer: 'Wir bohren bis Ø 160 mm in Stahlbeton, Ziegel und Stein. Größere Durchführungen schneiden wir mit der Wandsäge (bis 430 mm Stärke) oder kombinieren Schneiden mit einer Bohrserie.' },
-          { question: 'Arbeiten Sie nach Zeichnungen und Statik?', answer: 'Ja. Position, Durchmesser und Winkel folgen dem Ausführungsprojekt und den Statikplänen, bei Bedarf in Abstimmung mit Planer und Bauüberwachung.' },
-          { question: 'Kann in tragenden Elementen gebohrt werden?', answer: 'Ja, aber nur im Rahmen der statischen Analyse und nach Projektdokumentation. Bei Eingriffen in kritische tragende Elemente ist die Zustimmung des Planers erforderlich.' },
-          { question: 'Wie gewährleisten Sie die Positionsgenauigkeit?', answer: 'Vor dem Bohren führen wir präzise Messungen und Markierungen durch, stabilisieren das Stativ und kontrollieren den Prozess mit aktiver Drehmomentkontrolle.' },
-          { question: 'Wie lange dauert die Ausführung bei größeren Projekten?', answer: 'Die Ausführung wird nach Anzahl der Bohrungen, Durchmessern und Zugang geplant. Die Termine werden in Abstimmung mit dem Bauleiter festgelegt.' },
+          { question: 'Welche Durchmesser und Tiefen sind möglich?', answer: 'Durchmesser Ø 32–160 mm, Tiefe bis 60 cm, in Stahlbeton, Ziegel und Stein. Größere Öffnungen schneiden wir mit der Wandsäge (bis 430 mm Stärke).' },
+          { question: 'Was, wenn das Bauteil dicker ist?', answer: 'Wir bohren bis 60 cm tief und sägen bis 430 mm Stärke. Bei dickeren Bauteilen senden Sie uns Maße und Fotos, wir schlagen eine Lösung vor.' },
+          { question: 'Kann in tragenden Bauteilen gebohrt werden?', answer: 'Ja, nach Plan und Statik. Vor dem Bohren in tragenden Bauteilen prüfen wir die Lage; die Bohrkrone schneidet die Bewehrung sauber, ohne den Beton um das Loch auszubrechen.' },
+          { question: 'Wie lange dauert die Arbeit?', answer: 'Das hängt von Anzahl der Löcher, Durchmessern und Zugang ab. Den Termin stimmen wir mit der Bauleitung ab.' },
         ],
       },
       finalCta: {
-        title: 'Planen Sie Installationsdurchführungen in Stahlbeton?',
-        description: 'Senden Sie Projektdokumentation und eine Beschreibung des Auftrags. Wir melden uns mit einem Ausführungsvorschlag, einer Dauerabschätzung und einem Angebot.',
+        title: 'Brauchen Sie Durchführungen durch Stahlbeton?',
+        description: 'Senden Sie einen Plan oder eine Liste der Löcher mit Durchmessern. Wir melden uns mit Ausführungsvorschlag, Dauer und Angebot.',
       },
       relatedConsumerSlug: 'dijamantno-busenje-rijeka',
     },
+
     'rezanje-betonskih-ploca-i-temelja': {
       slug: 'rezanje-betonskih-ploca-i-temelja',
       breadcrumb: 'Decken- und Fundamentschneiden',
       meta: {
-        title: 'Betondecken- und Fundamentschneiden | Stahlbeton – PDC',
+        title: 'Schneiden von Betondecken und Fundamenten | Stahlbeton – PDC',
         description:
-          'Diamantschneiden von Betondecken und Stahlbetonfundamenten in Rijeka und Kvarner. Kontrollierte Eingriffe in Fundamente, Böden und tragende Decken.',
+          'Diamantschneiden von Betondecken und Stahlbetonfundamenten bis 430 mm Stärke in Rijeka und im Kvarner. Öffnungen, Sanierungen und Leitungsdurchführungen nach Plan.',
       },
       hero: {
         badge: 'Decken und Fundamente',
-        h1: 'Betondecken- und Fundamentschneiden – kontrollierte Arbeiten in tragenden Konstruktionen',
+        h1: 'Schneiden von Betondecken und Stahlbetonfundamenten',
         subtitle:
-          'Diamantschneiden dicker Betondecken, Bodenkonstruktionen und Stahlbetonfundamente für Öffnungen, Sanierungen, neue Auflager und Installationsdurchführungen.',
-        ctaPrimary: 'Auftragsbeschreibung senden',
-        ctaSecondary: 'Bauleiter anrufen',
+          'Wir schneiden Decken, Böden und Fundamente bis 430 mm Stärke für Öffnungen, Sanierungen und Leitungsdurchführungen. Bei dickerem Beton senden Sie uns Maße und Fotos, wir schlagen eine Lösung vor.',
+        ctaPrimary: 'Auftrag beschreiben',
+        ctaSecondary: 'Anrufen',
         imageKey: 'diamondCutting',
-        trustPoints: ['Präzise Schnitte in dickem Beton', 'Kontrollierte Auswirkung auf die Statik', 'Saubere Ausführung ohne Schlag'],
+        trustPoints: ['Schneiden bis 430 mm Stärke', 'Nach Plan und Statik', 'Keine Schlagvibrationen'],
       },
       scenarios: {
-        title: 'Wann Decken- und Fundamentschneiden erforderlich ist',
-        intro: 'Das Schneiden von Decken und Fundamenten erfordert Erfahrung und Diamantausrüstung – klassische Techniken funktionieren hier einfach nicht.',
+        title: 'Wann wir Decken und Fundamente schneiden',
+        intro: 'Decken und Fundamente sind stark bewehrt, herkömmliche Methoden führen hier nicht zum Ergebnis.',
         items: [
-          { title: 'Neue Öffnungen in Geschossdecken', description: 'Schneiden von Öffnungen für Aufzüge, Treppenhäuser, technische Kanäle und große Installationsdurchführungen in bestehenden Geschossdecken.' },
-          { title: 'Arbeiten in Stahlbetonfundamenten', description: 'Kontrolliertes Schneiden von Teilen der Fundamentkonstruktion bei Sanierungen, Erweiterungen und Änderungen des Gründungskonzepts.' },
-          { title: 'Dicke Industrieböden', description: 'Schneiden in dicken armierten Industrieböden für neue Maschinenfundamente, Kanäle und Revisionsöffnungen.' },
-          { title: 'Sanierung beschädigter Decken', description: 'Entfernung nur des beschädigten Teils einer Decke oder eines Fundaments, unter Beibehaltung und Reintegration des gesunden Teils.' },
-          { title: 'Installationsdurchführungen in Fundamentzonen', description: 'Präzise Durchführungen für Kanalisation, Wasserversorgung, Heizung und andere Medien in Keller- und Fundamentbereichen.' },
+          { title: 'Öffnungen in Geschossdecken', description: 'Für Aufzüge, Treppen, Technikschächte und Leitungsdurchführungen.' },
+          { title: 'Arbeiten an Fundamenten', description: 'Schneiden von Fundamentteilen bei Sanierungen, Anbauten und geänderter Gründung.' },
+          { title: 'Industrieböden', description: 'Für neue Maschinenfundamente, Kanäle und Revisionsöffnungen.' },
+          { title: 'Sanierung beschädigter Decken', description: 'Wir schneiden nur den beschädigten Teil heraus, der intakte bleibt.' },
         ],
       },
       whySpecialist: {
-        title: 'Warum Decken und Fundamente ein Sonderfall sind',
-        intro: 'Decken und Fundamente sind die empfindlichsten Teile der Konstruktion – jeder Fehler hier wirkt sich direkt auf die Gesamtstatik des Gebäudes aus.',
+        title: 'Warum Decken und Fundamente anspruchsvoll sind',
+        intro: 'Jede Öffnung in einer tragenden Decke oder einem Fundament ändert die Lastabtragung.',
         items: [
-          { title: 'Große Dicken und starke Bewehrung', description: 'Decken und Fundamente haben oft mehrere Bewehrungslagen und erhebliche Dicke – ohne spezialisierte Diamantausrüstung ist die Arbeit langsam und unpräzise.' },
-          { title: 'Direkter Einfluss auf die Statik', description: 'Jede Öffnung in einer tragenden Decke oder einem Fundament verändert die Lastübertragung. Position und Abmessungen müssen mit dem Projekt übereinstimmen.' },
-          { title: 'Kontrollierte Ausführung ohne Schlag', description: 'Schlagtechniken in Fundamenten erzeugen das Risiko von Mikrorissen und Vibrationsübertragung. Diamantschneiden eliminiert dieses Problem.' },
-          { title: 'Vorbereitung für Folgearbeiten', description: 'Saubere Schnitte vereinfachen die Vorbereitung neuer Betonelemente, Bewehrung und Anschlüsse an den gesunden Teil der bestehenden Konstruktion.' },
+          { title: 'Statik', description: 'Lage und Maße der Öffnung legt der Statiker (Planer) fest; wir schneiden nach dieser Lösung.' },
+          { title: 'Viel Bewehrung', description: 'Die Diamantsäge schneidet Beton und Bewehrung im selben Schnitt.' },
+          { title: 'Ohne Schläge', description: 'Keine Schlagvibrationen, die sich auf umliegende Bauteile übertragen.' },
+          { title: 'Gerade Kanten', description: 'Bewehrung lässt sich leichter anschließen und neue Bauteile leichter betonieren.' },
         ],
       },
       whyChoose: {
-        title: 'Warum Investoren und Planer auf PDC vertrauen',
+        title: 'Warum PDC',
         items: [
-          { title: 'Ausrüstung für große Dicken', description: 'Hochfrequenz-Wandsägen liefern Schnitte bis 430 mm und decken damit die meisten realen Decken und Fundamente ab.' },
-          { title: 'Geplante Ausführung nach Zeichnungen', description: 'Wir arbeiten nach Ausführungsdokumentation, in Abstimmung mit dem Planer und prüfenden Ingenieur, wenn das Projekt es erfordert.' },
-          { title: 'Erfahrung in anspruchsvollen Bereichen', description: 'Wir arbeiten in Kellern, technischen Ebenen und engen Verhältnissen mit begrenztem Zugang.' },
-          { title: 'Klare Koordination mit dem Hauptauftragnehmer', description: 'Zeitplan, Zugang und Übergabe werden mit dem Bauleiter für einen vorhersehbaren Arbeitsablauf abgestimmt.' },
+          { title: 'Schnitte bis 430 mm', description: 'Die Wandsäge Husqvarna WS 482 HF schneidet bis 430 mm Stärke. Bei dickeren Decken und Fundamenten senden Sie uns Maße und Fotos, wir schlagen eine Lösung vor.' },
+          { title: 'Keller und enge Räume', description: 'Wir arbeiten auch bei eingeschränktem Zugang.' },
+          { title: 'Abstimmung mit dem Generalunternehmer', description: 'Termin, Zugang und Übergabe des Arbeitsbereichs stimmen wir mit der Bauleitung ab.' },
         ],
       },
       cooperation: {
-        title: 'PDC als Subunternehmer für Eingriffe in tragende Konstruktionen',
-        intro: 'Bei Arbeiten an Decken und Fundamenten werden wir in der Regel vom Hauptauftragnehmer oder direkt vom Investor für ein klar definiertes Segment spezialisierter Arbeit beauftragt.',
+        title: 'PDC als Subunternehmer für Decken und Fundamente',
+        intro: 'Uns beauftragt der Generalunternehmer oder direkt der Bauherr, für einen vereinbarten Teil der Arbeit.',
         bullets: [
-          'Ausführung nach Ausführungs- und Statikplänen',
-          'Koordination mit Planer und Bauüberwachung',
-          'Klare Verantwortungsaufteilung im Vertrag',
-          'Ausführungsdokumentation auf Anfrage des Investors',
-          'Flexibilität über die Baustellenarbeitsphasen',
-          'Einhaltung der HSE-Regeln des Projekts',
+          'Schneiden nach Ausführungs- und Statikplänen',
+          'Abstimmung mit Planer und Bauüberwachung',
+          'Arbeit in Bauphasen',
+          'Wir halten die Arbeitsschutzregeln der Baustelle ein',
         ],
       },
       siteTypes: {
-        title: 'Typen von Eingriffen',
-        intro: 'Projekte, bei denen wir am häufigsten Decken und Fundamente schneiden:',
+        title: 'Typische Arbeiten',
+        intro: 'Decken und Fundamente werden meist geschnitten bei:',
         items: [
-          'Sanierungen alter Gebäude und Infrastruktur',
-          'Erweiterungen und Aufstockungen bestehender Gebäude',
-          'Einbau neuer Aufzüge und Treppenhäuser',
-          'Industrieumbauten und neue Maschinenfundamente',
+          'Sanierung älterer Gebäude',
+          'Anbauten und Aufstockungen',
+          'Einbau von Aufzügen und Treppen',
+          'Neuen Maschinenfundamenten',
           'Umnutzung von Gewerbeflächen',
-          'Keller- und Technikbereiche',
-          'Vorbereitung für neue Installationshauptleitungen',
+          'Neuen Hauptleitungen der Haustechnik',
         ],
       },
       faq: {
         title: 'Häufige Fragen zum Decken- und Fundamentschneiden',
         items: [
-          { question: 'Bis zu welcher Tiefe können Sie in einer Decke schneiden?', answer: 'Unsere Wandsäge liefert Schnitte bis 430 mm. Bei größeren Dicken kombinieren wir Schneiden und Diamantbohren.' },
-          { question: 'Ist vor den Arbeiten eine statische Analyse erforderlich?', answer: 'Bei Eingriffen in tragende Decken und Fundamente – ja. Wir arbeiten nur nach Projekt und Statikplänen, bei Bedarf in Abstimmung mit dem Planer.' },
-          { question: 'Können Sie in Kellern und Technikräumen arbeiten?', answer: 'Ja. Wir sind an enge Verhältnisse, begrenzten Zugang und parallele Arbeit anderer Gewerke gewöhnt.' },
-          { question: 'Wie sehen die Schnittkanten aus?', answer: 'Diamantschneiden liefert gerade, saubere Kanten ohne gebrochenen Beton, was die Vorbereitung von Bewehrung und neuen Anschlüssen erleichtert.' },
-          { question: 'Wie lange dauert die Ausführung?', answer: 'Die Dauer hängt von Dicke, Bewehrungsmenge und Anzahl der Schnitte ab. Wir liefern einen Terminvorschlag nach Prüfung der Dokumentation oder Besichtigung der Baustelle.' },
+          { question: 'Wie dick darf die Decke sein?', answer: 'Bis 430 mm. Bei dickeren Decken und Fundamenten senden Sie uns Maße und Fotos, wir schlagen eine Lösung vor.' },
+          { question: 'Ist eine statische Berechnung nötig?', answer: 'Bei tragenden Decken und Fundamenten ja. Die Lösung legt der Statiker (Planer) fest; wir schneiden danach.' },
+          { question: 'Können Sie im Keller arbeiten?', answer: 'Ja, auch auf engem Raum und während andere Gewerke arbeiten.' },
+          { question: 'Wie lange dauert die Arbeit?', answer: 'Das hängt von Stärke, Bewehrung und Anzahl der Schnitte ab. Einen Termin schlagen wir nach Durchsicht der Pläne oder Besichtigung vor.' },
         ],
       },
       finalCta: {
-        title: 'Benötigen Sie Schnitte in Decken oder Fundamenten?',
-        description: 'Senden Sie eine Auftragsbeschreibung und Projektdokumentation – wir melden uns mit einer Ausführungseinschätzung, Terminen und Angebot.',
+        title: 'Muss eine Decke oder ein Fundament geschnitten werden?',
+        description: 'Senden Sie Beschreibung, Maße und Plan. Wir melden uns mit Ausführungsvorschlag, Termin und Angebot.',
       },
       relatedConsumerSlug: 'rezanje-betona-rijeka',
     },
+
     'probijanje-okna-dizala': {
       slug: 'probijanje-okna-dizala',
       breadcrumb: 'Aufzugsschacht-Erstellung',
       meta: {
-        title: 'Aufzugsschacht-Erstellung | Diamantschneiden in bestehenden Gebäuden – PDC',
+        title: 'Aufzugsschacht im Bestand | Diamantschneiden – PDC',
         description:
-          'Erstellung von Aufzugsschachtöffnungen in bestehenden Gebäuden. Kontrolliertes Schneiden von Geschossdecken und Wänden unter Erhaltung der tragenden Konstruktion.',
+          'Aufzugsschächte in bestehenden Gebäuden: Diamantschneiden von Geschossdecken und Wänden bis 430 mm Stärke, nach Plan und Lösung des Statikers.',
       },
       hero: {
-        badge: 'Aufzugsschacht im Bestandsgebäude',
-        h1: 'Aufzugsschacht-Erstellung – kontrollierter Eingriff in bestehende Konstruktionen',
+        badge: 'Aufzugsschacht im Bestand',
+        h1: 'Aufzugsschacht in einem bestehenden Gebäude schneiden',
         subtitle:
-          'Diamantschneiden von Geschossdecken und Wänden zur Erstellung von Aufzugsschächten in bestehenden Wohn-, Geschäfts- und öffentlichen Gebäuden, mit klarer Planung und Abstimmung mit dem Planer.',
-        ctaPrimary: 'Aufzugsschacht-Projekt senden',
-        ctaSecondary: 'Bauleiter anrufen',
+          'Wir schneiden Geschossdecken und Wände für Aufzugsschächte in Wohn-, Gewerbe- und öffentlichen Gebäuden, nach Aufzugsplanung und Lösung des Statikers.',
+        ctaPrimary: 'Schachtplanung senden',
+        ctaSecondary: 'Anrufen',
         imageKey: 'openingCreation',
-        trustPoints: ['Tragende Konstruktion erhalten', 'Schnitte nach Ausführungsplänen', 'Arbeit in bewohnten Gebäuden'],
+        trustPoints: ['Schneiden nach Plan und Statik', 'Schnitte bis 430 mm Stärke', 'Leiser als Stemmen'],
       },
       scenarios: {
-        title: 'Wann Aufzugsschachtöffnungen erforderlich sind',
-        intro: 'Der Einbau eines Aufzugs in ein bestehendes Gebäude ist einer der technisch anspruchsvollsten Eingriffe im Bauwesen – jeder Zentimeter der Deckenöffnung muss gut geplant sein.',
+        title: 'Wann ein Aufzugsschacht geschnitten wird',
+        intro: 'Der Schacht geht durch alle Geschosse, daher müssen die Öffnungen genau übereinander liegen.',
         items: [
-          { title: 'Aufzugsnachrüstung in Wohngebäuden', description: 'Erstellung von Aufzugsschächten in bestehenden Mehrgeschossern im Rahmen energetischer Sanierung, Barrierefreiheit oder Standardanhebung des Gebäudes.' },
-          { title: 'Aufzugseinbau in Geschäftsgebäuden', description: 'Arbeiten in Büro- und Handelsgebäuden bei Umnutzung oder Erweiterung der vertikalen Erschließungskapazität.' },
-          { title: 'Öffentliche und institutionelle Gebäude', description: 'Schulen, Gesundheitszentren und öffentliche Einrichtungen – Erstellung von Aufzugsschächten in Gebäuden, die oft während der Arbeiten in Betrieb bleiben.' },
-          { title: 'Hotel- und Tourismusgebäude', description: 'Umnutzungen, Renovierungen und Erweiterungen von Hotels, die einen Aufzug einbauen oder einen bestehenden Schacht erweitern müssen.' },
-          { title: 'Sanierung älterer Gebäude', description: 'Arbeiten in älteren Betonkonstruktionen mit hoher statischer Empfindlichkeit, wo jede Öffnung sorgfältige Vorbereitung erfordert.' },
+          { title: 'Wohngebäude', description: 'Nachrüstung eines Aufzugs in bestehenden Mehrfamilienhäusern, z. B. bei energetischer Sanierung oder für Barrierefreiheit.' },
+          { title: 'Gewerbegebäude', description: 'Bei Umnutzung oder wenn das Gebäude einen neuen Aufzug braucht.' },
+          { title: 'Öffentliche Gebäude und Hotels', description: 'Schulen, Gesundheitszentren und Hotels, oft während das Gebäude genutzt wird.' },
+          { title: 'Ältere Gebäude', description: 'In älteren Konstruktionen braucht jede Öffnung sorgfältige Vorbereitung.' },
         ],
       },
       whySpecialist: {
-        title: 'Warum die Erstellung eines Aufzugsschachts ein Sonderfall ist',
-        intro: 'Ein Aufzugsschacht durchläuft die gesamte Gebäudehöhe – das bedeutet mehrere Decken- und Wandöffnungen in streng definierten Positionen.',
+        title: 'Warum ein Aufzugsschacht ein Sonderfall ist',
+        intro: 'Ein Schacht bedeutet eine Deckenöffnung in jedem Geschoss, an einer genau festgelegten Stelle.',
         items: [
-          { title: 'Tragende Konstruktion erhalten', description: 'Öffnungen in Decken beeinflussen direkt die Statik. Position, Abmessungen und Auflagervorbereitung müssen mit dem Projekt übereinstimmen.' },
-          { title: 'Präzise Ausrichtung über mehrere Ebenen', description: 'Öffnungen auf verschiedenen Geschossen müssen exakt übereinstimmen, damit der Aufzugsschacht zusammengebaut werden kann. Diamantschneiden ermöglicht genau diese Präzision.' },
-          { title: 'Kontrollierte Ausführung in bewohnten Gebäuden', description: 'Das Gebäude bleibt in der Regel während der Arbeiten in Betrieb – die Ausführung muss leise, sauber und organisiert sein, um die Bewohner minimal zu stören.' },
-          { title: 'Saubere Kanten für Folgegewerke', description: 'Saubere, rechtwinklige Öffnungskanten vereinfachen den Einbau von Aufzugsführungen, Verkleidungen und Nacharbeiten ohne Ausbesserung von gebrochenem Beton.' },
+          { title: 'Tragwerk', description: 'Bei Öffnungen in tragenden Decken und Wänden legt der Statiker (Planer) Lösung und Sturz fest; wir schneiden nach dieser Lösung.' },
+          { title: 'Öffnungen übereinander', description: 'Vor dem Schneiden messen und markieren wir die Lage in jedem Geschoss.' },
+          { title: 'Gebäude in Nutzung', description: 'Wir schneiden ohne Schläge und leiser als Stemmen und stimmen den Ablauf mit Bewohnern oder Nutzern ab.' },
+          { title: 'Gerade Kanten', description: 'Sie erleichtern den Einbau von Führungsschienen und Verkleidungen sowie die Nacharbeit, ohne ausgebrochenen Beton.' },
         ],
       },
       whyChoose: {
-        title: 'Warum Auftragnehmer PDC für Aufzugsschächte wählen',
+        title: 'Warum PDC für Aufzugsschächte',
         items: [
-          { title: 'Erfahrung bei vertikalen Eingriffen', description: 'Jahrelange Arbeit an Eingriffen in Wohn- und Geschäftshochhäusern, einschließlich Arbeiten in bestehenden Decken und Wänden von Aufzugsschächten.' },
-          { title: 'Ausrüstung für dicke Stahlbetondecken', description: 'Husqvarna Wandsägen und Hilti Diamantbohrsysteme für Arbeiten in realen Konstruktionsstärken ohne Schlagvibrationen.' },
-          { title: 'Koordination mit dem Planer', description: 'Wir arbeiten nach dem Ausführungsprojekt des Aufzugs, in Abstimmung mit dem Tragwerksplaner und prüfenden Ingenieur.' },
-          { title: 'Leiser Betrieb und sauberer Raum', description: 'Lärm- und Staubpegel ermöglichen Arbeiten in Gebäuden, die während der Ausführung in Betrieb bleiben.' },
+          { title: 'Ausrüstung', description: 'Wandsäge Husqvarna WS 482 HF (bis 430 mm Stärke) und Kernbohrgeräte. Bei dickeren Bauteilen senden Sie uns Maße und Fotos, wir schlagen eine Lösung vor.' },
+          { title: 'Arbeit mit dem Planer', description: 'Wir schneiden nach der Aufzugsplanung, in Abstimmung mit Tragwerksplaner und Bauüberwachung.' },
+          { title: 'Weniger Staub, leiser als Stemmen', description: 'Wasserkühlung und schlagfreies Schneiden erlauben die Arbeit in einem genutzten Gebäude.' },
         ],
       },
       cooperation: {
         title: 'PDC als Subunternehmer für Aufzugsschächte',
-        intro: 'Aufzugsschacht-Projekte sind Teamarbeit – Planer, Hauptauftragnehmer, Aufzugslieferant und Diamanttechnik-Spezialist müssen synchron arbeiten. PDC tritt diesem Team als fokussierter Spezialist für das Schneiden von Decken und Wänden bei.',
+        intro: 'Am Schacht arbeiten Planer, Generalunternehmer und Aufzugslieferant. Wir schneiden Decken und Wände.',
         bullets: [
-          'Koordination mit Planer und Aufzugslieferant',
-          'Ausführung nach dem Aufzugsschacht-Ausführungsprojekt',
-          'Phasenweise Arbeitsplanung nach Geschossen',
-          'Schutz von Gemeinschaftsflächen in bewohnten Gebäuden',
-          'Ausführungsdokumentation auf Anfrage',
-          'Klare Verantwortung für das Arbeitssegment',
+          'Abstimmung mit Planer und Aufzugslieferant',
+          'Schneiden nach Ausführungsplanung des Schachts',
+          'Arbeit Geschoss für Geschoss',
+          'Schutz der Gemeinschaftsflächen nach Vereinbarung',
         ],
       },
       siteTypes: {
-        title: 'Gebäudetypen mit Aufzugsschächten',
-        intro: 'Projekte, bei denen wir regelmäßig an Aufzugsschächten arbeiten:',
+        title: 'Gebäude, die Aufzüge nachrüsten',
+        intro: 'Typische Gebäude:',
         items: [
-          'Wohnhochhäuser bei energetischer Sanierung',
-          'Bürogebäude',
-          'Einkaufszentren und Einzelhandel',
-          'Hotel- und Tourismusgebäude',
+          'Wohngebäude in energetischer Sanierung',
+          'Büro- und Gewerbegebäude',
+          'Geschäfte und Einkaufszentren',
+          'Hotels',
           'Schulen, Pflegeheime und öffentliche Einrichtungen',
-          'Sanierung älterer Gebäude',
-          'Barrierefreiheits-Anpassungen',
+          'Barrierefreie Umbauten',
         ],
       },
       faq: {
         title: 'Häufige Fragen zu Aufzugsschächten',
         items: [
-          { question: 'Können Sie in einem Gebäude arbeiten, das in Nutzung ist?', answer: 'Ja. Das Schneiden wird in Phasen geplant, mit Schutz der Gemeinschaftsflächen und Koordination mit den Nutzern. Wir verwenden staubarme Techniken ohne Schlagvibrationen.' },
-          { question: 'Arbeiten Sie nach dem Aufzugs-Ausführungsprojekt?', answer: 'Ja. Schnitte werden nach dem Ausführungsprojekt durchgeführt, in Abstimmung mit dem Tragwerksplaner, prüfenden Ingenieur und Aufzugslieferanten.' },
-          { question: 'Wie stellen Sie die Ausrichtung der Öffnungen über alle Geschosse sicher?', answer: 'Vor Arbeitsbeginn führen wir präzise Messungen und Markierungen pro Geschoss durch. Diamantschneiden liefert gerade und exakte Kanten, was die Schachtausrichtung über die gesamte Höhe sicherstellt.' },
-          { question: 'Ist der Eingriff gefährlich für die übrige Konstruktion?', answer: 'Bei korrekter Ausführung und statischer Analyse – nein. Wir verwenden keine Schlagtechniken, und die Öffnungsposition folgt dem Projekt zur Erhaltung der Tragfähigkeit des Gebäudes.' },
-          { question: 'Wie lange dauert die Erstellung eines Aufzugsschachts?', answer: 'Abhängig von der Geschossanzahl, Deckendicke und Zugang. Ein detaillierter Zeitplan wird in Abstimmung mit dem Hauptauftragnehmer und Aufzugslieferanten erstellt.' },
+          { question: 'Können Sie in einem genutzten Gebäude arbeiten?', answer: 'Ja. Wir schneiden in Phasen, ohne Schläge und leiser als Stemmen. Den Schutz der Gemeinschaftsflächen vereinbaren wir vorab.' },
+          { question: 'Arbeiten Sie nach der Aufzugsplanung?', answer: 'Ja, in Abstimmung mit Tragwerksplaner, Bauüberwachung und Aufzugslieferant.' },
+          { question: 'Wie liegen die Öffnungen in allen Geschossen übereinander?', answer: 'Vor dem Schneiden messen und markieren wir die Lage in jedem Geschoss. Diamantschneiden ergibt gerade Kanten.' },
+          { question: 'Wie lange dauert ein Schacht?', answer: 'Das hängt von Geschosszahl, Deckenstärke und Zugang ab. Den Ablauf stimmen wir mit Generalunternehmer und Aufzugslieferant ab.' },
         ],
       },
       finalCta: {
-        title: 'Planen Sie den Einbau eines Aufzugs in ein bestehendes Gebäude?',
-        description: 'Senden Sie das Aufzugs-Ausführungsprojekt oder eine Beschreibung des Eingriffs – wir melden uns mit einem Ausführungsvorschlag für den Schacht, Koordinationsplan und Angebot.',
+        title: 'Planen Sie einen Aufzug in einem bestehenden Gebäude?',
+        description: 'Senden Sie die Aufzugsplanung oder eine Beschreibung. Wir melden uns mit Ausführungsvorschlag, Termin und Angebot.',
       },
       relatedConsumerSlug: 'izrada-otvora-rijeka',
     },

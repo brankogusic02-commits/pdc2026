@@ -26,14 +26,14 @@ const hr: Copy = {
       'Hilti je proizvođač profesionalnih alata za građevinu iz Lihtenštajna. Hilti dijamantne bušilice koristimo za rupe u armiranom betonu, cigli i kamenu.',
     mainDescription:
       'Dijamantne bušilice na stalku za rupe do Ø 160 mm: napa, ventilacija, klima, vodovod, odvod i sidrenja. Krunom se armatura presijeca bez udaraca, pa beton oko rupe ostaje čitav. Bušimo uz vodeno hlađenje.',
-    features: ['Rupe do Ø 160 mm', 'Kontrola momenta za siguran rad', 'Bušenje okomito, vodoravno i pod kutom', 'Rub rupe čist, bez ispucalog betona'],
+    features: ['Rupe do Ø 160 mm', 'Bušilica sama prilagođava snagu, pa kruna ne zapinje u armaturi', 'Bušenje okomito, vodoravno i pod kutom', 'Rub rupe čist, bez ispucalog betona'],
     accessories: ['Dijamantne krune do Ø 160 mm', 'Stalak s vakuumskim ili sidrenim pričvršćenjem', 'Vodeno hlađenje', 'Skupljanje vode i mulja'],
   },
   atlasCopco: {
-    description: 'Atlas Copco je švedski proizvođač kompresora i agregata. Njihov tihi agregat nosimo na gradilišta gdje nema struje ili je priključak preslab.',
+    description: 'Atlas Copco je švedski proizvođač kompresora i agregata. Njihov agregat niske buke nosimo na gradilišta gdje nema struje ili je priključak preslab.',
     mainDescription:
-      'Tihi dizelski agregat snage 40 kVA. Napaja zidnu pilu, bušilice i usisavače kad na gradilištu nema dovoljno jakog priključka, pa ne ovisimo o mreži objekta.',
-    features: ['Snaga 40 kVA, dovoljno za pilu i usisavač istovremeno', 'Tih rad, prikladan za naselja', 'Rad bez priključka na mrežu', 'Kompaktan za prijevoz'],
+      'Dizelski agregat niske buke, snage 40 kVA. Napaja zidnu pilu, bušilice i usisavače kad na gradilištu nema dovoljno jakog priključka, pa ne ovisimo o mreži objekta.',
+    features: ['Snaga 40 kVA, dovoljno za pilu i usisavač istovremeno', 'Niska buka, prikladan za naselja', 'Rad bez priključka na mrežu', 'Kompaktan za prijevoz'],
     accessories: ['Automatska regulacija napona', 'Veliki spremnik goriva', 'Priključci za više alata'],
   },
   habitatGlass: {
@@ -60,13 +60,13 @@ const en: Copy = {
     description: 'Hilti is a Liechtenstein maker of professional construction tools. We use Hilti diamond drills for holes in reinforced concrete, brick and stone.',
     mainDescription:
       'Stand-mounted diamond drills for holes up to Ø 160 mm: cooker hoods, ventilation, air conditioning, plumbing, drainage and anchors. The core bit cuts rebar without impact, so the concrete around the hole stays intact. We drill with water cooling.',
-    features: ['Holes up to Ø 160 mm', 'Torque control for safe work', 'Vertical, horizontal and angled drilling', 'Clean hole edge, no spalled concrete'],
+    features: ['Holes up to Ø 160 mm', 'The drill adjusts its power, so the bit does not jam on rebar', 'Vertical, horizontal and angled drilling', 'Clean hole edge, no spalled concrete'],
     accessories: ['Diamond core bits up to Ø 160 mm', 'Stand with vacuum or anchor fixing', 'Water cooling', 'Water and slurry collection'],
   },
   atlasCopco: {
-    description: 'Atlas Copco is a Swedish maker of compressors and generators. We bring their quiet generator to sites with no power or too weak a connection.',
-    mainDescription: 'A quiet 40 kVA diesel generator. It powers the wall saw, drills and vacuums when the site has no strong enough supply, so we do not depend on the building mains.',
-    features: ['40 kVA, enough for saw and vacuum at once', 'Quiet, suitable for residential areas', 'Works off-grid', 'Compact to transport'],
+    description: 'Atlas Copco is a Swedish maker of compressors and generators. We bring their low-noise generator to sites with no power or too weak a connection.',
+    mainDescription: 'A low-noise 40 kVA diesel generator. It powers the wall saw, drills and vacuums when the site has no strong enough supply, so we do not depend on the building mains.',
+    features: ['40 kVA, enough for saw and vacuum at once', 'Low noise, suitable for residential areas', 'Works off-grid', 'Compact to transport'],
     accessories: ['Automatic voltage regulation', 'Large fuel tank', 'Outlets for several tools'],
   },
   habitatGlass: {
@@ -93,13 +93,13 @@ const de: Copy = {
     description: 'Hilti ist ein Hersteller professioneller Bauwerkzeuge aus Liechtenstein. Mit Hilti-Diamantbohrgeräten bohren wir in Stahlbeton, Ziegel und Stein.',
     mainDescription:
       'Ständergeführte Diamantbohrgeräte für Bohrungen bis Ø 160 mm: Dunstabzug, Lüftung, Klima, Wasser, Abwasser und Verankerungen. Die Bohrkrone schneidet Bewehrung ohne Schlag, der Beton um die Bohrung bleibt intakt. Wir bohren wassergekühlt.',
-    features: ['Bohrungen bis Ø 160 mm', 'Drehmomentkontrolle für sicheres Arbeiten', 'Senkrecht, waagerecht und schräg', 'Saubere Bohrkante ohne Abplatzungen'],
+    features: ['Bohrungen bis Ø 160 mm', 'Die Bohrmaschine passt die Leistung an, die Krone klemmt nicht an der Bewehrung', 'Senkrecht, waagerecht und schräg', 'Saubere Bohrkante ohne Abplatzungen'],
     accessories: ['Diamantbohrkronen bis Ø 160 mm', 'Ständer mit Vakuum- oder Dübelbefestigung', 'Wasserkühlung', 'Auffangen von Wasser und Schlamm'],
   },
   atlasCopco: {
-    description: 'Atlas Copco ist ein schwedischer Hersteller von Kompressoren und Stromerzeugern. Den leisen Generator bringen wir auf Baustellen ohne oder mit zu schwachem Stromanschluss.',
-    mainDescription: 'Leiser Diesel-Generator mit 40 kVA. Er versorgt Wandsäge, Bohrgeräte und Sauger, wenn die Baustelle keinen ausreichenden Anschluss hat.',
-    features: ['40 kVA, genug für Säge und Sauger gleichzeitig', 'Leise, geeignet für Wohngebiete', 'Netzunabhängig', 'Kompakt zu transportieren'],
+    description: 'Atlas Copco ist ein schwedischer Hersteller von Kompressoren und Stromerzeugern. Den geräuscharmen Generator bringen wir auf Baustellen ohne oder mit zu schwachem Stromanschluss.',
+    mainDescription: 'Geräuscharmer Diesel-Generator mit 40 kVA. Er versorgt Wandsäge, Bohrgeräte und Sauger, wenn die Baustelle keinen ausreichenden Anschluss hat.',
+    features: ['40 kVA, genug für Säge und Sauger gleichzeitig', 'Geräuscharm, geeignet für Wohngebiete', 'Netzunabhängig', 'Kompakt zu transportieren'],
     accessories: ['Automatische Spannungsregelung', 'Großer Kraftstofftank', 'Anschlüsse für mehrere Geräte'],
   },
   habitatGlass: {

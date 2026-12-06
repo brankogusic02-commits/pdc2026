@@ -135,7 +135,7 @@ export function HomePage() {
 
       {/* PHOTO BAND */}
       <section aria-label="Oprema na gradilištu" className="relative">
-        <Pic name="lineup" sizes="100vw" alt="Zidne pile, ručne rezačice i bušilice za dijamantno rezanje betona" className="h-[46vh] min-h-[280px] w-full object-cover md:h-[70vh]" />
+        <Pic name="saw-cart" sizes="100vw" alt="Zidna pila na kolicima na gradilištu (foto: Husqvarna)" className="h-[46vh] min-h-[280px] w-full object-cover md:h-[70vh]" />
       </section>
 
       {/* PROCESS */}
@@ -244,7 +244,7 @@ export function ContactSection({ source, title, num }: { source: string; title?:
           </div>
           <dl className="space-y-6 lg:col-span-5 lg:border-l lg:border-ink lg:pl-10">
             <div>
-              <dt className="label text-ink-mute">{c.phone}</dt>
+              <dt className="label text-ink-mute">{c.phone} · {SITE.contactPerson}</dt>
               <dd>
                 <a href={`tel:${SITE.phone}`} data-track="contact" className="display text-4xl hover:underline sm:text-5xl">
                   {SITE.phoneDisplay}
@@ -277,7 +277,30 @@ export function ContactSection({ source, title, num }: { source: string; title?:
               <dt className="label text-ink-mute">{c.hours}</dt>
               <dd className="text-lg">{c.hoursValue}</dd>
             </div>
+            <div>
+              <dt className="label text-ink-mute">{c.reviews}</dt>
+              <dd>
+                <a href={SITE.googleReviews} target="_blank" rel="noopener" className="text-lg font-semibold underline decoration-signal decoration-2 underline-offset-4 hover:decoration-ink">
+                  {c.reviewsLink} ↗
+                </a>
+              </dd>
+            </div>
           </dl>
+        </div>
+        <div className="mt-16 md:ml-[16.666%]">
+          <p className="label text-ink-mute">{c.reviewsTitle}</p>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            {SITE.reviews.map((r) => (
+              <figure key={r.name} className="border-l-4 border-signal bg-paper-light p-5">
+                <p className="text-signal-ink" aria-label={`${r.stars}/5`}>{'★'.repeat(r.stars)}</p>
+                <blockquote lang="hr" className="mt-2 text-lg leading-relaxed text-ink">„{r.text}“</blockquote>
+                <figcaption className="mt-3 text-sm font-semibold text-ink-3">{r.name} · {c.reviewSource}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <a href={SITE.googleReviews} target="_blank" rel="noopener" className="mt-4 inline-block font-semibold underline decoration-signal decoration-2 underline-offset-4">
+            {c.reviewsLink} ↗
+          </a>
         </div>
       </div>
     </section>
