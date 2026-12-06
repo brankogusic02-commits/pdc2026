@@ -135,7 +135,7 @@ export function HomePage() {
 
       {/* PHOTO BAND */}
       <section aria-label="Oprema na gradilištu" className="relative">
-        <Pic name="lineup" sizes="100vw" alt="Zidne pile, ručne rezačice i bušilice za dijamantno rezanje betona" className="h-[46vh] min-h-[280px] w-full object-cover md:h-[70vh]" />
+        <Pic name="saw-cart" sizes="100vw" alt="Zidna pila na kolicima na gradilištu (foto: Husqvarna)" className="h-[46vh] min-h-[280px] w-full object-cover md:h-[70vh]" />
       </section>
 
       {/* PROCESS */}

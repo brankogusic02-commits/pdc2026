@@ -11,6 +11,8 @@ import type { PicName } from '../ui/Pic';
 const HERO_PIC: Record<string, PicName> = {
   'rezanje-betona-rijeka': 'blade',
   'selektivno-rusenje-rijeka': 'saw-cart',
+  'busenje-betona-rijeka': 'dm400',
+  'dijamantno-busenje-rijeka': 'dm400',
 };
 import { ContactSection } from './HomePage';
 import { GrindingPageBody } from './GrindingParts';
@@ -45,7 +47,7 @@ export function ServiceLandingPage() {
         ctaSecondary={p.hero.ctaSecondary}
         trustPoints={p.hero.trustPoints}
         image={heroPic}
-        fit={polishing ? 'cover' : p.hero.imageFit}
+        fit={polishing ? 'cover' : heroPic === 'dm400' ? 'contain' : p.hero.imageFit}
         alt={PIC_ALT[heroPic]?.[language] ?? p.hero.h1}
       />
 

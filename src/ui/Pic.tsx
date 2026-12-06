@@ -5,6 +5,7 @@ const DIMS: Record<string, [number, number, number[]]> = {
   cutting: [800, 533, [800]],
   'drill-setup': [800, 534, [800, 1400]],
   drilling: [800, 886, [800]],
+  dm400: [649, 812, [800]],
   grinder: [682, 1024, [800]],
   'grinder-heads': [640, 427, [800]],
   hilti: [800, 534, [800]],

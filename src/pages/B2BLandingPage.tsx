@@ -3,7 +3,16 @@ import { useLanguage } from '../i18n';
 import { b2bLandingPages, b2bLandingPageOrder, type B2BLandingPageSlug } from './b2bLandingPagesData';
 import { landingPages } from './landingPagesData';
 import { SectionHead, FaqList, Arrow } from '../ui/bits';
-import { Breadcrumb, Chips, IMAGE_FOR, ItemList, LandingHero, Section } from './LandingParts';
+import { Breadcrumb, Chips, IMAGE_FOR, ItemList, LandingHero, PIC_ALT, Section } from './LandingParts';
+import type { PicName } from '../ui/Pic';
+
+// Hero photo per page, so the same photo is not repeated across pages.
+const HERO_PIC: Partial<Record<B2BLandingPageSlug, PicName>> = {
+  'kooperanti-za-rezanje-betona': 'drill-setup',
+  'industrijsko-rezanje-armiranog-betona': 'ws482',
+  'rezanje-betonskih-ploca-i-temelja': 'cutting',
+  'dijamantno-busenje-velikih-profila': 'dm400',
+};
 import { ContactSection } from './HomePage';
 
 const OTHER = { hr: 'Ostale usluge za izvođače', en: 'More for contractors', de: 'Weitere Leistungen für Bauunternehmen' };
@@ -11,6 +20,7 @@ const OTHER = { hr: 'Ostale usluge za izvođače', en: 'More for contractors', d
 export function B2BLandingPage({ slug }: { slug: B2BLandingPageSlug }) {
   const { language } = useLanguage();
   const p = b2bLandingPages[language][slug];
+  const heroPic: PicName = HERO_PIC[slug] ?? IMAGE_FOR[p.hero.imageKey];
   const lp = landingPages[language];
 
   const links = [
@@ -30,8 +40,9 @@ export function B2BLandingPage({ slug }: { slug: B2BLandingPageSlug }) {
         ctaPrimary={p.hero.ctaPrimary}
         ctaSecondary={p.hero.ctaSecondary}
         trustPoints={p.hero.trustPoints}
-        image={IMAGE_FOR[p.hero.imageKey]}
-        alt={p.hero.h1}
+        image={heroPic}
+        fit={heroPic === 'dm400' ? 'contain' : undefined}
+        alt={PIC_ALT[heroPic]?.[language] ?? p.hero.h1}
       />
 
       <Section>
@@ -73,7 +84,7 @@ export function B2BLandingPage({ slug }: { slug: B2BLandingPageSlug }) {
         </div>
       </Section>
 
-      <ContactSection source={p.slug} title={p.finalCta.title} />
+      <ContactSection num="07" source={p.slug} title={p.finalCta.title} />
 
       <Section>
         <SectionHead title={OTHER[language]} />
