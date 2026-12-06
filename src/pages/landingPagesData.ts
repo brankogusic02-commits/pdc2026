@@ -116,13 +116,13 @@ function makePolishingHr(city: PolishingCity): LandingPageContent {
     serviceGroup: POLISHING_GROUP,
     isGroupPrimary: city.primary,
     meta: {
-      title: `Brušenje i poliranje betona ${city.name} | Praktički bez prašine – PDC`,
-      description: `Strojno brušenje i poliranje betonskih podova ${city.hrLoc} i na Kvarneru. Husqvarna PG 5 s industrijskim usisavačem – praktički bez prašine. Zatražite ponudu.`,
+      title: `Brušenje betona ${city.name} | Poliranje betona i brušeni podovi – PDC`,
+      description: `Brušenje betona i poliranje betona ${city.hrLoc} i na Kvarneru: brušeni betonski podovi, terase, stepenice i hale. Husqvarna PG 5 s usisavačem, praktički bez prašine.`,
     },
     hero: {
       badge: 'Brušenje i poliranje betona',
-      h1: `Brušenje i poliranje betona ${city.hrLoc} – ravni, čvrsti i sjajni podovi`,
-      subtitle: `Strojno brušenje, izravnavanje i poliranje betonskih podova u stanovima, garažama, poslovnim i industrijskim prostorima ${city.hrLoc} i na cijelom Kvarneru. Brusimo Husqvarna PG 5 planetarnom brusilicom spojenom na industrijski usisavač – praktički bez prašine.`,
+      h1: `Brušenje betona ${city.hrLoc} – poliranje betona i brušeni podovi`,
+      subtitle: `Strojno brušenje betona, izravnavanje i poliranje betonskih podova u stanovima, garažama, poslovnim i industrijskim prostorima ${city.hrLoc} i na cijelom Kvarneru. Brusimo Husqvarna PG 5 planetarnom brusilicom spojenom na industrijski usisavač – praktički bez prašine.`,
       ctaPrimary: 'Zatražite ponudu',
       ctaSecondary: 'Nazovite odmah',
       imageKey: 'concreteGrinder',
@@ -538,15 +538,15 @@ export const landingPages: LandingPagesByLang = {
       slug: 'rezanje-betona-rijeka',
       breadcrumb: 'Rezanje betona Rijeka',
       meta: {
-        title: 'Rezanje betona Rijeka | Dijamantno rezanje bez vibracija – PDC',
+        title: 'Rezanje betona Rijeka | Dijamantno rezanje betona – PDC',
         description:
           'Dijamantno rezanje betona i armiranog betona u Rijeci i na Kvarneru. Zidna pila Husqvarna WS 482 HF, rez do 430 mm debljine, vodeno hlađenje. Zatražite ponudu.',
       },
       hero: {
         badge: 'Dijamantno rezanje betona',
-        h1: 'Rezanje betona u Rijeci – precizno i bez udaraca u konstrukciju',
+        h1: 'Rezanje betona u Rijeci – dijamantno rezanje bez udaraca u konstrukciju',
         subtitle:
-          'Dijamantno rezanje armiranog betona za adaptacije i nove otvore u Rijeci, Viškovu, Kastvu, Opatiji, Crikvenici i na Krku. Režemo do 430 mm debljine, s vodenim hlađenjem.',
+          'Dijamantno rezanje betona i armiranog betona za adaptacije i nove otvore u Rijeci, Viškovu, Kastvu, Opatiji, Crikvenici i na Krku. Režemo do 430 mm debljine, s vodenim hlađenjem.',
         ctaPrimary: 'Zatražite ponudu',
         ctaSecondary: 'Nazovite odmah',
         imageKey: 'diamondCutting',
@@ -769,13 +769,13 @@ export const landingPages: LandingPagesByLang = {
       slug: 'dijamantno-busenje-rijeka',
       breadcrumb: 'Dijamantno bušenje Rijeka',
       meta: {
-        title: 'Dijamantno bušenje Rijeka | Prolazi u armiranom betonu – PDC',
+        title: 'Dijamantno bušenje betona Rijeka | Prolazi u armiranom betonu – PDC',
         description:
-          'Dijamantno bušenje prolaza u armiranom betonu za građevinske projekte i instalacije u Rijeci i na Kvarneru. Ø 32–160 mm, dubina do 60 cm, prema projektu.',
+          'Dijamantno bušenje betona: prolazi u armiranom betonu za građevinske projekte i instalacije u Rijeci i na Kvarneru. Ø 32–160 mm, dubina do 60 cm, prema projektu.',
       },
       hero: {
         badge: 'Dijamantno bušenje',
-        h1: 'Dijamantno bušenje u Rijeci – prolazi u armiranom betonu prema projektu',
+        h1: 'Dijamantno bušenje betona u Rijeci – prolazi u armiranom betonu prema projektu',
         subtitle:
           'Bušimo prolaze za instalacije kroz armiranobetonske zidove, ploče, grede i temelje na gradilištima novogradnje i rekonstrukcija. Promjeri do Ø 160 mm, dubina do 60 cm.',
         ctaPrimary: 'Zatražite ponudu',
