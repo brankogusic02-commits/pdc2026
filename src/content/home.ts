@@ -52,9 +52,9 @@ const hr = {
     lead: 'Radimo vlastitim strojevima. Kad na gradilištu nema struje, donosimo i agregat.',
     items: [
       { name: 'Husqvarna WS 482 HF', role: 'Zidna pila', spec: 'rez do 430 mm', href: '/partners/husqvarna' },
-      { name: 'Husqvarna DM 400 · Hilti DD 250-E', role: 'Dijamantno bušenje', spec: 'Ø 160 mm, dubina do 60 cm', href: '/partners/hilti' },
+      { name: 'Husqvarna DM 400 · Hilti DD 250-E', role: 'Dijamantno bušenje', spec: 'Ø 32–160 mm, dubina do 60 cm', href: '/usluge/busenje-betona-rijeka' },
       { name: 'Husqvarna PG 5', role: 'Planetarna brusilica', spec: 'uz industrijski usisavač', href: '/usluge/brusenje-i-poliranje-betona-rijeka' },
-      { name: 'Atlas Copco QES 40', role: 'Tihi agregat', spec: '40 kVA', href: '/partners/atlas-copco' },
+      { name: 'Atlas Copco QES 40', role: 'Agregat niske buke', spec: '40 kVA', href: '/partners/atlas-copco' },
     ],
   },
   contractors: {
@@ -93,7 +93,8 @@ const hr = {
     message: 'Opis posla (debljina zida, mjere, kat...)',
     messageGrinding: 'Opis posla (kvadratura, stanje poda, željeni izgled...)',
     servicePick: 'Odaberite…',
-    photo: 'Fotografije (nije obavezno, do 3, ukupno do 8 MB)',
+    photo: 'Fotografije (neobavezno, najviše 3, ukupno do 8 MB)',
+    tooBig: 'Fotografije su prevelike (najviše 8 MB ukupno). Smanjite ih ili ih pošaljite na',
     submit: 'Pošalji upit',
     sending: 'Šaljem…',
     ok: 'Hvala! Upit je stigao, javit ćemo se danas ili prvi sljedeći radni dan.',
@@ -156,9 +157,9 @@ const en: HomeCopy = {
     lead: 'We work with our own machines. Where there is no power on site, we bring a generator.',
     items: [
       { name: 'Husqvarna WS 482 HF', role: 'Wall saw', spec: 'cuts up to 430 mm', href: '/partners/husqvarna' },
-      { name: 'Husqvarna DM 400 · Hilti DD 250-E', role: 'Core drilling', spec: 'Ø 160 mm, up to 60 cm deep', href: '/partners/hilti' },
+      { name: 'Husqvarna DM 400 · Hilti DD 250-E', role: 'Core drilling', spec: 'Ø 32–160 mm, up to 60 cm deep', href: '/usluge/busenje-betona-rijeka' },
       { name: 'Husqvarna PG 5', role: 'Planetary grinder', spec: 'with industrial vacuum', href: '/usluge/brusenje-i-poliranje-betona-rijeka' },
-      { name: 'Atlas Copco QES 40', role: 'Silent generator', spec: '40 kVA', href: '/partners/atlas-copco' },
+      { name: 'Atlas Copco QES 40', role: 'Low-noise generator', spec: '40 kVA', href: '/partners/atlas-copco' },
     ],
   },
   contractors: {
@@ -198,6 +199,7 @@ const en: HomeCopy = {
     messageGrinding: 'Describe the job (floor area, condition, desired look...)',
     servicePick: 'Choose…',
     photo: 'Photos (optional, up to 3, 8 MB in total)',
+    tooBig: 'The photos are too large (8 MB in total at most). Make them smaller or send them via',
     submit: 'Send enquiry',
     sending: 'Sending…',
     ok: 'Thank you! We received your enquiry and will reply today or the next working day.',
@@ -258,7 +260,7 @@ const de: HomeCopy = {
   area: { ...en.area, title: 'Einsatzgebiet', lead: 'Unser Sitz ist in Viškovo, daher sind wir in Rijeka und Umgebung am schnellsten. Größere Projekte in ganz Kroatien.' },
   faq: { num: '07', title: 'Häufige Fragen' },
   contact: { ...en.contact, title: 'Anfrage senden', lead: 'Am schnellsten per Telefon oder WhatsApp. Oder füllen Sie das Formular aus, wir antworten am selben Arbeitstag.', phone: 'Telefon', email: 'E-Mail', address: 'Adresse', hours: 'Arbeitszeit', reviews: 'Bewertungen', reviewsLink: 'Unsere Bewertungen auf Google', hoursValue: 'Mo–Fr 07–17 Uhr, dringende Fälle auch außerhalb' },
-  form: { ...en.form, name: 'Name', phone: 'Telefon', email: 'E-Mail', location: 'Ort der Arbeiten', service: 'Was wird benötigt', serviceOptions: ['Betonschneiden', 'Bohrungen', 'Neue Öffnung', 'Schleifen / Polieren', 'Selektiver Rückbau', 'Etwas anderes'], message: 'Beschreibung (Wandstärke, Maße, Stockwerk...)', messageGrinding: 'Beschreibung (Fläche, Zustand des Bodens, gewünschte Optik...)', servicePick: 'Bitte wählen…', photo: 'Fotos (optional, bis zu 3, insgesamt bis 8 MB)', submit: 'Anfrage senden', sending: 'Wird gesendet…', ok: 'Danke! Ihre Anfrage ist angekommen, wir melden uns heute oder am nächsten Arbeitstag.', err: 'Senden fehlgeschlagen. Rufen Sie uns an:', privacy: 'Ihre Daten nutzen wir nur zur Beantwortung dieser Anfrage.', privacyLink: 'Datenschutz', required: 'Pflichtfeld' },
+  form: { ...en.form, name: 'Name', phone: 'Telefon', email: 'E-Mail', location: 'Ort der Arbeiten', service: 'Was wird benötigt', serviceOptions: ['Betonschneiden', 'Bohrungen', 'Neue Öffnung', 'Schleifen / Polieren', 'Selektiver Rückbau', 'Etwas anderes'], message: 'Beschreibung (Wandstärke, Maße, Stockwerk...)', messageGrinding: 'Beschreibung (Fläche, Zustand des Bodens, gewünschte Optik...)', servicePick: 'Bitte wählen…', photo: 'Fotos (optional, bis zu 3, insgesamt bis 8 MB)', tooBig: 'Die Fotos sind zu groß (insgesamt höchstens 8 MB). Bitte verkleinern oder senden per', submit: 'Anfrage senden', sending: 'Wird gesendet…', ok: 'Danke! Ihre Anfrage ist angekommen, wir melden uns heute oder am nächsten Arbeitstag.', err: 'Senden fehlgeschlagen. Rufen Sie uns an:', privacy: 'Ihre Daten nutzen wir nur zur Beantwortung dieser Anfrage.', privacyLink: 'Datenschutz', required: 'Pflichtfeld' },
   footer: { services: 'Leistungen', contractors: 'Für Bauunternehmen', company: 'PDC', rights: 'Alle Rechte vorbehalten.' },
 };
 

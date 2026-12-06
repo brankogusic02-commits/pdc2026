@@ -29,6 +29,7 @@ const COPY: Record<'hr' | 'en' | 'de', { title: string; lead: string; blocks: Bl
         h: 'Kolačići',
         p: [
           'Google Analytics i Google Ads koristimo da vidimo koliko ljudi posjećuje stranicu i preko kojih oglasa dolaze. Njihovi kolačići uključuju se tek kad kliknete „Prihvaćam“. Bez pristanka Google ne postavlja kolačiće.',
+          'Ako ste pristali, isto vrijedi i za Meta Pixel (Facebook/Instagram oglasi), kad ga uključimo. Fontove stranice učitavamo s Google Fonts, pa Google pri tome vidi vašu IP adresu.',
           'U pregledniku pamtimo samo vaš izbor kolačića i odabrani jezik stranice.',
         ],
       },
@@ -58,6 +59,7 @@ const COPY: Record<'hr' | 'en' | 'de', { title: string; lead: string; blocks: Bl
         h: 'Cookies',
         p: [
           'We use Google Analytics and Google Ads to see how many people visit and which ads bring them. Their cookies are only turned on after you click “Accept”.',
+          'If you agree, the same applies to the Meta Pixel (Facebook/Instagram ads) once we turn it on. Fonts are loaded from Google Fonts, so Google sees your IP address.',
           'In your browser we only store your cookie choice and the selected language.',
         ],
       },
@@ -82,6 +84,7 @@ const COPY: Record<'hr' | 'en' | 'de', { title: string; lead: string; blocks: Bl
         h: 'Cookies',
         p: [
           'Google Analytics und Google Ads zeigen uns, wie viele Besucher kommen und über welche Anzeigen. Deren Cookies werden erst aktiviert, wenn Sie „Akzeptieren“ klicken.',
+          'Mit Ihrer Zustimmung gilt dasselbe für das Meta Pixel (Facebook/Instagram-Anzeigen), sobald wir es aktivieren. Schriften laden wir von Google Fonts, dabei sieht Google Ihre IP-Adresse.',
           'Im Browser speichern wir nur Ihre Cookie-Auswahl und die gewählte Sprache.',
         ],
       },

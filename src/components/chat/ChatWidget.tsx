@@ -184,7 +184,7 @@ export function ChatWidget() {
       if (!res.ok) {
         setMessages((prev) => [
           ...prev,
-          { id: (Date.now() + 1).toString(), role: 'model', text: data?.reply || ct.errorMessage, error: true },
+          { id: (Date.now() + 1).toString(), role: 'model', text: ct.errorMessage, error: true },
         ]);
         return;
       }

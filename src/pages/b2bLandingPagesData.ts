@@ -75,7 +75,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         badge: 'Za izvođače i investitore',
         h1: 'PDC kao kooperant za rezanje i bušenje betona',
         subtitle:
-          'Glavni izvođač nas angažira za dio posla u armiranom betonu: rezanje zidnom pilom do 430 mm debljine, bušenje Ø 32–160 mm i brušenje podova. Ostale radove ne preuzimamo.',
+          'Glavni izvođač nas angažira za dio posla u armiranom betonu: rezanje zidnom pilom do 430 mm debljine, bušenje Ø 32–160 mm, selektivno rušenje i brušenje podova. Ostale radove ne preuzimamo.',
         ctaPrimary: 'Pošaljite opis posla',
         ctaSecondary: 'Nazovite',
         imageKey: 'diamondCutting',
@@ -464,7 +464,7 @@ export const b2bLandingPages: B2BPagesByLang = {
           'Trgovine i trgovački centri',
           'Hoteli',
           'Škole, domovi i javne ustanove',
-          'Prilagodba objekata radi pristupačnosti',
+          'Zgrade koje se prilagođavaju radi pristupačnosti',
         ],
       },
       faq: {
@@ -496,7 +496,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         badge: 'For contractors and investors',
         h1: 'PDC as a subcontractor for concrete cutting and drilling',
         subtitle:
-          'Main contractors hire us for one part of the reinforced concrete work: wall sawing up to 430 mm thick, core drilling Ø 32–160 mm and floor grinding. We do not take over other trades.',
+          'Main contractors hire us for one part of the reinforced concrete work: wall sawing up to 430 mm thick, core drilling Ø 32–160 mm, selective demolition and floor grinding. We do not take over other trades.',
         ctaPrimary: 'Send job details',
         ctaSecondary: 'Call',
         imageKey: 'diamondCutting',
@@ -917,7 +917,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         badge: 'Für Bauunternehmen und Bauherren',
         h1: 'PDC als Subunternehmer für Betonschneiden und Kernbohren',
         subtitle:
-          'Generalunternehmer beauftragen uns mit einem Teil der Stahlbetonarbeiten: Wandsägen bis 430 mm Stärke, Kernbohrungen Ø 32–160 mm und Bodenschleifen. Andere Gewerke übernehmen wir nicht.',
+          'Generalunternehmer beauftragen uns mit einem Teil der Stahlbetonarbeiten: Wandsägen bis 430 mm Stärke, Kernbohrungen Ø 32–160 mm, selektiven Rückbau und Bodenschleifen. Andere Gewerke übernehmen wir nicht.',
         ctaPrimary: 'Auftrag beschreiben',
         ctaSecondary: 'Anrufen',
         imageKey: 'diamondCutting',

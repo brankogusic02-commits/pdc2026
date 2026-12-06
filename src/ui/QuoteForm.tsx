@@ -5,7 +5,7 @@ import { homeCopy } from '../content/home';
 import { SITE } from '../site';
 import { trackLead } from '../lib/track';
 
-type State = 'idle' | 'sending' | 'ok' | 'err';
+type State = 'idle' | 'sending' | 'ok' | 'err' | 'big';
 
 /**
  * Enquiry form handled by Netlify Forms (detected in the prerendered HTML).
@@ -29,6 +29,13 @@ export function QuoteForm({ source, dark, service }: { source: string; dark?: bo
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
+    const bytes = [...form.querySelectorAll<HTMLInputElement>('input[type=file]')]
+      .flatMap((i) => [...(i.files ?? [])])
+      .reduce((sum, f) => sum + f.size, 0);
+    if (bytes > 8 * 1024 * 1024) {
+      setState('big');
+      return;
+    }
     setState('sending');
     try {
       const res = await fetch('/', { method: 'POST', body: new FormData(form) });
@@ -92,7 +99,7 @@ export function QuoteForm({ source, dark, service }: { source: string; dark?: bo
       </div>
       <div className="sm:col-span-2">
         <label htmlFor={`s-${source}`} className={labelCls}>{f.service}</label>
-        <select id={`s-${source}`} name="usluga" className="field" defaultValue={service === undefined ? '' : f.serviceOptions[service]}>
+        <select key={language} id={`s-${source}`} name="usluga" className="field" defaultValue={service === undefined ? '' : f.serviceOptions[service]}>
           {service === undefined && <option value="">{f.servicePick}</option>}
           {f.serviceOptions.map((o) => (
             <option key={o}>{o}</option>
@@ -121,6 +128,11 @@ export function QuoteForm({ source, dark, service }: { source: string; dark?: bo
           {state === 'sending' ? f.sending : f.submit}
         </button>
       </div>
+      {state === 'big' && (
+        <p className="text-sm font-semibold text-red-700 sm:col-span-2" role="alert">
+          {f.tooBig} <a href={SITE.whatsapp} target="_blank" rel="noopener" className="underline">WhatsApp</a>
+        </p>
+      )}
       {state === 'err' && (
         <p className="text-sm font-semibold text-red-700 sm:col-span-2" role="alert">
           {f.err} <a href={`tel:${SITE.phone}`} className="underline">{SITE.phoneDisplay}</a>

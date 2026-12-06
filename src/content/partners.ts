@@ -30,10 +30,10 @@ const hr: Copy = {
     accessories: ['Dijamantne krune do Ø 160 mm', 'Stalak s vakuumskim ili sidrenim pričvršćenjem', 'Vodeno hlađenje', 'Skupljanje vode i mulja'],
   },
   atlasCopco: {
-    description: 'Atlas Copco je švedski proizvođač kompresora i agregata. Njihov tihi agregat nosimo na gradilišta gdje nema struje ili je priključak preslab.',
+    description: 'Atlas Copco je švedski proizvođač kompresora i agregata. Njihov agregat niske buke nosimo na gradilišta gdje nema struje ili je priključak preslab.',
     mainDescription:
-      'Tihi dizelski agregat snage 40 kVA. Napaja zidnu pilu, bušilice i usisavače kad na gradilištu nema dovoljno jakog priključka, pa ne ovisimo o mreži objekta.',
-    features: ['Snaga 40 kVA, dovoljno za pilu i usisavač istovremeno', 'Tih rad, prikladan za naselja', 'Rad bez priključka na mrežu', 'Kompaktan za prijevoz'],
+      'Dizelski agregat niske buke, snage 40 kVA. Napaja zidnu pilu, bušilice i usisavače kad na gradilištu nema dovoljno jakog priključka, pa ne ovisimo o mreži objekta.',
+    features: ['Snaga 40 kVA, dovoljno za pilu i usisavač istovremeno', 'Niska buka, prikladan za naselja', 'Rad bez priključka na mrežu', 'Kompaktan za prijevoz'],
     accessories: ['Automatska regulacija napona', 'Veliki spremnik goriva', 'Priključci za više alata'],
   },
   habitatGlass: {
@@ -97,9 +97,9 @@ const de: Copy = {
     accessories: ['Diamantbohrkronen bis Ø 160 mm', 'Ständer mit Vakuum- oder Dübelbefestigung', 'Wasserkühlung', 'Auffangen von Wasser und Schlamm'],
   },
   atlasCopco: {
-    description: 'Atlas Copco ist ein schwedischer Hersteller von Kompressoren und Stromerzeugern. Den leisen Generator bringen wir auf Baustellen ohne oder mit zu schwachem Stromanschluss.',
-    mainDescription: 'Leiser Diesel-Generator mit 40 kVA. Er versorgt Wandsäge, Bohrgeräte und Sauger, wenn die Baustelle keinen ausreichenden Anschluss hat.',
-    features: ['40 kVA, genug für Säge und Sauger gleichzeitig', 'Leise, geeignet für Wohngebiete', 'Netzunabhängig', 'Kompakt zu transportieren'],
+    description: 'Atlas Copco ist ein schwedischer Hersteller von Kompressoren und Stromerzeugern. Den geräuscharmen Generator bringen wir auf Baustellen ohne oder mit zu schwachem Stromanschluss.',
+    mainDescription: 'Geräuscharmer Diesel-Generator mit 40 kVA. Er versorgt Wandsäge, Bohrgeräte und Sauger, wenn die Baustelle keinen ausreichenden Anschluss hat.',
+    features: ['40 kVA, genug für Säge und Sauger gleichzeitig', 'Geräuscharm, geeignet für Wohngebiete', 'Netzunabhängig', 'Kompakt zu transportieren'],
     accessories: ['Automatische Spannungsregelung', 'Großer Kraftstofftank', 'Anschlüsse für mehrere Geräte'],
   },
   habitatGlass: {

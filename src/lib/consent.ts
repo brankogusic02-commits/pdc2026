@@ -28,6 +28,16 @@ export function setConsent(c: Consent) {
     analytics_storage: c,
   });
   listeners.forEach((fn) => fn(c));
+  if (c === 'denied') {
+    // Remove Google Analytics cookies set after an earlier "accept".
+    for (const name of document.cookie.split(';').map((x) => x.split('=')[0].trim())) {
+      if (/^_ga|^_gcl|^_gid/.test(name)) {
+        document.cookie = `${name}=; Max-Age=0; path=/; domain=.${location.hostname.replace(/^www\./, '')}`;
+        document.cookie = `${name}=; Max-Age=0; path=/`;
+      }
+    }
+    if (window.fbq) window.location.reload();
+  }
 }
 
 /** Runs fn once consent is granted (immediately if it already is). */

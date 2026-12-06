@@ -77,7 +77,7 @@ USLUGE:
 1. Dijamantno zidno piljenje — rezanje armiranobetonskih zidova i ploča do najviše 430 mm debljine (zidna pila Husqvarna WS 482 HF, reže u više prolaza), uz vodeno hlađenje, bez vibracija i udaraca
 2. Dijamantno bušenje — bušenje rupa promjera Ø 32 do najviše Ø 160 mm, dubine do 60 cm, u armiranom betonu, cigli i kamenu (za nape, ventilaciju, klimu, vodovod, odvod). Veće promjere NE bušimo; za veće otvore režemo zidnom pilom
 3. Izrada Otvora — izrada otvora za prozore, vrata, prolaze i instalacije u betonskim konstrukcijama
-4. Brušenje i Poliranje Betona — DA, brusimo i poliramo betonske podove i stepenice (dosad: terase, stepenice, hale, hodnici; i stanovi, garaže, poslovni prostori). Brusimo suho, Husqvarna PG 5 planetarnom brusilicom spojenom na industrijski usisavač, pa prašine po prostoru praktički nema. PDC je Husqvarna Superfloor™ izvođač; ekipa je školovana u Husqvarna Experience Centru u Athu (Belgija) 2026. Pripremamo podlogu za epoksid/mikrocement i obloge, uklanjamo stare premaze/ljepila/boju, izravnavamo neravnine te poliramo beton od mat do visokog sjaja.
+4. Brušenje i Poliranje Betona — DA, brusimo i poliramo betonske podove i stepenice. Dosad smo brusili terase, stepenice, hale i hodnike; brusimo i podove u stanovima, garažama i poslovnim prostorima. Brusimo suho, Husqvarna PG 5 planetarnom brusilicom spojenom na industrijski usisavač, pa prašine po prostoru praktički nema. PDC je Husqvarna Superfloor™ izvođač; ekipa je školovana u Husqvarna Experience Centru u Athu (Belgija) 2026. Pripremamo podlogu za epoksid/mikrocement i obloge, uklanjamo stare premaze/ljepila/boju, izravnavamo neravnine te poliramo beton od mat do visokog sjaja.
 
 VAŽNO: PDC RADI brušenje i poliranje betona — nikada ne reci da se time ne bavimo.
 
@@ -91,8 +91,8 @@ BUKA: ne reci "tiho"; reci "tiše od štemanja" ili "bez udaraca i vibracija".
 OPREMA:
 - Husqvarna WS 482 HF (zidna pila, rezanje do 430 mm debljine)
 - Husqvarna DM 400 sa stalkom i Hilti DD 250-E / DD 150-U (dijamantno bušenje do Ø 160 mm, dubina do 60 cm)
-- Husqvarna PG 5 (planetarna brusilica za brušenje i poliranje betona, uz industrijski usisavač za rad bez prašine)
-- Atlas Copco QES 40 (tihi dizel agregat 40 kVA za rad bez struje)
+- Husqvarna PG 5 (planetarna brusilica za brušenje i poliranje betona, uz industrijski usisavač, praktički bez prašine)
+- Atlas Copco QES 40 (dizelski agregat 40 kVA niske buke, za rad bez struje)
 
 PODRUČJE RADA: Rijeka, Viškovo, Kastav, Opatija, Crikvenica, Krk, Gorski kotar, cijela Primorsko-goranska županija. Za veće projekte — cijela Hrvatska.
 
@@ -225,11 +225,14 @@ export default async (req: Request, _context: Context) => {
 
     // Keep thinking short so replies arrive well inside the function time
     // limit; fall back to the default config if the API rejects the field.
-    const callGemini = (withThinking: boolean) =>
+    // Netlify ends synchronous functions after about 10 s, so both calls
+    // together must finish well inside that.
+    const started = Date.now();
+    const callGemini = (level: "minimal" | "low") =>
       fetch(`${GEMINI_API_URL}?key=${apiKey}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        signal: AbortSignal.timeout(withThinking ? 7_000 : 2_500),
+        signal: AbortSignal.timeout(Math.max(1_000, 9_000 - (Date.now() - started))),
         body: JSON.stringify({
           system_instruction: {
             parts: [{ text: SYSTEM_PROMPT }],
@@ -237,15 +240,16 @@ export default async (req: Request, _context: Context) => {
           contents,
           generationConfig: {
             maxOutputTokens: 700,
-            ...(withThinking ? { thinkingConfig: { thinkingLevel: "minimal" } } : {}),
+            thinkingConfig: { thinkingLevel: level },
           },
         }),
       });
 
     let response: Response;
     try {
-      response = await callGemini(true);
-      if (response.status === 400) response = await callGemini(false);
+      response = await callGemini("minimal");
+      // Older model versions may not accept "minimal"; "low" is accepted.
+      if (response.status === 400) response = await callGemini("low");
     } catch (e) {
       console.error("Gemini timeout or network error:", e);
       return new Response(
@@ -281,10 +285,11 @@ export default async (req: Request, _context: Context) => {
       .replace(/^#{1,6}\s+/gm, "")
       // Never call PDC "certified": Husqvarna issues no certificate for
       // the Ath training. Strip the adjective if the model still uses it.
-      .replace(/\b(certificiran[a-zčćšđž]*|certified|zertifiziert[a-zäöü]*)\s+/gi, "")
-      .replace(/(potpuno |komplett |completely )?(bez prašine|staubfrei|dust-free)/gi, (_m, _a, w: string) =>
+      .replace(/\bcertificiran([a-zčćšđž]*)/gi, "školovan$1")
+      .replace(/\bcertified\b/gi, "trained")
+      .replace(/\bzertifiziert([a-zäöü]*)/gi, "geschult$1")
+      .replace(/(?<!(?:praktički|gotovo|skoro|virtually|almost|nearly|practically|nahezu|fast) )(?:potpuno |komplett |completely )?(bez prašine|staubfrei|dust[- ]free)/gi, (_m, w: string) =>
         w.toLowerCase() === "bez prašine" ? "praktički bez prašine" : w.toLowerCase() === "staubfrei" ? "nahezu staubfrei" : "virtually dust-free")
-      .replace(/\b(praktički|virtually|nahezu) \1\b/gi, "$1")
       .trim();
 
     return new Response(JSON.stringify({ reply }), {

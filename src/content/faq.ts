@@ -10,7 +10,7 @@ const hr: Faq = [
   { question: 'Koliko brzo možete doći?', answer: 'Na upit odgovaramo isti radni dan. Za hitne radove izlazak na teren najčešće je u roku 24–48 sati.' },
   { question: 'Koliko traje posao?', answer: 'Rupa ili otvor u stanu najčešće se napravi u jednom danu. Brušenje poda ovisi o kvadraturi, stanju betona i željenom izgledu, pa rok dajemo uz ponudu.' },
   { question: 'Brusite li i novi beton?', answer: 'Da. Novi beton spreman je za brušenje 5–7 dana nakon lijevanja. Stari pod prvo oslobodimo obloga, ljepila i boje. Dosad smo brusili terase, stepenice, hale i hodnike.' },
-  { question: 'Tko određuje smije li se rezati nosivi zid?', answer: 'Za otvor u nosivom zidu ili ploči rješenje i nadvoj određuje statičar. Mi režemo točno prema tom rješenju, a odvoz izrezanih blokova dogovaramo unaprijed.' },
+  { question: 'Tko određuje smije li se rezati nosivi zid?', answer: 'Za otvor u nosivom zidu ili ploči rješenje određuje statičar (kod zida i nadvoj). Mi režemo točno prema tom rješenju, a odvoz izrezanih blokova dogovaramo unaprijed.' },
   { question: 'Što vam trebam poslati za ponudu?', answer: 'Fotografiju zida ili poda, približne mjere i mjesto radova. Najbrže je preko WhatsAppa. Procjena je besplatna.' },
 ];
 

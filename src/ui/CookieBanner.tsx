@@ -46,7 +46,7 @@ export function CookieBanner() {
     <div
       role="region"
       aria-label={t.more}
-      className="fixed inset-x-0 bottom-14 z-50 border-t border-ink bg-paper-light p-4 shadow-2xl md:bottom-4 md:left-4 md:right-auto md:max-w-md md:border"
+      className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-50 border-t border-ink bg-paper-light p-4 shadow-2xl md:bottom-4 md:left-4 md:right-auto md:max-w-md md:border"
     >
       <p className="text-sm leading-relaxed text-ink-3">
         {t.text}{' '}
