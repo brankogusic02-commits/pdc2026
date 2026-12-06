@@ -122,7 +122,7 @@ function makePolishingHr(city: PolishingCity): LandingPageContent {
     hero: {
       badge: 'Brušenje i poliranje betona',
       h1: `Brušenje i poliranje betona ${city.hrLoc} – ravni, čvrsti i sjajni podovi bez prašine`,
-      subtitle: `Strojno brušenje, izravnavanje i poliranje betonskih podova za stanove, garaže, poslovne i industrijske prostore ${city.hrLoc} i na cijelom Kvarneru. Radimo Husqvarna PG 5 planetarnom brusilicom uz industrijski usisavač – bez prašine i bez nereda.`,
+      subtitle: `Strojno brušenje, izravnavanje i poliranje betonskih podova za stanove, garaže, poslovne i industrijske prostore ${city.hrLoc} i na cijelom Kvarneru. Radimo Husqvarna PG 5 planetarnom brusilicom uz industrijski usisavač – praktički bez prašine i bez nereda.`,
       ctaPrimary: 'Zatražite ponudu',
       ctaSecondary: 'Nazovite odmah',
       imageKey: 'concreteGrinder',
@@ -135,12 +135,12 @@ function makePolishingHr(city: PolishingCity): LandingPageContent {
     },
     useCases: {
       title: 'Kada vam treba brušenje i poliranje betona',
-      intro: `Strojno brušenje betona koristi se kad je potrebno izravnati, očistiti ili oplemeniti betonsku podlogu – brzo, čisto i bez prašine. Najčešće situacije u kojima nas zovu ${city.hrLoc} i okolici:`,
+      intro: `Strojno brušenje betona koristi se kad je potrebno izravnati, očistiti ili oplemeniti betonsku podlogu – brzo, čisto i bez prašine. Najčešće situacije u kojima nas zovu ${city.hrLoc} i u okolici:`,
       items: [
         {
           title: 'Polirani betonski podovi',
           description:
-            'Izrada poliranog betona za stanove, urede, kafiće, showroome i moderne interijere – od mat satenskog do visokog sjaja, bez dodatnih obloga.',
+            'Izrada poliranog betona za stanove, urede, kafiće, showroome i moderne interijere – od mat i satenskog do visokog sjaja, bez dodatnih obloga.',
         },
         {
           title: 'Priprema podloge prije obloga',
@@ -210,15 +210,15 @@ function makePolishingHr(city: PolishingCity): LandingPageContent {
             'Od grubog skidanja premaza i izravnavanja do finog poliranja u više koraka – sve do željenog stupnja sjaja i glatkoće.',
         },
         {
-          title: 'Brz izlazak na teren u Kvarneru',
+          title: 'Brz izlazak na teren na Kvarneru',
           description:
-            `Pokrivamo Rijeku, Viškovo, Kastav, Opatiju, Crikvenicu i Krk. Za radove ${city.hrLoc} i okolici termin dogovaramo brzo, uz besplatnu procjenu.`,
+            `Pokrivamo Rijeku, Viškovo, Kastav, Opatiju, Crikvenicu i Krk. Za radove ${city.hrLoc} i u okolici termin dogovaramo brzo, uz besplatnu procjenu.`,
         },
       ],
     },
     serviceArea: {
       title: `Područje rada – ${city.name} i Kvarner`,
-      intro: `Brušenje i poliranje betona izvodimo ${city.hrLoc} i okolici, ali redovito izlazimo i na područje cijelog Kvarnera.`,
+      intro: `Brušenje i poliranje betona izvodimo ${city.hrLoc} i u okolici, ali redovito izlazimo i na područje cijelog Kvarnera.`,
       cities: polishingCities(city.name),
     },
     faq: {
@@ -615,11 +615,11 @@ export const landingPages: LandingPagesByLang = {
       meta: {
         title: 'Rezanje betona Rijeka | Dijamantno rezanje bez vibracija – PDC',
         description:
-          'Precizno dijamantno rezanje betona i armiranog betona u Rijeci i Kvarneru. Bez vibracija, bez oštećenja statike, brz izlazak na teren. Zatražite ponudu.',
+          'Precizno dijamantno rezanje betona i armiranog betona u Rijeci i na Kvarneru. Bez vibracija, bez oštećenja statike, brz izlazak na teren. Zatražite ponudu.',
       },
       hero: {
         badge: 'Dijamantno rezanje betona',
-        h1: 'Rezanje betona u Rijeci – precizno, bez vibracija i bez oštećenja statike',
+        h1: 'Rezanje betona u Rijeci – precizno, bez vibracija i bez udaraca u konstrukciju',
         subtitle:
           'Dijamantno rezanje armiranog betona za adaptacije, nove otvore i zahtjevne građevinske zahvate u Rijeci, Viškovu, Kastvu, Opatiji, Crikvenici i na Krku.',
         ctaPrimary: 'Zatražite ponudu',
@@ -628,7 +628,7 @@ export const landingPages: LandingPagesByLang = {
         trustPoints: [
           'Bez vibracija i štemanja',
           'Očuvanje nosive strukture',
-          'Brz izlazak na teren u Kvarneru',
+          'Brz izlazak na teren na Kvarneru',
         ],
       },
       useCases: {
@@ -676,7 +676,7 @@ export const landingPages: LandingPagesByLang = {
           {
             title: 'Kontrolirana izvedba po mjeri',
             description:
-              'Rez se planira milimetarski, prema statičkom proračunu i stvarnim dimenzijama otvora. Nema “probijanja koliko ispadne” – rez ide točno ondje gdje je predviđen.',
+              'Režemo točno po projektu statičara i stvarnim dimenzijama otvora. Nema “probijanja koliko ispadne” – rez ide točno ondje gdje je predviđen.',
           },
           {
             title: 'Manje nepotrebne štete',
@@ -694,7 +694,7 @@ export const landingPages: LandingPagesByLang = {
         title: 'Što dobivate kad rezanje betona povjerite PDC-u',
         items: [
           {
-            title: 'Brz izlazak na teren u Kvarneru',
+            title: 'Brz izlazak na teren na Kvarneru',
             description:
               'Pokrivamo Rijeku, Viškovo, Kastav, Opatiju, Crikvenicu i Krk. Kod hitnih intervencija obično izlazimo u roku od 24–48 sati od poziva.',
           },
@@ -706,7 +706,7 @@ export const landingPages: LandingPagesByLang = {
           {
             title: 'Profesionalna dijamantna oprema',
             description:
-              'Husqvarna zidne pile visoke frekvencije omogućuju rezove do 430 mm dubine, uz kontrolirane vibracije i minimalnu buku.',
+              'Husqvarna zidne pile visoke frekvencije omogućuju rezove do 430 mm dubine, bez udarnih vibracija i uz malo buke.',
           },
           {
             title: 'Čista i precizna izvedba',
@@ -747,7 +747,7 @@ export const landingPages: LandingPagesByLang = {
         ],
       },
       finalCta: {
-        title: 'Trebate rezanje betona u Rijeci ili Kvarneru?',
+        title: 'Trebate rezanje betona u Rijeci ili na Kvarneru?',
         description:
           'Pošaljite nam nacrt, fotografije ili kratki opis zahvata. Javljamo se s konkretnim prijedlogom izvedbe i ponudom.',
       },
@@ -759,7 +759,7 @@ export const landingPages: LandingPagesByLang = {
       meta: {
         title: 'Bušenje betona Rijeka | Precizno bušenje bez oštećenja – PDC',
         description:
-          'Profesionalno bušenje betona i armiranog betona u Rijeci i Kvarneru. Rupe za instalacije, nape, klime i ventilaciju – čisto, precizno i bez vibracija.',
+          'Profesionalno bušenje betona i armiranog betona u Rijeci i na Kvarneru. Rupe za instalacije, nape, klime i ventilaciju – čisto, precizno i bez vibracija.',
       },
       hero: {
         badge: 'Bušenje betona',
@@ -838,7 +838,7 @@ export const landingPages: LandingPagesByLang = {
         title: 'Što dobivate kad bušenje betona povjerite PDC-u',
         items: [
           {
-            title: 'Brz izlazak na teren u Kvarneru',
+            title: 'Brz izlazak na teren na Kvarneru',
             description:
               'Rijeka, Viškovo, Kastav, Opatija, Crikvenica, Krk – područje pokrivamo redovito, pa je i hitno bušenje najčešće moguće u roku od 24–48 sati.',
           },
@@ -848,9 +848,9 @@ export const landingPages: LandingPagesByLang = {
               'Koristimo profesionalne dijamantne bušilice s vodenim hlađenjem. Rad je tih, čist i prihvatljiv i u stambenim zgradama pod normalnim korištenjem.',
           },
           {
-            title: 'Širok raspon promjera',
+            title: 'Promjeri od Ø 32 do Ø 160 mm',
             description:
-              'Izvodimo rupe od manjih profila do velikih otvora za ventilacijske sustave – vertikalno, horizontalno i pod kutom.',
+              'Bušimo okomito, vodoravno i pod kutom. Veće otvore za ventilacijske kanale režemo zidnom pilom.',
           },
           {
             title: 'Stručna procjena prije izvedbe',
@@ -903,13 +903,13 @@ export const landingPages: LandingPagesByLang = {
       meta: {
         title: 'Dijamantno bušenje Rijeka | Precizno bušenje armiranog betona – PDC',
         description:
-          'Dijamantno bušenje armiranog betona u Rijeci i Kvarneru za zahtjevne instalacije i konstrukcijske prolaze. Čisto, tiho, bez vibracija. Zatražite ponudu.',
+          'Dijamantno bušenje armiranog betona u Rijeci i na Kvarneru za zahtjevne instalacije i konstrukcijske prolaze. Čisto, tiho, bez vibracija. Zatražite ponudu.',
       },
       hero: {
         badge: 'Dijamantno bušenje',
         h1: 'Dijamantno bušenje u Rijeci – za zahtjevne prolaze u armiranom betonu',
         subtitle:
-          'Specijalizirano dijamantno bušenje za projektirane prolaze kroz armirani beton, temelje i nosive zidove. Precizno, tiho i bez rizika za konstrukciju.',
+          'Specijalizirano dijamantno bušenje za projektirane prolaze kroz armirani beton, temelje i nosive zidove. Precizno, tiho i uz kontroliran utjecaj na konstrukciju.',
         ctaPrimary: 'Zatražite ponudu',
         ctaSecondary: 'Nazovite odmah',
         imageKey: 'concreteDrilling',
@@ -922,7 +922,7 @@ export const landingPages: LandingPagesByLang = {
       useCases: {
         title: 'Kada se koristi dijamantno bušenje',
         intro:
-          'Dijamantno bušenje je rješenje za situacije u kojima klasična bušilica više nije opcija – kroz debeli armirani beton, pod kontroliranim vibracijama i prema projektu.',
+          'Dijamantno bušenje je rješenje za situacije u kojima klasična bušilica više nije opcija – kroz debeli armirani beton, bez udarnih vibracija i prema projektu.',
         items: [
           {
             title: 'Projektirani prolazi kroz nosive zidove',
@@ -930,7 +930,7 @@ export const landingPages: LandingPagesByLang = {
               'Bušenje predviđeno statičkim projektom kroz nosive zidove, grede i stupove – uz minimalni utjecaj na konstrukciju.',
           },
           {
-            title: 'Instalacijski prolazi velikih promjera',
+            title: 'Instalacijski prolazi do Ø 160 mm',
             description:
               'Prolazi za ventilaciju, odvodnju, protupožarne sustave i telekom kabele u novogradnji i rekonstrukcijama.',
           },
@@ -947,14 +947,14 @@ export const landingPages: LandingPagesByLang = {
           {
             title: 'Industrijski i infrastrukturni zahvati',
             description:
-              'Radovi u proizvodnim pogonima, podzemnim garažama, mostovima i drugim objektima gdje je potrebno bušenje bez prekidanja okolnih procesa.',
+              'Radovi u proizvodnim pogonima, podzemnim garažama i drugim objektima gdje je potrebno bušenje bez prekidanja okolnih procesa.',
           },
         ],
       },
       whyPrecise: {
         title: 'Zašto je dijamantna tehnika prava izvedba za armirani beton',
         intro:
-          'U armiranom betonu svaka rupa prolazi kroz barem nekoliko željeznih šipki. Način na koji se bušilica odnosi prema armaturi direktno utječe na nosivost elementa.',
+          'U armiranom betonu svaka rupa prolazi kroz barem nekoliko čeličnih šipki. Način na koji se bušilica odnosi prema armaturi direktno utječe na nosivost elementa.',
         items: [
           {
             title: 'Čisto presijecanje armature',
@@ -984,7 +984,7 @@ export const landingPages: LandingPagesByLang = {
           {
             title: 'Oprema za zahtjevne zadatke',
             description:
-              'Hilti DD 250-E i DD 150-U – profesionalni sustavi dijamantnog bušenja s aktivnom kontrolom momenta, vodenim hlađenjem i stabilnom postoljem.',
+              'Hilti DD 250-E i DD 150-U – profesionalni sustavi dijamantnog bušenja s aktivnom kontrolom momenta, vodenim hlađenjem i stabilnim postoljem.',
           },
           {
             title: 'Izvedba prema dokumentaciji',
@@ -1030,7 +1030,7 @@ export const landingPages: LandingPagesByLang = {
           {
             question: 'Koje dubine i promjere možete izvesti?',
             answer:
-              'Našom opremom izvodimo širok raspon promjera u armiranom betonu, uključujući velike prolaze za ventilaciju i infrastrukturu. Za specifične dimenzije javite nam detalje projekta.',
+              'Bušimo promjere od Ø 32 do Ø 160 mm u armiranom betonu, cigli i kamenu. Veće otvore režemo zidnom pilom, do 430 mm debljine.',
           },
           {
             question: 'Koliko traje izvedba?',
@@ -1052,7 +1052,7 @@ export const landingPages: LandingPagesByLang = {
       meta: {
         title: 'Izrada otvora u betonu Rijeka | Vrata, prozori, prolazi – PDC',
         description:
-          'Izrada otvora za vrata, prozore i prolaze u armiranom betonu u Rijeci i Kvarneru. Kontrolirana izvedba uz očuvanje statike objekta. Zatražite ponudu.',
+          'Izrada otvora za vrata, prozore i prolaze u armiranom betonu u Rijeci i na Kvarneru. Kontrolirana izvedba uz očuvanje statike objekta. Zatražite ponudu.',
       },
       hero: {
         badge: 'Izrada otvora u betonu',
@@ -1081,7 +1081,7 @@ export const landingPages: LandingPagesByLang = {
           {
             title: 'Spajanje prostorija',
             description:
-              'Širenje postojećih otvora ili izrada novih prolaza kod spajanja kuhinje i dnevnog boravka, dodavanja dressing roomova i sličnih zahvata.',
+              'Širenje postojećih otvora ili izrada novih prolaza kod spajanja kuhinje i dnevnog boravka, dodavanja garderoba i sličnih zahvata.',
           },
           {
             title: 'Otvori za dizala i stepeništa',
@@ -1146,7 +1146,7 @@ export const landingPages: LandingPagesByLang = {
               'Otvori se mogu izvesti i u namještenim stanovima i aktivnim poslovnim prostorima, bez kritičnih razina prašine i buke.',
           },
           {
-            title: 'Dostupnost u cijelom Kvarneru',
+            title: 'Dostupnost na cijelom Kvarneru',
             description:
               'Rijeka, Viškovo, Kastav, Opatija, Crikvenica, Krk – redovito pokrivamo cijelu regiju, uz brz odaziv na hitne zahvate.',
           },
@@ -1155,7 +1155,7 @@ export const landingPages: LandingPagesByLang = {
       serviceArea: {
         title: 'Područje rada – Rijeka i Kvarner',
         intro:
-          'Izradu otvora u betonu izvodimo u Rijeci i cijelom Kvarneru, od gradskih naselja do udaljenijih lokacija po županiji.',
+          'Izradu otvora u betonu izvodimo u Rijeci i na cijelom Kvarneru, od gradskih naselja do udaljenijih lokacija po županiji.',
         cities: KVARNER_CITIES,
       },
       faq: {
@@ -1201,7 +1201,7 @@ export const landingPages: LandingPagesByLang = {
       meta: {
         title: 'Selektivno rušenje Rijeka | Kontrolirano uklanjanje betona – PDC',
         description:
-          'Selektivno i kontrolirano rušenje betona u Rijeci i Kvarneru. Uklanjanje dijelova konstrukcije bez rizika za ostatak objekta. Zatražite ponudu.',
+          'Selektivno i kontrolirano rušenje betona u Rijeci i na Kvarneru. Uklanjanje dijelova konstrukcije bez rizika za ostatak objekta. Zatražite ponudu.',
       },
       hero: {
         badge: 'Selektivno rušenje',
@@ -1252,7 +1252,7 @@ export const landingPages: LandingPagesByLang = {
       whyPrecise: {
         title: 'Zašto kontrolirana izvedba rušenja čuva projekt',
         intro:
-          'Brutalno rušenje stvara više problema nego što ih rješava – od ugrožene statike do nepotrebnog otpada i popravaka. Kontrolirani pristup štiti i objekt i budžet.',
+          'Grubo rušenje stvara više problema nego što ih rješava – od ugrožene statike do nepotrebnog otpada i popravaka. Kontrolirani pristup štiti i objekt i budžet.',
         items: [
           {
             title: 'Očuvanje statičkog integriteta',
@@ -1262,7 +1262,7 @@ export const landingPages: LandingPagesByLang = {
           {
             title: 'Kontrolirana izvedba bez udaraca',
             description:
-              'Kombinacijom rezanja i bušenja uklanja se točno ono što treba – bez udara bagerom, bez nekontroliranog probijanja i bez riziničnih vibracija.',
+              'Kombinacijom rezanja i bušenja uklanja se točno ono što treba – bez udara bagerom, bez nekontroliranog probijanja i bez rizičnih vibracija.',
           },
           {
             title: 'Manje otpada i manje troškova sanacije',
@@ -1282,7 +1282,7 @@ export const landingPages: LandingPagesByLang = {
           {
             title: 'Iskustvo u zahtjevnim uvjetima',
             description:
-              'Više od desetljeće iskustva u izvedbi selektivnog rušenja u Rijeci i Kvarneru – od manjih adaptacija do velikih rekonstrukcija.',
+              'Selektivno rušenje izvodimo u Rijeci i na Kvarneru, od manjih adaptacija do većih rekonstrukcija.',
           },
           {
             title: 'Kombinacija rezanja i bušenja',
@@ -1333,12 +1333,12 @@ export const landingPages: LandingPagesByLang = {
           {
             question: 'Koliko traje selektivno rušenje?',
             answer:
-              'Ovisi o veličini i kompleksnosti zahvata. Manji zahvati najčešće se završavaju u jednom do dva dana, dok se veće rekonstrukcije planiraju etapno.',
+              'Ovisi o veličini i kompleksnosti zahvata. Manji zahvati najčešće se završavaju za jedan do dva dana, dok se veće rekonstrukcije planiraju etapno.',
           },
         ],
       },
       finalCta: {
-        title: 'Trebate kontrolirano rušenje u Kvarneru?',
+        title: 'Trebate kontrolirano rušenje na Kvarneru?',
         description:
           'Opišite što treba ukloniti i u kojem roku – javljamo se s prijedlogom izvedbe, koordinacijom i ponudom.',
       },
@@ -1540,7 +1540,7 @@ export const landingPages: LandingPagesByLang = {
         items: [
           { title: 'Fast response in Kvarner', description: 'Rijeka, Viškovo, Kastav, Opatija, Crikvenica, Krk – we cover the region regularly, so urgent drilling is usually possible within 24–48 hours.' },
           { title: 'No vibrations, no dust', description: 'Professional diamond core drills with water cooling. Quiet, clean and acceptable even in fully occupied residential buildings.' },
-          { title: 'Wide range of diameters', description: 'From smaller profiles to large openings for ventilation systems – vertically, horizontally and at an angle.' },
+          { title: 'Diameters from Ø 32 to Ø 160 mm', description: 'Vertical, horizontal and angled drilling. Larger openings for ventilation ducts are cut with a wall saw.' },
           { title: 'Expert assessment before execution', description: 'Before drilling we verify the rebar and installation layout so there are no unpleasant surprises during the work.' },
         ],
       },
@@ -1586,7 +1586,7 @@ export const landingPages: LandingPagesByLang = {
         intro: 'Diamond drilling is the answer when a standard drill is not an option – through thick reinforced concrete, under controlled vibration, based on a drawing.',
         items: [
           { title: 'Designed passages through load-bearing walls', description: 'Drilling specified in static design through load-bearing walls, beams and columns – with minimal impact on the structure.' },
-          { title: 'Large-diameter installation passages', description: 'Passages for ventilation, drainage, fire protection systems and telecom cables in new construction and reconstruction.' },
+          { title: 'Service passages up to Ø 160 mm', description: 'Passages for ventilation, drainage, fire protection systems and telecom cables in new construction and reconstruction.' },
           { title: 'Foundations, slabs and basement walls', description: 'Drilling through thick slabs, floor structures and reinforced foundations during repairs and extensions.' },
           { title: 'Angled drilling and tight spaces', description: 'Non-standard drilling – at an angle or in areas with limited access, where specialized equipment is required.' },
           { title: 'Industrial and infrastructure work', description: 'Work in production facilities, underground garages, bridges and other objects where drilling must not interrupt surrounding processes.' },
@@ -1622,7 +1622,7 @@ export const landingPages: LandingPagesByLang = {
           { question: 'How is diamond drilling different from regular drilling?', answer: 'A diamond core bit cuts concrete and rebar, instead of breaking them by impact. That means a precise hole, no damage to the surroundings, no impact vibrations and a controlled influence on the load-bearing element.' },
           { question: 'Can you work from construction drawings and statics?', answer: 'Yes. We work from drawings, construction details and static analyses. We coordinate with the designer and supervising engineer before drilling when required.' },
           { question: 'Can diamond drilling be used in occupied buildings?', answer: 'Yes. Noise levels and the absence of impact vibrations allow work in residential buildings, offices and commercial spaces without significant disturbance.' },
-          { question: 'What depths and diameters can you handle?', answer: 'Our equipment covers a wide range of diameters in reinforced concrete, including large passages for ventilation and infrastructure. Share your project details and we will confirm.' },
+          { question: 'What depths and diameters can you handle?', answer: 'We drill diameters from Ø 32 to Ø 160 mm in reinforced concrete, brick and stone. Larger openings are cut with a wall saw, up to 430 mm thick.' },
           { question: 'How long does it take?', answer: 'Smaller jobs are usually done on the same day. Larger projects are scheduled based on site logistics.' },
         ],
       },
@@ -1962,7 +1962,7 @@ export const landingPages: LandingPagesByLang = {
         items: [
           { title: 'Schneller Einsatz in Kvarner', description: 'Rijeka, Vi\u0161kovo, Kastav, Opatija, Crikvenica, Krk \u2013 wir decken die Region regelm\u00e4\u00dfig ab, sodass dringende Bohrungen meist innerhalb von 24\u201348 Stunden m\u00f6glich sind.' },
           { title: 'Bohren ohne Vibrationen und Staub', description: 'Professionelle Diamantkernbohrer mit Wasserk\u00fchlung. Leise, sauber und akzeptabel auch in voll bewohnten Wohngeb\u00e4uden.' },
-          { title: 'Breites Spektrum an Durchmessern', description: 'Von kleineren Profilen bis zu gro\u00dfen \u00d6ffnungen f\u00fcr L\u00fcftungssysteme \u2013 vertikal, horizontal und unter einem Winkel.' },
+          { title: 'Durchmesser von Ø 32 bis Ø 160 mm', description: 'Senkrecht, waagerecht und schräg. Größere Öffnungen für Lüftungskanäle schneiden wir mit der Wandsäge.' },
           { title: 'Fachkundige Bewertung vor der Ausf\u00fchrung', description: 'Vor dem Bohren pr\u00fcfen wir die Bewehrungs- und Installationsanordnung, damit es w\u00e4hrend der Arbeit keine unangenehmen \u00dcberraschungen gibt.' },
         ],
       },
@@ -2044,7 +2044,7 @@ export const landingPages: LandingPagesByLang = {
           { question: 'Worin unterscheidet sich Diamantbohren vom normalen Bohren?', answer: 'Eine Diamantkrone schneidet Beton und Bewehrung, anstatt sie durch Schlag zu zertr\u00fcmmern. Das bedeutet ein pr\u00e4zises Bohrloch, keine Besch\u00e4digung der Umgebung, keine Sto\u00dfvibrationen und einen kontrollierten Einfluss auf die Tragf\u00e4higkeit des Elements.' },
           { question: 'K\u00f6nnen Sie nach Ausf\u00fchrungspl\u00e4nen und Statik arbeiten?', answer: 'Ja. Wir arbeiten nach Zeichnungen, Ausf\u00fchrungsdetails und statischen Berechnungen. Bei Bedarf stimmen wir uns vor dem Bohren mit dem Planer und dem bauleitenden Ingenieur ab.' },
           { question: 'Kann Diamantbohren in bewohnten Geb\u00e4uden eingesetzt werden?', answer: 'Ja. Der L\u00e4rmpegel und das Fehlen von Sto\u00dfvibrationen erm\u00f6glichen Arbeiten in Wohngeb\u00e4uden, B\u00fcros und Gewerber\u00e4umen ohne wesentliche St\u00f6rung.' },
-          { question: 'Welche Tiefen und Durchmesser k\u00f6nnen Sie ausf\u00fchren?', answer: 'Unsere Ausr\u00fcstung deckt ein breites Spektrum an Durchmessern in Stahlbeton ab, einschlie\u00dflich gro\u00dfer Durchf\u00fchrungen f\u00fcr L\u00fcftung und Infrastruktur. Teilen Sie uns Ihre Projektdetails mit und wir best\u00e4tigen.' },
+          { question: 'Welche Tiefen und Durchmesser k\u00f6nnen Sie ausf\u00fchren?', answer: 'Wir bohren Durchmesser von Ø 32 bis Ø 160 mm in Stahlbeton, Ziegel und Stein. Größere Öffnungen schneiden wir mit der Wandsäge, bis 430 mm Stärke.' },
           { question: 'Wie lange dauert die Ausf\u00fchrung?', answer: 'Kleinere Auftr\u00e4ge werden in der Regel am selben Tag abgeschlossen. Gr\u00f6\u00dfere Projekte werden nach Baustellenlogistik geplant.' },
         ],
       },

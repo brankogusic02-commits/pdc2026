@@ -22,14 +22,14 @@ const hr = {
   stats: [
     { v: 'do 117 %', l: 'veća otpornost na habanje od neobrađenog betona' },
     { v: '5–7 dana', l: 'nakon lijevanja novi beton je spreman za brušenje' },
-    { v: '0', l: 'premaza koji se ljušte. Održavanje samo vodom' },
+    { v: 'A1fl', l: 'najviši EU razred vatrootpornosti (Superfloor™ sustav)' },
   ],
   ecoTitle: 'Brušeni beton naspram epoksida',
   ecoLead:
     'Analiza životnog ciklusa Sveučilišta u Linköpingu usporedila je brušeni i polirani beton (Husqvarna Superfloor™) s epoksidnim podom. Po kvadratnom metru poda brušeni beton ima višestruko manji utjecaj na okoliš, jer nema debelog sloja smole koji se proizvodi, nanosi i jednom skida.',
   ecoMetrics: {
     GWP: 'Ugljični otisak',
-    MAE: 'Toksičnost za more',
+    MAE: 'Morska ekotoksičnost',
     AP: 'Zakiseljavanje',
     EP: 'Eutrofikacija',
   } as Record<string, string>,
@@ -42,7 +42,7 @@ const hr = {
   standardsNote: 'Ispitivanja je proveo Husqvarna na Superfloor™ sustavu. Svojstva vašeg poda ovise o betonu i odabranom postupku, pa ih potvrđujemo za konkretan pod.',
   standards: [
     { t: 'Vatrootpornost A1fl', d: 'Najviši EU razred reakcije na požar (EN 13501-1). Pod ne gori.' },
-    { t: 'Protuklizno', d: 'Ispitano prema ANSI A326.3 i EN 14617-3. Polirani pod je sigurniji od mnogih podova, i kad je mokar.' },
+    { t: 'Protuklizno', d: 'Otpornost na klizanje ispitana prema ANSI A326.3 i EN 14617-3.' },
     { t: 'ESD', d: 'Odvodi statički elektricitet (IEC 61340-5-1). Za elektroniku i osjetljive pogone.' },
     { t: 'Kvaliteta zraka', d: 'Kemikalije za brušenje zadovoljavaju EMICODE i Eurofins Gold kriterije emisija.' },
   ],
@@ -64,7 +64,7 @@ const en: ProofCopy = {
   stats: [
     { v: 'up to 117%', l: 'higher wear resistance than untreated concrete' },
     { v: '5–7 days', l: 'after casting, new concrete is ready for grinding' },
-    { v: '0', l: 'coatings to peel. Maintenance with water only' },
+    { v: 'A1fl', l: 'highest EU fire class (Superfloor™ system)' },
   ],
   ecoTitle: 'Polished concrete vs. epoxy',
   ecoLead:
@@ -79,7 +79,7 @@ const en: ProofCopy = {
   standardsNote: 'Tests were carried out by Husqvarna on the Superfloor™ system. Your floor’s properties depend on the concrete and the chosen process, so we confirm them for the specific floor.',
   standards: [
     { t: 'Fire class A1fl', d: 'Highest EU reaction-to-fire class (EN 13501-1). The floor does not burn.' },
-    { t: 'Slip resistant', d: 'Tested to ANSI A326.3 and EN 14617-3. Safer than many floors, even when wet.' },
+    { t: 'Slip resistant', d: 'Slip resistance tested to ANSI A326.3 and EN 14617-3.' },
     { t: 'ESD', d: 'Dissipates static electricity (IEC 61340-5-1). For electronics and sensitive production.' },
     { t: 'Indoor air', d: 'Grinding chemicals meet EMICODE and Eurofins Gold emission criteria.' },
   ],
@@ -99,7 +99,7 @@ const de: ProofCopy = {
   stats: [
     { v: 'bis 117 %', l: 'höhere Verschleißfestigkeit als unbehandelter Beton' },
     { v: '5–7 Tage', l: 'nach dem Gießen ist neuer Beton schleifbereit' },
-    { v: '0', l: 'Beschichtungen, die abblättern. Pflege nur mit Wasser' },
+    { v: 'A1fl', l: 'höchste EU-Brandklasse (Superfloor™-System)' },
   ],
   ecoTitle: 'Polierter Beton vs. Epoxid',
   ecoLead:
@@ -114,7 +114,7 @@ const de: ProofCopy = {
   standardsNote: 'Die Prüfungen hat Husqvarna am Superfloor™-System durchgeführt. Die Eigenschaften Ihres Bodens hängen vom Beton und vom gewählten Verfahren ab, wir bestätigen sie für den konkreten Boden.',
   standards: [
     { t: 'Brandklasse A1fl', d: 'Höchste EU-Brandklasse (EN 13501-1). Der Boden brennt nicht.' },
-    { t: 'Rutschhemmend', d: 'Geprüft nach ANSI A326.3 und EN 14617-3. Sicherer als viele Böden, auch im nassen Zustand.' },
+    { t: 'Rutschhemmend', d: 'Rutschhemmung geprüft nach ANSI A326.3 und EN 14617-3.' },
     { t: 'ESD', d: 'Leitet statische Elektrizität ab (IEC 61340-5-1). Für Elektronik und sensible Fertigung.' },
     { t: 'Raumluft', d: 'Schleifchemie erfüllt die Emissionskriterien von EMICODE und Eurofins Gold.' },
   ],

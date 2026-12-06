@@ -13,7 +13,7 @@ const hr = {
       'Otvori za vrata i prozore, rupe za napu i instalacije, brušeni i polirani betonski podovi. Dijamantnim alatom, bez udaraca u konstrukciju i bez oblaka prašine po stanu. Rijeka, Opatija, Krk i cijeli Kvarner.',
     call: 'Nazovite',
     whatsapp: 'Pošaljite fotografiju na WhatsApp',
-    note: 'Besplatna procjena · odgovor isti dan',
+    note: 'Besplatna procjena · odgovor isti radni dan',
   },
   facts: [
     { value: '430', unit: 'mm', label: 'najveća dubina reza zidnom pilom' },
@@ -32,7 +32,7 @@ const hr = {
       { slug: 'dijamantno-busenje-rijeka', name: 'Dijamantno bušenje armiranog betona', use: 'Ventilacija, kanalizacija i prolazi kroz debeli armirani beton.', spec: 'do Ø 160 mm' },
       { slug: 'izrada-otvora-rijeka', name: 'Izrada otvora', use: 'Novi otvor u nosivom zidu ili ploči, rezan na mjeru i izvađen u blokovima.', spec: 'po projektu' },
       { slug: 'selektivno-rusenje-rijeka', name: 'Selektivno rušenje', use: 'Uklanjanje dijela konstrukcije bez štete na onome što ostaje.', spec: 'bez udaraca' },
-      { slug: 'brusenje-i-poliranje-betona-rijeka', name: 'Brušenje i poliranje betona', use: 'Izravnavanje, priprema za epoksid i mikrocement, polirani beton.', spec: 'bez prašine' },
+      { slug: 'brusenje-i-poliranje-betona-rijeka', name: 'Brušenje i poliranje betona', use: 'Izravnavanje, priprema za epoksid i mikrocement, polirani beton.', spec: 'polirani beton' },
     ],
     cities: 'Brušenje i poliranje i u:',
   },
@@ -41,8 +41,8 @@ const hr = {
     title: 'Kako to ide',
     steps: [
       { t: 'Pošaljite fotografiju', d: 'Slikajte zid, ploču ili pod i napišite približne mjere. WhatsApp, e-mail ili obrazac ispod.' },
-      { t: 'Procjena i ponuda', d: 'Javimo se isti dan. Kad treba, dođemo izmjeriti na licu mjesta, bez naplate.' },
-      { t: 'Rezanje, bušenje ili brušenje', d: 'Dijamantni alat s hlađenjem i usisom. Bez čekića, bez vibracija u konstrukciji i bez prašine po prostoru.' },
+      { t: 'Procjena i ponuda', d: 'Javljamo se isti radni dan. Kad treba, dođemo izmjeriti na licu mjesta, bez naplate.' },
+      { t: 'Rezanje, bušenje ili brušenje', d: 'Dijamantni alat s hlađenjem i usisom. Bez čekića, bez vibracija u konstrukciji i bez oblaka prašine po prostoru.' },
       { t: 'Čišćenje i predaja', d: 'Odnosimo izrezane blokove i otpad. Predajemo čist prostor, a brušeni pod spreman za korištenje.' },
     ],
   },
@@ -54,7 +54,7 @@ const hr = {
       { name: 'Husqvarna WS 482 HF', role: 'Zidna pila', spec: 'rez do 430 mm', href: '/partners/husqvarna' },
       { name: 'Hilti DD 250-E / DD 150-U', role: 'Dijamantno bušenje', spec: 'krune do Ø 160 mm', href: '/partners/hilti' },
       { name: 'Husqvarna PG 5', role: 'Planetarna brusilica', spec: 'uz industrijski usisavač', href: '/usluge/brusenje-i-poliranje-betona-rijeka' },
-      { name: 'Atlas Copco QES 40', role: 'Tihi agregat', spec: '40 kVA · 67 dB', href: '/partners/atlas-copco' },
+      { name: 'Atlas Copco QES 40', role: 'Tihi agregat', spec: '40 kVA', href: '/partners/atlas-copco' },
     ],
   },
   contractors: {
@@ -79,7 +79,7 @@ const hr = {
     email: 'E-mail',
     address: 'Adresa',
     hours: 'Radno vrijeme',
-    hoursValue: 'Pon–Pet 07–17 h, hitno i izvan toga',
+    hoursValue: 'Pon–Pet 07–17 h, hitni radovi i izvan radnog vremena po dogovoru',
   },
   form: {
     name: 'Ime i prezime',
@@ -154,7 +154,7 @@ const en: HomeCopy = {
       { name: 'Husqvarna WS 482 HF', role: 'Wall saw', spec: 'cuts up to 430 mm', href: '/partners/husqvarna' },
       { name: 'Hilti DD 250-E / DD 150-U', role: 'Core drilling', spec: 'bits up to Ø 160 mm', href: '/partners/hilti' },
       { name: 'Husqvarna PG 5', role: 'Planetary grinder', spec: 'with industrial vacuum', href: '/usluge/brusenje-i-poliranje-betona-rijeka' },
-      { name: 'Atlas Copco QES 40', role: 'Silent generator', spec: '40 kVA · 67 dB', href: '/partners/atlas-copco' },
+      { name: 'Atlas Copco QES 40', role: 'Silent generator', spec: '40 kVA', href: '/partners/atlas-copco' },
     ],
   },
   contractors: {

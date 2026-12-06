@@ -16,7 +16,7 @@ export const translations = {
         hero: {
             badge: 'Profesionalna dijamantna tehnika',
             title: 'Dijamantno rezanje, brušenje i bušenje betona',
-            description: 'Čisti, kontrolirani rezovi, brušenje i bušenje armiranog betona — bez udarnih vibracija i bez nepotrebne štete. Brz izlazak na teren u Rijeci i cijelom Kvarneru.',
+            description: 'Čisti, kontrolirani rezovi, brušenje i bušenje armiranog betona — bez udarnih vibracija i bez nepotrebne štete. Brz izlazak na teren u Rijeci i na cijelom Kvarneru.',
             cta: 'Zatražite ponudu',
             secondary: 'Naše usluge',
             certified: 'Certificirani profesionalci',
@@ -81,7 +81,7 @@ export const translations = {
                 {
                     id: 'concrete-grinding',
                     title: 'Brušenje i Poliranje Betona',
-                    description: 'Profesionalno strojno brušenje i poliranje betonskih podova za stanove, garaže, poslovne i industrijske prostore. Radimo Husqvarna PG 5 planetarnom brusilicom uz industrijski usisavač, pa brušenje izvodimo praktički bez prašine – idealno za useljene prostore. Pripremamo podlogu za epoksid, mikrocement i druge obloge ili poliramo beton do visokog sjaja u Rijeci i cijelom Kvarneru.',
+                    description: 'Profesionalno strojno brušenje i poliranje betonskih podova za stanove, garaže, poslovne i industrijske prostore. Radimo Husqvarna PG 5 planetarnom brusilicom uz industrijski usisavač, pa brušenje izvodimo praktički bez prašine – idealno za useljene prostore. Pripremamo podlogu za epoksid, mikrocement i druge obloge ili poliramo beton do visokog sjaja u Rijeci i na cijelom Kvarneru.',
                     features: [
                         'Strojno brušenje i poliranje betonskih podova',
                         'Brušenje praktički bez prašine (Husqvarna PG 5 + industrijski usisavač)',
@@ -148,8 +148,8 @@ export const translations = {
                     description: 'Husqvarna Construction je svjetski lider u proizvodnji profesionalne opreme za dijamantno rezanje i bušenje betona. Više od 330 godina iskustva u izradi alata čini Husqvarnu sinonimom za pouzdanost, inovaciju i vrhunsku kvalitetu. U PDC-u ponosno koristimo Husqvarna opremu jer znamo da svaki rez mora biti precizan, a svaki projekt izveden bez kompromisa.',
                     equipment: {
                         title: 'Naša Husqvarna oprema',
-                        main: 'Husqvarna WS 482 HF – Profesionalna zidna pila',
-                        mainDescription: 'Husqvarna WS 482 HF je vrhunska zidna pila visoke frekvencije, dizajnirana za najtežze zadatke dijamantnog rezanja. Ova pila omogućuje rezanje armiranog betona, kamena i cigle s izuzetnom preciznošću i minimalnim vibracijama. Idealna je za izradu velikih otvora za vrata, prozore, ventilacijske kanale i konstrukcijske prolaze.',
+                        main: 'Husqvarna WS 482 HF – profesionalna zidna pila',
+                        mainDescription: 'Husqvarna WS 482 HF je vrhunska zidna pila visoke frekvencije, dizajnirana za najteže zadatke dijamantnog rezanja. Ova pila omogućuje rezanje armiranog betona, kamena i cigle s izuzetnom preciznošću i minimalnim vibracijama. Idealna je za izradu velikih otvora za vrata, prozore, ventilacijske kanale i konstrukcijske prolaze.',
                         accessories: [
                             'Tračna vodilica za precizno vođenje pile',
                             'Dijamantni segmentirani rezni diskovi različitih promjera',
@@ -171,7 +171,7 @@ export const translations = {
                     description: 'Atlas Copco je globalni lider u proizvodnji industrijske opreme, kompresora i generatora. Osnovana 1873. godine u Stockholmu, tvrtka je poznata po svojoj predanosti inovacijama i održivosti. U PDC-u oslanjamo se na Atlas Copco opremu jer nam pruža pouzdanu energiju na svakom gradilištu – bilo da radimo u urbanim sredinama ili na udaljenim lokacijama bez pristupa električnoj mreži.',
                     equipment: {
                         title: 'Naša Atlas Copco oprema',
-                        main: 'Atlas Copco QES 40 – Tihi dizel agregat',
+                        main: 'Atlas Copco QES 40 – tihi dizelski agregat',
                         mainDescription: 'Atlas Copco QES 40 je kompaktni, tihi dizel generator snage 40 kVA, dizajniran za profesionalnu primjenu na gradilištima. Ovaj generator napaja sve naše električne alate kada nema pristupa gradskoj mreži. Iznimno tih rad (samo 67 dB na 7m) čini ga idealnim za rad u urbanim sredinama, blizu stambenih objekata i noćne radove.',
                         accessories: [
                             'Automatska regulacija napona za stabilan rad alata',
@@ -194,7 +194,7 @@ export const translations = {
                     description: 'Hilti je sinonim za vrhunsku kvalitetu i inovacije u građevinskoj industriji. Od svog osnutka 1941. godine u Liechtensteinu, Hilti je postavio standarde za profesionalne alate i sustave pričvršćivanja. U PDC-u koristimo Hilti sustave za dijamantno bušenje jer zahtijevamo apsolutnu preciznost, pouzdanost i sigurnost pri svakom bušenju.',
                     equipment: {
                         title: 'Naša Hilti oprema',
-                        main: 'Hilti DD 250-E i DD 150-U – Sustavi za dijamantno bušenje',
+                        main: 'Hilti DD 250-E i DD 150-U – sustavi za dijamantno bušenje',
                         mainDescription: 'Hilti DD 250-E je naš glavni alat za bušenje velikih promjera u armiranom betonu. S njim bušimo rupe promjera do 160 mm, što je idealno za instalacije ventilacijskih sustava, kanalizacije i velikih prolaza. Hilti DD 150-U koristimo za manje promjere i rad na uskim lokacijama, gdje je potrebna izuzetna preciznost i manevarski prostor.',
                         accessories: [
                             'Dijamantne krune promjera do 160 mm',
@@ -227,7 +227,7 @@ export const translations = {
                         'Luksuzni interijeri s elementima mramora i stakla',
                         'Aluminijski sustavi visokih performansi s termičkim mostom (Termika)'
                     ],
-                    portfolioTitle: 'Odabrani Međunarodni Projekti',
+                    portfolioTitle: 'Odabrani međunarodni projekti',
                     portfolio: [
                         { project: '785 Columbus Avenue', location: 'New York (SAD)' },
                         { project: 'Alto Vetro & AIB Bank', location: 'Dublin (Irska)' },
@@ -235,7 +235,7 @@ export const translations = {
                         { project: 'Hauptbahnhof SBB', location: 'Bern (Švicarska)' },
                         { project: 'Lidl Logistics Center', location: 'Sévaz (Švicarska)' }
                     ],
-                    cta: 'Zatražite jedinstvenu ponudu za pripremu i ugradnju.'
+                    cta: 'Zatražite zajedničku ponudu za otvore i ugradnju stakla.'
                 }
             }
         },
@@ -270,7 +270,7 @@ export const translations = {
 
         // Trust / positioning strip shown on the homepage
         trust: {
-            title: 'Zašto investitori i izvođači u Kvarneru biraju PDC',
+            title: 'Zašto investitori i izvođači na Kvarneru biraju PDC',
             subtitle: 'Precizne intervencije u betonu koje ne ostavljaju nepotrebnu štetu iza sebe.',
             items: [
                 {
