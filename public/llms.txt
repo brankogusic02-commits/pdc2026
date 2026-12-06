@@ -29,7 +29,7 @@ PDC covers the following areas in Croatia:
 ## Core services
 
 ### 1. Diamond concrete cutting (dijamantno rezanje betona / Diamantschneiden von Beton)
-- Wall and floor cutting in reinforced concrete up to 700mm depth
+- Wall and floor cutting in reinforced concrete up to 430 mm depth
 - Equipment: Husqvarna WS 482 HF professional wall saw with Prime HF technology
 - Vibration-free, dust-free execution with water cooling
 - Applications: renovations, apartment adaptations, wall removal, new openings, infrastructure
@@ -63,7 +63,7 @@ PDC covers the following areas in Croatia:
 
 PDC uses exclusively professional-grade equipment from world-leading manufacturers:
 
-- **Husqvarna WS 482 HF** – High-frequency wall saw, cuts up to 730mm depth, electric drive (no exhaust), Prime HF technology for 30% more power
+- **Husqvarna WS 482 HF** – High-frequency wall saw, cuts up to 430 mm depth, electric drive (no exhaust), Prime HF technology for 30% more power
 - **Hilti DD 250-E** – Diamond drilling system for holes up to 160 mm diameter, Active Torque Control (ATC) for operator safety
 - **Hilti DD 150-U** – Precision drilling system for tight spaces and smaller diameters
 - **Husqvarna PG 5** – Planetary concrete grinder for floor grinding and polishing, paired with an industrial HEPA vacuum for completely dust-free work

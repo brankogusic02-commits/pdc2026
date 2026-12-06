@@ -66,10 +66,14 @@ export function QuoteForm({ source, dark }: { source: string; dark?: boolean }) 
         <input id={`p-${source}`} name="telefon" type="tel" required autoComplete="tel" inputMode="tel" className="field" />
       </div>
       <div>
+        <label htmlFor={`e-${source}`} className={labelCls}>{f.email}</label>
+        <input id={`e-${source}`} name="email" type="email" required autoComplete="email" inputMode="email" className="field" />
+      </div>
+      <div>
         <label htmlFor={`l-${source}`} className={labelCls}>{f.location}</label>
         <input id={`l-${source}`} name="mjesto" className="field" />
       </div>
-      <div>
+      <div className="sm:col-span-2">
         <label htmlFor={`s-${source}`} className={labelCls}>{f.service}</label>
         <select id={`s-${source}`} name="usluga" className="field">
           {f.serviceOptions.map((o) => (

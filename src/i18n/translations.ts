@@ -41,7 +41,7 @@ export const translations = {
                     title: 'Dijamantno Zidno Piljenje',
                     description: 'Profesionalno dijamantno rezanje betona i armiranog betona pomoću najsuvremenije dijamantne tehnologije. Naše usluge zidnog piljenja garantiraju čiste, precizne rezove bez vibracija i oštećenja okolne strukture. Idealno rješenje za renovacije, adaptacije stanova, rušenje zidova i sve vrste građevinskih radova u Rijeci i okolici.',
                     features: [
-                        'Rezanje betonskih zidova i podova do 700mm dubine',
+                        'Rezanje betonskih zidova i podova do 430 mm dubine',
                         'Precizno dijamantno piljenje bez vibracija',
                         'Nema oštećenja postojeće strukture objekta',
                         'Savršeno za renovacije, adaptacije i rekonstrukcije',
@@ -168,7 +168,7 @@ export const translations = {
                     features: [
                         'Prime™ tehnologija visoke frekvencije za 30% veću snagu',
                         'Ergonomski dizajn s niskom razinom vibracija za sigurniji rad',
-                        'Mogućnost rezanja do 730mm dubine u jednom prolazu',
+                        'Mogućnost rezanja do 430 mm dubine u jednom prolazu',
                         'Električni pogon – bez ispušnih plinova, idealno za zatvorene prostore',
                         'Modularni sustav za brzu prilagodbu različitim uvjetima rada'
                     ],
@@ -353,7 +353,7 @@ export const translations = {
                     title: 'Diamond Wall Sawing',
                     description: 'Professional diamond concrete cutting and reinforced concrete sawing using state-of-the-art diamond blade technology. Our wall sawing services deliver clean, precise cuts without vibration or damage to surrounding structures. The ideal solution for renovations, apartment adaptations, wall demolition, and all types of construction work in Rijeka and surrounding areas.',
                     features: [
-                        'Concrete wall and floor cutting up to 700mm depth',
+                        'Concrete wall and floor cutting up to 430 mm depth',
                         'Precision diamond sawing without vibrations',
                         'No damage to existing building structure',
                         'Perfect for renovations, adaptations, and reconstructions',
@@ -480,7 +480,7 @@ export const translations = {
                     features: [
                         'Prime™ high-frequency technology for 30% more power',
                         'Ergonomic design with low vibration levels for safer operation',
-                        'Capable of cutting up to 730mm depth in a single pass',
+                        'Capable of cutting up to 430 mm depth in a single pass',
                         'Electric drive – no exhaust fumes, ideal for enclosed spaces',
                         'Modular system for quick adaptation to different working conditions'
                     ],
@@ -665,7 +665,7 @@ export const translations = {
                     title: 'Diamant-Wandsägen',
                     description: 'Professionelles Diamantschneiden von Beton und Stahlbeton mit modernster Diamanttechnologie. Unsere Wandsägedienste liefern saubere, präzise Schnitte ohne Vibrationen oder Beschädigungen der umliegenden Strukturen. Die ideale Lösung für Renovierungen, Wohnungsumbauten, Wandabriss und alle Arten von Bauarbeiten in Rijeka und Umgebung.',
                     features: [
-                        'Beton- und Bodenschneiden bis 700mm Tiefe',
+                        'Beton- und Bodenschneiden bis 430 mm Tiefe',
                         'Präzises Diamantsägen ohne Vibrationen',
                         'Keine Beschädigung der bestehenden Gebäudestruktur',
                         'Perfekt für Renovierungen, Umbauten und Rekonstruktionen',
@@ -792,7 +792,7 @@ export const translations = {
                     features: [
                         'Prime™ Hochfrequenztechnologie für 30% mehr Leistung',
                         'Ergonomisches Design mit niedrigem Vibrationspegel für sicheres Arbeiten',
-                        'Schnitttiefe bis zu 730mm in einem Durchgang',
+                        'Schnitttiefe bis zu 430 mm in einem Durchgang',
                         'Elektrischer Antrieb – keine Abgase, ideal für geschlossene Räume',
                         'Modulares System zur schnellen Anpassung an verschiedene Arbeitsbedingungen'
                     ],
