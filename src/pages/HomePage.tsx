@@ -6,6 +6,7 @@ import { SITE } from '../site';
 import { Pic } from '../ui/Pic';
 import { Arrow, FaqList, PhoneIcon, SectionHead, WaIcon } from '../ui/bits';
 import { QuoteForm } from '../ui/QuoteForm';
+import { GrindingFeature } from './GrindingParts';
 
 const POLISH_CITIES = [
   ['brusenje-i-poliranje-betona-opatija', 'Opatija'],
@@ -127,6 +128,9 @@ export function HomePage() {
           </p>
         </div>
       </section>
+
+      {/* GRINDING & POLISHING */}
+      <GrindingFeature />
 
       {/* PHOTO BAND */}
       <section aria-label="Oprema na gradilištu" className="relative">
