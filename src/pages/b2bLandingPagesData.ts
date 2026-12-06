@@ -321,7 +321,7 @@ export const b2bLandingPages: B2BPagesByLang = {
           {
             title: 'Oprema za armirani beton velike debljine',
             description:
-              'Husqvarna zidne pile visoke frekvencije za rezove do 730 mm dubine u jednom prolazu, za realne industrijske debljine konstrukcije.',
+              'Husqvarna zidne pile visoke frekvencije za rezove do 430 mm dubine u jednom prolazu, za realne industrijske debljine konstrukcije.',
           },
           {
             title: 'Rad prema HSE pravilima pogona',
@@ -663,7 +663,7 @@ export const b2bLandingPages: B2BPagesByLang = {
           {
             title: 'Oprema za velike debljine',
             description:
-              'Zidne pile visoke frekvencije omogućuju rezove do približno 700 mm dubine u jednom prolazu, što pokriva najveći dio realnih ploča i temelja.',
+              'Zidne pile visoke frekvencije omogućuju rezove do 430 mm dubine u jednom prolazu, što pokriva najveći dio realnih ploča i temelja.',
           },
           {
             title: 'Planirana izvedba prema projektu',
@@ -715,7 +715,7 @@ export const b2bLandingPages: B2BPagesByLang = {
           {
             question: 'Do koje dubine možete rezati ploču?',
             answer:
-              'Našom zidnom pilom izvodimo rezove do približno 700 mm u jednom prolazu. Za veće debljine koristimo kombinaciju rezanja i dijamantnog bušenja.',
+              'Našom zidnom pilom izvodimo rezove do 430 mm u jednom prolazu. Za veće debljine koristimo kombinaciju rezanja i dijamantnog bušenja.',
           },
           {
             question: 'Je li potrebna statička analiza prije zahvata?',
@@ -1051,7 +1051,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       whyChoose: {
         title: 'Why industrial project managers choose PDC',
         items: [
-          { title: 'Equipment for thick reinforced concrete', description: 'Husqvarna high-frequency wall saws for cuts up to 730 mm in a single pass, matching real industrial structural thicknesses.' },
+          { title: 'Equipment for thick reinforced concrete', description: 'Husqvarna high-frequency wall saws for cuts up to 430 mm in a single pass, matching real industrial structural thicknesses.' },
           { title: 'Work per HSE rules of the facility', description: 'We are used to working in facilities with strict safety protocols, work permits and coordination with operators.' },
           { title: 'Flexibility for shifts and night work', description: 'When production cannot stop, execution is organized in agreed slots outside regular shifts.' },
           { title: 'Clean handover of the workspace', description: 'After execution, the space is ready for resumed operations – no debris, no slurry, no cleanup burden for the operator.' },
@@ -1229,7 +1229,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       whyChoose: {
         title: 'Why investors and designers rely on PDC',
         items: [
-          { title: 'Equipment for large thicknesses', description: 'High-frequency wall saws deliver cuts up to approximately 700 mm in a single pass, covering most real slabs and foundations.' },
+          { title: 'Equipment for large thicknesses', description: 'High-frequency wall saws deliver cuts up to 430 mm in a single pass, covering most real slabs and foundations.' },
           { title: 'Planned execution per drawings', description: 'We work to construction documentation, coordinating with the designer and supervising engineer when the project requires it.' },
           { title: 'Experience in demanding zones', description: 'We work in basements, technical levels and tight conditions with limited access.' },
           { title: 'Clear coordination with the main contractor', description: 'Schedule, access and handover are aligned with the site manager for a predictable flow of works.' },
@@ -1263,7 +1263,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       faq: {
         title: 'FAQ about slab and foundation cutting',
         items: [
-          { question: 'What depth can you cut in a slab?', answer: 'Our wall saw delivers cuts up to approximately 700 mm in a single pass. For larger thicknesses we combine cutting and diamond drilling.' },
+          { question: 'What depth can you cut in a slab?', answer: 'Our wall saw delivers cuts up to 430 mm in a single pass. For larger thicknesses we combine cutting and diamond drilling.' },
           { question: 'Is a static analysis required before the work?', answer: 'For interventions in load-bearing slabs and foundations – yes. We work only per project and static drawings, with designer coordination when needed.' },
           { question: 'Can you work in basements and technical rooms?', answer: 'Yes. We are used to tight conditions, limited access and parallel work of other trades.' },
           { question: 'What do the cut edges look like?', answer: 'Diamond cutting delivers straight, clean edges without broken concrete, making preparation of rebar and new connections easier.' },
@@ -1499,7 +1499,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       whyChoose: {
         title: 'Warum industrielle Projektleiter PDC wählen',
         items: [
-          { title: 'Ausrüstung für dicken Stahlbeton', description: 'Husqvarna Hochfrequenz-Wandsägen für Schnitte bis 730 mm in einem Durchgang, passend für reale industrielle Konstruktionsstärken.' },
+          { title: 'Ausrüstung für dicken Stahlbeton', description: 'Husqvarna Hochfrequenz-Wandsägen für Schnitte bis 430 mm in einem Durchgang, passend für reale industrielle Konstruktionsstärken.' },
           { title: 'Arbeit nach HSE-Regeln der Anlage', description: 'Wir sind es gewohnt, in Anlagen mit strengen Sicherheitsprotokollen, Arbeitserlaubnissen und Koordination mit dem Betreiber zu arbeiten.' },
           { title: 'Flexibilität bei Schicht- und Nachtarbeit', description: 'Wenn die Produktion nicht stoppen darf, organisieren wir die Ausführung in vereinbarten Zeitfenstern außerhalb der regulären Schichten.' },
           { title: 'Saubere Übergabe des Arbeitsplatzes', description: 'Nach der Ausführung ist der Bereich bereit für die Wiederaufnahme des Betriebs – ohne Schutt, ohne Schlamm und ohne Reinigungsaufwand für den Betreiber.' },
@@ -1677,7 +1677,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       whyChoose: {
         title: 'Warum Investoren und Planer auf PDC vertrauen',
         items: [
-          { title: 'Ausrüstung für große Dicken', description: 'Hochfrequenz-Wandsägen liefern Schnitte bis ca. 700 mm in einem Durchgang und decken damit die meisten realen Decken und Fundamente ab.' },
+          { title: 'Ausrüstung für große Dicken', description: 'Hochfrequenz-Wandsägen liefern Schnitte bis 430 mm in einem Durchgang und decken damit die meisten realen Decken und Fundamente ab.' },
           { title: 'Geplante Ausführung nach Zeichnungen', description: 'Wir arbeiten nach Ausführungsdokumentation, in Abstimmung mit dem Planer und prüfenden Ingenieur, wenn das Projekt es erfordert.' },
           { title: 'Erfahrung in anspruchsvollen Bereichen', description: 'Wir arbeiten in Kellern, technischen Ebenen und engen Verhältnissen mit begrenztem Zugang.' },
           { title: 'Klare Koordination mit dem Hauptauftragnehmer', description: 'Zeitplan, Zugang und Übergabe werden mit dem Bauleiter für einen vorhersehbaren Arbeitsablauf abgestimmt.' },
@@ -1711,7 +1711,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       faq: {
         title: 'Häufige Fragen zum Decken- und Fundamentschneiden',
         items: [
-          { question: 'Bis zu welcher Tiefe können Sie in einer Decke schneiden?', answer: 'Unsere Wandsäge liefert Schnitte bis ca. 700 mm in einem Durchgang. Bei größeren Dicken kombinieren wir Schneiden und Diamantbohren.' },
+          { question: 'Bis zu welcher Tiefe können Sie in einer Decke schneiden?', answer: 'Unsere Wandsäge liefert Schnitte bis 430 mm in einem Durchgang. Bei größeren Dicken kombinieren wir Schneiden und Diamantbohren.' },
           { question: 'Ist vor den Arbeiten eine statische Analyse erforderlich?', answer: 'Bei Eingriffen in tragende Decken und Fundamente – ja. Wir arbeiten nur nach Projekt und Statikplänen, bei Bedarf in Abstimmung mit dem Planer.' },
           { question: 'Können Sie in Kellern und Technikräumen arbeiten?', answer: 'Ja. Wir sind an enge Verhältnisse, begrenzten Zugang und parallele Arbeit anderer Gewerke gewöhnt.' },
           { question: 'Wie sehen die Schnittkanten aus?', answer: 'Diamantschneiden liefert gerade, saubere Kanten ohne gebrochenen Beton, was die Vorbereitung von Bewehrung und neuen Anschlüssen erleichtert.' },

@@ -55,7 +55,7 @@ const serviceLd = (name: string, description: string, path: string, area: string
 
 export const HOME_SEO = {
   hr: {
-    title: 'Rezanje i bušenje betona Rijeka | PDC dijamantna tehnika',
+    title: 'Dijamantno rezanje, bušenje i brušenje betona Rijeka | PDC',
     description:
       'Dijamantno rezanje, bušenje i brušenje betona u Rijeci i na Kvarneru. Bez udaraca i prašine, izlazak na teren u 24–48 h. Besplatna procjena.',
   },

@@ -721,7 +721,7 @@ export const landingPages: LandingPagesByLang = {
           {
             title: 'Profesionalna dijamantna oprema',
             description:
-              'Husqvarna zidne pile visoke frekvencije omogućuju rezove do 730 mm dubine u jednom prolazu, uz kontrolirane vibracije i minimalnu buku.',
+              'Husqvarna zidne pile visoke frekvencije omogućuju rezove do 430 mm dubine u jednom prolazu, uz kontrolirane vibracije i minimalnu buku.',
           },
           {
             title: 'Čista i precizna izvedba',
@@ -757,7 +757,7 @@ export const landingPages: LandingPagesByLang = {
           {
             question: 'Do koje dubine možete rezati beton?',
             answer:
-              'Našom opremom izvodimo rezove u armiranom betonu do približno 700 mm dubine u jednom prolazu. Za veće debljine koristimo kombinaciju rezanja i dijamantnog bušenja.',
+              'Našom opremom izvodimo rezove u armiranom betonu do 430 mm dubine u jednom prolazu. Za veće debljine koristimo kombinaciju rezanja i dijamantnog bušenja.',
           },
           {
             question: 'Kako se određuje cijena rezanja betona?',
@@ -1471,7 +1471,7 @@ export const landingPages: LandingPagesByLang = {
           {
             title: 'Professional diamond equipment',
             description:
-              'Husqvarna high-frequency wall saws deliver cuts up to 730 mm depth in a single pass, with controlled vibration and minimal noise.',
+              'Husqvarna high-frequency wall saws deliver cuts up to 430 mm depth in a single pass, with controlled vibration and minimal noise.',
           },
           {
             title: 'Clean, precise execution',
@@ -1507,7 +1507,7 @@ export const landingPages: LandingPagesByLang = {
           {
             question: 'How deep can you cut concrete?',
             answer:
-              'Our equipment delivers cuts up to approximately 700 mm in a single pass. For thicker elements, we combine cutting and diamond drilling.',
+              'Our equipment delivers cuts up to 430 mm in a single pass. For thicker elements, we combine cutting and diamond drilling.',
           },
           {
             question: 'How is the price determined?',
@@ -1899,7 +1899,7 @@ export const landingPages: LandingPagesByLang = {
           {
             title: 'Professionelle Diamantausr\u00fcstung',
             description:
-              'Husqvarna-Hochfrequenz-Wands\u00e4gen liefern Schnitte bis 730 mm Tiefe in einem Durchgang, mit kontrollierten Vibrationen und minimaler L\u00e4rmbelastung.',
+              'Husqvarna-Hochfrequenz-Wands\u00e4gen liefern Schnitte bis 430 mm Tiefe in einem Durchgang, mit kontrollierten Vibrationen und minimaler L\u00e4rmbelastung.',
           },
           {
             title: 'Saubere und pr\u00e4zise Ausf\u00fchrung',
@@ -1935,7 +1935,7 @@ export const landingPages: LandingPagesByLang = {
           {
             question: 'Bis zu welcher Tiefe k\u00f6nnen Sie Beton schneiden?',
             answer:
-              'Unsere Ausr\u00fcstung erm\u00f6glicht Schnitte in Stahlbeton bis ca. 700 mm Tiefe in einem Durchgang. Bei gr\u00f6\u00dferen Dicken kombinieren wir Schneiden und Diamantbohren.',
+              'Unsere Ausr\u00fcstung erm\u00f6glicht Schnitte in Stahlbeton bis 430 mm Tiefe in einem Durchgang. Bei gr\u00f6\u00dferen Dicken kombinieren wir Schneiden und Diamantbohren.',
           },
           {
             question: 'Wie wird der Preis f\u00fcr das Betonschneiden bestimmt?',

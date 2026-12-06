@@ -29,13 +29,13 @@ PDC covers the following areas in Croatia:
 ## Core services
 
 ### 1. Diamond concrete cutting (dijamantno rezanje betona / Diamantschneiden von Beton)
-- Wall and floor cutting in reinforced concrete up to 700mm depth
+- Wall and floor cutting in reinforced concrete up to 430 mm depth
 - Equipment: Husqvarna WS 482 HF professional wall saw with Prime HF technology
 - Vibration-free, dust-free execution with water cooling
 - Applications: renovations, apartment adaptations, wall removal, new openings, infrastructure
 
 ### 2. Core drilling / concrete drilling (dijamantno bušenje betona / Kernbohrung)
-- Precision holes from 32mm to 500mm diameter in reinforced concrete, brick and stone
+- Precision holes from 32 mm to 160 mm diameter in reinforced concrete, brick and stone
 - Equipment: Hilti DD 250-E (large diameter) and DD 150-U (precision work)
 - Vertical, horizontal and angled drilling
 - Applications: HVAC, ventilation, air conditioning, plumbing, electrical, range hoods
@@ -63,8 +63,8 @@ PDC covers the following areas in Croatia:
 
 PDC uses exclusively professional-grade equipment from world-leading manufacturers:
 
-- **Husqvarna WS 482 HF** – High-frequency wall saw, cuts up to 730mm depth, electric drive (no exhaust), Prime HF technology for 30% more power
-- **Hilti DD 250-E** – Diamond drilling system for holes up to 500mm diameter, Active Torque Control (ATC) for operator safety
+- **Husqvarna WS 482 HF** – High-frequency wall saw, cuts up to 430 mm depth, electric drive (no exhaust), Prime HF technology for 30% more power
+- **Hilti DD 250-E** – Diamond drilling system for holes up to 160 mm diameter, Active Torque Control (ATC) for operator safety
 - **Hilti DD 150-U** – Precision drilling system for tight spaces and smaller diameters
 - **Husqvarna PG 5** – Planetary concrete grinder for floor grinding and polishing, paired with an industrial HEPA vacuum for completely dust-free work
 - **Atlas Copco QES 40** – Silent diesel generator (67 dB at 7m) for sites without grid power
