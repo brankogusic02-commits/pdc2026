@@ -108,7 +108,7 @@ export const b2bLandingPages: B2BPagesByLang = {
           {
             title: 'Specijalizirani zahvati izvan standardnog repertoara',
             description:
-              'Velike dubine reza, zahtjevne pozicije, rad u visinama, suženim prostorima i drugim uvjetima koji zahtijevaju dijamantnu opremu i iskusne operatere.',
+              'Rezovi do 430 mm debljine, zahtjevne pozicije, rad u visinama, suženim prostorima i drugim uvjetima koji zahtijevaju dijamantnu opremu i iskusne operatere.',
           },
           {
             title: 'Dugoročna podrška kao stalni kooperant',
@@ -125,7 +125,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       whySpecialist: {
         title: 'Zašto specijalistička izvedba smanjuje rizik projekta',
         intro:
-          'Rezanje armiranog betona je jedan od onih zahvata gdje loša izvedba tek kasnije pokaže punu cijenu – u statici, rokovima i dodatnim troškovima sanacije.',
+          'Rezanje armiranog betona je jedan od onih zahvata gdje se posljedice loše izvedbe vide tek kasnije – u statici, rokovima i dodatnim troškovima sanacije.',
         items: [
           {
             title: 'Kontrolirani utjecaj na konstrukciju',
@@ -158,7 +158,7 @@ export const b2bLandingPages: B2BPagesByLang = {
               'PDC ne radi sve. Bavimo se dijamantnim rezanjem, bušenjem i brušenjem betona, pa su oprema i iskustvo posvećeni točno tome.',
           },
           {
-            title: 'Brza mobilizacija u Kvarneru',
+            title: 'Brza mobilizacija na Kvarneru',
             description:
               'Pokrivamo Rijeku, Viškovo, Kastav, Opatiju, Crikvenicu i Krk. Za urgentne intervencije najčešće izlazimo u roku od 24–48 sati.',
           },
@@ -217,7 +217,7 @@ export const b2bLandingPages: B2BPagesByLang = {
           {
             question: 'Koliko brzo možete mobilizirati tim?',
             answer:
-              'Za projekte u Rijeci i Kvarneru najčešće u roku od 24–48 sati za urgentne intervencije. Veći planirani zahvati usuglašavaju se prema terminu gradilišta.',
+              'Za projekte u Rijeci i na Kvarneru najčešće u roku od 24–48 sati za urgentne intervencije. Veći planirani zahvati usuglašavaju se prema terminu gradilišta.',
           },
           {
             question: 'Radite li po izvedbenom projektu i statici?',
@@ -264,7 +264,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       scenarios: {
         title: 'Kada je potrebno industrijsko rezanje betona',
         intro:
-          'Industrijsko rezanje traži kontrolirani pristup – pogon često radi, oprema je osjetljiva, a svaki prekid proizvodnje ima jasnu cijenu. Tipične situacije:',
+          'Industrijsko rezanje traži kontrolirani pristup – pogon često radi, oprema je osjetljiva, a svaki prekid proizvodnje stvara štetu. Tipične situacije:',
         items: [
           {
             title: 'Rezanje industrijskih podova i ploča',
@@ -487,7 +487,7 @@ export const b2bLandingPages: B2BPagesByLang = {
           {
             title: 'Točnost u seriji',
             description:
-              'Kad se buši desetke rupa u nizu, svaka mora biti na mjestu i pod pravim kutom. Bušilicu sidrimo na stalak i kontroliramo moment, pa serija ostaje ujednačena.',
+              'Kad se u nizu buše deseci rupa, svaka mora biti na mjestu i pod pravim kutom. Bušilicu sidrimo na stalak i kontroliramo moment, pa serija ostaje ujednačena.',
           },
         ],
       },
@@ -532,7 +532,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       siteTypes: {
         title: 'Tipovi zahvata i objekata',
         intro:
-          'Dijamantna bušenja trebaju se u najrazličitijim tipovima projekata – od stambene višekatnice do infrastrukture.',
+          'Dijamantna bušenja potrebna su u najrazličitijim projektima – od stambene višekatnice do infrastrukture.',
         items: [
           'Stambene i poslovne višekatnice',
           'Hotelski i turistički objekti',
@@ -587,7 +587,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       meta: {
         title: 'Rezanje betonskih ploča i temelja | Armirani beton – PDC',
         description:
-          'Dijamantno rezanje betonskih ploča i armiranih temelja u Rijeci i Kvarneru. Kontrolirani zahvati u temeljnim konstrukcijama, podovima i nosivim pločama.',
+          'Dijamantno rezanje betonskih ploča i armiranih temelja u Rijeci i na Kvarneru. Kontrolirani zahvati u temeljnim konstrukcijama, podovima i nosivim pločama.',
       },
       hero: {
         badge: 'Ploče i temelji',
@@ -740,7 +740,7 @@ export const b2bLandingPages: B2BPagesByLang = {
           {
             question: 'Koliko traje izvedba?',
             answer:
-              'Termini ovise o debljini, količini armature i broju rezova. Predložak termina dajemo nakon pregleda dokumentacije ili uvida u gradilište.',
+              'Termini ovise o debljini, količini armature i broju rezova. Prijedlog termina dajemo nakon pregleda dokumentacije ili uvida u gradilište.',
           },
         ],
       },
@@ -814,7 +814,7 @@ export const b2bLandingPages: B2BPagesByLang = {
           {
             title: 'Očuvanje nosive konstrukcije',
             description:
-              'Otvori u pločama direktno utječu na statiku objekta. Pozicija, dimenzije i priprema osloncaca moraju biti usklađeni s projektom.',
+              'Otvori u pločama direktno utječu na statiku objekta. Pozicija, dimenzije i priprema oslonaca moraju biti usklađeni s projektom.',
           },
           {
             title: 'Precizno poravnanje više razina',

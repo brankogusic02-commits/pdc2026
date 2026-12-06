@@ -72,7 +72,7 @@ export function HomePage() {
               className="aspect-[4/5] w-full object-cover"
             />
             <figcaption className="label absolute bottom-0 left-0 bg-ink px-3 py-2 text-paper-light">
-              {language === 'hr' ? 'Otvor u AB zidu · zidna pila' : language === 'de' ? 'Öffnung in Stahlbetonwand · Wandsäge' : 'Opening in RC wall · wall saw'}
+              {language === 'hr' ? 'Otvor u armiranobetonskom zidu · zidna pila' : language === 'de' ? 'Öffnung in Stahlbetonwand · Wandsäge' : 'Opening in a reinforced concrete wall · wall saw'}
             </figcaption>
           </figure>
         </div>
