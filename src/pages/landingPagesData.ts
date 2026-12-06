@@ -85,7 +85,7 @@ const KVARNER_CITIES = ['Rijeka', 'Viškovo', 'Kastav', 'Opatija', 'Crikvenica',
 // cities. Each city gets a unique title / H1 / meta / FAQ so the pages are not
 // thin duplicates, while the shared structure keeps them on-brand and easy to
 // maintain. Equipment focus: Husqvarna PG 5 planetary grinder + industrial
-// HEPA vacuum = fully dust-free execution.
+// HEPA vacuum = practically dust-free execution.
 
 const POLISHING_GROUP = 'concrete-polishing';
 
@@ -117,7 +117,7 @@ function makePolishingHr(city: PolishingCity): LandingPageContent {
     isGroupPrimary: city.primary,
     meta: {
       title: `Brušenje i poliranje betona ${city.name} | Bez prašine – PDC`,
-      description: `Profesionalno strojno brušenje i poliranje betonskih podova ${city.hrLoc} i na Kvarneru. Husqvarna PG 5 i industrijski usisavač – rad potpuno bez prašine. Zatražite ponudu.`,
+      description: `Profesionalno strojno brušenje i poliranje betonskih podova ${city.hrLoc} i na Kvarneru. Husqvarna PG 5 i industrijski usisavač – rad praktički bez prašine. Zatražite ponudu.`,
     },
     hero: {
       badge: 'Brušenje i poliranje betona',
@@ -128,7 +128,7 @@ function makePolishingHr(city: PolishingCity): LandingPageContent {
       imageKey: 'concreteGrinder',
       imageFit: 'contain',
       trustPoints: [
-        'Rad potpuno bez prašine',
+        'Brušenje praktički bez prašine',
         'Ravna i čvrsta površina',
         'Husqvarna PG 5 + industrijski usisavač',
       ],
@@ -145,7 +145,7 @@ function makePolishingHr(city: PolishingCity): LandingPageContent {
         {
           title: 'Priprema podloge prije obloga',
           description:
-            'Brušenje i izravnavanje betona prije polaganja epoksida, mikrocementa, samorazlijevajućih masa, parketa ili pločica – za savršeno prianjanje završnog sloja.',
+            'Brušenje i izravnavanje betona prije polaganja epoksida, mikrocementa, samorazlijevajućih masa, parketa ili pločica, da završni sloj dobro prianja.',
         },
         {
           title: 'Uklanjanje starih premaza i ljepila',
@@ -244,11 +244,6 @@ function makePolishingHr(city: PolishingCity): LandingPageContent {
           answer:
             'Brušenjem se uklanjaju visoke točke, prijelazi i manje neravnine te se površina izravnava i zaglađuje. Za veće razlike u visini kombiniramo brušenje s izravnavajućim masama – rješenje predlažemo nakon uvida u stanje poda.',
         },
-        {
-          question: 'Kako se određuje cijena brušenja i poliranja betona?',
-          answer:
-            'Cijena ovisi o kvadraturi, stanju i tvrdoći betona, željenom rezultatu (priprema podloge ili poliranje do sjaja) te pristupačnosti prostora. Ponudu dajemo nakon uvida ili izlaska na teren – procjena je besplatna.',
-        },
       ],
     },
     finalCta: {
@@ -284,7 +279,7 @@ function makePolishingEn(city: PolishingCity): LandingPageContent {
     isGroupPrimary: city.primary,
     meta: {
       title: `Concrete Grinding & Polishing ${city.name} | Dust-free – PDC`,
-      description: `Professional concrete floor grinding and polishing ${city.enLoc} and across Kvarner. Husqvarna PG 5 grinder with an industrial vacuum – completely dust-free. Request a quote.`,
+      description: `Professional concrete floor grinding and polishing ${city.enLoc} and across Kvarner. Husqvarna PG 5 grinder with an industrial vacuum – practically dust-free. Request a quote.`,
     },
     hero: {
       badge: 'Concrete grinding & polishing',
@@ -411,11 +406,6 @@ function makePolishingEn(city: PolishingCity): LandingPageContent {
           answer:
             'Grinding removes high spots, transitions and minor unevenness, levelling and smoothing the surface. For larger height differences we combine grinding with levelling compounds – we propose a solution after inspecting the floor.',
         },
-        {
-          question: 'How is the price determined?',
-          answer:
-            'Price depends on the area, the condition and hardness of the concrete, the desired result (surface prep or polishing to a gloss) and accessibility. We provide a quote after an inspection or site visit – assessment is free.',
-        },
       ],
     },
     finalCta: {
@@ -451,7 +441,7 @@ function makePolishingDe(city: PolishingCity): LandingPageContent {
     isGroupPrimary: city.primary,
     meta: {
       title: `Beton schleifen & polieren ${city.name} | Staubfrei – PDC`,
-      description: `Professionelles Schleifen und Polieren von Betonböden ${city.deLoc} und in der Kvarner-Region. Husqvarna PG 5 mit Industriesauger – komplett staubfrei. Angebot anfordern.`,
+      description: `Professionelles Schleifen und Polieren von Betonböden ${city.deLoc} und in der Kvarner-Region. Husqvarna PG 5 mit Industriesauger – praktisch staubfrei. Angebot anfordern.`,
     },
     hero: {
       badge: 'Beton schleifen & polieren',
@@ -479,7 +469,7 @@ function makePolishingDe(city: PolishingCity): LandingPageContent {
         {
           title: 'Untergrundvorbereitung vor Beschichtungen',
           description:
-            'Schleifen und Nivellieren von Beton vor Epoxid, Mikrozement, Ausgleichsmassen, Parkett oder Fliesen – für perfekte Haftung der Beschichtung.',
+            'Schleifen und Nivellieren von Beton vor Epoxid, Mikrozement, Ausgleichsmassen, Parkett oder Fliesen, damit die Beschichtung gut haftet.',
         },
         {
           title: 'Entfernen alter Beschichtungen und Kleber',
@@ -577,11 +567,6 @@ function makePolishingDe(city: PolishingCity): LandingPageContent {
           question: 'Wie viel Unebenheit lässt sich durch Schleifen entfernen?',
           answer:
             'Schleifen entfernt Hochpunkte, Übergänge und kleinere Unebenheiten und glättet die Fläche. Bei größeren Höhenunterschieden kombinieren wir Schleifen mit Ausgleichsmassen – die Lösung schlagen wir nach Begutachtung des Bodens vor.',
-        },
-        {
-          question: 'Wie wird der Preis bestimmt?',
-          answer:
-            'Der Preis hängt von der Fläche, dem Zustand und der Härte des Betons, dem gewünschten Ergebnis (Vorbereitung oder Polieren bis zum Glanz) und der Zugänglichkeit ab. Wir erstellen ein Angebot nach Begutachtung oder Vor-Ort-Termin – die Einschätzung ist kostenlos.',
         },
       ],
     },
@@ -721,7 +706,7 @@ export const landingPages: LandingPagesByLang = {
           {
             title: 'Profesionalna dijamantna oprema',
             description:
-              'Husqvarna zidne pile visoke frekvencije omogućuju rezove do 430 mm dubine u jednom prolazu, uz kontrolirane vibracije i minimalnu buku.',
+              'Husqvarna zidne pile visoke frekvencije omogućuju rezove do 430 mm dubine, uz kontrolirane vibracije i minimalnu buku.',
           },
           {
             title: 'Čista i precizna izvedba',
@@ -757,12 +742,7 @@ export const landingPages: LandingPagesByLang = {
           {
             question: 'Do koje dubine možete rezati beton?',
             answer:
-              'Našom opremom izvodimo rezove u armiranom betonu do 430 mm dubine u jednom prolazu. Za veće debljine koristimo kombinaciju rezanja i dijamantnog bušenja.',
-          },
-          {
-            question: 'Kako se određuje cijena rezanja betona?',
-            answer:
-              'Cijena ovisi o debljini betona, količini armature, pristupačnosti gradilišta i ukupnoj dužini reza. Ponudu dajemo nakon uvida u projekt ili izlaska na lokaciju – procjena je besplatna.',
+              'Našom opremom izvodimo rezove u armiranom betonu do 430 mm dubine. Za veće debljine koristimo kombinaciju rezanja i dijamantnog bušenja.',
           },
         ],
       },
@@ -860,7 +840,7 @@ export const landingPages: LandingPagesByLang = {
           {
             title: 'Brz izlazak na teren u Kvarneru',
             description:
-              'Rijeka, Viškovo, Kastav, Opatija, Crikvenica, Krk – područje pokrivamo redovito, pa je i hitno bušenje najčešće moguće u roku od jednog do dva dana.',
+              'Rijeka, Viškovo, Kastav, Opatija, Crikvenica, Krk – područje pokrivamo redovito, pa je i hitno bušenje najčešće moguće u roku od 24–48 sati.',
           },
           {
             title: 'Bušenje bez vibracija i prašine',
@@ -907,11 +887,6 @@ export const landingPages: LandingPagesByLang = {
             question: 'Koliko brzo možete izaći na lokaciju?',
             answer:
               'U Rijeci, Viškovu, Kastvu i Opatiji najčešće izlazimo unutar 24–48 sati. Točan termin potvrđujemo čim dobijemo osnovne informacije o zahvatu.',
-          },
-          {
-            question: 'Koliko košta bušenje rupe u betonu?',
-            answer:
-              'Cijena ovisi o promjeru rupe, dubini i količini armature u betonu. Za konkretan iznos javite nam što točno treba izbušiti – ponuda je besplatna.',
           },
         ],
       },
@@ -1509,11 +1484,6 @@ export const landingPages: LandingPagesByLang = {
             answer:
               'Our equipment delivers cuts up to 430 mm in a single pass. For thicker elements, we combine cutting and diamond drilling.',
           },
-          {
-            question: 'How is the price determined?',
-            answer:
-              'Price depends on concrete thickness, amount of rebar, site accessibility and total cut length. We provide quotes after reviewing the project – assessment is free of charge.',
-          },
         ],
       },
       finalCta: {
@@ -1568,7 +1538,7 @@ export const landingPages: LandingPagesByLang = {
       benefits: {
         title: 'What you get when PDC handles your concrete drilling',
         items: [
-          { title: 'Fast response in Kvarner', description: 'Rijeka, Viškovo, Kastav, Opatija, Crikvenica, Krk – we cover the region regularly, so urgent drilling is usually possible within one to two days.' },
+          { title: 'Fast response in Kvarner', description: 'Rijeka, Viškovo, Kastav, Opatija, Crikvenica, Krk – we cover the region regularly, so urgent drilling is usually possible within 24–48 hours.' },
           { title: 'No vibrations, no dust', description: 'Professional diamond core drills with water cooling. Quiet, clean and acceptable even in fully occupied residential buildings.' },
           { title: 'Wide range of diameters', description: 'From smaller profiles to large openings for ventilation systems – vertically, horizontally and at an angle.' },
           { title: 'Expert assessment before execution', description: 'Before drilling we verify the rebar and installation layout so there are no unpleasant surprises during the work.' },
@@ -1586,12 +1556,11 @@ export const landingPages: LandingPagesByLang = {
           { question: 'Is your equipment dust-free?', answer: 'Diamond drilling uses water cooling, which eliminates dust during work. For dry systems we use industrial vacuums. In both cases the space remains clean for further work.' },
           { question: 'Can you drill in both non-load-bearing and load-bearing walls?', answer: 'Yes, but for load-bearing walls we first assess the rebar layout and static role of the element to position the hole safely.' },
           { question: 'How fast can you come to site?', answer: 'In Rijeka, Viškovo, Kastav and Opatija we usually come within 24–48 hours. We confirm the exact time after receiving basic information about the job.' },
-          { question: 'How much does drilling cost?', answer: 'The price depends on hole diameter, depth and the amount of rebar. Let us know what needs to be drilled and we will send you a quote – assessment is free.' },
         ],
       },
       finalCta: {
         title: 'Need concrete drilling in Rijeka or Kvarner?',
-        description: 'Tell us the diameter, depth and location – we respond with a time slot and a price estimate.',
+        description: 'Tell us the diameter, depth and location – we respond with a time slot and a quote.',
       },
     },
     'dijamantno-busenje-rijeka': {
@@ -1790,7 +1759,7 @@ export const landingPages: LandingPagesByLang = {
           { question: 'Can you work in a building that is in use?', answer: 'Yes. We use low-noise techniques with no impact vibrations and organize the work to minimize disturbance for neighbouring spaces.' },
           { question: 'Does the service include debris removal?', answer: 'By agreement. The quote can define whether debris removal and waste handling are included in the service or handled by another contractor.' },
           { question: 'Do I need a structural engineer before demolition?', answer: 'For interventions in load-bearing structures – yes. If needed, we can indicate when static analysis is required and align the execution with the designer or supervising engineer.' },
-          { question: 'How long does selective demolition take?', answer: 'Depends on size and complexity. Smaller jobs are typically done in one to two days, while larger reconstructions are scheduled in phases.' },
+          { question: 'How long does selective demolition take?', answer: 'Depends on size and complexity. Smaller jobs are typically done in 24–48 hours, while larger reconstructions are scheduled in phases.' },
         ],
       },
       finalCta: {
@@ -1899,7 +1868,7 @@ export const landingPages: LandingPagesByLang = {
           {
             title: 'Professionelle Diamantausr\u00fcstung',
             description:
-              'Husqvarna-Hochfrequenz-Wands\u00e4gen liefern Schnitte bis 430 mm Tiefe in einem Durchgang, mit kontrollierten Vibrationen und minimaler L\u00e4rmbelastung.',
+              'Husqvarna-Hochfrequenz-Wands\u00e4gen liefern Schnitte bis 430 mm Tiefe, mit kontrollierten Vibrationen und minimaler L\u00e4rmbelastung.',
           },
           {
             title: 'Saubere und pr\u00e4zise Ausf\u00fchrung',
@@ -1935,12 +1904,7 @@ export const landingPages: LandingPagesByLang = {
           {
             question: 'Bis zu welcher Tiefe k\u00f6nnen Sie Beton schneiden?',
             answer:
-              'Unsere Ausr\u00fcstung erm\u00f6glicht Schnitte in Stahlbeton bis 430 mm Tiefe in einem Durchgang. Bei gr\u00f6\u00dferen Dicken kombinieren wir Schneiden und Diamantbohren.',
-          },
-          {
-            question: 'Wie wird der Preis f\u00fcr das Betonschneiden bestimmt?',
-            answer:
-              'Der Preis h\u00e4ngt von der Betonst\u00e4rke, der Bewehrungsmenge, der Zug\u00e4nglichkeit der Baustelle und der Gesamtschnittl\u00e4nge ab. Wir erstellen Angebote nach Pr\u00fcfung des Projekts \u2013 die Begutachtung ist kostenlos.',
+              'Unsere Ausr\u00fcstung erm\u00f6glicht Schnitte in Stahlbeton bis 430 mm Tiefe. Bei gr\u00f6\u00dferen Dicken kombinieren wir Schneiden und Diamantbohren.',
           },
         ],
       },
@@ -1996,7 +1960,7 @@ export const landingPages: LandingPagesByLang = {
       benefits: {
         title: 'Was Sie erhalten, wenn PDC Ihr Betonbohren \u00fcbernimmt',
         items: [
-          { title: 'Schneller Einsatz in Kvarner', description: 'Rijeka, Vi\u0161kovo, Kastav, Opatija, Crikvenica, Krk \u2013 wir decken die Region regelm\u00e4\u00dfig ab, sodass dringende Bohrungen meist innerhalb von ein bis zwei Tagen m\u00f6glich sind.' },
+          { title: 'Schneller Einsatz in Kvarner', description: 'Rijeka, Vi\u0161kovo, Kastav, Opatija, Crikvenica, Krk \u2013 wir decken die Region regelm\u00e4\u00dfig ab, sodass dringende Bohrungen meist innerhalb von 24\u201348 Stunden m\u00f6glich sind.' },
           { title: 'Bohren ohne Vibrationen und Staub', description: 'Professionelle Diamantkernbohrer mit Wasserk\u00fchlung. Leise, sauber und akzeptabel auch in voll bewohnten Wohngeb\u00e4uden.' },
           { title: 'Breites Spektrum an Durchmessern', description: 'Von kleineren Profilen bis zu gro\u00dfen \u00d6ffnungen f\u00fcr L\u00fcftungssysteme \u2013 vertikal, horizontal und unter einem Winkel.' },
           { title: 'Fachkundige Bewertung vor der Ausf\u00fchrung', description: 'Vor dem Bohren pr\u00fcfen wir die Bewehrungs- und Installationsanordnung, damit es w\u00e4hrend der Arbeit keine unangenehmen \u00dcberraschungen gibt.' },
@@ -2014,12 +1978,11 @@ export const landingPages: LandingPagesByLang = {
           { question: 'Arbeitet Ihre Ausr\u00fcstung staubfrei?', answer: 'Diamantbohren verwendet Wasserk\u00fchlung, die den Staub w\u00e4hrend der Arbeit eliminiert. Bei Trockensystemen setzen wir Industriestaubsauger ein. In beiden F\u00e4llen bleibt der Raum sauber f\u00fcr weitere Arbeiten.' },
           { question: 'K\u00f6nnen Sie sowohl in nichttragenden als auch in tragenden W\u00e4nden bohren?', answer: 'Ja, aber bei tragenden W\u00e4nden beurteilen wir zun\u00e4chst die Bewehrungsanordnung und die statische Funktion des Elements, um das Bohrloch sicher zu positionieren.' },
           { question: 'Wie schnell k\u00f6nnen Sie vor Ort sein?', answer: 'In Rijeka, Vi\u0161kovo, Kastav und Opatija sind wir in der Regel innerhalb von 24\u201348 Stunden vor Ort. Den genauen Termin best\u00e4tigen wir nach Erhalt der grundlegenden Informationen zum Auftrag.' },
-          { question: 'Was kostet das Bohren eines Lochs in Beton?', answer: 'Der Preis h\u00e4ngt vom Bohrloch-Durchmesser, der Tiefe und der Bewehrungsmenge ab. Teilen Sie uns mit, was genau gebohrt werden muss \u2013 das Angebot ist kostenlos.' },
         ],
       },
       finalCta: {
         title: 'Brauchen Sie Betonbohren in Rijeka oder Kvarner?',
-        description: 'Nennen Sie uns Durchmesser, Tiefe und Lage \u2013 wir melden uns mit einem Termin und einer Kostensch\u00e4tzung.',
+        description: 'Nennen Sie uns Durchmesser, Tiefe und Lage \u2013 wir melden uns mit einem Termin und einem Angebot.',
       },
     },
     'dijamantno-busenje-rijeka': {
@@ -2218,7 +2181,7 @@ export const landingPages: LandingPagesByLang = {
           { question: 'K\u00f6nnen Sie in einem genutzten Geb\u00e4ude arbeiten?', answer: 'Ja. Wir verwenden l\u00e4rmarme Techniken ohne Sto\u00dfvibrationen und organisieren die Arbeiten so, dass die St\u00f6rung f\u00fcr benachbarte R\u00e4ume minimal ist.' },
           { question: 'Umfasst die Leistung auch den Schuttabtransport?', answer: 'Nach Vereinbarung. Im Angebot kann festgelegt werden, ob der Schuttabtransport und die Entsorgung in der Leistung enthalten sind oder von einem anderen Auftragnehmer \u00fcbernommen werden.' },
           { question: 'Brauche ich einen Statiker vor dem R\u00fcckbau?', answer: 'Bei Eingriffen in die Tragkonstruktion \u2013 ja. Bei Bedarf k\u00f6nnen wir auf die Notwendigkeit einer statischen Analyse hinweisen und die Ausf\u00fchrung mit dem Planer oder der Bauleitung abstimmen.' },
-          { question: 'Wie lange dauert selektiver R\u00fcckbau?', answer: 'Abh\u00e4ngig von Umfang und Komplexit\u00e4t. Kleinere Eingriffe werden in der Regel in ein bis zwei Tagen abgeschlossen, w\u00e4hrend gr\u00f6\u00dfere Rekonstruktionen in Phasen geplant werden.' },
+          { question: 'Wie lange dauert selektiver R\u00fcckbau?', answer: 'Abh\u00e4ngig von Umfang und Komplexit\u00e4t. Kleinere Eingriffe werden in der Regel in 24\u201348 Stunden abgeschlossen, w\u00e4hrend gr\u00f6\u00dfere Rekonstruktionen in Phasen geplant werden.' },
         ],
       },
       finalCta: {

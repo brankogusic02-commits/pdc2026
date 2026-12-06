@@ -1,6 +1,6 @@
 // Responsive WebP image from /public/img (generated at 800 and 1400 px).
 const DIMS: Record<string, [number, number, number[]]> = {
-  'hero-wall': [700, 875, [700, 1100]],
+  'hero-wall': [700, 875, [700, 1100, 1600]],
   blade: [800, 528, [800, 1400]],
   cutting: [800, 533, [800]],
   'drill-setup': [800, 534, [800, 1400]],
@@ -15,11 +15,7 @@ const DIMS: Record<string, [number, number, number[]]> = {
   ws482: [800, 533, [800]],
   'sf-before': [700, 389, [700, 1200]],
   'sf-after': [700, 389, [700, 1200]],
-  'sf-finishes': [700, 533, [700, 1200]],
-  'sf-warehouse': [700, 545, [700, 1117]],
   'sf-hall': [700, 657, [700, 1200]],
-  'sf-home': [700, 766, [700]],
-  'sf-shop': [700, 520, [700]],
 };
 
 export type PicName = keyof typeof DIMS;

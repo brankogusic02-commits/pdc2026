@@ -115,6 +115,11 @@ export const b2bLandingPages: B2BPagesByLang = {
             description:
               'Kontinuirana suradnja s građevinskim tvrtkama koje redovito trebaju dijamantno rezanje i bušenje kao dio svojih projekata.',
           },
+          {
+            title: 'Brušenje i priprema betonskih podova',
+            description:
+              'Brušenje podova i priprema podloge za epoksid, mikrocement ili završne obloge, te polirani beton po Husqvarna Superfloor™ postupku za skladišta, garaže i poslovne prostore.',
+          },
         ],
       },
       whySpecialist: {
@@ -148,9 +153,9 @@ export const b2bLandingPages: B2BPagesByLang = {
         title: 'Zašto izvođači i investitori odabiru PDC',
         items: [
           {
-            title: 'Fokus isključivo na dijamantnu tehniku',
+            title: 'Fokus na dijamantnu tehniku',
             description:
-              'PDC ne radi sve – specijaliziran je za rezanje i dijamantno bušenje armiranog betona, što znači iskustvo, opremu i operatere posvećene točno toj disciplini.',
+              'PDC ne radi sve. Bavimo se dijamantnim rezanjem, bušenjem i brušenjem betona, pa su oprema i iskustvo posvećeni točno tome.',
           },
           {
             title: 'Brza mobilizacija u Kvarneru',
@@ -321,7 +326,7 @@ export const b2bLandingPages: B2BPagesByLang = {
           {
             title: 'Oprema za armirani beton velike debljine',
             description:
-              'Husqvarna zidne pile visoke frekvencije za rezove do 430 mm dubine u jednom prolazu, za realne industrijske debljine konstrukcije.',
+              'Husqvarna zidne pile visoke frekvencije za rezove do 430 mm dubine, za realne industrijske debljine konstrukcije.',
           },
           {
             title: 'Rad prema HSE pravilima pogona',
@@ -407,17 +412,17 @@ export const b2bLandingPages: B2BPagesByLang = {
 
     'dijamantno-busenje-velikih-profila': {
       slug: 'dijamantno-busenje-velikih-profila',
-      breadcrumb: 'Dijamantno bušenje velikih profila',
+      breadcrumb: 'Dijamantno bušenje prolaza do Ø 160 mm',
       meta: {
-        title: 'Dijamantno bušenje velikih profila | Armirani beton – PDC',
+        title: 'Dijamantno bušenje prolaza do Ø 160 mm | Armirani beton – PDC',
         description:
-          'Dijamantno bušenje velikih profila u armiranom betonu za ventilaciju, kanalizaciju i infrastrukturne prolaze. Izvedba prema projektu i statici.',
+          'Dijamantno bušenje prolaza do Ø 160 mm u armiranom betonu za instalacije, odvodnju, ventilaciju i sidrenja. Serije rupa prema projektu i statici. Veći prolazi rezanjem zidnom pilom.',
       },
       hero: {
-        badge: 'Velika bušenja u armiranom betonu',
-        h1: 'Dijamantno bušenje velikih profila – projektirani prolazi u armiranom betonu',
+        badge: 'Bušenje do Ø 160 mm',
+        h1: 'Dijamantno bušenje prolaza do Ø 160 mm u armiranom betonu',
         subtitle:
-          'Specijalizirani zahvati velikih bušenja za ventilaciju, kanalizaciju, tehničke prolaze i konstrukcijske spojeve, prema izvedbenom projektu i statičkim crtežima.',
+          'Serije rupa do Ø 160 mm za instalacije, odvodnju, ventilaciju i sidrenja, prema izvedbenom projektu i statičkim crtežima. Veće otvore izvodimo rezanjem zidnom pilom.',
         ctaPrimary: 'Pošaljite nacrt',
         ctaSecondary: 'Nazovite voditelja',
         imageKey: 'concreteDrilling',
@@ -428,14 +433,14 @@ export const b2bLandingPages: B2BPagesByLang = {
         ],
       },
       scenarios: {
-        title: 'Kada se traže velika dijamantna bušenja',
+        title: 'Kada izvođači trebaju serije dijamantnih bušenja',
         intro:
-          'Velika bušenja u armiranom betonu pojavljuju se ondje gdje je potrebno provesti značajne instalacije ili konstrukcijske spojeve kroz nosive elemente.',
+          'Instalacije u novogradnji i rekonstrukciji traže mnogo točno postavljenih rupa kroz ploče i zidove, bez oštećenja armature i okolnog betona.',
         items: [
           {
             title: 'Ventilacija i protupožarni sustavi',
             description:
-              'Veliki prolazi kroz ploče i zidove za magistralne ventilacijske kanale, odvod dima i ugradnju protupožarnih sustava.',
+              'Prolazi do Ø 160 mm kroz ploče i zidove za ventilacijske cijevi, odvod i protupožarne sustave. Veće kanale izvodimo rezanjem.',
           },
           {
             title: 'Kanalizacija i odvodnja',
@@ -445,12 +450,12 @@ export const b2bLandingPages: B2BPagesByLang = {
           {
             title: 'Energetski i telekom prolazi',
             description:
-              'Veliki prolazi za snopove kablova, zaštitne cijevi i magistralne instalacijske trase u infrastrukturnim objektima.',
+              'Prolazi za kabele, zaštitne cijevi i instalacijske trase u poslovnim i infrastrukturnim objektima.',
           },
           {
             title: 'Konstrukcijski spojevi i sidrenja',
             description:
-              'Bušenje za ugradnju čeličnih konstrukcija, velikih sidara i prolaznih elemenata između postojećih i novih dijelova konstrukcije.',
+              'Bušenje za ugradnju čeličnih konstrukcija, sidara i prolaznih elemenata između postojećih i novih dijelova konstrukcije.',
           },
           {
             title: 'Sanacije i dogradnje',
@@ -460,9 +465,9 @@ export const b2bLandingPages: B2BPagesByLang = {
         ],
       },
       whySpecialist: {
-        title: 'Zašto veliki profili u betonu traže specijalističku izvedbu',
+        title: 'Zašto bušenje u nosivom betonu traži specijalista',
         intro:
-          'Velika bušenja u nosivim elementima imaju dvostruku težinu – ne samo tehničku, nego i statičku. Izvedba se ne improvizira na gradilištu.',
+          'Bušenja u nosivim elementima imaju dvostruku težinu – ne samo tehničku, nego i statičku. Izvedba se ne improvizira na gradilištu.',
         items: [
           {
             title: 'Izvedba prema statičkoj analizi',
@@ -480,19 +485,19 @@ export const b2bLandingPages: B2BPagesByLang = {
               'Nema udarnih vibracija koje bi se prenijele na susjedne elemente, što je posebno važno kod zahvata u postojećoj konstrukciji pod opterećenjem.',
           },
           {
-            title: 'Sigurnost kod velikih promjera',
+            title: 'Točnost u seriji',
             description:
-              'Veliki promjeri zahtijevaju stabilno postolje, kontrolirani moment i iskusne operatere – inače raste rizik od pogreške koja se ispravlja skupo.',
+              'Kad se buši desetke rupa u nizu, svaka mora biti na mjestu i pod pravim kutom. Bušilicu sidrimo na stalak i kontroliramo moment, pa serija ostaje ujednačena.',
           },
         ],
       },
       whyChoose: {
-        title: 'Zašto voditelji projekata biraju PDC za velika bušenja',
+        title: 'Zašto voditelji projekata biraju PDC za dijamantno bušenje',
         items: [
           {
-            title: 'Hilti sustavi za velike promjere',
+            title: 'Hilti dijamantne bušilice',
             description:
-              'Hilti DD 250-E i DD 150-U – profesionalni sustavi dijamantnog bušenja s aktivnom kontrolom momenta i stabilnom postoljem za velike promjere u armiranom betonu.',
+              'Profesionalne Hilti bušilice s kontrolom momenta i stabilnim stalkom, za rupe do Ø 160 mm u armiranom betonu.',
           },
           {
             title: 'Rad prema projektnoj dokumentaciji',
@@ -512,9 +517,9 @@ export const b2bLandingPages: B2BPagesByLang = {
         ],
       },
       cooperation: {
-        title: 'PDC kao kooperant za velika bušenja',
+        title: 'PDC kao kooperant za dijamantno bušenje',
         intro:
-          'Velika bušenja najčešće su dio zahtjevnijih izvedbenih faza, gdje glavni izvođač angažira specijalista upravo zbog opreme i iskustva u armiranom betonu.',
+          'Serijska bušenja najčešće su dio zahtjevnijih izvedbenih faza, gdje glavni izvođač angažira specijalista upravo zbog opreme i iskustva u armiranom betonu.',
         bullets: [
           'Izvedba po izvedbenom projektu i statičkim crtežima',
           'Koordinacija s projektantom, nadzorom i glavnim izvođačem',
@@ -527,7 +532,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       siteTypes: {
         title: 'Tipovi zahvata i objekata',
         intro:
-          'Velika bušenja se pojavljuju u najrazličitijim tipovima projekata – od stambene višekatnice do infrastrukture.',
+          'Dijamantna bušenja trebaju se u najrazličitijim tipovima projekata – od stambene višekatnice do infrastrukture.',
         items: [
           'Stambene i poslovne višekatnice',
           'Hotelski i turistički objekti',
@@ -539,12 +544,12 @@ export const b2bLandingPages: B2BPagesByLang = {
         ],
       },
       faq: {
-        title: 'Česta pitanja o velikim bušenjima',
+        title: 'Česta pitanja o dijamantnom bušenju',
         items: [
           {
             question: 'Koji promjeri bušenja su mogući?',
             answer:
-              'Izvodimo širok raspon promjera u armiranom betonu, uključujući velike prolaze za ventilaciju, kanalizaciju i infrastrukturu. Za konkretne dimenzije javite nam detalje projekta.',
+              'Bušimo rupe do Ø 160 mm u armiranom betonu, cigli i kamenu. Za veće prolaze režemo otvor zidnom pilom (do 430 mm debljine) ili kombiniramo rezanje i niz bušenja.',
           },
           {
             question: 'Radite li prema projektu i statici?',
@@ -562,14 +567,14 @@ export const b2bLandingPages: B2BPagesByLang = {
               'Prije bušenja provodimo precizno mjerenje i označavanje, stabiliziramo postolje i kontroliramo proces aktivnom kontrolom momenta na opremi.',
           },
           {
-            question: 'Koliko traje izvedba kod velikih projekata?',
+            question: 'Koliko traje izvedba kod većih projekata?',
             answer:
               'Izvedba se planira prema broju bušenja, promjerima i pristupu lokaciji. Termini se definiraju u dogovoru s voditeljem gradilišta.',
           },
         ],
       },
       finalCta: {
-        title: 'Planirate velike prolaze u armiranom betonu?',
+        title: 'Planirate prolaze za instalacije u armiranom betonu?',
         description:
           'Pošaljite projektnu dokumentaciju i opis zahvata. Javljamo se s prijedlogom izvedbe, procjenom trajanja i ponudom.',
       },
@@ -663,7 +668,7 @@ export const b2bLandingPages: B2BPagesByLang = {
           {
             title: 'Oprema za velike debljine',
             description:
-              'Zidne pile visoke frekvencije omogućuju rezove do 430 mm dubine u jednom prolazu, što pokriva najveći dio realnih ploča i temelja.',
+              'Zidne pile visoke frekvencije omogućuju rezove do 430 mm dubine, što pokriva najveći dio realnih ploča i temelja.',
           },
           {
             title: 'Planirana izvedba prema projektu',
@@ -715,7 +720,7 @@ export const b2bLandingPages: B2BPagesByLang = {
           {
             question: 'Do koje dubine možete rezati ploču?',
             answer:
-              'Našom zidnom pilom izvodimo rezove do 430 mm u jednom prolazu. Za veće debljine koristimo kombinaciju rezanja i dijamantnog bušenja.',
+              'Našom zidnom pilom izvodimo rezove do 430 mm. Za veće debljine koristimo kombinaciju rezanja i dijamantnog bušenja.',
           },
           {
             question: 'Je li potrebna statička analiza prije zahvata?',
@@ -947,6 +952,7 @@ export const b2bLandingPages: B2BPagesByLang = {
           { title: 'Urgent interventions and repairs', description: 'Fast mobilization for urgent cutting due to project changes, execution errors or issues discovered during construction.' },
           { title: 'Specialized work outside standard scope', description: 'Large cutting depths, demanding positions, work at heights and in tight spaces that require diamond equipment and experienced operators.' },
           { title: 'Long-term cooperation as a regular subcontractor', description: 'Continuous cooperation with construction companies that regularly need diamond cutting and drilling as part of their projects.' },
+          { title: 'Floor grinding and preparation', description: 'Floor grinding and substrate preparation for epoxy, microcement or final finishes, and polished concrete the Husqvarna Superfloor™ way for warehouses, garages and commercial spaces.' },
         ],
       },
       whySpecialist: {
@@ -962,7 +968,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       whyChoose: {
         title: 'Why contractors and investors choose PDC',
         items: [
-          { title: 'Exclusive focus on diamond technique', description: 'PDC does not do everything – it specializes in cutting and diamond drilling of reinforced concrete, which means experience, equipment and operators dedicated to this discipline.' },
+          { title: 'Focus on diamond technique', description: 'PDC does not do everything. We do diamond cutting, drilling and grinding of concrete, so our equipment and experience are dedicated to exactly that.' },
           { title: 'Fast mobilization in Kvarner', description: 'We cover Rijeka, Viškovo, Kastav, Opatija, Crikvenica and Krk. For urgent interventions, we typically come within 24–48 hours.' },
           { title: 'Coordination with other trades', description: 'We are used to working as part of a larger team – schedule, access, protection and cleanup are coordinated with the site manager.' },
           { title: 'Professional equipment for demanding tasks', description: 'Husqvarna wall saws and Hilti diamond drilling systems, with active torque control and water cooling.' },
@@ -1100,55 +1106,55 @@ export const b2bLandingPages: B2BPagesByLang = {
     },
     'dijamantno-busenje-velikih-profila': {
       slug: 'dijamantno-busenje-velikih-profila',
-      breadcrumb: 'Large-diameter diamond drilling',
+      breadcrumb: 'Diamond drilling up to Ø 160 mm',
       meta: {
-        title: 'Large-diameter Diamond Drilling | Reinforced Concrete – PDC',
+        title: 'Diamond Drilling up to Ø 160 mm | Reinforced Concrete – PDC',
         description:
-          'Large-diameter diamond drilling in reinforced concrete for ventilation, sewage and infrastructure passages. Execution per drawings and static documentation.',
+          'Diamond drilling up to Ø 160 mm in reinforced concrete for services, drainage, ventilation and anchors. Series of holes per drawings and statics. Larger openings are cut with a wall saw.',
       },
       hero: {
-        badge: 'Large-diameter drilling',
-        h1: 'Large-diameter diamond drilling – designed passages in reinforced concrete',
+        badge: 'Drilling up to Ø 160 mm',
+        h1: 'Diamond drilling up to Ø 160 mm in reinforced concrete',
         subtitle:
-          'Specialized large-diameter drilling for ventilation, sewage, technical passages and structural connections, based on construction drawings and static documentation.',
+          'Series of holes up to Ø 160 mm for services, drainage, ventilation and anchors, based on construction drawings and static documentation. Larger openings are cut with a wall saw.',
         ctaPrimary: 'Send drawings',
         ctaSecondary: 'Call the site manager',
         imageKey: 'concreteDrilling',
         trustPoints: ['Active torque control', 'Execution per static documentation', 'No impact vibrations'],
       },
       scenarios: {
-        title: 'When large diamond drilling is required',
-        intro: 'Large drilling in reinforced concrete appears where significant installations or structural connections must pass through load-bearing elements.',
+        title: 'When contractors need series of diamond-drilled holes',
+        intro: 'Services in new builds and refurbishments need many accurately placed holes through slabs and walls, without damaging rebar or the surrounding concrete.',
         items: [
-          { title: 'Ventilation and fire protection systems', description: 'Large passages through slabs and walls for main ventilation ducts, smoke extraction and fire protection systems.' },
+          { title: 'Ventilation and fire protection systems', description: 'Holes up to Ø 160 mm through slabs and walls for ventilation pipes, drainage and fire protection. Larger ducts are cut.' },
           { title: 'Sewage and drainage', description: 'Passages for sewage risers, storm drainage and technical connections in new construction and reconstruction.' },
-          { title: 'Energy and telecom passages', description: 'Large passages for cable bundles, protective conduits and main installation routes in infrastructure objects.' },
-          { title: 'Structural connections and anchoring', description: 'Drilling for steel structures, large anchors and transition elements between existing and new structural parts.' },
+          { title: 'Energy and telecom passages', description: 'Passages for cables, conduits and service routes in commercial and infrastructure buildings.' },
+          { title: 'Structural connections and anchoring', description: 'Drilling for steel structures, anchors and transition elements between existing and new structural parts.' },
           { title: 'Repairs and extensions', description: 'Passages between existing and new parts of the building during repair, extension and addition of new functional units.' },
         ],
       },
       whySpecialist: {
-        title: 'Why large passages in concrete require specialist execution',
-        intro: 'Large drilling in load-bearing elements has both technical and static weight. Execution is not improvised on site.',
+        title: 'Why drilling load-bearing concrete needs a specialist',
+        intro: 'Drilling in load-bearing elements has both technical and static weight. Execution is not improvised on site.',
         items: [
           { title: 'Execution per static analysis', description: 'Position, diameter and angle follow the construction project and static calculations – to prevent unacceptable weakening of the load-bearing cross-section.' },
           { title: 'Clean rebar cutting', description: 'Diamond core bits cut rebar without impact. No concrete chipping around the bars, and section load-bearing remains predictable.' },
           { title: 'Controlled impact on surrounding structure', description: 'No impact vibrations transferred to surrounding elements, critical in existing structures under load.' },
-          { title: 'Safety at large diameters', description: 'Large diameters require stable mounting, controlled torque and experienced operators – otherwise the risk of costly errors rises.' },
+          { title: 'Accuracy across a series', description: 'When dozens of holes are drilled in a row, each must be in place and at the right angle. The drill is anchored to a stand with torque control, so the series stays consistent.' },
         ],
       },
       whyChoose: {
-        title: 'Why project managers choose PDC for large drilling',
+        title: 'Why project managers choose PDC for diamond drilling',
         items: [
-          { title: 'Hilti systems for large diameters', description: 'Hilti DD 250-E and DD 150-U – professional diamond drilling systems with active torque control and stable mounting for large diameters in reinforced concrete.' },
+          { title: 'Hilti diamond drills', description: 'Professional Hilti drills with torque control and a rigid stand, for holes up to Ø 160 mm in reinforced concrete.' },
           { title: 'Work per project documentation', description: 'Drilling is executed per drawings, construction details and static drawings. We coordinate with the designer and supervision before the job.' },
           { title: 'Experience in demanding positions', description: 'We work in tight spaces, at heights, in basements and technical rooms – where access is limited and the task is technically complex.' },
           { title: 'Quiet operation in urban areas', description: 'Noise levels allow execution in occupied buildings and in zones where other trades work in parallel.' },
         ],
       },
       cooperation: {
-        title: 'PDC as a subcontractor for large drilling',
-        intro: 'Large drilling is usually part of demanding execution phases, where the main contractor engages a specialist precisely for equipment and experience in reinforced concrete.',
+        title: 'PDC as a subcontractor for diamond drilling',
+        intro: 'Series drilling is usually part of demanding execution phases, where the main contractor engages a specialist precisely for equipment and experience in reinforced concrete.',
         bullets: [
           'Execution per construction and static drawings',
           'Coordination with designer, supervision and main contractor',
@@ -1160,7 +1166,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       },
       siteTypes: {
         title: 'Types of interventions and facilities',
-        intro: 'Large drilling appears in the most diverse project types – from residential high-rises to infrastructure.',
+        intro: 'Diamond drilling is needed in the most diverse project types – from residential high-rises to infrastructure.',
         items: [
           'Residential and commercial high-rises',
           'Hotels and tourism buildings',
@@ -1172,17 +1178,17 @@ export const b2bLandingPages: B2BPagesByLang = {
         ],
       },
       faq: {
-        title: 'FAQ about large drilling',
+        title: 'FAQ about diamond drilling',
         items: [
-          { question: 'What drilling diameters are possible?', answer: 'We perform a wide range of diameters in reinforced concrete, including large passages for ventilation, sewage and infrastructure. Share your project details and we will confirm.' },
+          { question: 'What drilling diameters are possible?', answer: 'We drill holes up to Ø 160 mm in reinforced concrete, brick and stone. Larger passages are cut with a wall saw (up to 430 mm thick) or made by combining cutting with a series of holes.' },
           { question: 'Do you work from drawings and statics?', answer: 'Yes. Position, diameter and angle follow the construction project and static drawings, with coordination with designer and supervision as needed.' },
           { question: 'Can you drill in load-bearing elements?', answer: 'Yes, but only within static analysis and per project documentation. For interventions in critical elements, designer approval is required.' },
           { question: 'How do you ensure position accuracy?', answer: 'Before drilling we perform precise measurement and marking, stabilize the base mounting and control the process with active torque control.' },
-          { question: 'How long does execution take on large projects?', answer: 'Execution is planned by number of holes, diameters and site access. Timing is defined in coordination with the site manager.' },
+          { question: 'How long does execution take on bigger projects?', answer: 'Execution is planned by number of holes, diameters and site access. Timing is defined in coordination with the site manager.' },
         ],
       },
       finalCta: {
-        title: 'Planning large passages in reinforced concrete?',
+        title: 'Planning service holes in reinforced concrete?',
         description: 'Send project documentation and a description of the job. We respond with an execution proposal, duration estimate and quote.',
       },
       relatedConsumerSlug: 'dijamantno-busenje-rijeka',
@@ -1395,6 +1401,7 @@ export const b2bLandingPages: B2BPagesByLang = {
           { title: 'Dringende Einsätze und Sanierungen', description: 'Schnelle Mobilisierung für dringende Schnitte aufgrund von Projektänderungen, Ausführungsfehlern oder während der Bauarbeiten entdeckten Problemen.' },
           { title: 'Spezialarbeiten außerhalb des Standardumfangs', description: 'Große Schnitttiefen, anspruchsvolle Positionen, Arbeiten in der Höhe und in engen Räumen, die Diamantausrüstung und erfahrene Bediener erfordern.' },
           { title: 'Langfristige Zusammenarbeit als fester Subunternehmer', description: 'Kontinuierliche Zusammenarbeit mit Baufirmen, die regelmäßig Diamantschneiden und -bohren als Teil ihrer Projekte benötigen.' },
+          { title: 'Bodenschleifen und Untergrundvorbereitung', description: 'Schleifen von Betonböden und Vorbereitung für Epoxid, Mikrozement oder Beläge, sowie polierter Beton nach dem Husqvarna-Superfloor™-Verfahren für Lager, Garagen und Gewerbeflächen.' },
         ],
       },
       whySpecialist: {
@@ -1410,7 +1417,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       whyChoose: {
         title: 'Warum Auftragnehmer und Investoren PDC wählen',
         items: [
-          { title: 'Ausschließlicher Fokus auf Diamanttechnik', description: 'PDC macht nicht alles – wir sind auf das Schneiden und Diamantbohren von Stahlbeton spezialisiert, mit Erfahrung, Ausrüstung und Bedienern, die dieser Disziplin gewidmet sind.' },
+          { title: 'Fokus auf Diamanttechnik', description: 'PDC macht nicht alles. Wir schneiden, bohren und schleifen Beton mit Diamantwerkzeug, Ausrüstung und Erfahrung sind genau darauf ausgerichtet.' },
           { title: 'Schnelle Mobilisierung in Kvarner', description: 'Wir decken Rijeka, Viškovo, Kastav, Opatija, Crikvenica und Krk ab. Bei dringenden Einsätzen sind wir in der Regel innerhalb von 24–48 Stunden vor Ort.' },
           { title: 'Koordination mit anderen Gewerken', description: 'Wir sind es gewohnt, als Teil eines größeren Teams zu arbeiten – Zeitplan, Zugang, Schutz und Reinigung werden mit dem Bauleiter koordiniert.' },
           { title: 'Professionelle Ausrüstung für anspruchsvolle Aufgaben', description: 'Husqvarna Wandsägen und Hilti Diamantbohrsysteme mit aktiver Drehmomentkontrolle und Wasserkühlung.' },
@@ -1499,7 +1506,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       whyChoose: {
         title: 'Warum industrielle Projektleiter PDC wählen',
         items: [
-          { title: 'Ausrüstung für dicken Stahlbeton', description: 'Husqvarna Hochfrequenz-Wandsägen für Schnitte bis 430 mm in einem Durchgang, passend für reale industrielle Konstruktionsstärken.' },
+          { title: 'Ausrüstung für dicken Stahlbeton', description: 'Husqvarna Hochfrequenz-Wandsägen für Schnitte bis 430 mm, passend für reale industrielle Konstruktionsstärken.' },
           { title: 'Arbeit nach HSE-Regeln der Anlage', description: 'Wir sind es gewohnt, in Anlagen mit strengen Sicherheitsprotokollen, Arbeitserlaubnissen und Koordination mit dem Betreiber zu arbeiten.' },
           { title: 'Flexibilität bei Schicht- und Nachtarbeit', description: 'Wenn die Produktion nicht stoppen darf, organisieren wir die Ausführung in vereinbarten Zeitfenstern außerhalb der regulären Schichten.' },
           { title: 'Saubere Übergabe des Arbeitsplatzes', description: 'Nach der Ausführung ist der Bereich bereit für die Wiederaufnahme des Betriebs – ohne Schutt, ohne Schlamm und ohne Reinigungsaufwand für den Betreiber.' },
@@ -1548,55 +1555,55 @@ export const b2bLandingPages: B2BPagesByLang = {
     },
     'dijamantno-busenje-velikih-profila': {
       slug: 'dijamantno-busenje-velikih-profila',
-      breadcrumb: 'Diamantbohren großer Durchmesser',
+      breadcrumb: 'Diamantbohren bis Ø 160 mm',
       meta: {
-        title: 'Diamantbohren großer Durchmesser | Stahlbeton – PDC',
+        title: 'Diamantbohren bis Ø 160 mm | Stahlbeton – PDC',
         description:
-          'Diamantbohren großer Durchmesser in Stahlbeton für Lüftung, Kanalisation und Infrastrukturdurchführungen. Ausführung nach Plänen und Statikdokumentation.',
+          'Diamantbohren bis Ø 160 mm in Stahlbeton für Installationen, Entwässerung, Lüftung und Verankerungen. Bohrserien nach Plänen und Statik. Größere Öffnungen schneiden wir mit der Wandsäge.',
       },
       hero: {
-        badge: 'Großdurchmesser-Bohrungen',
-        h1: 'Diamantbohren großer Durchmesser – projektierte Durchführungen in Stahlbeton',
+        badge: 'Bohrungen bis Ø 160 mm',
+        h1: 'Diamantbohren bis Ø 160 mm in Stahlbeton',
         subtitle:
-          'Spezialisierte Großdurchmesser-Bohrungen für Lüftung, Kanalisation, technische Durchführungen und Konstruktionsverbindungen, basierend auf Ausführungsplänen und Statikdokumentation.',
+          'Bohrserien bis Ø 160 mm für Installationen, Entwässerung, Lüftung und Verankerungen, nach Ausführungsplänen und Statik. Größere Öffnungen schneiden wir mit der Wandsäge.',
         ctaPrimary: 'Zeichnungen senden',
         ctaSecondary: 'Bauleiter anrufen',
         imageKey: 'concreteDrilling',
         trustPoints: ['Aktive Drehmomentkontrolle', 'Ausführung nach Statikdokumentation', 'Keine Schlagvibrationen'],
       },
       scenarios: {
-        title: 'Wann große Diamantbohrungen erforderlich sind',
-        intro: 'Große Bohrungen in Stahlbeton treten dort auf, wo bedeutende Installationen oder Konstruktionsverbindungen durch tragende Elemente geführt werden müssen.',
+        title: 'Wann Bauunternehmen Bohrserien brauchen',
+        intro: 'Installationen in Neubau und Sanierung brauchen viele exakt gesetzte Bohrungen durch Decken und Wände, ohne Bewehrung und Beton zu beschädigen.',
         items: [
-          { title: 'Lüftungs- und Brandschutzsysteme', description: 'Große Durchführungen durch Decken und Wände für Hauptlüftungskanäle, Rauchabzug und Brandschutzsysteme.' },
+          { title: 'Lüftungs- und Brandschutzsysteme', description: 'Bohrungen bis Ø 160 mm durch Decken und Wände für Lüftungsrohre, Entwässerung und Brandschutz. Größere Kanäle werden geschnitten.' },
           { title: 'Kanalisation und Entwässerung', description: 'Durchführungen für Kanalisationssteigleitungen, Regenwasserabfluss und technische Anschlüsse bei Neubau und Sanierung.' },
-          { title: 'Energie- und Telekommunikationsdurchführungen', description: 'Große Durchführungen für Kabelbündel, Schutzrohre und Hauptinstallationstrassen in Infrastrukturobjekten.' },
-          { title: 'Konstruktionsverbindungen und Verankerungen', description: 'Bohrungen für Stahlkonstruktionen, große Anker und Übergangselemente zwischen bestehenden und neuen Konstruktionsteilen.' },
+          { title: 'Energie- und Telekommunikationsdurchführungen', description: 'Durchführungen für Kabel, Schutzrohre und Installationstrassen in Gewerbe- und Infrastrukturbauten.' },
+          { title: 'Konstruktionsverbindungen und Verankerungen', description: 'Bohrungen für Stahlkonstruktionen, Anker und Übergangselemente zwischen bestehenden und neuen Konstruktionsteilen.' },
           { title: 'Sanierungen und Erweiterungen', description: 'Durchführungen zwischen bestehenden und neuen Gebäudeteilen bei Sanierung, Erweiterung und Hinzufügung neuer Funktionseinheiten.' },
         ],
       },
       whySpecialist: {
-        title: 'Warum große Durchführungen in Beton spezialisierte Ausführung erfordern',
-        intro: 'Große Bohrungen in tragenden Elementen haben sowohl technisches als auch statisches Gewicht. Die Ausführung wird nicht auf der Baustelle improvisiert.',
+        title: 'Warum Bohren in tragendem Beton einen Spezialisten braucht',
+        intro: 'Bohrungen in tragenden Elementen haben sowohl technisches als auch statisches Gewicht. Die Ausführung wird nicht auf der Baustelle improvisiert.',
         items: [
           { title: 'Ausführung nach statischer Analyse', description: 'Position, Durchmesser und Winkel folgen dem Ausführungsprojekt und den statischen Berechnungen – um eine unzulässige Schwächung des tragenden Querschnitts zu verhindern.' },
           { title: 'Sauberes Schneiden der Bewehrung', description: 'Diamantbohrkronen schneiden Bewehrung ohne Schlag. Kein Betonabplatzen um die Stäbe, und die Tragfähigkeit des Querschnitts bleibt vorhersagbar.' },
           { title: 'Kontrollierte Auswirkung auf die umgebende Konstruktion', description: 'Keine Schlagvibrationen, die auf umliegende Elemente übertragen werden, besonders wichtig bei Eingriffen in bestehende Konstruktionen unter Last.' },
-          { title: 'Sicherheit bei großen Durchmessern', description: 'Große Durchmesser erfordern stabile Montage, kontrolliertes Drehmoment und erfahrene Bediener – andernfalls steigt das Risiko kostspieliger Fehler.' },
+          { title: 'Genauigkeit in der Serie', description: 'Bei Dutzenden Bohrungen in Reihe muss jede an ihrem Platz und im richtigen Winkel sitzen. Die Bohrmaschine wird auf einem Ständer verankert, das Drehmoment kontrolliert.' },
         ],
       },
       whyChoose: {
-        title: 'Warum Projektleiter PDC für große Bohrungen wählen',
+        title: 'Warum Projektleiter PDC für Diamantbohrungen wählen',
         items: [
-          { title: 'Hilti-Systeme für große Durchmesser', description: 'Hilti DD 250-E und DD 150-U – professionelle Diamantbohrsysteme mit aktiver Drehmomentkontrolle und stabilem Ständer für große Durchmesser in Stahlbeton.' },
+          { title: 'Hilti-Diamantbohrgeräte', description: 'Professionelle Hilti-Bohrgeräte mit Drehmomentkontrolle und stabilem Ständer, für Bohrungen bis Ø 160 mm in Stahlbeton.' },
           { title: 'Arbeit nach Projektdokumentation', description: 'Bohrungen werden nach Zeichnungen, Ausführungsdetails und Statikplänen durchgeführt. Wir stimmen uns vor Arbeitsbeginn mit Planer und Bauüberwachung ab.' },
           { title: 'Erfahrung in anspruchsvollen Positionen', description: 'Wir arbeiten in engen Räumen, in der Höhe, in Kellern und Technikräumen – dort, wo der Zugang begrenzt und die Aufgabe technisch komplex ist.' },
           { title: 'Leiser Betrieb in städtischen Gebieten', description: 'Der Geräuschpegel ermöglicht die Ausführung in bewohnten Gebäuden und in Bereichen, wo andere Gewerke parallel arbeiten.' },
         ],
       },
       cooperation: {
-        title: 'PDC als Subunternehmer für große Bohrungen',
-        intro: 'Große Bohrungen sind meist Teil anspruchsvoller Ausführungsphasen, in denen der Hauptauftragnehmer einen Spezialisten genau wegen Ausrüstung und Erfahrung in Stahlbeton beauftragt.',
+        title: 'PDC als Subunternehmer für Diamantbohrungen',
+        intro: 'Bohrserien sind meist Teil anspruchsvoller Ausführungsphasen, in denen der Hauptauftragnehmer einen Spezialisten genau wegen Ausrüstung und Erfahrung in Stahlbeton beauftragt.',
         bullets: [
           'Ausführung nach Ausführungs- und Statikplänen',
           'Koordination mit Planer, Bauüberwachung und Hauptauftragnehmer',
@@ -1608,7 +1615,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       },
       siteTypes: {
         title: 'Typen von Eingriffen und Objekten',
-        intro: 'Große Bohrungen treten in den unterschiedlichsten Projekttypen auf – von Wohnhochhäusern bis zur Infrastruktur.',
+        intro: 'Diamantbohrungen werden in den unterschiedlichsten Projekttypen auf – von Wohnhochhäusern bis zur Infrastruktur.',
         items: [
           'Wohn- und Geschäftshochhäuser',
           'Hotel- und Tourismusgebäude',
@@ -1620,17 +1627,17 @@ export const b2bLandingPages: B2BPagesByLang = {
         ],
       },
       faq: {
-        title: 'Häufige Fragen zu großen Bohrungen',
+        title: 'Häufige Fragen zum Diamantbohren',
         items: [
-          { question: 'Welche Bohrdurchmesser sind möglich?', answer: 'Wir führen einen breiten Bereich von Durchmessern in Stahlbeton aus, einschließlich großer Durchführungen für Lüftung, Kanalisation und Infrastruktur. Teilen Sie uns Ihre Projektdetails mit und wir bestätigen.' },
+          { question: 'Welche Bohrdurchmesser sind möglich?', answer: 'Wir bohren bis Ø 160 mm in Stahlbeton, Ziegel und Stein. Größere Durchführungen schneiden wir mit der Wandsäge (bis 430 mm Stärke) oder kombinieren Schneiden mit einer Bohrserie.' },
           { question: 'Arbeiten Sie nach Zeichnungen und Statik?', answer: 'Ja. Position, Durchmesser und Winkel folgen dem Ausführungsprojekt und den Statikplänen, bei Bedarf in Abstimmung mit Planer und Bauüberwachung.' },
           { question: 'Kann in tragenden Elementen gebohrt werden?', answer: 'Ja, aber nur im Rahmen der statischen Analyse und nach Projektdokumentation. Bei Eingriffen in kritische tragende Elemente ist die Zustimmung des Planers erforderlich.' },
           { question: 'Wie gewährleisten Sie die Positionsgenauigkeit?', answer: 'Vor dem Bohren führen wir präzise Messungen und Markierungen durch, stabilisieren das Stativ und kontrollieren den Prozess mit aktiver Drehmomentkontrolle.' },
-          { question: 'Wie lange dauert die Ausführung bei großen Projekten?', answer: 'Die Ausführung wird nach Anzahl der Bohrungen, Durchmessern und Zugang geplant. Die Termine werden in Abstimmung mit dem Bauleiter festgelegt.' },
+          { question: 'Wie lange dauert die Ausführung bei größeren Projekten?', answer: 'Die Ausführung wird nach Anzahl der Bohrungen, Durchmessern und Zugang geplant. Die Termine werden in Abstimmung mit dem Bauleiter festgelegt.' },
         ],
       },
       finalCta: {
-        title: 'Planen Sie große Durchführungen in Stahlbeton?',
+        title: 'Planen Sie Installationsdurchführungen in Stahlbeton?',
         description: 'Senden Sie Projektdokumentation und eine Beschreibung des Auftrags. Wir melden uns mit einem Ausführungsvorschlag, einer Dauerabschätzung und einem Angebot.',
       },
       relatedConsumerSlug: 'dijamantno-busenje-rijeka',
@@ -1677,7 +1684,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       whyChoose: {
         title: 'Warum Investoren und Planer auf PDC vertrauen',
         items: [
-          { title: 'Ausrüstung für große Dicken', description: 'Hochfrequenz-Wandsägen liefern Schnitte bis 430 mm in einem Durchgang und decken damit die meisten realen Decken und Fundamente ab.' },
+          { title: 'Ausrüstung für große Dicken', description: 'Hochfrequenz-Wandsägen liefern Schnitte bis 430 mm und decken damit die meisten realen Decken und Fundamente ab.' },
           { title: 'Geplante Ausführung nach Zeichnungen', description: 'Wir arbeiten nach Ausführungsdokumentation, in Abstimmung mit dem Planer und prüfenden Ingenieur, wenn das Projekt es erfordert.' },
           { title: 'Erfahrung in anspruchsvollen Bereichen', description: 'Wir arbeiten in Kellern, technischen Ebenen und engen Verhältnissen mit begrenztem Zugang.' },
           { title: 'Klare Koordination mit dem Hauptauftragnehmer', description: 'Zeitplan, Zugang und Übergabe werden mit dem Bauleiter für einen vorhersehbaren Arbeitsablauf abgestimmt.' },
@@ -1711,7 +1718,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       faq: {
         title: 'Häufige Fragen zum Decken- und Fundamentschneiden',
         items: [
-          { question: 'Bis zu welcher Tiefe können Sie in einer Decke schneiden?', answer: 'Unsere Wandsäge liefert Schnitte bis 430 mm in einem Durchgang. Bei größeren Dicken kombinieren wir Schneiden und Diamantbohren.' },
+          { question: 'Bis zu welcher Tiefe können Sie in einer Decke schneiden?', answer: 'Unsere Wandsäge liefert Schnitte bis 430 mm. Bei größeren Dicken kombinieren wir Schneiden und Diamantbohren.' },
           { question: 'Ist vor den Arbeiten eine statische Analyse erforderlich?', answer: 'Bei Eingriffen in tragende Decken und Fundamente – ja. Wir arbeiten nur nach Projekt und Statikplänen, bei Bedarf in Abstimmung mit dem Planer.' },
           { question: 'Können Sie in Kellern und Technikräumen arbeiten?', answer: 'Ja. Wir sind an enge Verhältnisse, begrenzten Zugang und parallele Arbeit anderer Gewerke gewöhnt.' },
           { question: 'Wie sehen die Schnittkanten aus?', answer: 'Diamantschneiden liefert gerade, saubere Kanten ohne gebrochenen Beton, was die Vorbereitung von Bewehrung und neuen Anschlüssen erleichtert.' },

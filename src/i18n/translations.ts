@@ -81,10 +81,10 @@ export const translations = {
                 {
                     id: 'concrete-grinding',
                     title: 'Brušenje i Poliranje Betona',
-                    description: 'Profesionalno strojno brušenje i poliranje betonskih podova za stanove, garaže, poslovne i industrijske prostore. Radimo Husqvarna PG 5 planetarnom brusilicom uz industrijski usisavač, pa brušenje izvodimo potpuno bez prašine – idealno za useljene prostore. Pripremamo podlogu za epoksid, mikrocement i druge obloge ili poliramo beton do visokog sjaja u Rijeci i cijelom Kvarneru.',
+                    description: 'Profesionalno strojno brušenje i poliranje betonskih podova za stanove, garaže, poslovne i industrijske prostore. Radimo Husqvarna PG 5 planetarnom brusilicom uz industrijski usisavač, pa brušenje izvodimo praktički bez prašine – idealno za useljene prostore. Pripremamo podlogu za epoksid, mikrocement i druge obloge ili poliramo beton do visokog sjaja u Rijeci i cijelom Kvarneru.',
                     features: [
                         'Strojno brušenje i poliranje betonskih podova',
-                        'Rad potpuno bez prašine (Husqvarna PG 5 + industrijski usisavač)',
+                        'Brušenje praktički bez prašine (Husqvarna PG 5 + industrijski usisavač)',
                         'Priprema podloge za epoksid, mikrocement i obloge',
                         'Uklanjanje starih premaza, ljepila i boje',
                         'Izravnavanje neravnina i visokih točaka',
@@ -124,20 +124,12 @@ export const translations = {
                     answer: 'Naravno. Koristimo vrhunske sustave s vodenim hlađenjem i industrijskim usisavačima koji osiguravaju rad bez prašine, što je idealno za adaptacije već namještenih stanova.'
                 },
                 {
-                    question: 'Koja je cijena bušenja po centimetru?',
-                    answer: 'Cijena dijamantnog bušenja ovisi o promjeru rupe, dubini i čvrstoći materijala (npr. količini armature). Kontaktirajte nas za besplatnu procjenu i točan izračun.'
-                },
-                {
                     question: 'Koliko obično traje projekt?',
                     answer: 'Trajanje projekta ovisi o složenosti. Manji projekti obično se završavaju u 1-2 radna dana, dok veći građevinski projekti mogu trajati nekoliko tjedana. Detaljne rokove dajemo tijekom konzultacija.'
                 },
                 {
                     question: 'Koja je minimalna veličina projekta koju prihvaćate?',
-                    answer: 'Prihvaćamo projekte svih veličina, od malih preciznih rezova do velikih građevinskih projekata. Minimalne cijene usluga variraju ovisno o vrsti posla.'
-                },
-                {
-                    question: 'Kako se određuje cijena?',
-                    answer: 'Cijena se temelji na nekoliko faktora: dubina rezanja, širina otvora, pristupačnost gradilišta i ukupni opseg projekta. Pružamo besplatne ponude nakon procjene na licu mjesta.'
+                    answer: 'Prihvaćamo projekte svih veličina, od malih preciznih rezova do velikih građevinskih projekata.'
                 },
                 {
                     question: 'Koju opremu koristite?',
@@ -168,7 +160,7 @@ export const translations = {
                     features: [
                         'Prime™ tehnologija visoke frekvencije za 30% veću snagu',
                         'Ergonomski dizajn s niskom razinom vibracija za sigurniji rad',
-                        'Mogućnost rezanja do 430 mm dubine u jednom prolazu',
+                        'Mogućnost rezanja do 430 mm dubine',
                         'Električni pogon – bez ispušnih plinova, idealno za zatvorene prostore',
                         'Modularni sustav za brzu prilagodbu različitim uvjetima rada'
                     ],
@@ -393,7 +385,7 @@ export const translations = {
                 {
                     id: 'concrete-grinding',
                     title: 'Concrete Grinding & Polishing',
-                    description: 'Professional machine grinding and polishing of concrete floors for apartments, garages, commercial and industrial spaces. We use a Husqvarna PG 5 planetary grinder with an industrial vacuum, so grinding is completely dust-free – ideal for occupied spaces. We prepare the base for epoxy, microcement and other coatings, or polish concrete to a high gloss in Rijeka and across the Kvarner region.',
+                    description: 'Professional machine grinding and polishing of concrete floors for apartments, garages, commercial and industrial spaces. We use a Husqvarna PG 5 planetary grinder with an industrial vacuum, so grinding is practically dust-free – ideal for occupied spaces. We prepare the base for epoxy, microcement and other coatings, or polish concrete to a high gloss in Rijeka and across the Kvarner region.',
                     features: [
                         'Machine grinding and polishing of concrete floors',
                         'Completely dust-free (Husqvarna PG 5 + industrial vacuum)',
@@ -436,20 +428,12 @@ export const translations = {
                     answer: 'Absolutely. We use high-end water-cooled systems and industrial vacuums that ensure dust-free operations, making it ideal for renovations of already furnished apartments.'
                 },
                 {
-                    question: 'What is the price of drilling per centimeter?',
-                    answer: 'The price for diamond drilling depends on the hole diameter, depth, and material hardness (e.g., amount of rebar). Contact us for a free assessment and accurate quote.'
-                },
-                {
                     question: 'How long does a typical project take?',
                     answer: 'Project duration depends on complexity. Smaller projects typically complete within 1-2 business days, while larger construction projects may take several weeks. We provide detailed timelines during consultation.'
                 },
                 {
                     question: 'What is the minimum project size you accept?',
-                    answer: 'We accept projects of all sizes, from small precision cuts to large-scale construction projects. Minimum service pricing varies based on the type of work required.'
-                },
-                {
-                    question: 'How is pricing determined?',
-                    answer: 'Pricing is based on several factors: cutting depth, opening width, site accessibility, and overall project scope. We provide free quotes after an on-site assessment.'
+                    answer: 'We accept projects of all sizes, from small precision cuts to large-scale construction projects.'
                 },
                 {
                     question: 'What equipment do you use?',
@@ -705,7 +689,7 @@ export const translations = {
                 {
                     id: 'concrete-grinding',
                     title: 'Beton schleifen & polieren',
-                    description: 'Professionelles maschinelles Schleifen und Polieren von Betonböden für Wohnungen, Garagen, Gewerbe- und Industrieflächen. Wir arbeiten mit dem Husqvarna PG 5 Planetenschleifer und einem Industriesauger, sodass das Schleifen komplett staubfrei erfolgt – ideal für bewohnte Räume. Wir bereiten den Untergrund für Epoxid, Mikrozement und andere Beläge vor oder polieren Beton bis zum Hochglanz in Rijeka und der gesamten Kvarner-Region.',
+                    description: 'Professionelles maschinelles Schleifen und Polieren von Betonböden für Wohnungen, Garagen, Gewerbe- und Industrieflächen. Wir arbeiten mit dem Husqvarna PG 5 Planetenschleifer und einem Industriesauger, sodass das Schleifen praktisch staubfrei erfolgt – ideal für bewohnte Räume. Wir bereiten den Untergrund für Epoxid, Mikrozement und andere Beläge vor oder polieren Beton bis zum Hochglanz in Rijeka und der gesamten Kvarner-Region.',
                     features: [
                         'Maschinelles Schleifen und Polieren von Betonböden',
                         'Komplett staubfrei (Husqvarna PG 5 + Industriesauger)',
@@ -748,20 +732,12 @@ export const translations = {
                     answer: 'Selbstverständlich. Wir verwenden hochwertige wassergekühlte Systeme und Industriestaubsauger, die staubfreies Arbeiten gewährleisten – ideal für Umbauten bereits möblierter Wohnungen.'
                 },
                 {
-                    question: 'Was kostet das Bohren pro Zentimeter?',
-                    answer: 'Der Preis für Diamantbohren hängt vom Lochdurchmesser, der Tiefe und der Materialhärte ab (z.B. Menge der Bewehrung). Kontaktieren Sie uns für eine kostenlose Bewertung und ein genaues Angebot.'
-                },
-                {
                     question: 'Wie lange dauert ein typisches Projekt?',
                     answer: 'Die Projektdauer hängt von der Komplexität ab. Kleinere Projekte werden in der Regel innerhalb von 1-2 Werktagen abgeschlossen, während größere Bauprojekte mehrere Wochen dauern können. Detaillierte Zeitpläne geben wir während der Beratung.'
                 },
                 {
                     question: 'Was ist die Mindestprojektgröße, die Sie annehmen?',
-                    answer: 'Wir nehmen Projekte jeder Größe an, von kleinen Präzisionsschnitten bis hin zu großen Bauprojekten. Mindestpreise variieren je nach Art der erforderlichen Arbeit.'
-                },
-                {
-                    question: 'Wie wird der Preis bestimmt?',
-                    answer: 'Der Preis basiert auf mehreren Faktoren: Schnitttiefe, Öffnungsbreite, Zugänglichkeit der Baustelle und Gesamtumfang des Projekts. Wir erstellen kostenlose Angebote nach einer Vor-Ort-Bewertung.'
+                    answer: 'Wir nehmen Projekte jeder Größe an, von kleinen Präzisionsschnitten bis hin zu großen Bauprojekten.'
                 },
                 {
                     question: 'Welche Ausrüstung verwenden Sie?',
@@ -792,7 +768,7 @@ export const translations = {
                     features: [
                         'Prime™ Hochfrequenztechnologie für 30% mehr Leistung',
                         'Ergonomisches Design mit niedrigem Vibrationspegel für sicheres Arbeiten',
-                        'Schnitttiefe bis zu 430 mm in einem Durchgang',
+                        'Schnitttiefe bis zu 430 mm',
                         'Elektrischer Antrieb – keine Abgase, ideal für geschlossene Räume',
                         'Modulares System zur schnellen Anpassung an verschiedene Arbeitsbedingungen'
                     ],

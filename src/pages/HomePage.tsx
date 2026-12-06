@@ -4,8 +4,9 @@ import { homeCopy } from '../content/home';
 import { b2bLandingPages, b2bLandingPageOrder } from './b2bLandingPagesData';
 import { SITE } from '../site';
 import { Pic } from '../ui/Pic';
+import { homeFaq } from '../content/faq';
 import { Arrow, FaqList, PhoneIcon, SectionHead, WaIcon } from '../ui/bits';
-import { QuoteForm } from '../ui/QuoteForm';
+import { QuoteForm, serviceIndexFor } from '../ui/QuoteForm';
 import { GrindingFeature } from './GrindingParts';
 
 const POLISH_CITIES = [
@@ -218,7 +219,7 @@ export function HomePage() {
         <div className="wrap">
           <SectionHead num={c.faq.num} title={c.faq.title} />
           <div className="mt-10 md:ml-[16.666%]">
-            <FaqList items={t.faq.items} />
+            <FaqList items={homeFaq[language]} />
           </div>
         </div>
       </section>
@@ -230,6 +231,7 @@ export function HomePage() {
 }
 
 export function ContactSection({ source, title, num }: { source: string; title?: string; num?: string }) {
+  const service = serviceIndexFor(source);
   const { language } = useLanguage();
   const c = homeCopy[language].contact;
   return (
@@ -238,7 +240,7 @@ export function ContactSection({ source, title, num }: { source: string; title?:
         <SectionHead num={num ?? c.num} title={title ?? c.title} lead={c.lead} />
         <div className="mt-12 grid gap-12 md:ml-[16.666%] lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <QuoteForm source={source} />
+            <QuoteForm source={source} service={service} />
           </div>
           <dl className="space-y-6 lg:col-span-5 lg:border-l lg:border-ink lg:pl-10">
             <div>

@@ -10,7 +10,16 @@ type State = 'idle' | 'sending' | 'ok' | 'err';
  * Enquiry form handled by Netlify Forms (detected in the prerendered HTML).
  * Submissions appear in Netlify > Forms > "upit" and can be forwarded by e-mail.
  */
-export function QuoteForm({ source, dark }: { source: string; dark?: boolean }) {
+/** Index into form.serviceOptions: 0 cutting, 1 drilling, 2 opening, 3 grinding, 4 other. */
+export function serviceIndexFor(path: string): number | undefined {
+  if (/brusenje|poliranje/.test(path)) return 3;
+  if (/otvor|okna/.test(path)) return 2;
+  if (/busenje/.test(path)) return 1;
+  if (/rezanje|rusenje/.test(path)) return 0;
+  return undefined;
+}
+
+export function QuoteForm({ source, dark, service }: { source: string; dark?: boolean; service?: number }) {
   const { language } = useLanguage();
   const f = homeCopy[language].form;
   const [state, setState] = useState<State>('idle');
@@ -75,14 +84,15 @@ export function QuoteForm({ source, dark }: { source: string; dark?: boolean }) 
       </div>
       <div className="sm:col-span-2">
         <label htmlFor={`s-${source}`} className={labelCls}>{f.service}</label>
-        <select id={`s-${source}`} name="usluga" className="field">
+        <select id={`s-${source}`} name="usluga" className="field" defaultValue={service === undefined ? '' : f.serviceOptions[service]}>
+          {service === undefined && <option value="">{f.servicePick}</option>}
           {f.serviceOptions.map((o) => (
             <option key={o}>{o}</option>
           ))}
         </select>
       </div>
       <div className="sm:col-span-2">
-        <label htmlFor={`m-${source}`} className={labelCls}>{f.message}</label>
+        <label htmlFor={`m-${source}`} className={labelCls}>{service === 3 ? f.messageGrinding : f.message}</label>
         <textarea id={`m-${source}`} name="poruka" rows={4} className="field resize-y" />
       </div>
       <div className="sm:col-span-2">

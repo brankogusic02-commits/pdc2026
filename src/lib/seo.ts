@@ -1,4 +1,6 @@
 import { SITE } from '../site';
+import { partnerCopy } from '../content/partners';
+import { homeFaq } from '../content/faq';
 import { translations, type Language } from '../i18n/translations';
 import { landingPages, landingPageOrder } from '../pages/landingPagesData';
 import { b2bLandingPages, b2bLandingPageOrder } from '../pages/b2bLandingPagesData';
@@ -92,7 +94,7 @@ export function getSeo(rawPath: string, lang: Language = 'hr'): PageSeo {
       ...HOME_SEO[lang],
       path,
       image: DEFAULT_IMAGE,
-      jsonLd: [faqLd(t.faq.items)],
+      jsonLd: [faqLd(homeFaq[lang])],
     };
   }
 
@@ -129,7 +131,7 @@ export function getSeo(rawPath: string, lang: Language = 'hr'): PageSeo {
   }
 
   if (path === '/galerija') {
-    const title = { hr: 'Galerija radova i opreme | PDC Rijeka', en: 'Gallery of work and equipment | PDC Rijeka', de: 'Galerie: Arbeiten und Ausrüstung | PDC Rijeka' }[lang];
+    const title = { hr: 'Oprema za rezanje, bušenje i brušenje betona | PDC Rijeka', en: 'Concrete cutting, drilling and grinding equipment | PDC Rijeka', de: 'Ausrüstung zum Betonschneiden, -bohren und -schleifen | PDC Rijeka' }[lang];
     const description = {
       hr: 'Fotografije dijamantnog rezanja, bušenja i opreme kojom PDC radi na gradilištima u Rijeci i na Kvarneru.',
       en: 'Photos of diamond cutting, core drilling and the equipment PDC uses on sites in Rijeka and Kvarner.',
@@ -139,11 +141,10 @@ export function getSeo(rawPath: string, lang: Language = 'hr'): PageSeo {
   }
 
   if (path === '/partners/habitat-glass') {
-    const h = t.partners.items.habitatGlass.hero;
     const title = 'PDC & Habitat Glass | Otvori u betonu i ugradnja stakla';
     return {
       title: lang === 'hr' ? title : 'PDC & Habitat Glass | Concrete openings and glazing',
-      description: h.subtitle,
+      description: partnerCopy[lang].habitatGlass.subtitle,
       path,
       image: `${SITE.origin}/images/habitat/habitat_1.jpg`,
       jsonLd: [breadcrumb([home, { name: 'Habitat Glass', path }])],
@@ -157,7 +158,7 @@ export function getSeo(rawPath: string, lang: Language = 'hr'): PageSeo {
     const title = `${item.equipment.main.split(' – ')[0]} | Oprema PDC Rijeka`;
     return {
       title: lang === 'hr' ? title : `${item.equipment.main.split(' – ')[0]} | PDC equipment, Rijeka`,
-      description: item.equipment.mainDescription.slice(0, 155).replace(/\s+\S*$/, '') + '…',
+      description: partnerCopy[lang][key].mainDescription.slice(0, 155).replace(/\s+\S*$/, '') + '…',
       path,
       image: `${SITE.origin}${item.image}`,
       jsonLd: [breadcrumb([home, { name: item.title, path }])],
