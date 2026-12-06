@@ -81,6 +81,8 @@ const hr = {
     hours: 'Radno vrijeme',
     reviews: 'Recenzije',
     reviewsLink: 'Pogledajte recenzije na Googleu',
+    reviewsTitle: 'Što kažu klijenti',
+    reviewSource: 'recenzija na Googleu',
     hoursValue: 'Pon–Pet 07–17 h, hitni radovi i izvan radnog vremena po dogovoru',
   },
   form: {
@@ -186,6 +188,8 @@ const en: HomeCopy = {
     hours: 'Hours',
     reviews: 'Reviews',
     reviewsLink: 'See our reviews on Google',
+    reviewsTitle: 'What clients say (in Croatian)',
+    reviewSource: 'Google review',
     hoursValue: 'Mon–Fri 07–17, urgent jobs outside hours',
   },
   form: {
@@ -259,7 +263,7 @@ const de: HomeCopy = {
   contractors: { ...en.contractors, title: 'Für Bauunternehmen und Investoren', lead: 'Wir arbeiten als spezialisierter Subunternehmer: Schneiden nach Plan, Abstimmung mit der Bauleitung, Arbeit in Phasen und außerhalb der Arbeitszeit.' },
   area: { ...en.area, title: 'Einsatzgebiet', lead: 'Unser Sitz ist in Viškovo, daher sind wir in Rijeka und Umgebung am schnellsten. Größere Projekte in ganz Kroatien.' },
   faq: { num: '07', title: 'Häufige Fragen' },
-  contact: { ...en.contact, title: 'Anfrage senden', lead: 'Am schnellsten per Telefon oder WhatsApp. Oder füllen Sie das Formular aus, wir antworten am selben Arbeitstag.', phone: 'Telefon', email: 'E-Mail', address: 'Adresse', hours: 'Arbeitszeit', reviews: 'Bewertungen', reviewsLink: 'Unsere Bewertungen auf Google', hoursValue: 'Mo–Fr 07–17 Uhr, dringende Fälle auch außerhalb' },
+  contact: { ...en.contact, title: 'Anfrage senden', lead: 'Am schnellsten per Telefon oder WhatsApp. Oder füllen Sie das Formular aus, wir antworten am selben Arbeitstag.', phone: 'Telefon', email: 'E-Mail', address: 'Adresse', hours: 'Arbeitszeit', reviews: 'Bewertungen', reviewsLink: 'Unsere Bewertungen auf Google', reviewsTitle: 'Was Kunden sagen (auf Kroatisch)', reviewSource: 'Google-Bewertung', hoursValue: 'Mo–Fr 07–17 Uhr, dringende Fälle auch außerhalb' },
   form: { ...en.form, name: 'Name', phone: 'Telefon', email: 'E-Mail', location: 'Ort der Arbeiten', service: 'Was wird benötigt', serviceOptions: ['Betonschneiden', 'Bohrungen', 'Neue Öffnung', 'Schleifen / Polieren', 'Selektiver Rückbau', 'Etwas anderes'], message: 'Beschreibung (Wandstärke, Maße, Stockwerk...)', messageGrinding: 'Beschreibung (Fläche, Zustand des Bodens, gewünschte Optik...)', servicePick: 'Bitte wählen…', photo: 'Fotos (optional, bis zu 3, insgesamt bis 8 MB)', tooBig: 'Die Fotos sind zu groß (insgesamt höchstens 8 MB). Bitte verkleinern oder senden per', submit: 'Anfrage senden', sending: 'Wird gesendet…', ok: 'Danke! Ihre Anfrage ist angekommen, wir melden uns heute oder am nächsten Arbeitstag.', err: 'Senden fehlgeschlagen. Rufen Sie uns an:', privacy: 'Ihre Daten nutzen wir nur zur Beantwortung dieser Anfrage.', privacyLink: 'Datenschutz', required: 'Pflichtfeld' },
   footer: { services: 'Leistungen', contractors: 'Für Bauunternehmen', company: 'PDC', rights: 'Alle Rechte vorbehalten.' },
 };

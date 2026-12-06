@@ -287,6 +287,21 @@ export function ContactSection({ source, title, num }: { source: string; title?:
             </div>
           </dl>
         </div>
+        <div className="mt-16 md:ml-[16.666%]">
+          <p className="label text-ink-mute">{c.reviewsTitle}</p>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            {SITE.reviews.map((r) => (
+              <figure key={r.name} className="border-l-4 border-signal bg-paper-light p-5">
+                <p className="text-signal-ink" aria-label={`${r.stars}/5`}>{'★'.repeat(r.stars)}</p>
+                <blockquote lang="hr" className="mt-2 text-lg leading-relaxed text-ink">„{r.text}“</blockquote>
+                <figcaption className="mt-3 text-sm font-semibold text-ink-3">{r.name} · {c.reviewSource}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <a href={SITE.googleReviews} target="_blank" rel="noopener" className="mt-4 inline-block font-semibold underline decoration-signal decoration-2 underline-offset-4">
+            {c.reviewsLink} ↗
+          </a>
+        </div>
       </div>
     </section>
   );

@@ -10,6 +10,11 @@ export const SITE = {
   contactPerson: 'Branko Gušić',
   // Google Business Profile (reviews), link sent by the owner.
   googleReviews: 'https://share.google/YoymM3DvZFUOXnwY3',
+  // Quoted word for word from the Google Business Profile (screenshots from the owner, 2026-12-06).
+  reviews: [
+    { name: 'Zoran Jurić', stars: 5, text: 'Velika preporuka za PDC! Branko je odradio sjajan posao s brušenjem betona vidi se iskustvo, pedantnost i posvećenost detaljima. Jako sam zadovoljan krajnjim rezultatom dvorišta!' },
+    { name: 'Franz Art', stars: 5, text: 'Super usluga,jako sam zadovoljan. Radovi su prošli odlično! Korektni i dragi ljudi. Preporuke!!!!' },
+  ],
   address: {
     street: 'Lučinići 19, Marinići',
     city: 'Viškovo',
