@@ -13,10 +13,10 @@ const POLISH_CITIES = [
   ['brusenje-i-poliranje-betona-crikvenica', 'Crikvenica'],
 ] as const;
 
-const H1 = {
-  hr: 'Dijamantno rezanje, bušenje i brušenje betona – Rijeka i Kvarner',
-  en: 'Diamond concrete cutting, drilling and grinding – Rijeka and Kvarner',
-  de: 'Diamant-Betonschneiden, Kernbohren und Schleifen – Rijeka und Kvarner',
+const AREA = {
+  hr: 'Rijeka · Opatija · Krk · cijeli Kvarner',
+  en: 'Rijeka · Opatija · Krk · all of Kvarner',
+  de: 'Rijeka · Opatija · Krk · ganze Kvarner-Bucht',
 };
 
 /** The PDC mark: a yellow band with the blade notch from the logo. */
@@ -39,15 +39,14 @@ export function HomePage() {
       <section className="relative overflow-hidden">
         <div className="wrap grid gap-10 pb-12 pt-8 md:pt-14 lg:grid-cols-12 lg:gap-12 lg:pb-20">
           <div className="flex flex-col lg:col-span-7">
-            <h1 className="label max-w-md text-ink-mute">{H1[language]}</h1>
-            <p className="display mt-6 text-[3.6rem] sm:text-[5.5rem] lg:text-[7.4rem] xl:text-[8.4rem]">
-              {c.hero.titleA}
-              <br />
+            <p className="label text-ink-mute">{AREA[language]}</p>
+            <h1 className="display mt-6 text-[2.75rem] sm:text-[4.4rem] lg:text-[5.2rem] xl:text-[6rem]">
+              {c.hero.titleA}{' '}
               <span className="relative inline-block">
                 {c.hero.titleB}
                 <Kerf className="absolute -bottom-3 left-0 h-4 w-full sm:-bottom-4 sm:h-5" />
               </span>
-            </p>
+            </h1>
             <p className="mt-12 max-w-xl text-lg leading-relaxed text-ink-3 sm:text-xl">{c.hero.lead}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href={`tel:${SITE.phone}`} data-track="hero" className="btn-signal text-base">

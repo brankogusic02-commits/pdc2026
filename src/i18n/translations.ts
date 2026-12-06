@@ -55,7 +55,7 @@ export const translations = {
                     title: 'Dijamantno Bušenje',
                     description: 'Profesionalno dijamantno bušenje rupa u armiranom betonu, cigli i kamenu. Koristimo dijamantne krune za precizno bušenje rupa različitih promjera za instalacije ventilacije, klima uređaja, elektrike, vodovoda i kanalizacije. Naša usluga bušenja betona dostupna je u Rijeci, Opatiji, Krku i cijeloj Primorsko-goranskoj županiji.',
                     features: [
-                        'Bušenje rupa promjera od 32mm do 202mm',
+                        'Bušenje rupa promjera od 32 mm do 160 mm',
                         'Vertikalno i horizontalno dijamantno bušenje',
                         'Bušenje u armiranom betonu, cigli i kamenu',
                         'Idealno za instalacije klime, ventilacije i vodovoda',
@@ -203,9 +203,9 @@ export const translations = {
                     equipment: {
                         title: 'Naša Hilti oprema',
                         main: 'Hilti DD 250-E i DD 150-U – Sustavi za dijamantno bušenje',
-                        mainDescription: 'Hilti DD 250-E je naš glavni alat za bušenje velikih promjera u armiranom betonu. S mogućnošću bušenja rupa do 500mm promjera, ova mašina je idealna za instalacije ventilacijskih sustava, kanalizacije i velikih prolaza. Hilti DD 150-U koristimo za manje promjere i rad na uskim lokacijama, gdje je potrebna izuzetna preciznost i manevarski prostor.',
+                        mainDescription: 'Hilti DD 250-E je naš glavni alat za bušenje velikih promjera u armiranom betonu. S njim bušimo rupe promjera do 160 mm, što je idealno za instalacije ventilacijskih sustava, kanalizacije i velikih prolaza. Hilti DD 150-U koristimo za manje promjere i rad na uskim lokacijama, gdje je potrebna izuzetna preciznost i manevarski prostor.',
                         accessories: [
-                            'Dijamantne krune promjera od 8mm do 500mm',
+                            'Dijamantne krune promjera do 160 mm',
                             'DD-WC vodeno hlađenje s filterom za recirkulaciju',
                             'Vakuumske postolje za sigurno pričvršćivanje bez bušenja',
                             'Sustav za skupljanje vode i mulja za čisto radno mjesto'
@@ -367,7 +367,7 @@ export const translations = {
                     title: 'Core Drilling',
                     description: 'Professional diamond core drilling in reinforced concrete, brick, and stone. We use diamond core bits for precise hole drilling of various diameters for HVAC installations, air conditioning, electrical, plumbing, and sewage systems. Our concrete drilling service is available in Rijeka, Opatija, Krk, and throughout Primorje-Gorski Kotar County.',
                     features: [
-                        'Hole drilling from 32mm to 202mm diameter',
+                        'Hole drilling from 32 mm to 160 mm diameter',
                         'Vertical and horizontal diamond drilling',
                         'Drilling in reinforced concrete, brick, and stone',
                         'Ideal for HVAC, ventilation, and plumbing installations',
@@ -515,9 +515,9 @@ export const translations = {
                     equipment: {
                         title: 'Our Hilti Equipment',
                         main: 'Hilti DD 250-E and DD 150-U – Diamond Drilling Systems',
-                        mainDescription: 'The Hilti DD 250-E is our primary tool for drilling large diameters in reinforced concrete. With the ability to drill holes up to 500mm in diameter, this machine is ideal for installing ventilation systems, sewage, and large passages. We use the Hilti DD 150-U for smaller diameters and work in tight locations where exceptional precision and maneuverability are needed.',
+                        mainDescription: 'The Hilti DD 250-E is our primary tool for drilling large diameters in reinforced concrete. We use it to drill holes up to 160 mm in diameter, ideal for installing ventilation systems, sewage, and large passages. We use the Hilti DD 150-U for smaller diameters and work in tight locations where exceptional precision and maneuverability are needed.',
                         accessories: [
-                            'Diamond core bits from 8mm to 500mm diameter',
+                            'Diamond core bits up to 160 mm diameter',
                             'DD-WC water cooling with recirculation filter',
                             'Vacuum base plates for secure mounting without drilling',
                             'Water and slurry collection system for a clean workspace'
@@ -679,7 +679,7 @@ export const translations = {
                     title: 'Kernbohrungen',
                     description: 'Professionelles Diamantkernbohren in Stahlbeton, Ziegel und Stein. Wir verwenden Diamantkronen für präzises Bohren verschiedener Durchmesser für Klima-, Lüftungs-, Elektro-, Sanitär- und Abwasserinstallationen. Unser Betonbohrservice ist in Rijeka, Opatija, Krk und in der gesamten Gespanschaft Primorje-Gorski Kotar verfügbar.',
                     features: [
-                        'Bohren von Löchern mit 32mm bis 202mm Durchmesser',
+                        'Bohren von Löchern mit 32 mm bis 160 mm Durchmesser',
                         'Vertikales und horizontales Diamantbohren',
                         'Bohren in Stahlbeton, Ziegel und Stein',
                         'Ideal für Klima-, Lüftungs- und Sanitärinstallationen',
@@ -827,9 +827,9 @@ export const translations = {
                     equipment: {
                         title: 'Unsere Hilti-Ausrüstung',
                         main: 'Hilti DD 250-E und DD 150-U – Diamantbohrsysteme',
-                        mainDescription: 'Die Hilti DD 250-E ist unser Hauptwerkzeug für das Bohren großer Durchmesser in Stahlbeton. Mit der Fähigkeit, Löcher bis zu 500mm Durchmesser zu bohren, ist diese Maschine ideal für die Installation von Lüftungssystemen, Abwasser und großen Durchgängen. Die Hilti DD 150-U verwenden wir für kleinere Durchmesser und Arbeiten an engen Stellen, wo außergewöhnliche Präzision und Manövrierfähigkeit erforderlich sind.',
+                        mainDescription: 'Die Hilti DD 250-E ist unser Hauptwerkzeug für das Bohren großer Durchmesser in Stahlbeton. Damit bohren wir Löcher bis 160 mm Durchmesser, ideal für die Installation von Lüftungssystemen, Abwasser und großen Durchgängen. Die Hilti DD 150-U verwenden wir für kleinere Durchmesser und Arbeiten an engen Stellen, wo außergewöhnliche Präzision und Manövrierfähigkeit erforderlich sind.',
                         accessories: [
-                            'Diamantkronen von 8mm bis 500mm Durchmesser',
+                            'Diamantkronen bis 160 mm Durchmesser',
                             'DD-WC Wasserkühlung mit Umwälzfilter',
                             'Vakuum-Grundplatten für sichere Befestigung ohne Bohren',
                             'Wasser- und Schlammsammelsystem für sauberen Arbeitsplatz'
