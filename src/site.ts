@@ -7,6 +7,9 @@ export const SITE = {
   phoneDisplay: '+385 91 945 1637',
   email: 'info@pdc.hr',
   whatsapp: 'https://wa.me/385919451637',
+  contactPerson: 'Branko Gušić',
+  // Google Business Profile (reviews), link sent by the owner.
+  googleReviews: 'https://share.google/YoymM3DvZFUOXnwY3',
   address: {
     street: 'Lučinići 19, Marinići',
     city: 'Viškovo',

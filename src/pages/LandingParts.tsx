@@ -12,6 +12,19 @@ export const IMAGE_FOR: Record<string, PicName> = {
   concreteGrinderHeads: 'grinder-heads',
 };
 
+/** Describes what each photo actually shows (manufacturer photos). */
+export const PIC_ALT: Partial<Record<PicName, Record<'hr' | 'en' | 'de', string>>> = {
+  blade: { hr: 'Radnik postavlja dijamantni list na zidnu pilu (foto: Husqvarna)', en: 'Fitting a diamond blade to a wall saw (photo: Husqvarna)', de: 'Montage eines Diamantblatts an der Wandsäge (Foto: Husqvarna)' },
+  cutting: { hr: 'Dijamantni list zidne pile izbliza (foto: Husqvarna)', en: 'Wall saw diamond blade close-up (photo: Husqvarna)', de: 'Diamantblatt der Wandsäge in Nahaufnahme (Foto: Husqvarna)' },
+  'saw-cart': { hr: 'Zidna pila na kolicima na gradilištu (foto: Husqvarna)', en: 'Wall saw on its cart on site (photo: Husqvarna)', de: 'Wandsäge auf dem Transportwagen (Foto: Husqvarna)' },
+  drilling: { hr: 'Dijamantno bušenje betona bušilicom na stalku (foto: Husqvarna)', en: 'Core drilling concrete with a stand-mounted drill (photo: Husqvarna)', de: 'Kernbohrung in Beton mit Bohrständer (Foto: Husqvarna)' },
+  opening: { hr: 'Zidna pila na tračnici reže otvor u betonskom zidu (foto: Husqvarna)', en: 'Track-mounted wall saw cutting an opening (photo: Husqvarna)', de: 'Wandsäge auf Schiene schneidet eine Öffnung (Foto: Husqvarna)' },
+  lineup: { hr: 'Zidna pila, bušilica i ručne rezačice na gradilištu (foto: Husqvarna)', en: 'Wall saw, core drill and hand saws on site (photo: Husqvarna)', de: 'Wandsäge, Kernbohrgerät und Handtrennschleifer (Foto: Husqvarna)' },
+  ws482: { hr: 'Husqvarna WS 482 HF zidna pila s velikim listom (foto: Husqvarna)', en: 'Husqvarna WS 482 HF wall saw with a large blade (photo: Husqvarna)', de: 'Husqvarna WS 482 HF Wandsäge mit großem Blatt (Foto: Husqvarna)' },
+  'sf-hall': { hr: 'Brušeni i polirani betonski pod u hali (foto: Husqvarna Superfloor™)', en: 'Ground and polished concrete floor in a hall (photo: Husqvarna Superfloor™)', de: 'Geschliffener und polierter Betonboden in einer Halle (Foto: Husqvarna Superfloor™)' },
+  grinder: { hr: 'Husqvarna PG 5 planetarna brusilica (foto: Husqvarna)', en: 'Husqvarna PG 5 planetary grinder (photo: Husqvarna)', de: 'Husqvarna PG 5 Planetenschleifer (Foto: Husqvarna)' },
+};
+
 export function Breadcrumb({ current }: { current: string }) {
   return (
     <nav aria-label="Breadcrumb" className="wrap pt-6">

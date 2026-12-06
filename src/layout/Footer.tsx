@@ -70,8 +70,12 @@ export function Footer() {
             </ul>
           </nav>
         </div>
-        <p className="label mt-14 text-ink-soft">
-          © {year} {SITE.legalName} · {c.footer.rights}
+        <p className="label mt-14 flex flex-wrap gap-x-4 gap-y-2 text-ink-soft">
+          <span>© {year} {SITE.legalName} · {c.footer.rights}</span>
+          <Link to="/privatnost" className="hover:text-paper-light">{c.form.privacyLink}</Link>
+          <button type="button" onClick={() => window.dispatchEvent(new Event('pdc:open-consent'))} className="uppercase hover:text-paper-light">
+            {language === 'hr' ? 'Kolačići' : language === 'de' ? 'Cookies' : 'Cookies'}
+          </button>
         </p>
       </div>
     </footer>

@@ -4,7 +4,14 @@ import { landingPages, landingPageOrder, type LandingPageSlug } from './landingP
 import { b2bLandingPages, b2bLandingPageOrder } from './b2bLandingPagesData';
 import { SectionHead, FaqList, Arrow } from '../ui/bits';
 import { Pic } from '../ui/Pic';
-import { Breadcrumb, Chips, IMAGE_FOR, ItemList, LandingHero, Section } from './LandingParts';
+import { Breadcrumb, Chips, IMAGE_FOR, ItemList, LandingHero, PIC_ALT, Section } from './LandingParts';
+import type { PicName } from '../ui/Pic';
+
+// Hero photo per page, so the same photo is not repeated across pages.
+const HERO_PIC: Record<string, PicName> = {
+  'rezanje-betona-rijeka': 'blade',
+  'selektivno-rusenje-rijeka': 'saw-cart',
+};
 import { ContactSection } from './HomePage';
 import { GrindingPageBody } from './GrindingParts';
 import { NotFoundPage } from './NotFoundPage';
@@ -19,6 +26,7 @@ export function ServiceLandingPage() {
   const p = landingPages[language][slug as LandingPageSlug];
 
   const polishing = p.slug.startsWith('brusenje-i-poliranje-betona');
+  const heroPic: PicName = polishing ? 'sf-hall' : HERO_PIC[p.slug] ?? IMAGE_FOR[p.hero.imageKey];
   const others = landingPageOrder.filter((s) => s !== p.slug).map((s) => landingPages[language][s]);
   const related = [
     ...others.filter((o) => p.serviceGroup && o.serviceGroup === p.serviceGroup),
@@ -36,9 +44,9 @@ export function ServiceLandingPage() {
         ctaPrimary={p.hero.ctaPrimary}
         ctaSecondary={p.hero.ctaSecondary}
         trustPoints={p.hero.trustPoints}
-        image={IMAGE_FOR[p.hero.imageKey]}
-        fit={p.hero.imageFit}
-        alt={p.hero.h1}
+        image={heroPic}
+        fit={polishing ? 'cover' : p.hero.imageFit}
+        alt={PIC_ALT[heroPic]?.[language] ?? p.hero.h1}
       />
 
       {polishing ? (

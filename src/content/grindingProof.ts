@@ -22,11 +22,11 @@ const hr = {
   stats: [
     { v: 'do 117 %', l: 'veća otpornost na habanje od neobrađenog betona' },
     { v: '5–7 dana', l: 'nakon lijevanja novi beton je spreman za brušenje' },
-    { v: 'A1fl', l: 'najviši EU razred vatrootpornosti (Superfloor™ sustav)' },
+    { v: 'A1fl', l: 'najviši EU razred reakcije na požar (Superfloor™ sustav)' },
   ],
   ecoTitle: 'Brušeni beton naspram epoksida',
   ecoLead:
-    'Analiza životnog ciklusa Sveučilišta u Linköpingu usporedila je brušeni i polirani beton (Husqvarna Superfloor™) s epoksidnim podom. Po kvadratnom metru poda brušeni beton ima višestruko manji utjecaj na okoliš, jer nema debelog sloja smole koji se proizvodi, nanosi i jednom skida.',
+    'Analiza životnog ciklusa Sveučilišta u Linköpingu usporedila je brušeni i polirani beton (Husqvarna Superfloor™) s epoksidnim podom. Po kvadratnom metru poda brušeni beton ima višestruko manji utjecaj na okoliš, jer nema debelog sloja smole koji se proizvodi, nanosi i jednog dana skida.',
   ecoMetrics: {
     GWP: 'Ugljični otisak',
     MAE: 'Morska ekotoksičnost',
@@ -39,9 +39,9 @@ const hr = {
   ecoSource:
     'Izvor: Lifecycle analysis for surface treatment of concrete floors, Linköping University 2019, prema brošuri Husqvarna Superfloor™. Vrijednosti očitane s grafa, po m² poda; epoksid = Peran SL.',
   standardsTitle: 'Superfloor™ sustav ispitan prema normama',
-  standardsNote: 'Ispitivanja je proveo Husqvarna na Superfloor™ sustavu. Svojstva vašeg poda ovise o betonu i odabranom postupku, pa ih potvrđujemo za konkretan pod.',
+  standardsNote: 'Ispitivanja je provela Husqvarna na Superfloor™ sustavu. Svojstva vašeg poda ovise o betonu i odabranom postupku, pa ih potvrđujemo za konkretan pod.',
   standards: [
-    { t: 'Vatrootpornost A1fl', d: 'Najviši EU razred reakcije na požar (EN 13501-1). Pod ne gori.' },
+    { t: 'Reakcija na požar A1fl', d: 'Najviši EU razred reakcije na požar (EN 13501-1). Pod ne gori.' },
     { t: 'Protuklizno', d: 'Otpornost na klizanje ispitana prema ANSI A326.3 i EN 14617-3.' },
     { t: 'ESD', d: 'Odvodi statički elektricitet (IEC 61340-5-1). Za elektroniku i osjetljive pogone.' },
     { t: 'Kvaliteta zraka', d: 'Kemikalije za brušenje zadovoljavaju EMICODE i Eurofins Gold kriterije emisija.' },
@@ -49,7 +49,7 @@ const hr = {
   hallAlt: 'Velika hala s brušenim betonskim podom',
   maintenanceTitle: 'Održavanje samo vodom',
   maintenance:
-    'Pod se svakodnevno pere strojem s dijamantnim padovima i čistom vodom. Time se istovremeno čisti i dodatno polira, bez kemikalija. Ručno usisavanje ili mokri mop jednako su dobri.',
+    'Za svakodnevno čišćenje dovoljni su usisavač i mokri mop s čistom vodom, bez kemikalija. Na većim površinama pod se može prati strojem s dijamantnim padovima, koji ga usput dodatno polira.',
 };
 
 type ProofCopy = typeof hr;
@@ -86,7 +86,7 @@ const en: ProofCopy = {
   hallAlt: 'Large hall with a ground concrete floor',
   maintenanceTitle: 'Cleaned with water only',
   maintenance:
-    'Daily cleaning is done with a scrubber, diamond pads and clean water, which cleans and micro-polishes the floor at the same time, with no chemicals. A vacuum or wet mop works too.',
+    'For daily cleaning a vacuum and a wet mop with clean water are enough, no chemicals. On larger areas the floor can be machine-scrubbed with diamond pads, which also polishes it further.',
 };
 
 const de: ProofCopy = {
@@ -121,7 +121,7 @@ const de: ProofCopy = {
   hallAlt: 'Große Halle mit geschliffenem Betonboden',
   maintenanceTitle: 'Pflege nur mit Wasser',
   maintenance:
-    'Täglich wird mit einer Scheuermaschine, Diamantpads und klarem Wasser gereinigt. Das reinigt und poliert zugleich, ohne Chemie. Staubsauger oder Wischmopp gehen ebenso.',
+    'Für die tägliche Reinigung genügen Staubsauger und feuchter Mopp mit klarem Wasser, ohne Chemie. Größere Flächen können mit Scheuermaschine und Diamantpads gereinigt werden, was den Boden zusätzlich poliert.',
 };
 
 type CityNote = { title: string; text: string };

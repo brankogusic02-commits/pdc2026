@@ -10,6 +10,8 @@ import { GalleryPage } from './pages/GalleryPage';
 import { PartnerPage } from './pages/PartnerPage';
 import { HabitatGlassPage } from './pages/HabitatGlassPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { PrivacyPage } from './pages/PrivacyPage';
+import { CookieBanner } from './ui/CookieBanner';
 import { b2bLandingPageOrder } from './pages/b2bLandingPagesData';
 import { PARTNER_SLUGS, type PartnerSlug } from './lib/seo';
 import { useRouteSeo } from './lib/head';
@@ -50,6 +52,7 @@ function Layout() {
       </main>
       <Footer />
       <MobileBar />
+      {typeof window !== 'undefined' && <CookieBanner />}
       {typeof window !== 'undefined' && (
         <Suspense fallback={null}>
           <ChatWidget />
@@ -69,6 +72,7 @@ export const routes: RouteObject[] = [
       { path: 'usluge/:slug', element: <ServiceLandingPage /> },
       ...b2bLandingPageOrder.map((slug) => ({ path: slug, element: <B2BLandingPage slug={slug} /> })),
       { path: 'galerija', element: <GalleryPage /> },
+      { path: 'privatnost', element: <PrivacyPage /> },
       { path: 'partners/habitat-glass', element: <HabitatGlassPage /> },
       ...(Object.keys(PARTNER_SLUGS) as PartnerSlug[]).map((slug) => ({ path: `partners/${slug}`, element: <PartnerPage slug={slug} /> })),
       { path: '*', element: <NotFoundPage /> },

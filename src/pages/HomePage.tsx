@@ -244,7 +244,7 @@ export function ContactSection({ source, title, num }: { source: string; title?:
           </div>
           <dl className="space-y-6 lg:col-span-5 lg:border-l lg:border-ink lg:pl-10">
             <div>
-              <dt className="label text-ink-mute">{c.phone}</dt>
+              <dt className="label text-ink-mute">{c.phone} · {SITE.contactPerson}</dt>
               <dd>
                 <a href={`tel:${SITE.phone}`} data-track="contact" className="display text-4xl hover:underline sm:text-5xl">
                   {SITE.phoneDisplay}
@@ -276,6 +276,14 @@ export function ContactSection({ source, title, num }: { source: string; title?:
             <div>
               <dt className="label text-ink-mute">{c.hours}</dt>
               <dd className="text-lg">{c.hoursValue}</dd>
+            </div>
+            <div>
+              <dt className="label text-ink-mute">{c.reviews}</dt>
+              <dd>
+                <a href={SITE.googleReviews} target="_blank" rel="noopener" className="text-lg font-semibold underline decoration-signal decoration-2 underline-offset-4 hover:decoration-ink">
+                  {c.reviewsLink} ↗
+                </a>
+              </dd>
             </div>
           </dl>
         </div>

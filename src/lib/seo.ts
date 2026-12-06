@@ -59,17 +59,17 @@ export const HOME_SEO = {
   hr: {
     title: 'Dijamantno rezanje, bušenje i brušenje betona Rijeka | PDC',
     description:
-      'Dijamantno rezanje, bušenje i brušenje betona u Rijeci i na Kvarneru. Bez udaraca i prašine, izlazak na teren u 24–48 h. Besplatna procjena.',
+      'Dijamantno rezanje, bušenje i brušenje betona u Rijeci i na Kvarneru. Bez udaraca, praktički bez prašine. Besplatna procjena, odgovor isti radni dan.',
   },
   en: {
     title: 'Concrete cutting & core drilling Rijeka | PDC',
     description:
-      'Diamond cutting, core drilling and concrete grinding in Rijeka and Kvarner. No impact, no dust, on site within 24–48 h. Free estimate.',
+      'Diamond cutting, core drilling and concrete grinding in Rijeka and Kvarner. No impact, virtually no dust. Free estimate, same-day reply.',
   },
   de: {
     title: 'Betonschneiden & Kernbohrung Rijeka | PDC',
     description:
-      'Diamantschneiden, Kernbohrungen und Betonschleifen in Rijeka und der Kvarner-Bucht. Erschütterungsfrei, staubarm, vor Ort in 24–48 h.',
+      'Diamantschneiden, Kernbohrungen und Betonschleifen in Rijeka und der Kvarner-Bucht. Erschütterungsfrei, staubarm. Kostenlose Einschätzung, Antwort am selben Tag.',
   },
 } as const;
 
@@ -81,6 +81,7 @@ export function allPaths(): string[] {
     '/galerija',
     ...Object.keys(PARTNER_SLUGS).map((s) => `/partners/${s}`),
     '/partners/habitat-glass',
+    '/privatnost',
   ];
 }
 
@@ -133,9 +134,9 @@ export function getSeo(rawPath: string, lang: Language = 'hr'): PageSeo {
   if (path === '/galerija') {
     const title = { hr: 'Oprema za rezanje, bušenje i brušenje betona | PDC Rijeka', en: 'Concrete cutting, drilling and grinding equipment | PDC Rijeka', de: 'Ausrüstung zum Betonschneiden, -bohren und -schleifen | PDC Rijeka' }[lang];
     const description = {
-      hr: 'Fotografije dijamantnog rezanja, bušenja i opreme kojom PDC radi na gradilištima u Rijeci i na Kvarneru.',
-      en: 'Photos of diamond cutting, core drilling and the equipment PDC uses on sites in Rijeka and Kvarner.',
-      de: 'Fotos von Diamantschneiden, Kernbohrungen und der Ausrüstung von PDC in Rijeka und Kvarner.',
+      hr: 'Strojevi s kojima PDC reže, buši i brusi beton: Husqvarna, Hilti i Atlas Copco. Fotografije proizvođača.',
+      en: 'The machines PDC cuts, drills and grinds concrete with: Husqvarna, Hilti and Atlas Copco. Manufacturer photos.',
+      de: 'Die Maschinen, mit denen PDC Beton schneidet, bohrt und schleift: Husqvarna, Hilti und Atlas Copco. Herstellerfotos.',
     }[lang];
     return { title, description, path, image: DEFAULT_IMAGE, jsonLd: [breadcrumb([home, { name: title.split(' |')[0], path }])] };
   }
@@ -146,9 +147,19 @@ export function getSeo(rawPath: string, lang: Language = 'hr'): PageSeo {
       title: lang === 'hr' ? title : 'PDC & Habitat Glass | Concrete openings and glazing',
       description: partnerCopy[lang].habitatGlass.subtitle,
       path,
-      image: `${SITE.origin}/images/habitat/habitat_1.jpg`,
+      image: DEFAULT_IMAGE,
       jsonLd: [breadcrumb([home, { name: 'Habitat Glass', path }])],
     };
+  }
+
+  if (path === '/privatnost') {
+    const title = { hr: 'Privatnost i kolačići | PDC', en: 'Privacy and cookies | PDC', de: 'Datenschutz und Cookies | PDC' }[lang];
+    const description = {
+      hr: 'Koje podatke PDC prikuplja preko obrasca, chata i kolačića, zašto i koliko dugo.',
+      en: 'What data PDC collects through the form, chat and cookies, why and for how long.',
+      de: 'Welche Daten PDC über Formular, Chat und Cookies erhebt, wozu und wie lange.',
+    }[lang];
+    return { title, description, path, image: DEFAULT_IMAGE, jsonLd: [breadcrumb([home, { name: title.split(' |')[0], path }])] };
   }
 
   const partner = path.match(/^\/partners\/([^/]+)$/);

@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#EEECE6" />
 
   <title>Dijamantno rezanje, bušenje i brušenje betona Rijeka | PDC</title>
-  <meta name="description" content="Dijamantno rezanje, bušenje i brušenje betona u Rijeci i na Kvarneru. Bez udaraca i prašine, izlazak na teren u 24–48 h. Besplatna procjena." />
+  <meta name="description" content="Dijamantno rezanje, bušenje i brušenje betona u Rijeci i na Kvarneru. Bez udaraca, praktički bez prašine. Besplatna procjena, odgovor isti radni dan." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://pdc.hr/" />
 
@@ -23,7 +23,7 @@
   <meta property="og:locale" content="hr_HR" />
   <meta property="og:url" content="https://pdc.hr/" />
   <meta property="og:title" content="Dijamantno rezanje, bušenje i brušenje betona Rijeka | PDC" />
-  <meta property="og:description" content="Dijamantno rezanje, bušenje i brušenje betona u Rijeci i na Kvarneru. Bez udaraca i prašine, izlazak na teren u 24–48 h. Besplatna procjena." />
+  <meta property="og:description" content="Dijamantno rezanje, bušenje i brušenje betona u Rijeci i na Kvarneru. Bez udaraca, praktički bez prašine. Besplatna procjena, odgovor isti radni dan." />
   <meta property="og:image" content="https://pdc.hr/images/og-pdc.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -42,6 +42,9 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    // Consent mode: no Google cookies until the visitor accepts (src/ui/CookieBanner.tsx).
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+    try { if (localStorage.getItem('pdc-consent') === 'granted') gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' }); } catch (e) {}
     gtag('js', new Date());
     gtag('config', 'AW-11553437567');
     gtag('config', 'G-WPBYSGYG4N');

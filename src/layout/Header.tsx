@@ -39,7 +39,9 @@ export function Header() {
   useEffect(() => setOpen(false), [pathname]);
 
   const links = [
-    { to: '/#usluge', label: c.services },
+    { to: '/usluge/rezanje-betona-rijeka', label: c.cut },
+    { to: '/usluge/busenje-betona-rijeka', label: c.drill },
+    { to: '/usluge/brusenje-i-poliranje-betona-rijeka', label: c.grind },
     { to: '/kooperanti-za-rezanje-betona', label: c.contractors },
     { to: '/galerija', label: c.gallery },
     { to: '/#kontakt', label: c.contact },
@@ -55,7 +57,7 @@ export function Header() {
           </picture>
         </Link>
 
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Glavna navigacija">
+        <nav className="hidden items-center gap-6 xl:gap-8 lg:flex" aria-label="Glavna navigacija">
           {links.map((l) => (
             <NavLink key={l.to} to={l.to} className="text-[15px] font-medium text-ink-3 hover:text-ink">
               {l.label}
