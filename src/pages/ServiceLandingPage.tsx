@@ -6,6 +6,7 @@ import { SectionHead, FaqList, Arrow } from '../ui/bits';
 import { Pic } from '../ui/Pic';
 import { Breadcrumb, Chips, IMAGE_FOR, ItemList, LandingHero, Section } from './LandingParts';
 import { ContactSection } from './HomePage';
+import { GrindingDetails } from './GrindingParts';
 import { NotFoundPage } from './NotFoundPage';
 
 const RELATED = { hr: 'Povezane usluge', en: 'Related services', de: 'Verwandte Leistungen' };
@@ -52,6 +53,8 @@ export function ServiceLandingPage() {
           </div>
         </Section>
       )}
+
+      {p.slug.startsWith('brusenje-i-poliranje-betona') && <GrindingDetails />}
 
       <Section>
         <SectionHead num="01" title={p.useCases.title} lead={p.useCases.intro} />

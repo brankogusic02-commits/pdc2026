@@ -13,6 +13,13 @@ const DIMS: Record<string, [number, number, number[]]> = {
   qes40: [800, 638, [800]],
   'saw-cart': [800, 521, [800, 1400]],
   ws482: [800, 533, [800]],
+  'sf-before': [700, 389, [700, 1200]],
+  'sf-after': [700, 389, [700, 1200]],
+  'sf-finishes': [700, 533, [700, 1200]],
+  'sf-warehouse': [700, 545, [700, 1117]],
+  'sf-hall': [700, 657, [700, 1200]],
+  'sf-home': [700, 766, [700]],
+  'sf-shop': [700, 520, [700]],
 };
 
 export type PicName = keyof typeof DIMS;
