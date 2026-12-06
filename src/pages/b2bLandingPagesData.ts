@@ -77,7 +77,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         subtitle:
           'Glavni izvođač nas angažira za dio posla u armiranom betonu: rezanje zidnom pilom do 430 mm debljine, bušenje Ø 32–160 mm i brušenje podova. Ostale radove ne preuzimamo.',
         ctaPrimary: 'Pošaljite opis posla',
-        ctaSecondary: 'Nazovite Branka Gušića',
+        ctaSecondary: 'Nazovite',
         imageKey: 'diamondCutting',
         trustPoints: ['Hitni radovi najčešće u roku 24–48 h', 'Rezanje do 430 mm, bušenje do Ø 160 mm', 'Rad prema projektu i statici'],
       },
@@ -162,7 +162,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         subtitle:
           'Režemo podove, zidove i ploče u halama, skladištima i garažama. Radimo bez udaraca, s vodenim hlađenjem i prema pravilima zaštite na radu objekta.',
         ctaPrimary: 'Pošaljite opis posla',
-        ctaSecondary: 'Nazovite Branka Gušića',
+        ctaSecondary: 'Nazovite',
         imageKey: 'diamondCutting',
         trustPoints: ['Bez udarnih vibracija', 'Rezanje do 430 mm debljine', 'Termini izvan smjene po dogovoru'],
       },
@@ -244,7 +244,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         subtitle:
           'Bušimo serije rupa Ø 32–160 mm, dubine do 60 cm, za instalacije, odvodnju, ventilaciju i sidrenja. Veće otvore režemo zidnom pilom.',
         ctaPrimary: 'Pošaljite nacrt',
-        ctaSecondary: 'Nazovite Branka Gušića',
+        ctaSecondary: 'Nazovite',
         imageKey: 'concreteDrilling',
         trustPoints: ['Ø 32–160 mm, dubina do 60 cm', 'Vodeno hlađenje, bez udaraca', 'Bušenje prema projektu'],
       },
@@ -329,7 +329,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         subtitle:
           'Režemo ploče, podove i temelje do 430 mm debljine za otvore, sanacije i prolaze instalacija. Za deblji beton pošaljite mjere i fotografije, predložit ćemo rješenje.',
         ctaPrimary: 'Pošaljite opis zahvata',
-        ctaSecondary: 'Nazovite Branka Gušića',
+        ctaSecondary: 'Nazovite',
         imageKey: 'diamondCutting',
         trustPoints: ['Rezanje do 430 mm debljine', 'Rad prema projektu i statici', 'Bez udarnih vibracija'],
       },
@@ -413,7 +413,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         subtitle:
           'Režemo međukatne ploče i zidove za okno dizala u stambenim, poslovnim i javnim zgradama, prema projektu dizala i rješenju statičara.',
         ctaPrimary: 'Pošaljite projekt okna',
-        ctaSecondary: 'Nazovite Branka Gušića',
+        ctaSecondary: 'Nazovite',
         imageKey: 'openingCreation',
         trustPoints: ['Rezanje prema projektu i statici', 'Rezovi do 430 mm debljine', 'Tiše od štemanja'],
       },
@@ -498,7 +498,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         subtitle:
           'Main contractors hire us for one part of the reinforced concrete work: wall sawing up to 430 mm thick, core drilling Ø 32–160 mm and floor grinding. We do not take over other trades.',
         ctaPrimary: 'Send job details',
-        ctaSecondary: 'Call Branko Gušić',
+        ctaSecondary: 'Call',
         imageKey: 'diamondCutting',
         trustPoints: ['Urgent jobs usually within 24–48 h', 'Cutting up to 430 mm, drilling up to Ø 160 mm', 'Work per drawings and statics'],
       },
@@ -583,7 +583,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         subtitle:
           'We cut floors, walls and slabs in halls, warehouses and garages. No impact, water-cooled, following the facility’s health and safety rules.',
         ctaPrimary: 'Send job details',
-        ctaSecondary: 'Call Branko Gušić',
+        ctaSecondary: 'Call',
         imageKey: 'diamondCutting',
         trustPoints: ['No impact vibration', 'Cutting up to 430 mm thick', 'Off-shift work by arrangement'],
       },
@@ -665,7 +665,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         subtitle:
           'We drill series of holes Ø 32–160 mm, up to 60 cm deep, for services, drainage, ventilation and anchoring. Larger openings are cut with a wall saw.',
         ctaPrimary: 'Send a drawing',
-        ctaSecondary: 'Call Branko Gušić',
+        ctaSecondary: 'Call',
         imageKey: 'concreteDrilling',
         trustPoints: ['Ø 32–160 mm, up to 60 cm deep', 'Water-cooled, no impact', 'Drilling per design'],
       },
@@ -750,7 +750,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         subtitle:
           'We cut slabs, floors and foundations up to 430 mm thick for openings, repairs and service penetrations. For thicker concrete, send dimensions and photos and we will propose a solution.',
         ctaPrimary: 'Send job details',
-        ctaSecondary: 'Call Branko Gušić',
+        ctaSecondary: 'Call',
         imageKey: 'diamondCutting',
         trustPoints: ['Cutting up to 430 mm thick', 'Work per design and statics', 'No impact vibration'],
       },
@@ -834,7 +834,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         subtitle:
           'We cut floor slabs and walls for lift shafts in residential, commercial and public buildings, per the lift design and the structural engineer’s solution.',
         ctaPrimary: 'Send the shaft design',
-        ctaSecondary: 'Call Branko Gušić',
+        ctaSecondary: 'Call',
         imageKey: 'openingCreation',
         trustPoints: ['Cutting per design and statics', 'Cuts up to 430 mm thick', 'Quieter than jackhammering'],
       },
@@ -919,7 +919,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         subtitle:
           'Generalunternehmer beauftragen uns mit einem Teil der Stahlbetonarbeiten: Wandsägen bis 430 mm Stärke, Kernbohrungen Ø 32–160 mm und Bodenschleifen. Andere Gewerke übernehmen wir nicht.',
         ctaPrimary: 'Auftrag beschreiben',
-        ctaSecondary: 'Branko Gušić anrufen',
+        ctaSecondary: 'Anrufen',
         imageKey: 'diamondCutting',
         trustPoints: ['Dringende Arbeiten meist in 24–48 h', 'Schneiden bis 430 mm, Bohren bis Ø 160 mm', 'Nach Plan und Statik'],
       },
@@ -1004,7 +1004,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         subtitle:
           'Wir schneiden Böden, Wände und Decken in Hallen, Lagern und Garagen. Ohne Schläge, wassergekühlt und nach den Arbeitsschutzregeln des Betriebs.',
         ctaPrimary: 'Auftrag beschreiben',
-        ctaSecondary: 'Branko Gušić anrufen',
+        ctaSecondary: 'Anrufen',
         imageKey: 'diamondCutting',
         trustPoints: ['Keine Schlagvibrationen', 'Schneiden bis 430 mm Stärke', 'Arbeit außerhalb der Schicht nach Vereinbarung'],
       },
@@ -1086,7 +1086,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         subtitle:
           'Wir bohren Serien von Löchern Ø 32–160 mm, bis 60 cm tief, für Installationen, Entwässerung, Lüftung und Verankerungen. Größere Öffnungen schneiden wir mit der Wandsäge.',
         ctaPrimary: 'Plan senden',
-        ctaSecondary: 'Branko Gušić anrufen',
+        ctaSecondary: 'Anrufen',
         imageKey: 'concreteDrilling',
         trustPoints: ['Ø 32–160 mm, bis 60 cm tief', 'Wassergekühlt, ohne Schläge', 'Bohren nach Plan'],
       },
@@ -1171,7 +1171,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         subtitle:
           'Wir schneiden Decken, Böden und Fundamente bis 430 mm Stärke für Öffnungen, Sanierungen und Leitungsdurchführungen. Bei dickerem Beton senden Sie uns Maße und Fotos, wir schlagen eine Lösung vor.',
         ctaPrimary: 'Auftrag beschreiben',
-        ctaSecondary: 'Branko Gušić anrufen',
+        ctaSecondary: 'Anrufen',
         imageKey: 'diamondCutting',
         trustPoints: ['Schneiden bis 430 mm Stärke', 'Nach Plan und Statik', 'Keine Schlagvibrationen'],
       },
@@ -1255,7 +1255,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         subtitle:
           'Wir schneiden Geschossdecken und Wände für Aufzugsschächte in Wohn-, Gewerbe- und öffentlichen Gebäuden, nach Aufzugsplanung und Lösung des Statikers.',
         ctaPrimary: 'Schachtplanung senden',
-        ctaSecondary: 'Branko Gušić anrufen',
+        ctaSecondary: 'Anrufen',
         imageKey: 'openingCreation',
         trustPoints: ['Schneiden nach Plan und Statik', 'Schnitte bis 430 mm Stärke', 'Leiser als Stemmen'],
       },

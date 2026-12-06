@@ -66,7 +66,14 @@ export function LandingHero({
     <section className="wrap grid gap-10 pb-16 pt-8 lg:grid-cols-12 lg:gap-14 lg:pb-24">
       <div className="lg:col-span-7">
         <p className="label inline-block bg-signal px-2 py-1 text-ink">{badge}</p>
-        <h1 className="display mt-6 text-[2.1rem] leading-[1.05] sm:text-6xl xl:text-[4.6rem]">{h1}</h1>
+        <h1 className="display mt-6 text-[2.3rem] leading-[1.02] sm:text-6xl xl:text-[4.6rem]">
+          {h1.split(' – ')[0]}
+          {h1.includes(' – ') && (
+            <span className="mt-3 block font-sans text-xl font-semibold normal-case leading-snug tracking-normal text-ink-3 sm:text-2xl">
+              {((t) => t.charAt(0).toUpperCase() + t.slice(1))(h1.split(' – ').slice(1).join(' – '))}
+            </span>
+          )}
+        </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-3">{subtitle}</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <a href={`tel:${SITE.phone}`} data-track="landing-hero" className="btn-signal">
