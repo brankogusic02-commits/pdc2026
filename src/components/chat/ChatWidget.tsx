@@ -2,19 +2,43 @@ import { useState, useRef, useEffect } from 'react';
 import { MessageCircle, X, Send, Phone } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage } from '../../i18n';
+import { SITE } from '../../site';
 
 interface Message {
   id: string;
   role: 'user' | 'model';
   text: string;
+  /** Error replies get call / WhatsApp buttons under them. */
+  error?: boolean;
+}
+
+/** Event other components dispatch to open the chat (mobile bottom bar). */
+export const OPEN_CHAT_EVENT = 'pdc:open-chat';
+
+/** Renders phone numbers and e-mail addresses in a reply as links. */
+function Linkified({ text }: { text: string }) {
+  const parts = text.split(/(\+385[\d ]{8,14}\d|\b0\d{2}[\d ]{6,9}\d|[\w.+-]+@[\w-]+\.[\w.]+\w)/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        if (i % 2 === 0) return part;
+        const href = part.includes('@') ? `mailto:${part}` : `tel:${part.replace(/ /g, '')}`;
+        return (
+          <a key={i} href={href} className="font-semibold underline underline-offset-2">
+            {part}
+          </a>
+        );
+      })}
+    </>
+  );
 }
 
 const t = {
   title: 'PDC Asistent',
-  subtitle: 'Pitajte nas bilo što',
+  subtitle: 'Pitajte nas o uslugama',
   placeholder: 'Upišite poruku...',
     greeting: 'Pozdrav! 👋 Ja sam PDC virtualni asistent. Kako vam mogu pomoći? Pitajte me o našim uslugama dijamantnog rezanja, bušenja te brušenja i poliranja betona.',
-  errorMessage: 'Došlo je do pogreške. Pokušajte ponovno ili nas nazovite na +385 91 945 1637.',
+  errorMessage: 'Asistent trenutno ne odgovara. Pokušajte ponovno ili nam se javite izravno:',
   rateLimited: 'Previše poruka. Pričekajte minutu.',
   sessionLimit: 'Dostigli ste limit poruka. Za daljnja pitanja nazovite nas na +385 91 945 1637 ili pišite na info@pdc.hr.',
   callUs: 'Nazovite nas',
@@ -27,10 +51,10 @@ const t = {
 const tEn = {
   ...t,
   title: 'PDC Assistant',
-  subtitle: 'Ask us anything',
+  subtitle: 'Ask us about our services',
   placeholder: 'Type a message...',
     greeting: 'Hello! 👋 I\'m the PDC virtual assistant. How can I help you? Ask me about our diamond cutting, drilling and concrete grinding & polishing services.',
-  errorMessage: 'An error occurred. Please try again or call us at +385 91 945 1637.',
+  errorMessage: 'The assistant is not responding right now. Please try again or contact us directly:',
   rateLimited: 'Too many messages. Please wait a minute.',
   sessionLimit: 'You\'ve reached the message limit. For further questions call +385 91 945 1637 or email info@pdc.hr.',
   callUs: 'Call us',
@@ -43,10 +67,10 @@ const tEn = {
 const tDe = {
   ...t,
   title: 'PDC Assistent',
-  subtitle: 'Fragen Sie uns',
+  subtitle: 'Fragen Sie uns zu unseren Leistungen',
   placeholder: 'Nachricht eingeben...',
     greeting: 'Hallo! 👋 Ich bin der virtuelle PDC-Assistent. Wie kann ich Ihnen helfen? Fragen Sie mich zu unseren Diamantschneid-, Bohr- sowie Betonschleif- und Polierdienstleistungen.',
-  errorMessage: 'Ein Fehler ist aufgetreten. Versuchen Sie es erneut oder rufen Sie uns an: +385 91 945 1637.',
+  errorMessage: 'Der Assistent antwortet gerade nicht. Versuchen Sie es erneut oder kontaktieren Sie uns direkt:',
   rateLimited: 'Zu viele Nachrichten. Bitte warten Sie eine Minute.',
   sessionLimit: 'Sie haben das Nachrichtenlimit erreicht. Für weitere Fragen rufen Sie +385 91 945 1637 an oder schreiben Sie an info@pdc.hr.',
   callUs: 'Anrufen',
@@ -80,6 +104,12 @@ export function ChatWidget() {
       }]);
     }
   }, [isOpen, messages.length]);
+
+  useEffect(() => {
+    const open = () => setIsOpen(true);
+    window.addEventListener(OPEN_CHAT_EVENT, open);
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, open);
+  }, []);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -141,7 +171,7 @@ export function ChatWidget() {
         body: JSON.stringify({ messages: apiMessages }),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => null);
 
       if (res.status === 429) {
         setMessages((prev) => [
@@ -151,7 +181,13 @@ export function ChatWidget() {
         return;
       }
 
-      if (!res.ok) throw new Error('API error');
+      if (!res.ok) {
+        setMessages((prev) => [
+          ...prev,
+          { id: (Date.now() + 1).toString(), role: 'model', text: data?.reply || ct.errorMessage, error: true },
+        ]);
+        return;
+      }
 
       setMessages((prev) => [
         ...prev,
@@ -160,7 +196,7 @@ export function ChatWidget() {
     } catch {
       setMessages((prev) => [
         ...prev,
-        { id: (Date.now() + 1).toString(), role: 'model', text: ct.errorMessage },
+        { id: (Date.now() + 1).toString(), role: 'model', text: ct.errorMessage, error: true },
       ]);
     } finally {
       setIsLoading(false);
@@ -186,19 +222,19 @@ export function ChatWidget() {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
             transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-            className="fixed bottom-20 right-4 z-50 md:bottom-6 flex items-center gap-2 cursor-pointer"
+            className="fixed bottom-6 right-4 z-50 hidden cursor-pointer items-center gap-2 md:flex"
             onClick={() => setIsOpen(true)}
           >
             <motion.span
               initial={{ opacity: 0, x: 10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.5, duration: 0.3 }}
-              className="bg-white text-slate-800 text-xs font-medium px-3 py-2 rounded-xl shadow-lg border border-slate-200 whitespace-nowrap hidden sm:block"
+              className="whitespace-nowrap border border-ink bg-paper-light px-3 py-2 text-xs font-semibold text-ink shadow-lg"
             >
               {ct.bubble}
             </motion.span>
             <button
-              className="w-14 h-14 bg-[#F6C11F] text-slate-900 rounded-full shadow-lg hover:shadow-xl hover:bg-yellow-400 active:scale-95 transition-all flex items-center justify-center"
+              className="flex h-14 w-14 items-center justify-center border border-ink bg-signal text-ink shadow-lg transition-all hover:shadow-xl active:scale-95"
               aria-label={ct.openChat}
             >
               <MessageCircle className="w-6 h-6" />
@@ -220,12 +256,12 @@ export function ChatWidget() {
               sm:bottom-24 sm:right-4
               sm:w-[360px] sm:max-w-[calc(100vw-2rem)]
               sm:h-[500px] sm:max-h-[calc(100vh-8rem)]
-              sm:rounded-2xl sm:shadow-2xl sm:border sm:border-slate-200"
+              sm:shadow-2xl sm:border sm:border-ink"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-3 sm:py-3 bg-slate-900 text-white sm:rounded-t-2xl shrink-0 safe-area-top">
+            <div className="flex items-center justify-between px-4 py-3 sm:py-3 bg-ink text-paper-light shrink-0 safe-area-top">
               <div>
-                <h3 className="font-semibold text-sm">{ct.title}</h3>
+                <h3 className="font-display text-sm font-bold uppercase tracking-wide">{ct.title}</h3>
                 <p className="text-xs text-slate-400">{ct.subtitle}</p>
               </div>
               <div className="flex items-center gap-2">
@@ -256,20 +292,28 @@ export function ChatWidget() {
                   className={`flex mb-3 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-[85%] sm:max-w-[80%] px-3 py-2.5 sm:py-2 rounded-2xl text-sm leading-relaxed ${
-                      msg.role === 'user'
-                        ? 'bg-[#F6C11F] text-slate-900 rounded-br-md'
-                        : 'bg-slate-100 text-slate-800 rounded-bl-md'
+                    className={`max-w-[85%] sm:max-w-[80%] px-3 py-2.5 sm:py-2 text-sm leading-relaxed ${
+                      msg.role === 'user' ? 'bg-signal text-ink' : 'bg-paper text-ink'
                     }`}
                   >
-                    {msg.text}
+                    <Linkified text={msg.text} />
+                    {msg.error && (
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        <a href={`tel:${SITE.phone}`} className="inline-flex items-center gap-1.5 bg-ink px-3 py-1.5 text-xs font-semibold text-paper-light">
+                          <Phone className="h-3.5 w-3.5" /> {SITE.phoneDisplay}
+                        </a>
+                        <a href={SITE.whatsapp} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 bg-[#25D366] px-3 py-1.5 text-xs font-semibold text-ink">
+                          WhatsApp
+                        </a>
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}
 
               {isLoading && (
                 <div className="flex justify-start mb-3">
-                  <div className="bg-slate-100 rounded-2xl rounded-bl-md px-4 py-3">
+                  <div className="bg-paper px-4 py-3">
                     <div className="flex gap-1.5">
                       <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
                       <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
@@ -283,7 +327,7 @@ export function ChatWidget() {
             </div>
 
             {/* Input — larger touch targets on mobile */}
-            <div className="px-3 py-3 border-t border-slate-200 shrink-0 safe-area-bottom">
+            <div className="px-3 py-3 border-t border-ink/20 shrink-0 safe-area-bottom">
               <div className="flex items-center gap-2">
                 <input
                   ref={inputRef}
@@ -294,12 +338,12 @@ export function ChatWidget() {
                   placeholder={ct.placeholder}
                   maxLength={MAX_MESSAGE_LENGTH}
                   disabled={isLoading || sessionLimitReached}
-                  className="flex-1 px-3 py-3 sm:py-2 text-base sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F6C11F]/50 focus:border-[#F6C11F] disabled:opacity-50 placeholder:text-slate-400"
+                  className="flex-1 px-3 py-3 sm:py-2 text-base sm:text-sm bg-paper-light border border-ink/30 focus:outline-none focus:ring-2 focus:ring-signal focus:border-ink disabled:opacity-50 placeholder:text-slate-400"
                 />
                 <button
                   onClick={sendMessage}
                   disabled={!input.trim() || isLoading || cooldown}
-                  className="p-3 sm:p-2 bg-[#F6C11F] text-slate-900 rounded-xl hover:bg-yellow-400 active:scale-95 transition-all disabled:opacity-40 disabled:hover:bg-[#F6C11F]"
+                  className="p-3 sm:p-2 bg-signal text-ink active:scale-95 transition-all disabled:opacity-40"
                   aria-label={ct.sendMessage}
                 >
                   <Send className="w-5 h-5 sm:w-4 sm:h-4" />
