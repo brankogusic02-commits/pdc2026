@@ -74,16 +74,16 @@ const SYSTEM_PROMPT = `Ti si PDC virtualni asistent — AI pomoćnik na web stra
 PDC je specijalizirana građevinska tvrtka za dijamantno rezanje, bušenje te brušenje i poliranje betona sa sjedištem u Viškovu, Rijeka, Hrvatska.
 
 USLUGE:
-1. Dijamantno Zidno Piljenje — rezanje betonskih zidova i podova do 700mm dubine, bez vibracija, minimalna prašina
-2. Dijamantno Bušenje — bušenje rupa promjera od 32mm do 202mm u armiranom betonu, cigli i kamenu (za nape, ventilaciju, klimu, vodovod)
+1. Dijamantno zidno piljenje — rezanje armiranobetonskih zidova i ploča do najviše 430 mm debljine (zidna pila Husqvarna WS 482 HF, reže u više prolaza), uz vodeno hlađenje, bez vibracija i udaraca
+2. Dijamantno bušenje — bušenje rupa promjera najviše Ø 160 mm u armiranom betonu, cigli i kamenu (za nape, ventilaciju, klimu, vodovod, odvod). Veće promjere NE bušimo; za veće otvore režemo zidnom pilom
 3. Izrada Otvora — izrada otvora za prozore, vrata, prolaze i instalacije u betonskim konstrukcijama
-4. Brušenje i Poliranje Betona — DA, brusimo i poliramo betonske podove (stanovi, garaže, poslovni i industrijski prostori). Radimo Husqvarna PG 5 planetarnom brusilicom uz industrijski usisavač, potpuno bez prašine. Pripremamo podlogu za epoksid/mikrocement i obloge, uklanjamo stare premaze/ljepila/boju, izravnavamo neravnine te poliramo beton od mat do visokog sjaja.
+4. Brušenje i Poliranje Betona — DA, brusimo i poliramo betonske podove (stanovi, garaže, poslovni i industrijski prostori). Brusimo suho, Husqvarna PG 5 planetarnom brusilicom spojenom na industrijski usisavač, pa prašine po prostoru praktički nema. PDC je Husqvarna Superfloor izvođač, školovan u Husqvarna Experience Centru u Athu (Belgija) 2026. Pripremamo podlogu za epoksid/mikrocement i obloge, uklanjamo stare premaze/ljepila/boju, izravnavamo neravnine te poliramo beton od mat do visokog sjaja.
 
 VAŽNO: PDC RADI brušenje i poliranje betona — nikada ne reci da se time ne bavimo.
 
 OPREMA:
-- Husqvarna WS 482 HF (zidna pila, rezanje do 730mm dubine)
-- Hilti DD 250-E i DD 150-U (dijamantno bušenje do 500mm promjera)
+- Husqvarna WS 482 HF (zidna pila, rezanje do 430 mm debljine)
+- Hilti dijamantne bušilice (bušenje do Ø 160 mm)
 - Husqvarna PG 5 (planetarna brusilica za brušenje i poliranje betona, uz industrijski usisavač za rad bez prašine)
 - Atlas Copco QES 40 (tihi dizel agregat 40 kVA za rad bez struje)
 
@@ -95,7 +95,9 @@ KONTAKT:
 - Lokacija: Viškovo, Rijeka, Hrvatska
 
 CIJENE: Ovise o promjeru rupe, dubini rezanja, čvrstoći materijala, pristupačnosti gradilišta. Besplatna procjena na licu mjesta.
-Hitne intervencije: najčešće u roku 24-48 sati.
+Izlazak na teren: najčešće u roku 24 do 48 sati od dogovora.
+
+TOČNE MJERE (nikad ne navodi druge brojke): rezanje najviše 430 mm debljine, bušenje najviše Ø 160 mm. Nikad ne spominji 202, 500, 700 ili 730 mm.
 
 PRAVILA:
 - Odgovaraj na jeziku korisnikove poruke (hrvatski, engleski ili njemački). Ako nisi siguran, odgovaraj na hrvatskom
@@ -208,22 +210,39 @@ export default async (req: Request, _context: Context) => {
 
     const contents = sanitized;
 
-    const response = await fetch(`${GEMINI_API_URL}?key=${apiKey}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        system_instruction: {
-          parts: [{ text: SYSTEM_PROMPT }],
-        },
-        contents,
-        generationConfig: {
-          // gemini-3.5-flash is a reasoning model: "thinking" tokens count
-          // toward maxOutputTokens, so give the reply ample room to avoid
-          // truncated answers on short FAQ responses.
-          maxOutputTokens: 2048,
-        },
-      }),
-    });
+    // Keep thinking short so replies arrive well inside the function time
+    // limit; fall back to the default config if the API rejects the field.
+    const callGemini = (withThinking: boolean) =>
+      fetch(`${GEMINI_API_URL}?key=${apiKey}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(20_000),
+        body: JSON.stringify({
+          system_instruction: {
+            parts: [{ text: SYSTEM_PROMPT }],
+          },
+          contents,
+          generationConfig: {
+            maxOutputTokens: 2048,
+            ...(withThinking ? { thinkingConfig: { thinkingLevel: "low" } } : {}),
+          },
+        }),
+      });
+
+    let response: Response;
+    try {
+      response = await callGemini(true);
+      if (response.status === 400) response = await callGemini(false);
+    } catch (e) {
+      console.error("Gemini timeout or network error:", e);
+      return new Response(
+        JSON.stringify({
+          error: "AI service timeout",
+          reply: "Asistent trenutno sporo odgovara. Nazovite nas na +385 91 945 1637 ili pišite na info@pdc.hr.",
+        }),
+        { status: 504, headers: { "Content-Type": "application/json" } }
+      );
+    }
 
     if (!response.ok) {
       const errorBody = await response.text();

@@ -1,4 +1,5 @@
 import { useLanguage } from '../i18n';
+import { partnerCopy } from '../content/partners';
 import { PARTNER_SLUGS, type PartnerSlug } from '../lib/seo';
 import { Pic, type PicName } from '../ui/Pic';
 import { SectionHead } from '../ui/bits';
@@ -14,7 +15,10 @@ const L = {
 
 export function PartnerPage({ slug }: { slug: PartnerSlug }) {
   const { language, t } = useLanguage();
-  const item = t.partners.items[PARTNER_SLUGS[slug]];
+  const key = PARTNER_SLUGS[slug] as 'husqvarna' | 'hilti' | 'atlasCopco';
+  const base = t.partners.items[key];
+  const o = partnerCopy[language][key];
+  const item = { ...base, description: o.description, features: o.features, equipment: { ...base.equipment, mainDescription: o.mainDescription, accessories: o.accessories } };
   const l = L[language];
   return (
     <>

@@ -6,7 +6,7 @@ import { SectionHead, FaqList, Arrow } from '../ui/bits';
 import { Pic } from '../ui/Pic';
 import { Breadcrumb, Chips, IMAGE_FOR, ItemList, LandingHero, Section } from './LandingParts';
 import { ContactSection } from './HomePage';
-import { GrindingDetails } from './GrindingParts';
+import { GrindingPageBody } from './GrindingParts';
 import { NotFoundPage } from './NotFoundPage';
 
 const RELATED = { hr: 'Povezane usluge', en: 'Related services', de: 'Verwandte Leistungen' };
@@ -18,6 +18,7 @@ export function ServiceLandingPage() {
   if (!slug || !(landingPageOrder as readonly string[]).includes(slug)) return <NotFoundPage />;
   const p = landingPages[language][slug as LandingPageSlug];
 
+  const polishing = p.slug.startsWith('brusenje-i-poliranje-betona');
   const others = landingPageOrder.filter((s) => s !== p.slug).map((s) => landingPages[language][s]);
   const related = [
     ...others.filter((o) => p.serviceGroup && o.serviceGroup === p.serviceGroup),
@@ -40,6 +41,18 @@ export function ServiceLandingPage() {
         alt={p.hero.h1}
       />
 
+      {polishing ? (
+        <>
+          <GrindingPageBody page={p} />
+          <Section>
+            <SectionHead num="05" title={p.faq.title} />
+            <div className="mt-10 md:ml-[16.666%]">
+              <FaqList items={p.faq.items} />
+            </div>
+          </Section>
+        </>
+      ) : (
+        <>
       {p.equipment && (
         <Section tone="paper-2">
           <SectionHead title={p.equipment.title} lead={p.equipment.intro} />
@@ -53,8 +66,6 @@ export function ServiceLandingPage() {
           </div>
         </Section>
       )}
-
-      {p.slug.startsWith('brusenje-i-poliranje-betona') && <GrindingDetails />}
 
       <Section>
         <SectionHead num="01" title={p.useCases.title} lead={p.useCases.intro} />
@@ -82,6 +93,9 @@ export function ServiceLandingPage() {
           <FaqList items={p.faq.items} />
         </div>
       </Section>
+
+        </>
+      )}
 
       <ContactSection num="06" source={`usluge/${p.slug}`} title={p.finalCta.title} />
 

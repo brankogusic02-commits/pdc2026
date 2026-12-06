@@ -4,19 +4,19 @@ import type { Language } from '../i18n/translations';
 // equipment pages (WS 482 HF 430 mm, DD 250-E / DD 150-U, max Ø 160 mm, QES 40 67 dB).
 
 const hr = {
-  nav: { services: 'Usluge', contractors: 'Za izvođače', gallery: 'Galerija', contact: 'Kontakt', call: 'Nazovite' },
+  nav: { services: 'Usluge', contractors: 'Za izvođače', gallery: 'Oprema', contact: 'Kontakt', call: 'Nazovite' },
   hero: {
     kicker: 'Dijamantno rezanje · bušenje · brušenje betona',
     titleA: 'Dijamantno rezanje, bušenje',
     titleB: 'i brušenje betona',
     lead:
-      'Otvori za vrata i prozore, rupe za napu i instalacije, brušeni i polirani betonski podovi. Dijamantnim alatom, bez udaraca u konstrukciju i bez prašine po stanu. Rijeka, Opatija, Krk i cijeli Kvarner.',
+      'Otvori za vrata i prozore, rupe za napu i instalacije, brušeni i polirani betonski podovi. Dijamantnim alatom, bez udaraca u konstrukciju i bez oblaka prašine po stanu. Rijeka, Opatija, Krk i cijeli Kvarner.',
     call: 'Nazovite',
     whatsapp: 'Pošaljite fotografiju na WhatsApp',
     note: 'Besplatna procjena · odgovor isti dan',
   },
   facts: [
-    { value: '430', unit: 'mm', label: 'dubina reza zidnom pilom u jednom prolazu' },
+    { value: '430', unit: 'mm', label: 'najveća dubina reza zidnom pilom' },
     { value: 'Ø 160', unit: 'mm', label: 'najveći promjer dijamantnog bušenja' },
     { value: '24–48', unit: 'h', label: 'izlazak na teren za hitne radove' },
     { value: '15+', unit: 'god.', label: 'iskustva s armiranim betonom' },
@@ -89,6 +89,8 @@ const hr = {
     service: 'Što treba',
     serviceOptions: ['Rezanje betona', 'Bušenje rupa', 'Izrada otvora', 'Brušenje / poliranje', 'Nešto drugo'],
     message: 'Opis posla (debljina zida, mjere, kat...)',
+    messageGrinding: 'Opis posla (kvadratura, stanje poda, željeni izgled...)',
+    servicePick: 'Odaberite…',
     photo: 'Fotografija (nije obavezno)',
     submit: 'Pošalji upit',
     sending: 'Šaljem…',
@@ -102,19 +104,19 @@ const hr = {
 type HomeCopy = typeof hr;
 
 const en: HomeCopy = {
-  nav: { services: 'Services', contractors: 'Contractors', gallery: 'Gallery', contact: 'Contact', call: 'Call' },
+  nav: { services: 'Services', contractors: 'Contractors', gallery: 'Equipment', contact: 'Contact', call: 'Call' },
   hero: {
     kicker: 'Diamond cutting · core drilling · concrete grinding',
     titleA: 'Diamond concrete cutting,',
     titleB: 'drilling and grinding',
     lead:
-      'Openings for doors and windows, holes for extractor hoods and services, ground and polished concrete floors. Diamond tools, no impact on the structure, no dust in your home. Rijeka, Opatija, Krk and all of Kvarner.',
+      'Openings for doors and windows, holes for extractor hoods and services, ground and polished concrete floors. Diamond tools, no impact on the structure, no dust cloud in your home. Rijeka, Opatija, Krk and all of Kvarner.',
     call: 'Call',
     whatsapp: 'Send a photo on WhatsApp',
     note: 'Free estimate · same-day reply',
   },
   facts: [
-    { value: '430', unit: 'mm', label: 'wall saw cutting depth in one pass' },
+    { value: '430', unit: 'mm', label: 'max. wall saw cutting depth' },
     { value: 'Ø 160', unit: 'mm', label: 'largest core drilling diameter' },
     { value: '24–48', unit: 'h', label: 'on site for urgent jobs' },
     { value: '15+', unit: 'yrs', label: 'working with reinforced concrete' },
@@ -187,6 +189,8 @@ const en: HomeCopy = {
     service: 'What you need',
     serviceOptions: ['Concrete cutting', 'Drilling holes', 'New opening', 'Grinding / polishing', 'Something else'],
     message: 'Describe the job (wall thickness, size, floor...)',
+    messageGrinding: 'Describe the job (floor area, condition, desired look...)',
+    servicePick: 'Choose…',
     photo: 'Photo (optional)',
     submit: 'Send enquiry',
     sending: 'Sending…',
@@ -199,7 +203,7 @@ const en: HomeCopy = {
 
 const de: HomeCopy = {
   ...en,
-  nav: { services: 'Leistungen', contractors: 'Für Bauunternehmen', gallery: 'Galerie', contact: 'Kontakt', call: 'Anrufen' },
+  nav: { services: 'Leistungen', contractors: 'Für Bauunternehmen', gallery: 'Ausrüstung', contact: 'Kontakt', call: 'Anrufen' },
   hero: {
     kicker: 'Diamantschneiden · Kernbohrung · Betonschleifen',
     titleA: 'Diamant-Betonschneiden,',
@@ -211,7 +215,7 @@ const de: HomeCopy = {
     note: 'Kostenlose Einschätzung · Antwort am selben Tag',
   },
   facts: [
-    { value: '430', unit: 'mm', label: 'Schnitttiefe der Wandsäge in einem Durchgang' },
+    { value: '430', unit: 'mm', label: 'max. Schnitttiefe der Wandsäge' },
     { value: 'Ø 160', unit: 'mm', label: 'größter Kernbohrdurchmesser' },
     { value: '24–48', unit: 'h', label: 'vor Ort bei dringenden Aufträgen' },
     { value: '15+', unit: 'J.', label: 'Erfahrung mit Stahlbeton' },
@@ -246,7 +250,7 @@ const de: HomeCopy = {
   area: { ...en.area, title: 'Einsatzgebiet', lead: 'Unser Sitz ist in Viškovo, daher sind wir in Rijeka und Umgebung am schnellsten. Größere Projekte in ganz Kroatien.' },
   faq: { num: '07', title: 'Häufige Fragen' },
   contact: { ...en.contact, title: 'Anfrage senden', lead: 'Am schnellsten per Telefon oder WhatsApp. Oder füllen Sie das Formular aus, wir antworten am selben Arbeitstag.', phone: 'Telefon', email: 'E-Mail', address: 'Adresse', hours: 'Arbeitszeit', hoursValue: 'Mo–Fr 07–17 Uhr, dringende Fälle auch außerhalb' },
-  form: { ...en.form, name: 'Name', phone: 'Telefon', email: 'E-Mail', location: 'Ort der Arbeiten', service: 'Was wird benötigt', serviceOptions: ['Betonschneiden', 'Bohrungen', 'Neue Öffnung', 'Schleifen / Polieren', 'Etwas anderes'], message: 'Beschreibung (Wandstärke, Maße, Stockwerk...)', photo: 'Foto (optional)', submit: 'Anfrage senden', sending: 'Wird gesendet…', ok: 'Danke! Ihre Anfrage ist angekommen, wir melden uns heute oder am nächsten Arbeitstag.', err: 'Senden fehlgeschlagen. Rufen Sie uns an:', privacy: 'Ihre Daten nutzen wir nur zur Beantwortung dieser Anfrage.' },
+  form: { ...en.form, name: 'Name', phone: 'Telefon', email: 'E-Mail', location: 'Ort der Arbeiten', service: 'Was wird benötigt', serviceOptions: ['Betonschneiden', 'Bohrungen', 'Neue Öffnung', 'Schleifen / Polieren', 'Etwas anderes'], message: 'Beschreibung (Wandstärke, Maße, Stockwerk...)', messageGrinding: 'Beschreibung (Fläche, Zustand des Bodens, gewünschte Optik...)', servicePick: 'Bitte wählen…', photo: 'Foto (optional)', submit: 'Anfrage senden', sending: 'Wird gesendet…', ok: 'Danke! Ihre Anfrage ist angekommen, wir melden uns heute oder am nächsten Arbeitstag.', err: 'Senden fehlgeschlagen. Rufen Sie uns an:', privacy: 'Ihre Daten nutzen wir nur zur Beantwortung dieser Anfrage.' },
   footer: { services: 'Leistungen', contractors: 'Für Bauunternehmen', company: 'PDC', rights: 'Alle Rechte vorbehalten.' },
 };
 

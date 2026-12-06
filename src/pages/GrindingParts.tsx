@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../i18n';
 import { grindingCopy } from '../content/grinding';
-import { proofCopy, ECO_DATA } from '../content/grindingProof';
+import { proofCopy, ECO_DATA, CITY_NOTES } from '../content/grindingProof';
+import type { LandingPageContent } from './landingPagesData';
+import { IMAGE_FOR, ItemList } from './LandingParts';
 import { SITE } from '../site';
 import { Pic } from '../ui/Pic';
 import { Arrow, PhoneIcon, SectionHead } from '../ui/bits';
@@ -96,6 +98,20 @@ function Meter({ n, label }: { n: number; label: string }) {
   );
 }
 
+function TrainedBadge() {
+  const { language } = useLanguage();
+  const p = proofCopy[language];
+  return (
+    <div className="flex items-start gap-4 border-l-4 border-signal bg-ink px-5 py-4 text-paper-light">
+      <span className="label mt-1 shrink-0 text-signal">✓</span>
+      <div>
+        <div className="font-bold">{p.trainedTitle}</div>
+        <div className="mt-1 text-sm text-paper-3">{p.trainedText}</div>
+      </div>
+    </div>
+  );
+}
+
 /** Homepage feature: before/after, benefits, key numbers, eco chart. */
 export function GrindingFeature() {
   const { language } = useLanguage();
@@ -107,6 +123,9 @@ export function GrindingFeature() {
         <div className="wrap">
           <SectionHead num={g.num} title={g.title} lead={g.lead} />
           <p className="label mt-6 text-ink-mute md:ml-[16.666%]">{g.kicker}</p>
+          <div className="mt-6 md:ml-[16.666%] lg:max-w-3xl">
+            <TrainedBadge />
+          </div>
           <div className="mt-10 md:ml-[16.666%]">
             <BeforeAfter />
           </div>
@@ -156,21 +175,29 @@ export function GrindingFeature() {
   );
 }
 
-/** Extra detail for the grinding & polishing service pages. */
-export function GrindingDetails() {
+/** Body of the grinding & polishing service pages (between hero and FAQ). */
+export function GrindingPageBody({ page }: { page: LandingPageContent }) {
   const { language } = useLanguage();
   const g = grindingCopy[language];
   const p = proofCopy[language];
+  const city = page.slug.replace('brusenje-i-poliranje-betona-', '');
+  const note = CITY_NOTES[city]?.[language];
   return (
     <>
       <section className="py-20 md:py-28">
         <div className="wrap">
-          <SectionHead title={g.finishTitle} lead={g.finishLead} />
+          <SectionHead num="01" title={note?.title ?? page.useCases.title} lead={note?.text ?? page.useCases.intro} />
+          <ItemList items={page.useCases.items} />
+        </div>
+      </section>
+
+      <section className="bg-paper-2 py-20 md:py-28">
+        <div className="wrap">
+          <SectionHead num="02" title={g.finishTitle} lead={g.finishLead} />
+          <div className="mt-8 md:ml-[16.666%] lg:max-w-3xl">
+            <TrainedBadge />
+          </div>
           <div className="mt-12 grid gap-10 md:ml-[16.666%] lg:grid-cols-2">
-            <figure>
-              <Pic name="sf-finishes" sizes="(min-width: 1024px) 40vw, 100vw" alt={p.finishesCaption} className="w-full" />
-              <figcaption className="mt-3 text-sm text-ink-mute">{p.finishesCaption} {p.credit}</figcaption>
-            </figure>
             <ul className="border-b border-ink">
               {g.finishes.map((f) => (
                 <li key={f.name} className="border-t border-ink py-5">
@@ -183,72 +210,74 @@ export function GrindingDetails() {
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="mt-16 md:ml-[16.666%]">
             <BeforeAfter />
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-paper-2 py-20 md:py-28">
-        <div className="wrap">
-          <SectionHead title={g.stepsTitle} />
-          <ol className="mt-12 grid gap-px border border-ink bg-ink sm:grid-cols-2 lg:grid-cols-5 md:ml-[16.666%]">
-            {g.steps.map((s, i) => (
-              <li key={s.t} className="bg-paper-2 p-6">
-                <span className="label text-ink-mute">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="mt-3 text-lg font-bold">{s.t}</h3>
-                <p className="mt-2 text-ink-3">{s.d}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-16 grid gap-10 md:ml-[16.666%] lg:grid-cols-2">
-            <div>
-              <h3 className="display-md text-3xl">{p.standardsTitle}</h3>
-              <ul className="mt-6 border-b border-ink">
-                {p.standards.map((s) => (
-                  <li key={s.t} className="grid gap-1 border-t border-ink py-4 sm:grid-cols-3 sm:gap-4">
-                    <span className="font-bold">{s.t}</span>
-                    <span className="text-ink-3 sm:col-span-2">{s.d}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-3 text-sm text-ink-mute">{p.credit}</p>
-            </div>
-            <div>
-              <h3 className="display-md text-3xl">{p.maintenanceTitle}</h3>
-              <p className="mt-6 text-lg leading-relaxed text-ink-3">{p.maintenance}</p>
-              <ul className="mt-8 grid grid-cols-1 gap-px border border-ink bg-ink">
-                {p.stats.map((s) => (
-                  <li key={s.v} className="flex items-baseline gap-4 bg-signal px-5 py-4">
-                    <span className="display shrink-0 whitespace-nowrap text-3xl">{s.v}</span>
-                    <span className="text-ink-2">{s.l}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-ink py-20 text-paper-light md:py-28">
-        <div className="wrap">
-          <SectionHead dark title={p.ecoTitle} lead={p.ecoLead} />
-          <div className="mt-12 md:ml-[16.666%] lg:max-w-3xl">
-            <EcoChart dark />
           </div>
         </div>
       </section>
 
       <section className="py-20 md:py-28">
         <div className="wrap">
-          <SectionHead title={p.galleryTitle} />
-          <div className="mt-12 grid gap-4 md:ml-[16.666%] md:grid-cols-3">
-            {p.gallery.map((x) => (
-              <Pic key={x.img} name={x.img as 'sf-home'} sizes="(min-width: 768px) 28vw, 100vw" alt={x.alt} className="aspect-[4/5] w-full object-cover" />
+          <SectionHead num="03" title={g.stepsTitle} />
+          <ol className="mt-12 grid gap-px border border-ink bg-ink sm:grid-cols-2 lg:grid-cols-5 md:ml-[16.666%]">
+            {g.steps.map((st, i) => (
+              <li key={st.t} className="bg-paper p-6">
+                <span className="label text-ink-mute">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="mt-3 text-lg font-bold">{st.t}</h3>
+                <p className="mt-2 text-ink-3">{st.d}</p>
+              </li>
             ))}
+          </ol>
+          {page.equipment && (
+            <div className="mt-16 grid gap-10 md:ml-[16.666%] lg:grid-cols-2">
+              <div>
+                <h3 className="display-md text-3xl">{page.equipment.title}</h3>
+                <p className="mt-4 text-lg leading-relaxed text-ink-3">{page.equipment.intro}</p>
+                <h3 className="display-md mt-10 text-3xl">{p.maintenanceTitle}</h3>
+                <p className="mt-4 text-lg leading-relaxed text-ink-3">{p.maintenance}</p>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                {page.equipment.items.map((it) => (
+                  <figure key={it.caption}>
+                    <Pic name={IMAGE_FOR[it.imageKey]} alt={it.alt} sizes="(min-width: 1024px) 20vw, 50vw" className="aspect-square w-full bg-paper-light object-contain p-3" />
+                    <figcaption className="mt-2 text-sm text-ink-3">{it.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="bg-ink py-20 text-paper-light md:py-28">
+        <div className="wrap">
+          <SectionHead dark num="04" title={p.standardsTitle} lead={p.standardsNote} />
+          <div className="mt-12 grid gap-12 md:ml-[16.666%] lg:grid-cols-2">
+            <div>
+              <ul className="border-b border-line-dark">
+                {p.standards.map((st) => (
+                  <li key={st.t} className="grid gap-1 border-t border-line-dark py-4 sm:grid-cols-3 sm:gap-4">
+                    <span className="font-bold">{st.t}</span>
+                    <span className="text-paper-3 sm:col-span-2">{st.d}</span>
+                  </li>
+                ))}
+              </ul>
+              <ul className="mt-8 grid gap-px border border-signal bg-signal">
+                {p.stats.slice(0, 2).map((st) => (
+                  <li key={st.v} className="flex items-baseline gap-4 bg-ink px-5 py-4">
+                    <span className="display shrink-0 whitespace-nowrap text-3xl text-signal">{st.v}</span>
+                    <span className="text-paper-3">{st.l}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="display-md text-3xl">{p.ecoTitle}</h3>
+              <p className="mt-4 text-paper-3">{p.ecoLead}</p>
+              <div className="mt-8">
+                <EcoChart dark />
+              </div>
+            </div>
           </div>
-          <p className="mt-3 text-sm text-ink-mute md:ml-[16.666%]">{p.credit}</p>
         </div>
       </section>
     </>

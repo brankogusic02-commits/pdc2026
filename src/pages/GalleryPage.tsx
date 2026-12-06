@@ -30,16 +30,16 @@ const gallery: GalleryItem[] = [
     src: '/images/gallery/bs-980110.jpg',
     aspect: 'landscape',
     hr: {
-      title: 'Profesionalna dijamantna oprema u punom sastavu',
+      title: 'Dijamantna tehnika za beton',
       description:
-        'Kompletan set dijamantne tehnike koji koristimo na gradilištima u Rijeci i Kvarneru – zidne pile, ručne rezačice i sustavi za dijamantno bušenje renomiranih proizvođača.',
-      alt: 'Kompletan set profesionalne dijamantne opreme PDC-a u industrijskom prostoru',
+        'Zidne pile, ručne rezačice i bušilice za dijamantno rezanje i bušenje betona. Ovom vrstom opreme radimo na gradilištima u Rijeci i na Kvarneru. Foto: Husqvarna.',
+      alt: 'Zidne pile, ručne rezačice i bušilice za dijamantno rezanje betona',
     },
     en: {
-      title: 'Full professional diamond equipment lineup',
+      title: 'Diamond equipment for concrete',
       description:
-        'Complete set of diamond tools we use on construction sites in Rijeka and Kvarner – wall saws, handheld cutters and diamond drilling systems from top manufacturers.',
-      alt: 'Full set of PDC professional diamond equipment in an industrial space',
+        'Wall saws, handheld cutters and drills for diamond cutting and drilling of concrete. This is the kind of equipment we use on sites in Rijeka and Kvarner. Photo: Husqvarna.',
+      alt: 'Wall saws, handheld cutters and drills for diamond concrete cutting',
     },
   },
   {
@@ -47,16 +47,16 @@ const gallery: GalleryItem[] = [
     src: '/images/gallery/gq-741228.jpg',
     aspect: 'landscape',
     hr: {
-      title: 'Priprema sustava za dijamantno bušenje',
+      title: 'Dijamantna bušilica na stalku',
       description:
-        'Operater postavlja dijamantnu bušilicu prije bušenja velikih profila u armiranom betonu. Radimo s vodenim hlađenjem i aktivnom kontrolom momenta, prema projektnoj dokumentaciji.',
-      alt: 'PDC operater priprema profesionalni sustav za dijamantno bušenje armiranog betona',
+        'Bušilica se pričvrsti na stalak, pa rupa ide ravno i točno na mjesto. Bušimo do Ø 160 mm, uz vodeno hlađenje. Foto: proizvođač opreme.',
+      alt: 'Dijamantna bušilica na stalku za bušenje armiranog betona',
     },
     en: {
-      title: 'Diamond drilling system setup',
+      title: 'Stand-mounted diamond drill',
       description:
-        'Operator setting up the diamond drill before drilling large diameters in reinforced concrete. We work with water cooling and active torque control, per project documentation.',
-      alt: 'PDC operator preparing a professional diamond drilling system for reinforced concrete',
+        'The drill is fixed to a stand so the hole runs straight and exactly where it should. We drill up to Ø 160 mm, with water cooling. Photo: equipment manufacturer.',
+      alt: 'Stand-mounted diamond drill for reinforced concrete',
     },
   },
   {
@@ -64,16 +64,16 @@ const gallery: GalleryItem[] = [
     src: '/images/gallery/rb-128844.jpg',
     aspect: 'landscape',
     hr: {
-      title: 'Mobilna podna pila na gradilištu',
+      title: 'Podna pila za betonske ploče',
       description:
-        'Profesionalna podna pila za rezanje debljih betonskih ploča i industrijskih podova. Mobilni sustav za kontrolirane rezove u podzemnim garažama, halama i tehničkim prostorima.',
-      alt: 'Operater sa profesionalnom podnom pilom u podzemnoj garaži',
+        'Podna pila reže betonske ploče i podove odozgo, npr. za kanale i dilatacije u garažama i halama. Foto: Husqvarna.',
+      alt: 'Podna pila za rezanje betonskog poda u garaži',
     },
     en: {
-      title: 'Mobile floor saw on site',
+      title: 'Floor saw for concrete slabs',
       description:
-        'Professional floor saw for cutting thick concrete slabs and industrial floors. A mobile system for controlled cuts in underground garages, halls and technical spaces.',
-      alt: 'Operator with a professional floor saw in an underground garage',
+        'A floor saw cuts slabs and floors from above, for example trenches and joints in garages and halls. Photo: Husqvarna.',
+      alt: 'Floor saw cutting a concrete floor in a garage',
     },
   },
   {
@@ -81,15 +81,15 @@ const gallery: GalleryItem[] = [
     src: '/images/gallery/ut-737323.jpg',
     aspect: 'portrait',
     hr: {
-      title: 'Čisti otvor u armiranom betonu nakon dijamantnog rezanja',
+      title: 'Otvor izrezan zidnom pilom',
       description:
-        'Pravokutan otvor izveden dijamantnom zidnom pilom u armiranom betonu. Precizna izvedba bez udarnih vibracija i bez oštećenja okolne konstrukcije – spreman za ugradnju stolarije.',
+        'Ovako izgleda otvor izrezan dijamantnom zidnom pilom: ravni rubovi, bez udaraca u ostatak zida, spreman za ugradnju stolarije. Foto: Husqvarna.',
       alt: 'Čist pravokutni otvor u armiranobetonskom zidu s dijamantnom zidnom pilom u pozadini',
     },
     en: {
-      title: 'Clean opening in reinforced concrete after diamond cutting',
+      title: 'Opening cut with a wall saw',
       description:
-        'Rectangular opening executed with a diamond wall saw in reinforced concrete. Precise execution without impact vibrations or damage to the surrounding structure – ready for carpentry installation.',
+        'This is what an opening cut with a diamond wall saw looks like: straight edges, no impact on the rest of the wall, ready for the frame. Photo: Husqvarna.',
       alt: 'Clean rectangular opening in a reinforced concrete wall with a diamond wall saw in the background',
     },
   },
@@ -98,16 +98,16 @@ const gallery: GalleryItem[] = [
     src: '/images/gallery/yt-174526.jpg',
     aspect: 'landscape',
     hr: {
-      title: 'Zidna pila na tračnom vodećem sustavu',
+      title: 'Zidna pila na tračnici',
       description:
-        'Postavljanje zidne pile na tračnicu prije rezanja armirane ploče. Tračni vodeći sustav omogućuje milimetarsku preciznost i potpuno ravne, čiste rezove u debelom betonu.',
-      alt: 'Operater postavlja profesionalnu zidnu pilu na tračni vodeći sustav za rezanje betona',
+        'Pila se vodi po tračnici pričvršćenoj na zid, pa je rez ravan. Režemo do 430 mm debljine, u više prolaza. Foto: Husqvarna.',
+      alt: 'Zidna pila na tračnici za rezanje betona',
     },
     en: {
-      title: 'Wall saw on a track guide system',
+      title: 'Wall saw on a track',
       description:
-        'Setting up the wall saw on its track before cutting a reinforced slab. The track guide system enables millimeter precision and perfectly straight, clean cuts in thick concrete.',
-      alt: 'Operator setting up a professional wall saw on a track guide system for concrete cutting',
+        'The saw runs on a track fixed to the wall, so the cut is straight. We cut up to 430 mm thick, in several passes. Photo: Husqvarna.',
+      alt: 'Wall saw on a track for concrete cutting',
     },
   },
   {
@@ -159,9 +159,9 @@ const PIC: Record<string, PicName> = {
 };
 
 const COPY = {
-  hr: { title: 'Galerija', lead: 'Oprema kojom radimo i prizori s gradilišta.' },
-  en: { title: 'Gallery', lead: 'The equipment we use and scenes from site.' },
-  de: { title: 'Galerie', lead: 'Unsere Ausrüstung und Eindrücke von der Baustelle.' },
+  hr: { title: 'Oprema', lead: 'Strojevi i alat kojima režemo, bušimo i brusimo beton. Fotografije su od proizvođača opreme, ne s naših gradilišta.' },
+  en: { title: 'Equipment', lead: 'The machines and tools we use to cut, drill and grind concrete. Photos are from the equipment makers, not from our sites.' },
+  de: { title: 'Ausrüstung', lead: 'Maschinen und Werkzeuge, mit denen wir Beton schneiden, bohren und schleifen. Die Fotos stammen von den Herstellern, nicht von unseren Baustellen.' },
 };
 
 export function GalleryPage() {

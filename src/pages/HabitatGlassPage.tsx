@@ -1,4 +1,5 @@
 import { useLanguage } from '../i18n';
+import { partnerCopy } from '../content/partners';
 import { SectionHead } from '../ui/bits';
 import { Breadcrumb, Section } from './LandingParts';
 import { ContactSection } from './HomePage';
@@ -14,7 +15,9 @@ const IMGS: [string, number, number][] = [
 
 export function HabitatGlassPage() {
   const { language, t } = useLanguage();
-  const d = t.partners.items.habitatGlass;
+  const o = partnerCopy[language].habitatGlass;
+  const base = t.partners.items.habitatGlass;
+  const d = { ...base, hero: { ...base.hero, subtitle: o.subtitle }, intro: o.intro, portfolioTitle: o.portfolioTitle };
   const hr = language === 'hr';
   return (
     <>
@@ -41,7 +44,7 @@ export function HabitatGlassPage() {
         </ul>
       </Section>
       <Section>
-        <SectionHead title={d.portfolioTitle} />
+        <SectionHead title={d.portfolioTitle} lead={o.portfolioNote} />
         <table className="mt-10 w-full text-left md:ml-[16.666%] md:w-5/6">
           <tbody>
             {d.portfolio.map((p: { project: string; location: string }) => (
