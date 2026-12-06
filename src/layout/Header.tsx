@@ -4,24 +4,24 @@ import { useLanguage } from '../i18n';
 import type { Language } from '../i18n/translations';
 import { homeCopy } from '../content/home';
 import { SITE } from '../site';
-import { PhoneIcon } from '../ui/bits';
+import { Arrow, PhoneIcon } from '../ui/bits';
 
 const LANGS: Language[] = ['hr', 'en', 'de'];
 
 export function LangSwitch({ dark }: { dark?: boolean }) {
   const { language, setLanguage } = useLanguage();
   return (
-    <div className="label flex items-center gap-1" role="group" aria-label="Jezik / Language">
+    <div className="flex items-center gap-1" role="group" aria-label="Jezik / Language">
       {LANGS.map((l) => (
         <button
           key={l}
           type="button"
           onClick={() => setLanguage(l)}
           aria-pressed={language === l}
-          className={`px-1.5 py-1 ${
+          className={`tag min-h-[32px] min-w-[36px] justify-center text-base ${
             language === l
-              ? dark ? 'text-paper-light underline decoration-signal decoration-2 underline-offset-4' : 'text-ink underline decoration-signal decoration-2 underline-offset-4'
-              : dark ? 'text-ink-soft hover:text-paper-light' : 'text-ink-mute hover:text-ink'
+              ? dark ? 'bg-white text-plava' : 'bg-plava text-white'
+              : dark ? 'text-white hover:bg-white/15' : 'text-ink-3 hover:bg-paper'
           }`}
         >
           {l.toUpperCase()}
@@ -48,7 +48,7 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/15 bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
+    <header className="sticky top-0 z-40 border-b-[3px] border-plava bg-white">
       <div className="wrap flex h-16 items-center justify-between gap-6 md:h-[72px]">
         <Link to="/" className="shrink-0" aria-label="PDC – naslovnica">
           <picture>
@@ -57,9 +57,18 @@ export function Header() {
           </picture>
         </Link>
 
-        <nav className="hidden items-center gap-6 xl:gap-8 lg:flex" aria-label="Glavna navigacija">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Glavna navigacija">
           {links.map((l) => (
-            <NavLink key={l.to} to={l.to} className="text-[15px] font-medium text-ink-3 hover:text-ink">
+            <NavLink
+              key={l.to}
+              to={l.to}
+              end
+              className={({ isActive }) =>
+                `rounded-tag px-3 py-2 font-cond text-[20px] font-semibold leading-none ${
+                  isActive && !l.to.includes('#') ? 'bg-plava text-white' : 'text-ink hover:bg-plava-wash'
+                }`
+              }
+            >
               {l.label}
             </NavLink>
           ))}
@@ -69,36 +78,38 @@ export function Header() {
           <div className="hidden sm:block">
             <LangSwitch />
           </div>
-          <a href={`tel:${SITE.phone}`} data-track="header" className="btn-signal hidden min-h-[44px] md:inline-flex">
+          <a href={`tel:${SITE.phone}`} data-track="header" className="btn-signal hidden min-h-[46px] px-4 md:inline-flex">
             <PhoneIcon />
-            <span className="font-mono text-sm tracking-tight">{SITE.phoneDisplay}</span>
+            <span>{SITE.phoneDisplay}</span>
           </a>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-tag lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label="Izbornik"
             onClick={() => setOpen((v) => !v)}
           >
-            <span className="relative block h-3 w-6">
-              <span className={`absolute left-0 top-0 h-0.5 w-6 bg-ink transition ${open ? 'translate-y-[5px] rotate-45' : ''}`} />
-              <span className={`absolute bottom-0 left-0 h-0.5 w-6 bg-ink transition ${open ? '-translate-y-[5px] -rotate-45' : ''}`} />
+            <span className="relative block h-[18px] w-7">
+              <span className={`absolute left-0 top-0 h-[3px] w-7 bg-ink transition-transform ${open ? 'translate-y-[7.5px] rotate-45' : ''}`} />
+              <span className={`absolute left-0 top-[7.5px] h-[3px] w-7 bg-ink ${open ? 'opacity-0' : ''}`} />
+              <span className={`absolute bottom-0 left-0 h-[3px] w-7 bg-ink transition-transform ${open ? '-translate-y-[7.5px] -rotate-45' : ''}`} />
             </span>
           </button>
         </div>
       </div>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-ink/15 bg-paper lg:hidden">
-          <nav className="wrap flex flex-col py-2" aria-label="Mobilna navigacija">
+        <div id="mobile-menu" className="on-blue max-h-[calc(100vh-4rem)] overflow-y-auto bg-plava text-white lg:hidden">
+          <nav className="wrap flex flex-col pb-3 pt-1" aria-label="Mobilna navigacija">
             {links.map((l) => (
-              <Link key={l.to} to={l.to} className="border-b border-line py-4 text-xl font-semibold" onClick={() => setOpen(false)}>
+              <Link key={l.to} to={l.to} className="flex items-center justify-between border-b-2 border-white/30 py-4 font-cond text-[26px] font-bold leading-none" onClick={() => setOpen(false)}>
                 {l.label}
+                <Arrow className="h-4 w-5" />
               </Link>
             ))}
             <div className="py-4">
-              <LangSwitch />
+              <LangSwitch dark />
             </div>
           </nav>
         </div>

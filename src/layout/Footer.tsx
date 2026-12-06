@@ -11,39 +11,43 @@ export function Footer() {
   const lp = landingPages[language];
   const b2b = b2bLandingPages[language];
   const year = new Date().getFullYear();
+  const link = 'inline-block py-1 hover:underline hover:decoration-2 hover:underline-offset-4';
 
   return (
-    <footer className="bg-ink pb-28 pt-16 text-paper-3 md:pb-12">
-      <div className="wrap">
-        <div className="grid gap-12 border-t border-line-dark pt-10 md:grid-cols-12">
+    <footer className="on-blue bg-plava-deep pb-28 text-plava-pale md:pb-12">
+      <div className="barrier" aria-hidden="true" />
+      <div className="wrap pt-12">
+        <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
-            <picture>
-              <source srcSet="/logo-light-240.webp" type="image/webp" />
-              <img src="/logo-light-240.png" width={240} height={120} alt="PDC" className="h-10 w-auto" loading="lazy" />
-            </picture>
-            <p className="mt-5 max-w-xs text-sm leading-relaxed">
+            <span className="inline-block rounded-tag bg-white px-3 py-2">
+              <picture>
+                <source srcSet="/logo-240.webp" type="image/webp" />
+                <img src="/logo-240.png" width={240} height={120} alt="PDC" className="h-9 w-auto" loading="lazy" />
+              </picture>
+            </span>
+            <p className="mt-5 max-w-xs leading-relaxed">
               {SITE.legalName}
               <br />
               {SITE.address.street}
               <br />
               {SITE.address.zip} {SITE.address.city}, Hrvatska
             </p>
-            <p className="mt-5 space-y-1 font-mono text-sm">
-              <a href={`tel:${SITE.phone}`} data-track="footer" className="block text-paper-light hover:text-signal">
+            <p className="mt-4 font-cond text-[22px] font-bold leading-snug text-white">
+              <a href={`tel:${SITE.phone}`} data-track="footer" className="block py-1 hover:underline">
                 {SITE.phoneDisplay}
               </a>
-              <a href={`mailto:${SITE.email}`} data-track="footer" className="block text-paper-light hover:text-signal">
+              <a href={`mailto:${SITE.email}`} data-track="footer" className="block py-1 hover:underline">
                 {SITE.email}
               </a>
             </p>
           </div>
 
           <nav className="md:col-span-4" aria-label={c.footer.services}>
-            <p className="label mb-4 text-ink-soft">{c.footer.services}</p>
-            <ul className="space-y-2 text-sm">
+            <p className="font-cond text-[22px] font-bold text-white">{c.footer.services}</p>
+            <ul className="mt-3">
               {landingPageOrder.map((s) => (
                 <li key={s}>
-                  <Link to={`/usluge/${s}`} className="hover:text-paper-light">
+                  <Link to={`/usluge/${s}`} className={link}>
                     {lp[s].breadcrumb}
                   </Link>
                 </li>
@@ -52,29 +56,29 @@ export function Footer() {
           </nav>
 
           <nav className="md:col-span-4" aria-label={c.footer.contractors}>
-            <p className="label mb-4 text-ink-soft">{c.footer.contractors}</p>
-            <ul className="space-y-2 text-sm">
+            <p className="font-cond text-[22px] font-bold text-white">{c.footer.contractors}</p>
+            <ul className="mt-3">
               {b2bLandingPageOrder.map((s) => (
                 <li key={s}>
-                  <Link to={`/${s}`} className="hover:text-paper-light">
+                  <Link to={`/${s}`} className={link}>
                     {b2b[s].breadcrumb}
                   </Link>
                 </li>
               ))}
               <li className="pt-3">
-                <Link to="/galerija" className="hover:text-paper-light">{c.nav.gallery}</Link>
+                <Link to="/galerija" className={link}>{c.nav.gallery}</Link>
               </li>
               <li>
-                <Link to="/partners/habitat-glass" className="hover:text-paper-light">PDC & Habitat Glass</Link>
+                <Link to="/partners/habitat-glass" className={link}>PDC & Habitat Glass</Link>
               </li>
             </ul>
           </nav>
         </div>
-        <p className="label mt-14 flex flex-wrap gap-x-4 gap-y-2 text-ink-soft">
-          <span>© {year} {SITE.legalName} · {c.footer.rights}</span>
-          <Link to="/privatnost" className="hover:text-paper-light">{c.form.privacyLink}</Link>
-          <button type="button" onClick={() => window.dispatchEvent(new Event('pdc:open-consent'))} className="uppercase hover:text-paper-light">
-            {language === 'hr' ? 'Kolačići' : language === 'de' ? 'Cookies' : 'Cookies'}
+        <p className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t-2 border-white/25 pt-5 text-[15px]">
+          <span>© {year} {SITE.legalName} {c.footer.rights}</span>
+          <Link to="/privatnost" className="underline underline-offset-4 hover:text-white">{c.form.privacyLink}</Link>
+          <button type="button" onClick={() => window.dispatchEvent(new Event('pdc:open-consent'))} className="underline underline-offset-4 hover:text-white">
+            {language === 'hr' ? 'Kolačići' : 'Cookies'}
           </button>
         </p>
       </div>

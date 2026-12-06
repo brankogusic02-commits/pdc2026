@@ -27,9 +27,11 @@ type Props = {
   className?: string;
   sizes?: string;
   priority?: boolean;
+  /** Load straight away, without the high fetch priority of the hero image. */
+  eager?: boolean;
 };
 
-export function Pic({ name, alt, className = '', sizes = '(min-width: 1024px) 50vw, 100vw', priority }: Props) {
+export function Pic({ name, alt, className = '', sizes = '(min-width: 1024px) 50vw, 100vw', priority, eager }: Props) {
   const [w, h, widths] = DIMS[name];
   const srcSet = widths.map((x) => `/img/${name}-${x}.webp ${x === 800 && w < 800 ? w : x}w`).join(', ');
   return (
@@ -40,8 +42,8 @@ export function Pic({ name, alt, className = '', sizes = '(min-width: 1024px) 50
       width={w}
       height={h}
       alt={alt}
-      loading={priority ? 'eager' : 'lazy'}
-      decoding={priority ? 'sync' : 'async'}
+      loading={priority || eager ? 'eager' : 'lazy'}
+      decoding={priority || eager ? 'sync' : 'async'}
       {...(priority ? { fetchpriority: 'high' } : {})}
       className={className}
     />

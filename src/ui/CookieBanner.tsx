@@ -46,17 +46,17 @@ export function CookieBanner() {
     <div
       role="region"
       aria-label={t.more}
-      className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-50 border-t border-ink bg-paper-light p-4 shadow-2xl md:bottom-4 md:left-4 md:right-auto md:max-w-md md:border"
+      className="plate-ink fixed inset-x-2 bottom-[calc(4.1rem+env(safe-area-inset-bottom))] z-50 p-4 md:inset-x-auto md:bottom-4 md:left-4 md:max-w-md"
     >
-      <p className="text-sm leading-relaxed text-ink-3">
+      <p className="text-[15px] leading-snug text-ink-3">
         {t.text}{' '}
-        <Link to="/privatnost" className="font-semibold underline underline-offset-2">{t.more}</Link>
+        <Link to="/privatnost" className="link-u font-semibold">{t.more}</Link>
       </p>
       <div className="mt-3 flex gap-2">
-        <button type="button" onClick={() => choose('granted')} className="btn-signal flex-1 !py-2.5 text-sm">
+        <button type="button" onClick={() => choose('granted')} className="btn-ink min-h-[46px] flex-1">
           {t.accept}
         </button>
-        <button type="button" onClick={() => choose('denied')} className="flex-1 border border-ink px-4 py-2.5 text-sm font-semibold text-ink">
+        <button type="button" onClick={() => choose('denied')} className="btn-line min-h-[46px] flex-1">
           {t.decline}
         </button>
       </div>

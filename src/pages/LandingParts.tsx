@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { SITE } from '../site';
 import { Pic, type PicName } from '../ui/Pic';
-import { PhoneIcon, WaIcon } from '../ui/bits';
+import { Arrow, PhoneIcon, WaIcon } from '../ui/bits';
+import { Sign, type SignKind } from '../ui/Signs';
 
 export const IMAGE_FOR: Record<string, PicName> = {
   diamondCutting: 'cutting',
@@ -29,13 +30,13 @@ export const PIC_ALT: Partial<Record<PicName, Record<'hr' | 'en' | 'de', string>
 
 export function Breadcrumb({ current }: { current: string }) {
   return (
-    <nav aria-label="Breadcrumb" className="wrap pt-6">
-      <ol className="label flex flex-wrap items-center gap-2 text-ink-mute">
+    <nav aria-label="Breadcrumb" className="wrap pt-4">
+      <ol className="flex flex-wrap items-center gap-2 font-cond text-[17px] font-semibold text-ink-mute">
         <li>
-          <Link to="/" className="hover:text-ink">PDC</Link>
+          <Link to="/" className="link-u text-ink">PDC</Link>
         </li>
         <li aria-hidden>/</li>
-        <li className="text-ink">{current}</li>
+        <li>{current}</li>
       </ol>
     </nav>
   );
@@ -51,6 +52,7 @@ export function LandingHero({
   image,
   fit = 'cover',
   alt,
+  sign = 'cut',
 }: {
   badge: string;
   h1: string;
@@ -61,87 +63,141 @@ export function LandingHero({
   image: PicName;
   fit?: 'cover' | 'contain';
   alt: string;
+  sign?: SignKind;
 }) {
+  const [main, ...rest] = h1.split(' – ');
+  const sub = rest.join(' – ');
   return (
-    <section className="wrap grid gap-10 pb-16 pt-8 lg:grid-cols-12 lg:gap-14 lg:pb-24">
-      <div className="lg:col-span-7">
-        <p className="label inline-block bg-signal px-2 py-1 text-ink">{badge}</p>
-        <h1 className="display mt-6 text-[2.3rem] leading-[1.02] sm:text-6xl xl:text-[4.6rem]">
-          {h1.split(' – ')[0]}
-          {h1.includes(' – ') && (
-            <span className="mt-3 block font-sans text-xl font-semibold normal-case leading-snug tracking-normal text-ink-3 sm:text-2xl">
-              {((t) => t.charAt(0).toUpperCase() + t.slice(1))(h1.split(' – ').slice(1).join(' – '))}
-            </span>
-          )}
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-3">{subtitle}</p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href={`tel:${SITE.phone}`} data-track="landing-hero" className="btn-signal">
-            <PhoneIcon /> {ctaSecondary} <span className="font-mono">{SITE.phoneDisplay}</span>
-          </a>
-          <a href="#kontakt" className="btn-line">
-            {ctaPrimary}
-          </a>
-          <a href={SITE.whatsapp} target="_blank" rel="noopener" data-track="landing-hero" className="btn inline-flex px-2 underline decoration-signal decoration-2 underline-offset-4">
-            <WaIcon className="h-5 w-5" /> WhatsApp
-          </a>
+    <section className="on-blue wrap pt-3">
+      <div className="board">
+        <div className="board-in grid lg:grid-cols-12">
+          <div className="px-4 pb-7 pt-5 sm:p-8 lg:col-span-7 lg:p-11">
+            <p className="flex items-center gap-3 font-cond text-[19px] font-semibold leading-tight sm:text-[22px]">
+              <Sign kind={sign} invert className="h-11 w-11 sm:h-12 sm:w-12" />
+              {badge}
+            </p>
+            <h1 className="display mt-5 text-[2.6rem] sm:text-6xl xl:text-[4.5rem]">
+              {main}
+              {sub && (
+                <span className="mt-3 block font-cond text-[22px] font-semibold leading-snug tracking-normal text-plava-pale sm:text-[26px]">
+                  {sub.charAt(0).toUpperCase() + sub.slice(1)}
+                </span>
+              )}
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white">{subtitle}</p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a href={`tel:${SITE.phone}`} data-track="landing-hero" className="btn-signal whitespace-nowrap px-3 text-[18px] sm:px-5 sm:text-[19px]">
+                <PhoneIcon /> {ctaSecondary} <span>{SITE.phoneDisplay}</span>
+              </a>
+              <a href="#kontakt" className="btn-line-light">
+                {ctaPrimary}
+              </a>
+              <a href={SITE.whatsapp} target="_blank" rel="noopener" data-track="landing-hero" className="btn px-2 underline decoration-2 underline-offset-4">
+                <WaIcon className="h-5 w-5" /> WhatsApp
+              </a>
+            </div>
+            <ul className="mt-8 grid gap-x-6 gap-y-3 border-t-2 border-white/40 pt-5 sm:grid-cols-3">
+              {trustPoints.map((p) => (
+                <li key={p} className="flex items-start gap-2.5 font-cond text-[19px] font-semibold leading-tight">
+                  <Sign kind="check" invert className="h-6 w-6" />
+                  <span className="pt-0.5">{p}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className={`border-t-[3px] border-white lg:col-span-5 lg:border-l-[3px] lg:border-t-0 ${fit === 'contain' ? 'bg-white' : 'bg-plava-deep'}`}>
+            <Pic
+              name={image}
+              priority
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              alt={alt}
+              className={`aspect-[4/3] h-full w-full lg:aspect-auto lg:min-h-[30rem] ${fit === 'contain' ? 'object-contain p-6' : 'object-cover'}`}
+            />
+          </div>
         </div>
-        <ul className="mt-10 grid gap-px border-y border-ink bg-line sm:grid-cols-3">
-          {trustPoints.map((p) => (
-            <li key={p} className="flex gap-2 bg-paper py-4 pr-3 text-sm font-semibold sm:px-3 sm:first:pl-0">
-              <span className="mt-1.5 h-2 w-2 shrink-0 bg-signal" aria-hidden />
-              {p}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="lg:col-span-5">
-        <Pic
-          name={image}
-          priority
-          sizes="(min-width: 1024px) 40vw, 100vw"
-          alt={alt}
-          className={`aspect-[4/3] w-full lg:aspect-[4/5] ${fit === 'contain' ? 'bg-paper-light object-contain p-6' : 'object-cover'}`}
-        />
       </div>
     </section>
   );
 }
 
-/** Numbered two-column list of title + description items. */
+/** Two-column list of title + description items. */
 export function ItemList({ items, dark }: { items: { title: string; description: string }[]; dark?: boolean }) {
   return (
-    <ol className={`mt-12 grid md:ml-[16.666%] md:grid-cols-2 md:gap-x-10 ${dark ? 'border-line-dark' : 'border-ink'} border-b`}>
-      {items.map((it, i) => (
-        <li key={it.title} className={`grid grid-cols-[2.5rem_1fr] border-t py-6 ${dark ? 'border-line-dark' : 'border-ink'}`}>
-          <span className={`label pt-1.5 ${dark ? 'text-signal' : 'text-ink-mute'}`}>{String(i + 1).padStart(2, '0')}</span>
-          <div>
-            <h3 className="text-xl font-bold">{it.title}</h3>
-            <p className={`mt-2 leading-relaxed ${dark ? 'text-paper-3' : 'text-ink-3'}`}>{it.description}</p>
-          </div>
+    <ul className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
+      {items.map((it) => (
+        <li key={it.title} className={`border-t-[3px] pt-4 ${dark ? 'border-white' : 'border-ink'}`}>
+          <h3 className="font-cond text-[26px] font-bold leading-tight">{it.title}</h3>
+          <p className={`mt-2 max-w-[38rem] leading-relaxed ${dark ? 'text-plava-pale' : 'text-ink-3'}`}>{it.description}</p>
         </li>
       ))}
-    </ol>
+    </ul>
   );
 }
 
 export function Section({ children, tone = 'paper', id }: { children: ReactNode; tone?: 'paper' | 'paper-2' | 'ink'; id?: string }) {
-  const bg = tone === 'ink' ? 'bg-ink text-paper-light' : tone === 'paper-2' ? 'bg-paper-2' : '';
+  const bg = tone === 'ink' ? 'on-blue bg-plava-deep text-white' : tone === 'paper-2' ? 'bg-white' : '';
   return (
-    <section id={id} className={`${bg} py-20 md:py-24`}>
+    <section id={id} className={`${bg} py-14 md:py-20`}>
       <div className="wrap">{children}</div>
     </section>
   );
 }
 
+/** Place names and site types, set as small plates. */
 export function Chips({ items }: { items: string[] }) {
   return (
-    <ul className="mt-10 flex flex-wrap gap-2 md:ml-[16.666%]">
+    <ul className="mt-8 flex flex-wrap gap-2">
       {items.map((c) => (
-        <li key={c} className="border border-ink px-3 py-1.5 font-semibold">
+        <li key={c} className="rounded-tag border-2 border-ink bg-white px-3 py-1.5 font-cond text-[19px] font-semibold leading-tight">
           {c}
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Direction signs: links to other pages. */
+export function SignLinks({ links, light }: { links: { to: string; label: string; notes?: string[] }[]; light?: boolean }) {
+  return (
+    <ul className="mt-8 grid gap-3 md:grid-cols-2">
+      {links.map((l) => (
+        <li key={l.to}>
+          <Link to={l.to} className={`${light ? 'plate-w hover:bg-plava-wash' : 'plate-b hover:bg-plava-hover'} group flex h-full items-center justify-between gap-5 px-4 py-3.5`}>
+            <span>
+              <span className="block font-cond text-[23px] font-bold leading-tight">{l.label}</span>
+              {l.notes && (
+                <span className={`mt-1 flex flex-wrap gap-x-4 text-[15px] leading-snug ${light ? 'text-ink-mute' : 'text-plava-pale'}`}>
+                  {l.notes.map((n) => (
+                    <span key={n}>{n}</span>
+                  ))}
+                </span>
+              )}
+            </span>
+            <Arrow className={`h-5 w-6 shrink-0 ${light ? 'text-plava' : ''}`} />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** A real sequence of steps: numbered discs joined by a line. */
+export function Steps({ steps }: { steps: { t: string; d: string }[] }) {
+  const cols = steps.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4';
+  return (
+    <ol className={`mt-10 grid gap-y-0 lg:gap-x-6 ${cols}`}>
+      {steps.map((s, i) => (
+        <li key={s.t} className="relative grid grid-cols-[3rem_1fr] gap-x-4 pb-8 last:pb-0 lg:block lg:pb-0">
+          {i < steps.length - 1 && (
+            <span aria-hidden className="absolute bottom-0 left-[1.4rem] top-12 w-[3px] bg-plava lg:bottom-auto lg:left-12 lg:right-[-1.5rem] lg:top-[1.4rem] lg:h-[3px] lg:w-auto" />
+          )}
+          <span className="relative flex h-12 w-12 items-center justify-center rounded-full bg-plava font-cond text-[26px] font-extrabold leading-none text-white">{i + 1}</span>
+          <div className="lg:mt-4 lg:pr-2">
+            <h3 className="pt-2 font-cond text-[24px] font-bold leading-tight lg:pt-0">{s.t}</h3>
+            <p className="mt-1.5 leading-relaxed text-ink-3">{s.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }

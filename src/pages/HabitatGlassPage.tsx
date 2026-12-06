@@ -1,6 +1,7 @@
 import { useLanguage } from '../i18n';
 import { partnerCopy } from '../content/partners';
 import { SectionHead } from '../ui/bits';
+import { Sign } from '../ui/Signs';
 import { Breadcrumb, Section } from './LandingParts';
 import { ContactSection } from './HomePage';
 
@@ -32,11 +33,11 @@ export function HabitatGlassPage() {
   return (
     <>
       <Breadcrumb current="Habitat Glass" />
-      <section className="wrap pb-16 pt-8">
-        <p className="label inline-block bg-signal px-2 py-1 text-ink">PDC × Habitat Glass</p>
-        <h1 className="display mt-6 max-w-5xl text-5xl sm:text-7xl">{l.title}</h1>
-        <p className="mt-6 max-w-2xl text-xl text-ink-3">{o.subtitle}</p>
-        <div className="prose-pdc mt-10 grid max-w-5xl gap-6 text-lg leading-relaxed text-ink-3 md:grid-cols-2">
+      <section className="wrap pb-14 pt-6 md:pb-20">
+        <p className="tag bg-plava px-2.5 py-1.5 text-[17px] text-white">PDC × Habitat Glass</p>
+        <h1 className="display mt-5 max-w-5xl text-[2.9rem] sm:text-7xl">{l.title}</h1>
+        <p className="mt-5 max-w-2xl text-xl text-ink-3">{o.subtitle}</p>
+        <div className="prose-pdc mt-8 grid max-w-5xl gap-6 text-lg leading-relaxed text-ink-3 md:grid-cols-2">
           {o.intro.map((p: string) => (
             <p key={p.slice(0, 20)}>{p}</p>
           ))}
@@ -44,10 +45,10 @@ export function HabitatGlassPage() {
       </section>
       <Section tone="paper-2">
         <SectionHead title={l.offer} />
-        <ul className="mt-10 border-b border-ink md:ml-[16.666%]">
+        <ul className="mt-8 max-w-4xl border-b-[3px] border-ink">
           {l.services.map((s) => (
-            <li key={s} className="flex gap-3 border-t border-ink py-4 text-lg">
-              <span className="mt-2.5 h-2 w-2 shrink-0 bg-signal" aria-hidden />
+            <li key={s} className="flex items-start gap-3 border-t-[3px] border-ink py-3.5 text-lg">
+              <Sign kind="check" className="mt-0.5 h-7 w-7" />
               {s}
             </li>
           ))}

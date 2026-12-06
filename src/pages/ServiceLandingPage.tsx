@@ -1,10 +1,11 @@
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useLanguage } from '../i18n';
 import { landingPages, landingPageOrder, type LandingPageSlug } from './landingPagesData';
 import { b2bLandingPages, b2bLandingPageOrder } from './b2bLandingPagesData';
-import { SectionHead, FaqList, Arrow } from '../ui/bits';
+import { SectionHead, FaqList } from '../ui/bits';
+import { signForSlug } from '../ui/Signs';
 import { Pic } from '../ui/Pic';
-import { Breadcrumb, Chips, IMAGE_FOR, ItemList, LandingHero, PIC_ALT, Section } from './LandingParts';
+import { Breadcrumb, Chips, IMAGE_FOR, ItemList, LandingHero, PIC_ALT, Section, SignLinks } from './LandingParts';
 import type { PicName } from '../ui/Pic';
 
 // Hero photo per page, so the same photo is not repeated across pages.
@@ -47,6 +48,7 @@ export function ServiceLandingPage() {
         ctaSecondary={p.hero.ctaSecondary}
         trustPoints={p.hero.trustPoints}
         image={heroPic}
+        sign={signForSlug(p.slug)}
         fit={polishing ? 'cover' : heroPic === 'dm400' ? 'contain' : p.hero.imageFit}
         alt={PIC_ALT[heroPic]?.[language] ?? p.hero.h1}
       />
@@ -55,51 +57,51 @@ export function ServiceLandingPage() {
         <>
           <GrindingPageBody page={p} />
           <Section>
-            <SectionHead num="05" title={p.faq.title} />
-            <div className="mt-10 md:ml-[16.666%]">
+            <SectionHead title={p.faq.title} />
+            <div className="mt-8">
               <FaqList items={p.faq.items} />
             </div>
           </Section>
         </>
       ) : (
         <>
+      <Section>
+        <SectionHead title={p.useCases.title} lead={p.useCases.intro} />
+        <ItemList items={p.useCases.items} />
+      </Section>
+
       {p.equipment && (
         <Section tone="paper-2">
           <SectionHead title={p.equipment.title} lead={p.equipment.intro} />
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 md:ml-[16.666%]">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2">
             {p.equipment.items.map((it) => (
               <figure key={it.caption}>
-                <Pic name={IMAGE_FOR[it.imageKey]} alt={it.alt} sizes="(min-width: 640px) 40vw, 100vw" className="aspect-[4/3] w-full bg-paper-light object-contain p-4" />
-                <figcaption className="mt-3 text-sm text-ink-3">{it.caption}</figcaption>
+                <Pic name={IMAGE_FOR[it.imageKey]} eager alt={it.alt} sizes="(min-width: 640px) 40vw, 100vw" className="aspect-[4/3] w-full bg-paper object-contain p-4" />
+                <figcaption className="mt-2 text-[15px] leading-snug text-ink-3">{it.caption}</figcaption>
               </figure>
             ))}
           </div>
         </Section>
       )}
 
-      <Section>
-        <SectionHead num="01" title={p.useCases.title} lead={p.useCases.intro} />
-        <ItemList items={p.useCases.items} />
-      </Section>
-
-      <Section tone="paper-2">
-        <SectionHead num="02" title={p.whyPrecise.title} lead={p.whyPrecise.intro} />
+      <Section tone={p.equipment ? 'paper' : 'paper-2'}>
+        <SectionHead title={p.whyPrecise.title} lead={p.whyPrecise.intro} />
         <ItemList items={p.whyPrecise.items} />
       </Section>
 
       <Section tone="ink">
-        <SectionHead dark num="03" title={p.benefits.title} />
+        <SectionHead dark title={p.benefits.title} />
         <ItemList dark items={p.benefits.items} />
       </Section>
 
-      <Section>
-        <SectionHead num="04" title={p.serviceArea.title} lead={p.serviceArea.intro} />
+      <Section tone="paper-2">
+        <SectionHead sign="pin" title={p.serviceArea.title} lead={p.serviceArea.intro} />
         <Chips items={p.serviceArea.cities} />
       </Section>
 
       <Section>
-        <SectionHead num="05" title={p.faq.title} />
-        <div className="mt-10 md:ml-[16.666%]">
+        <SectionHead title={p.faq.title} />
+        <div className="mt-8">
           <FaqList items={p.faq.items} />
         </div>
       </Section>
@@ -107,20 +109,11 @@ export function ServiceLandingPage() {
         </>
       )}
 
-      <ContactSection num="06" source={`usluge/${p.slug}`} title={p.finalCta.title} />
+      <ContactSection source={`usluge/${p.slug}`} title={p.finalCta.title} />
 
       <Section>
         <SectionHead title={RELATED[language]} />
-        <ul className="mt-10 grid border-b border-ink md:ml-[16.666%] md:grid-cols-2 md:gap-x-10">
-          {[...related.map((r) => ({ to: `/usluge/${r.slug}`, label: r.breadcrumb })), ...relatedB2B.map((b) => ({ to: `/${b.slug}`, label: b.breadcrumb }))].map((l) => (
-            <li key={l.to} className="border-t border-ink">
-              <Link to={l.to} className="group flex items-center justify-between py-4 text-lg font-semibold">
-                {l.label}
-                <Arrow className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <SignLinks links={[...related.map((r) => ({ to: `/usluge/${r.slug}`, label: r.breadcrumb })), ...relatedB2B.map((b) => ({ to: `/${b.slug}`, label: b.breadcrumb }))]} />
       </Section>
     </>
   );

@@ -48,18 +48,19 @@ export function QuoteForm({ source, dark, service }: { source: string; dark?: bo
     }
   }
 
-  const labelCls = `label mb-2 block ${dark ? 'text-ink-soft' : 'text-ink-mute'}`;
+  const labelCls = `mb-1.5 block font-cond text-[18px] font-semibold leading-tight ${dark ? 'text-white' : 'text-ink'}`;
   const req = (
-    <span className={dark ? 'text-signal' : 'text-signal-ink'} title={f.required}>
+    <span className={dark ? 'text-signal' : 'text-crvena'} title={f.required}>
       {' '}*<span className="sr-only"> ({f.required})</span>
     </span>
   );
-  const fileCls = `block w-full text-sm file:mr-4 file:border-0 file:bg-ink file:px-4 file:py-2.5 file:font-semibold file:text-paper-light ${dark ? 'text-paper-3' : 'text-ink-3'}`;
+  const fileCls = `block w-full text-[15px] file:mr-4 file:rounded-tag file:border-0 file:bg-plava file:px-4 file:py-2.5 file:font-cond file:text-[17px] file:font-semibold file:text-white ${dark ? 'text-plava-pale' : 'text-ink-3'}`;
 
   if (state === 'ok') {
     return (
-      <div className={`border-l-4 border-signal p-6 text-lg ${dark ? 'bg-ink-2 text-paper-light' : 'bg-paper-light'}`} role="status">
-        {f.ok}
+      <div className="flex items-start gap-4 rounded-plate bg-zelena p-5 text-xl font-semibold text-white" role="status">
+        <svg viewBox="0 0 48 48" className="h-11 w-11 shrink-0" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fff" /><path d="M13 24.5l7.5 7.5L35.5 16.5" fill="none" stroke="#1B7448" strokeWidth="4.5" /></svg>
+        <span>{f.ok}</span>
       </div>
     );
   }
@@ -119,22 +120,22 @@ export function QuoteForm({ source, dark, service }: { source: string; dark?: bo
         </div>
       </div>
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className={`text-sm ${dark ? 'text-ink-soft' : 'text-ink-mute'}`}>
-          <span aria-hidden="true">* {f.required} · </span>
+        <p className={`text-[15px] leading-snug ${dark ? 'text-plava-pale' : 'text-ink-mute'}`}>
+          <span aria-hidden="true"><span className="text-crvena">*</span> {f.required}. </span>
           {f.privacy}{' '}
-          <Link to="/privatnost" className="underline underline-offset-2">{f.privacyLink}</Link>
+          <Link to="/privatnost" className="link-u">{f.privacyLink}</Link>
         </p>
-        <button type="submit" className="btn-signal min-w-[200px]" disabled={state === 'sending'}>
+        <button type="submit" className="btn-ink min-w-[220px] shrink-0" disabled={state === 'sending'}>
           {state === 'sending' ? f.sending : f.submit}
         </button>
       </div>
       {state === 'big' && (
-        <p className="text-sm font-semibold text-red-700 sm:col-span-2" role="alert">
+        <p className="text-base font-semibold text-crvena sm:col-span-2" role="alert">
           {f.tooBig} <a href={SITE.whatsapp} target="_blank" rel="noopener" className="underline">WhatsApp</a>
         </p>
       )}
       {state === 'err' && (
-        <p className="text-sm font-semibold text-red-700 sm:col-span-2" role="alert">
+        <p className="text-base font-semibold text-crvena sm:col-span-2" role="alert">
           {f.err} <a href={`tel:${SITE.phone}`} className="underline">{SITE.phoneDisplay}</a>
         </p>
       )}
