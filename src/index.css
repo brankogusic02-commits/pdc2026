@@ -2,95 +2,173 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Encode Sans';
+  font-style: normal;
+  font-weight: 300 800;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  src: url('/fonts/encode-sans-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Encode Sans';
+  font-style: normal;
+  font-weight: 300 800;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  src: url('/fonts/encode-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @layer base {
-  html { -webkit-text-size-adjust: 100%; }
+  :root,
+  .tone-hall,
+  .tone-rise,
+  .tone-deep,
+  .tone-petrol {
+    --fg: 238 241 242;
+    --fg2: 198 207 213;
+    --fg3: 150 163 173;
+    --rule: 49 64 79;
+    --mark: 246 193 31;
+    color: rgb(var(--fg));
+  }
+  .tone-slab {
+    --fg: 20 29 38;
+    --fg2: 46 58 70;
+    --fg3: 74 87 99;
+    --rule: 163 173 180;
+    --mark: 106 81 0;
+    color: rgb(var(--fg));
+  }
+
+  html { -webkit-text-size-adjust: 100%; background: #141d26; }
   body {
-    @apply bg-paper font-sans text-ink antialiased;
-    font-size: 17px;
-    line-height: 1.55;
+    @apply bg-hall font-sans antialiased;
+    font-stretch: 100%;
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
   h1, h2, h3, h4 { text-wrap: balance; }
   p { text-wrap: pretty; }
-  ::selection { background: #114b9b; color: #fff; }
+  ::selection { background: #f6c11f; color: #141d26; }
   a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible,
   select:focus-visible, summary:focus-visible {
-    outline: 3px solid #15191d;
-    outline-offset: 2px;
+    outline: 2px solid #f6c11f;
+    outline-offset: 3px;
   }
-  /* On blue blocks the focus ring switches to yellow so it stays visible. */
-  .on-blue a:focus-visible, .on-blue button:focus-visible, .on-blue summary:focus-visible {
-    outline-color: #f6c11f;
+  .tone-slab a:focus-visible, .tone-slab button:focus-visible, .tone-slab input:focus-visible,
+  .tone-slab textarea:focus-visible, .tone-slab select:focus-visible, .tone-slab summary:focus-visible {
+    outline-color: #141d26;
   }
-  .on-blue .on-light a:focus-visible, .on-blue .on-light button:focus-visible,
-  .on-blue .on-light input:focus-visible, .on-blue .on-light textarea:focus-visible,
-  .on-blue .on-light select:focus-visible { outline-color: #15191d; }
   @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   }
 }
 
 @layer components {
-  .wrap { @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-10; }
+  .wrap { @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12; }
 
-  /* Sign lettering: narrow, heavy, tight. Sentence case, like place-name signs. */
+  .tone-hall { @apply bg-hall; }
+  .tone-rise { @apply bg-hall-rise; }
+  .tone-deep { @apply bg-hall-deep; }
+  .tone-petrol { @apply bg-hall-petrol; }
+  .tone-slab {
+    /* polished floor: a soft window reflection across pale concrete */
+    background:
+      linear-gradient(104deg, transparent 0 40%, rgb(255 255 255 / 0.32) 47%, transparent 56%),
+      linear-gradient(180deg, #e3e7e8, #d3d9dc);
+  }
+
+  /* Wide display type: the stamped lettering of a machine plate */
   .display {
-    @apply font-cond font-extrabold;
-    line-height: 0.98;
-    letter-spacing: -0.005em;
+    @apply font-bold leading-[1.1];
+    font-stretch: 125%;
+    letter-spacing: -0.022em;
   }
   .display-md {
-    @apply font-cond font-bold;
-    line-height: 1.05;
+    @apply font-semibold leading-[1.12];
+    font-stretch: 118%;
+    letter-spacing: -0.015em;
   }
-  /* Small sign text: field names on plates, captions */
-  .label { @apply font-cond text-[17px] font-semibold leading-tight; }
-  /* Captions and small print: never below 16 px. */
-  .small { @apply text-base leading-snug; }
-  /* Shared vertical rhythm for sections. */
-  .sec { @apply py-12 md:py-16; }
-
-  /* Plain plates: one surface, no keyline. The keyline is kept for the hero board and the call button only. */
-  .plate-w { @apply rounded-plate bg-white text-ink; }
-  /* The site board: blue field, white keyline set in from the edge. */
-  .board { @apply rounded-board bg-plava p-1.5 text-white; }
-  .board-in { @apply overflow-hidden rounded-[11px] border-[3px] border-white; }
+  /* Figures: narrow, tabular, for measurements */
+  .fig {
+    font-stretch: 88%;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+  }
+  .small { @apply text-[0.9375rem] leading-normal; }
 
   .btn {
-    @apply inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-btn px-5 text-center font-cond text-[19px] font-bold leading-none transition-colors duration-150;
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2.5 px-6 text-base font-semibold transition-colors duration-150;
   }
-  /* The call button: the only button drawn as a small plate with a keyline. */
+  /* Primary: yellow with one machined corner */
   .btn-signal {
-    @apply btn bg-signal text-ink hover:bg-signal-hover;
-    border: 3px solid #f6c11f;
-    box-shadow: inset 0 0 0 2px #15191d;
+    @apply btn text-hall;
+    background: linear-gradient(225deg, transparent 9px, #f6c11f 9.5px);
   }
-  .btn-signal:hover { border-color: #ffd445; }
-  /* Yellow without the keyline: sending the form. */
-  .btn-send { @apply btn bg-signal text-ink hover:bg-signal-hover; }
-  .btn-ink { @apply btn bg-plava text-white hover:bg-plava-hover; }
-  .btn-line { @apply btn border-2 border-ink bg-white text-ink hover:bg-plava-wash; }
-  .btn-line-light { @apply btn border-2 border-white text-white hover:bg-white hover:text-plava; }
+  .btn-signal:hover { background: linear-gradient(225deg, transparent 9px, #ffd550 9.5px); }
+  .btn-ghost { @apply btn border border-fg/35 text-fg hover:border-fg hover:bg-fg/10; }
+  .btn-solid { @apply btn bg-fg text-hall hover:bg-white; }
+  .tone-slab .btn-solid { @apply text-slab-light hover:bg-hall-edge; }
 
-  /* Supplementary tag, the small plate under a sign */
-  .tag {
-    @apply inline-flex items-center rounded-tag px-2 py-1 font-cond text-[17px] font-semibold leading-none;
+  .link { @apply font-semibold underline decoration-mark decoration-2 underline-offset-4 hover:decoration-fg; }
+
+  /* Rating plate: riveted steel with stamped rows */
+  .plate {
+    position: relative;
+    padding: 1.4rem 1.5rem 1.25rem;
+    color: #eef1f2;
+    background:
+      radial-gradient(circle at 12px 12px, #0c141b 0 2.5px, #5b6b79 3px 3.6px, transparent 4px),
+      radial-gradient(circle at calc(100% - 12px) 12px, #0c141b 0 2.5px, #5b6b79 3px 3.6px, transparent 4px),
+      radial-gradient(circle at 12px calc(100% - 12px), #0c141b 0 2.5px, #5b6b79 3px 3.6px, transparent 4px),
+      radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), #0c141b 0 2.5px, #5b6b79 3px 3.6px, transparent 4px),
+      linear-gradient(168deg, #33424f 0%, #222e3a 42%, #1a242e 100%);
+    border: 1px solid #47586a;
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.08) inset, 0 24px 48px -20px rgb(0 0 0 / 0.7);
   }
 
-  /* Red-and-white barrier board. Used once per page, where the site ends. */
-  .barrier {
-    height: 10px;
-    background: repeating-linear-gradient(135deg, #c3161c 0 18px, #fff 18px 36px);
+  /* Photo under site lighting: darkened edges so the machine carries the frame */
+  .lit { position: relative; overflow: hidden; background: #0c141b; }
+  .lit::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(120% 90% at 50% 38%, transparent 45%, rgb(12 20 27 / 0.62) 100%);
   }
+
+  /* Product shot from the maker's catalogue, shown on a pale plinth */
+  .plinth {
+    background: radial-gradient(90% 80% at 50% 40%, #f4f6f6 0%, #dfe4e5 55%, #c3cbcf 100%);
+  }
+  .plinth img { mix-blend-mode: multiply; }
+  /* this shot carries its own cream backdrop, so the panel simply continues it */
+  .plinth-flat { background: #f7f6f2; }
 
   .field {
-    @apply w-full rounded-tag border-2 border-ink bg-white px-3.5 py-3 text-[17px] text-ink placeholder:text-ink-soft;
+    @apply w-full rounded-none border border-rule bg-slab-light px-4 py-3.5 text-base text-hall placeholder:text-ink-mute;
   }
-  .field:focus { border-color: #114b9b; }
-
-  .link-u { @apply underline decoration-2 underline-offset-4; text-decoration-color: #114b9b; }
+  .field:focus { border-color: #141d26; }
 
   .prose-pdc p + p { @apply mt-4; }
 }
+
+/* The one staged moment: the site lamp strikes when the page opens */
+@media (prefers-reduced-motion: no-preference) {
+  .lamp-on { animation: lamp-on 1.5s linear both; }
+  @keyframes lamp-on {
+    0% { filter: brightness(0.3) saturate(0.5); }
+    7% { filter: brightness(0.85) saturate(0.8); }
+    11% { filter: brightness(0.38) saturate(0.5); }
+    19% { filter: brightness(0.92) saturate(0.9); }
+    24% { filter: brightness(0.6) saturate(0.7); }
+    40% { filter: brightness(0.96) saturate(1); }
+    100% { filter: none; }
+  }
+}
+
+/* After utilities on purpose: Tailwind's text-* sizes carry their own line-height. */
+.display { line-height: 1.1; }

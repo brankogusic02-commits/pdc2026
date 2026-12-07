@@ -90,18 +90,6 @@ export function ChatWidget() {
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [cooldown, setCooldown] = useState(false);
-  // The "ask us" label only shows on very wide screens (where it covers nothing) and goes away on the first scroll.
-  const [bubbleHidden, setBubbleHidden] = useState(false);
-  useEffect(() => {
-    const onScroll = () => {
-      if (window.scrollY > 40) {
-        setBubbleHidden(true);
-        window.removeEventListener('scroll', onScroll);
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const { language } = useLanguage();
@@ -241,12 +229,12 @@ export function ChatWidget() {
               initial={{ opacity: 0, x: 10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.5, duration: 0.3 }}
-              className={`whitespace-nowrap rounded-tag border-2 border-ink bg-white px-3 py-2 text-base font-semibold text-ink ${bubbleHidden ? 'hidden' : 'hidden min-[1700px]:block'}`}
+              className="whitespace-nowrap border border-ink bg-paper-light px-3 py-2 text-xs font-semibold text-ink shadow-lg"
             >
               {ct.bubble}
             </motion.span>
             <button
-              className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-ink bg-white text-ink transition-colors hover:bg-plava-wash"
+              className="flex h-14 w-14 items-center justify-center border border-ink bg-signal text-ink shadow-lg transition-all hover:shadow-xl active:scale-95"
               aria-label={ct.openChat}
             >
               <MessageCircle className="w-6 h-6" />

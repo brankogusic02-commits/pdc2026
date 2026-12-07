@@ -1,30 +1,31 @@
 /** @type {import('tailwindcss').Config} */
+const v = (name) => `rgb(var(${name}) / <alpha-value>)`;
+
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
-        // Galvanised steel / sign-back greys
-        paper: { DEFAULT: '#E7EAEB', 2: '#DADFE1', 3: '#C6CED2', light: '#FFFFFF' },
-        ink: { DEFAULT: '#15191D', 2: '#1F252B', 3: '#333B43', mute: '#55606A', soft: '#8A949C' },
-        line: { DEFAULT: '#B9C2C7', dark: '#2C4F86' },
-        // Information / mandatory-sign blue: the main block colour
-        plava: { DEFAULT: '#114B9B', hover: '#0D3E82', deep: '#0B2E61', pale: '#D3E1F5', wash: '#E3ECF8' },
-        // Logo yellow: reserved for "call" actions
-        signal: { DEFAULT: '#F6C11F', hover: '#FFD445', ink: '#6B5200' },
-        // Barrier red: "before", required fields, errors, dead end
-        crvena: { DEFAULT: '#C3161C' },
-        // Safe-condition green: "after", confirmations
-        zelena: { DEFAULT: '#1B7448' },
+        // The hall at night: blue-black steel tones sampled from the site photos
+        hall: { DEFAULT: '#141D26', deep: '#0C141B', rise: '#1B2631', edge: '#2B3947', petrol: '#0F2429' },
+        // Polished concrete: the one light surface
+        slab: { DEFAULT: '#DDE2E3', 2: '#CCD3D6', light: '#F1F3F3' },
+        // Tone-aware text and rules (set per section in index.css)
+        fg: { DEFAULT: v('--fg'), 2: v('--fg2'), 3: v('--fg3') },
+        rule: v('--rule'),
+        mark: v('--mark'),
+        // PDC yellow from the logo, plus the work-lamp glow
+        signal: { DEFAULT: '#F6C11F', hover: '#FFD550', ink: '#6A5100' },
+        lamp: '#FFE7B3',
+        // Legacy names still used by the chat widget
+        paper: { DEFAULT: '#E6EAEB', 2: '#DDE2E3', 3: '#C3CCD2', light: '#F5F6F6' },
+        ink: { DEFAULT: '#141D26', 2: '#1B2631', 3: '#2B3947', mute: '#4A5763', soft: '#93A0AA' },
+        line: { DEFAULT: '#A8B2B8', dark: '#2B3947' },
       },
       fontFamily: {
-        sans: ['"Sofia Sans"', 'system-ui', 'sans-serif'],
-        cond: ['"Sofia Sans Condensed"', '"Sofia Sans"', '"Arial Narrow"', 'sans-serif'],
-        mono: ['"Sofia Sans Condensed"', '"Sofia Sans"', 'sans-serif'],
-        display: ['"Sofia Sans Condensed"', '"Sofia Sans"', 'sans-serif'],
+        sans: ['"Encode Sans"', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
       },
       maxWidth: { site: '82rem' },
-      borderRadius: { tag: '4px', btn: '7px', plate: '10px', board: '16px' },
     },
   },
   plugins: [],

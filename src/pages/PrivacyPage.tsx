@@ -99,22 +99,24 @@ export function PrivacyPage() {
   return (
     <>
       <Breadcrumb current={c.title} />
-      <section className="wrap pb-16 pt-6 md:pb-24">
-        <h1 className="display max-w-4xl text-[2.9rem] sm:text-6xl">{c.title}</h1>
-        <p className="mt-5 max-w-2xl text-xl text-ink-3">{c.lead}</p>
-        <div className="mt-10 max-w-3xl rounded-plate bg-white px-4 py-2 sm:px-8 sm:py-4">
-          {c.blocks.map((b) => (
-            <div key={b.h} className="border-b-2 border-line py-6 last:border-b-0">
-              <h2 className="font-cond text-[28px] font-bold leading-tight">{b.h}</h2>
-              {b.p.map((p) => (
-                <p key={p.slice(0, 24)} className="mt-3 text-lg leading-relaxed text-ink-3">{p}</p>
-              ))}
-            </div>
-          ))}
+      <section className="tone-hall pb-20 pt-6 md:pt-12">
+        <div className="wrap">
+          <h1 className="display max-w-4xl text-[2rem] sm:text-5xl">{c.title}</h1>
+          <p className="mt-5 max-w-2xl text-lg text-fg sm:text-xl">{c.lead}</p>
+          <div className="mt-12 max-w-3xl">
+            {c.blocks.map((b) => (
+              <div key={b.h} className="border-t border-rule py-8">
+                <h2 className="display-md text-xl sm:text-2xl">{b.h}</h2>
+                {b.p.map((p) => (
+                  <p key={p.slice(0, 24)} className="mt-3 text-fg-2">{p}</p>
+                ))}
+              </div>
+            ))}
+            <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))} className="btn-ghost mt-2">
+              {c.settings}
+            </button>
+          </div>
         </div>
-        <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))} className="btn-ink mt-6">
-          {c.settings}
-        </button>
       </section>
     </>
   );

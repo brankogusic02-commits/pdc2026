@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useLanguage } from '../i18n';
 import { homeCopy } from '../content/home';
 import { landingPages, landingPageOrder } from '../pages/landingPagesData';
@@ -11,45 +11,39 @@ export function Footer() {
   const lp = landingPages[language];
   const b2b = b2bLandingPages[language];
   const year = new Date().getFullYear();
-  // The barrier board closes the homepage only; repeated on every page it turns into decoration.
-  const home = useLocation().pathname === '/';
-  const link = 'inline-block py-1 hover:underline hover:decoration-2 hover:underline-offset-4';
 
   return (
-    <footer className="on-blue bg-plava-deep pb-28 text-plava-pale md:pb-12">
-      {home && <div className="barrier" aria-hidden="true" />}
-      <div className="wrap pt-12">
-        <div className="grid gap-10 md:grid-cols-12">
+    <footer className="tone-deep border-t border-hall-edge pb-28 pt-14 md:pb-12">
+      <div className="wrap">
+        <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
-            <span className="inline-block rounded-tag bg-white px-3 py-2">
-              <picture>
-                <source srcSet="/logo-240.webp" type="image/webp" />
-                <img src="/logo-240.png" width={240} height={120} alt="PDC" className="h-9 w-auto" loading="lazy" />
-              </picture>
-            </span>
-            <p className="mt-5 max-w-xs leading-relaxed">
+            <picture>
+              <source srcSet="/logo-light-240.webp" type="image/webp" />
+              <img src="/logo-light-240.png" width={240} height={120} alt="PDC" className="h-11 w-auto" loading="lazy" />
+            </picture>
+            <p className="small mt-6 max-w-xs text-fg-2">
               {SITE.legalName}
               <br />
               {SITE.address.street}
               <br />
               {SITE.address.zip} {SITE.address.city}, Hrvatska
             </p>
-            <p className="mt-4 font-cond text-[22px] font-bold leading-snug text-white">
-              <a href={`tel:${SITE.phone}`} data-track="footer" className="block py-1 hover:underline">
+            <p className="mt-5">
+              <a href={`tel:${SITE.phone}`} data-track="footer" className="fig block py-1 text-xl font-bold hover:text-signal">
                 {SITE.phoneDisplay}
               </a>
-              <a href={`mailto:${SITE.email}`} data-track="footer" className="block py-1 hover:underline">
+              <a href={`mailto:${SITE.email}`} data-track="footer" className="block py-1 font-semibold hover:text-signal">
                 {SITE.email}
               </a>
             </p>
           </div>
 
           <nav className="md:col-span-4" aria-label={c.footer.services}>
-            <p className="font-cond text-[22px] font-bold text-white">{c.footer.services}</p>
-            <ul className="mt-3">
+            <p className="display-md mb-4 text-lg">{c.footer.services}</p>
+            <ul className="small text-fg-2">
               {landingPageOrder.map((s) => (
                 <li key={s}>
-                  <Link to={`/usluge/${s}`} className={link}>
+                  <Link to={`/usluge/${s}`} className="block py-1.5 hover:text-fg hover:underline">
                     {lp[s].breadcrumb}
                   </Link>
                 </li>
@@ -58,29 +52,29 @@ export function Footer() {
           </nav>
 
           <nav className="md:col-span-4" aria-label={c.footer.contractors}>
-            <p className="font-cond text-[22px] font-bold text-white">{c.footer.contractors}</p>
-            <ul className="mt-3">
+            <p className="display-md mb-4 text-lg">{c.footer.contractors}</p>
+            <ul className="small text-fg-2">
               {b2bLandingPageOrder.map((s) => (
                 <li key={s}>
-                  <Link to={`/${s}`} className={link}>
+                  <Link to={`/${s}`} className="block py-1.5 hover:text-fg hover:underline">
                     {b2b[s].breadcrumb}
                   </Link>
                 </li>
               ))}
-              <li className="pt-3">
-                <Link to="/galerija" className={link}>{c.nav.gallery}</Link>
+              <li className="pt-4">
+                <Link to="/galerija" className="block py-1.5 hover:text-fg hover:underline">{c.nav.gallery}</Link>
               </li>
               <li>
-                <Link to="/partners/habitat-glass" className={link}>PDC & Habitat Glass</Link>
+                <Link to="/partners/habitat-glass" className="block py-1.5 hover:text-fg hover:underline">PDC & Habitat Glass</Link>
               </li>
             </ul>
           </nav>
         </div>
-        <p className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t-2 border-white/25 pt-5 text-base">
+        <p className="small mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t border-hall-edge pt-6 text-fg-3">
           <span>© {year} {SITE.legalName} {c.footer.rights}</span>
-          <Link to="/privatnost" className="underline underline-offset-4 hover:text-white">{c.form.privacyLink}</Link>
-          <button type="button" onClick={() => window.dispatchEvent(new Event('pdc:open-consent'))} className="underline underline-offset-4 hover:text-white">
-            {language === 'hr' ? 'Kolačići' : 'Cookies'}
+          <Link to="/privatnost" className="underline underline-offset-4 hover:text-fg">{c.form.privacyLink}</Link>
+          <button type="button" onClick={() => window.dispatchEvent(new Event('pdc:open-consent'))} className="underline underline-offset-4 hover:text-fg">
+            {language === 'hr' ? 'Kolačići' : language === 'de' ? 'Cookies' : 'Cookies'}
           </button>
         </p>
       </div>

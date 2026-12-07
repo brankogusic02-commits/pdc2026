@@ -8,20 +8,18 @@ import { PhoneIcon } from '../ui/bits';
 
 const LANGS: Language[] = ['hr', 'en', 'de'];
 
-export function LangSwitch({ dark }: { dark?: boolean }) {
+export function LangSwitch() {
   const { language, setLanguage } = useLanguage();
   return (
-    <div className="flex items-center gap-1" role="group" aria-label="Jezik / Language">
+    <div className="flex items-center" role="group" aria-label="Jezik / Language">
       {LANGS.map((l) => (
         <button
           key={l}
           type="button"
           onClick={() => setLanguage(l)}
           aria-pressed={language === l}
-          className={`tag min-h-[32px] min-w-[36px] justify-center text-base ${
-            language === l
-              ? dark ? 'bg-white text-plava' : 'bg-plava text-white'
-              : dark ? 'text-white hover:bg-white/15' : 'text-ink-3 hover:bg-paper'
+          className={`fig min-h-[44px] min-w-[40px] px-2 text-[0.9375rem] font-semibold ${
+            language === l ? 'text-fg underline decoration-signal decoration-2 underline-offset-[6px]' : 'text-fg-3 hover:text-fg'
           }`}
         >
           {l.toUpperCase()}
@@ -48,25 +46,23 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-ink bg-white">
+    <header className="sticky top-0 z-40 border-b border-hall-edge bg-hall-deep/95 backdrop-blur supports-[backdrop-filter]:bg-hall-deep/80">
       <div className="wrap flex h-16 items-center justify-between gap-6 md:h-[72px]">
         <Link to="/" className="shrink-0" aria-label="PDC – naslovnica">
           <picture>
-            <source srcSet="/logo-240.webp" type="image/webp" />
-            <img src="/logo-240.png" width={240} height={120} alt="PDC" className="h-9 w-auto md:h-10" />
+            <source srcSet="/logo-light-240.webp" type="image/webp" />
+            <img src="/logo-light-240.png" width={240} height={120} alt="PDC" className="h-9 w-auto md:h-10" />
           </picture>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Glavna navigacija">
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Glavna navigacija">
           {links.map((l) => (
             <NavLink
               key={l.to}
               to={l.to}
               end
               className={({ isActive }) =>
-                `rounded-tag px-3 py-2 font-cond text-[20px] font-semibold leading-none ${
-                  isActive && !l.to.includes('#') ? 'bg-plava text-white' : 'text-ink hover:bg-plava-wash'
-                }`
+                `border-b-2 py-2 text-[0.9375rem] font-medium ${isActive && !l.to.includes('#') ? 'border-signal text-fg' : 'border-transparent text-fg-2 hover:text-fg'}`
               }
             >
               {l.label}
@@ -74,41 +70,40 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <div className="hidden sm:block">
             <LangSwitch />
           </div>
-          <a href={`tel:${SITE.phone}`} data-track="header" className="btn-signal hidden min-h-[46px] px-4 md:inline-flex">
+          <a href={`tel:${SITE.phone}`} data-track="header" className="btn-signal ml-2 hidden !min-h-[44px] !px-4 md:inline-flex">
             <PhoneIcon />
-            <span>{SITE.phoneDisplay}</span>
+            <span className="fig text-[0.9375rem] font-bold">{SITE.phoneDisplay}</span>
           </a>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-tag lg:hidden"
+            className="-mr-2 inline-flex h-11 w-11 items-center justify-center lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label="Izbornik"
             onClick={() => setOpen((v) => !v)}
           >
-            <span className="relative block h-[18px] w-7">
-              <span className={`absolute left-0 top-0 h-[3px] w-7 bg-ink transition-transform ${open ? 'translate-y-[7.5px] rotate-45' : ''}`} />
-              <span className={`absolute left-0 top-[7.5px] h-[3px] w-7 bg-ink ${open ? 'opacity-0' : ''}`} />
-              <span className={`absolute bottom-0 left-0 h-[3px] w-7 bg-ink transition-transform ${open ? '-translate-y-[7.5px] -rotate-45' : ''}`} />
+            <span className="relative block h-3 w-6">
+              <span className={`absolute left-0 top-0 h-0.5 w-6 bg-fg transition ${open ? 'translate-y-[5px] rotate-45' : ''}`} />
+              <span className={`absolute bottom-0 left-0 h-0.5 w-6 bg-fg transition ${open ? '-translate-y-[5px] -rotate-45' : ''}`} />
             </span>
           </button>
         </div>
       </div>
 
       {open && (
-        <div id="mobile-menu" className="on-blue max-h-[calc(100vh-4rem)] overflow-y-auto bg-plava text-white lg:hidden">
-          <nav className="wrap flex flex-col pb-3 pt-1" aria-label="Mobilna navigacija">
+        <div id="mobile-menu" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-hall-edge bg-hall-deep lg:hidden">
+          <nav className="wrap flex flex-col pb-2" aria-label="Mobilna navigacija">
             {links.map((l) => (
-              <Link key={l.to} to={l.to} className="border-b-2 border-white/30 py-4 font-cond text-[26px] font-bold leading-none" onClick={() => setOpen(false)}>
+              <Link key={l.to} to={l.to} className="display-md border-b border-hall-edge py-4 text-xl" onClick={() => setOpen(false)}>
                 {l.label}
               </Link>
             ))}
-            <div className="py-4">
-              <LangSwitch dark />
+            <div className="py-3">
+              <LangSwitch />
             </div>
           </nav>
         </div>

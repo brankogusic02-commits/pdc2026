@@ -2,8 +2,7 @@ import { Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { SITE } from '../site';
 import { Pic, type PicName } from '../ui/Pic';
-import { PhoneIcon, WaIcon } from '../ui/bits';
-import { Sign, type SignKind } from '../ui/Signs';
+import { Arrow, FaqList, PhoneIcon, WaIcon } from '../ui/bits';
 
 export const IMAGE_FOR: Record<string, PicName> = {
   diamondCutting: 'cutting',
@@ -25,31 +24,84 @@ export const PIC_ALT: Partial<Record<PicName, Record<'hr' | 'en' | 'de', string>
   dm400: { hr: 'Husqvarna DM 400 bušilica na stalku s dijamantnom krunom (foto: Husqvarna)', en: 'Husqvarna DM 400 core drill on its stand with a diamond core bit (photo: Husqvarna)', de: 'Husqvarna DM 400 Kernbohrgerät im Bohrständer mit Diamantbohrkrone (Foto: Husqvarna)' },
   ws482: { hr: 'Zidna pila s velikim listom uz betonski zid (foto: Husqvarna)', en: 'Husqvarna WS 482 HF wall saw with a large blade (photo: Husqvarna)', de: 'Husqvarna WS 482 HF Wandsäge mit großem Blatt (Foto: Husqvarna)' },
   'sf-hall': { hr: 'Brušeni i polirani betonski pod u hali (foto: Husqvarna Superfloor™)', en: 'Ground and polished concrete floor in a hall (photo: Husqvarna Superfloor™)', de: 'Geschliffener und polierter Betonboden in einer Halle (Foto: Husqvarna Superfloor™)' },
+  'hero-wall': { hr: 'Otvor izrezan u armiranobetonskom zidu, uz zidnu pilu (foto: Husqvarna)', en: 'Opening cut in a reinforced concrete wall, next to the wall saw (photo: Husqvarna)', de: 'In die Stahlbetonwand geschnittene Öffnung, daneben die Wandsäge (Foto: Husqvarna)' },
   grinder: { hr: 'Husqvarna PG 5 planetarna brusilica (foto: Husqvarna)', en: 'Husqvarna PG 5 planetary grinder (photo: Husqvarna)', de: 'Husqvarna PG 5 Planetenschleifer (Foto: Husqvarna)' },
 };
 
+/** Catalogue product shots (white background) that sit on the pale plinth instead of being cropped. */
+export const PLINTH_PICS: PicName[] = ['dm400', 'grinder', 'grinder-heads'];
+
 export function Breadcrumb({ current }: { current: string }) {
   return (
-    <nav aria-label="Breadcrumb" className="wrap pt-4">
-      <ol className="flex flex-wrap items-center gap-2 font-cond text-[17px] font-semibold text-ink-mute">
+    <nav aria-label="Breadcrumb" className="tone-hall">
+      <ol className="wrap small flex flex-wrap items-center gap-2 py-3 text-fg-3">
         <li>
-          <Link to="/" className="link-u text-ink">PDC</Link>
+          <Link to="/" className="inline-flex min-h-[32px] items-center underline underline-offset-4 hover:text-fg">PDC</Link>
         </li>
         <li aria-hidden>/</li>
-        <li>{current}</li>
+        <li className="text-fg-2">{current}</li>
       </ol>
     </nav>
   );
 }
 
-const DIRECT = { hr: 'Zovete izravno', en: 'You call directly', de: 'Sie rufen direkt an' } as const;
-
-/** "You call directly: Branko Gušić", set next to the call button. */
-export function DirectLine({ language, className = '' }: { language: 'hr' | 'en' | 'de'; className?: string }) {
+function Tick() {
   return (
-    <p className={`text-[17px] leading-tight ${className}`}>
-      {DIRECT[language]}: <strong className="font-semibold">{SITE.contactPerson}</strong>
-    </p>
+    <svg viewBox="0 0 16 16" className="mt-1 h-4 w-4 shrink-0 text-mark" fill="none" aria-hidden>
+      <path d="m2.5 8.5 3.5 3.5 7.5-8" stroke="currentColor" strokeWidth="2" />
+    </svg>
+  );
+}
+
+/** Page hero: the photo fills the right half under site lighting, product shots stand on a plinth. */
+export function PageHero({
+  badge,
+  title,
+  sub,
+  image,
+  alt,
+  fit = 'cover',
+  children,
+}: {
+  badge?: string;
+  title: ReactNode;
+  sub?: ReactNode;
+  image: PicName;
+  alt: string;
+  fit?: 'cover' | 'contain';
+  children?: ReactNode;
+}) {
+  const plinth = fit === 'contain' || PLINTH_PICS.includes(image);
+  return (
+    <section className="tone-hall relative isolate overflow-hidden">
+      <div className={`relative h-[250px] sm:h-[400px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[47%] ${plinth ? 'plinth' : ''}`}>
+        <Pic
+          name={image}
+          priority
+          sizes="(min-width: 1024px) 47vw, 100vw"
+          alt={alt}
+          className={`h-full w-full ${plinth ? 'object-contain p-5 sm:p-10 lg:p-16' : 'lamp-on object-cover'}`}
+        />
+        {!plinth && (
+          <>
+            <div className="absolute inset-0 bg-gradient-to-t from-hall via-transparent to-transparent lg:from-hall/50" aria-hidden />
+            <div className="absolute inset-y-0 left-0 hidden w-2/5 bg-gradient-to-r from-hall to-transparent lg:block" aria-hidden />
+          </>
+        )}
+        {badge && (
+          <p className={`small absolute left-5 top-4 px-3 py-1.5 font-semibold sm:left-8 lg:bottom-6 lg:left-auto lg:right-12 lg:top-auto ${plinth ? 'bg-hall text-slab-light' : 'bg-hall-deep/85 text-slab-light'}`}>
+            {badge}
+          </p>
+        )}
+      </div>
+      <div className={`wrap relative pb-14 lg:pb-24 lg:pt-16 ${plinth ? 'pt-8' : '-mt-8 lg:mt-0'}`}>
+        <div className="lg:w-[52%] lg:pr-12">
+          {title}
+          {sub}
+          {children}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -63,9 +115,6 @@ export function LandingHero({
   image,
   fit = 'cover',
   alt,
-  sign = 'cut',
-  media,
-  language,
 }: {
   badge: string;
   h1: string;
@@ -76,107 +125,117 @@ export function LandingHero({
   image: PicName;
   fit?: 'cover' | 'contain';
   alt: string;
-  sign?: SignKind;
-  /** Shown instead of the photo (the before/after slider on the grinding pages). */
-  media?: ReactNode;
-  language: 'hr' | 'en' | 'de';
 }) {
   const [main, ...rest] = h1.split(' – ');
-  const sub = rest.join(' – ');
-  const col = 'px-4 sm:px-8 lg:col-span-7 lg:col-start-1 lg:px-11';
-  // On phones the order is: title, buttons, picture, then the longer text, so that
-  // the call button and the picture both sit on the first screen.
+  const tail = rest.join(' – ');
   return (
-    <section className="on-blue wrap pt-3">
-      <div className="board">
-        <div className="board-in grid lg:grid-cols-12 lg:grid-rows-[auto_auto_auto_1fr]">
-          <div className={`${col} order-1 pt-5 sm:pt-8 lg:row-start-1 lg:pt-11`}>
-            <p className="flex items-center gap-2.5 font-cond text-[19px] font-semibold leading-tight sm:gap-3 sm:text-[22px]">
-              <Sign kind={sign} invert className="h-9 w-9 sm:h-12 sm:w-12" />
-              {badge}
-            </p>
-            <h1 className="display mt-3.5 text-[2.5rem] sm:mt-5 sm:text-6xl xl:text-[4.5rem]">
-              {main}
-              {sub && (
-                <span className="mt-2 block font-cond text-[21px] font-semibold leading-snug tracking-normal text-plava-pale sm:mt-3 sm:text-[26px]">
-                  {sub.charAt(0).toUpperCase() + sub.slice(1)}
-                </span>
-              )}
-            </h1>
-          </div>
-
-          <p className={`${col} order-4 mt-5 max-w-[46rem] text-lg leading-relaxed text-white lg:order-2 lg:row-start-2`}>{subtitle}</p>
-
-          <div className={`${col} order-2 mt-5 lg:order-3 lg:row-start-3 lg:mt-7`}>
-            <DirectLine language={language} className="mb-2" />
-            <div className="grid max-w-[27rem] grid-cols-2 gap-2.5">
-              <a href={`tel:${SITE.phone}`} data-track="landing-hero" className="btn-signal col-span-2 whitespace-nowrap px-3 text-[18px] sm:px-4 sm:text-[19px]">
-                <PhoneIcon /> {ctaSecondary} <span>{SITE.phoneDisplay}</span>
-              </a>
-              <a href={SITE.whatsapp} target="_blank" rel="noopener" data-track="landing-hero" className="btn-line-light px-3 sm:px-4">
-                <WaIcon className="h-5 w-5 shrink-0" /> WhatsApp
-              </a>
-              <a href="#kontakt" className="btn-line-light px-3 sm:px-4">
-                {ctaPrimary}
-              </a>
-            </div>
-          </div>
-
-          <ul className={`${col} order-5 mt-5 grid content-start gap-x-6 gap-y-2.5 pb-6 sm:grid-cols-3 lg:order-4 lg:row-start-4 lg:mt-8 lg:pb-11`}>
-            {trustPoints.map((p) => (
-              <li key={p} className="flex items-start gap-2.5 text-[17px] font-semibold leading-snug">
-                <Sign kind="check" invert className="mt-0.5 h-5 w-5" />
-                <span>{p}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className={`relative order-3 mt-5 border-y-[3px] border-white lg:order-5 lg:col-span-5 lg:col-start-8 lg:row-span-4 lg:row-start-1 lg:mt-0 lg:border-y-0 lg:border-l-[3px] ${fit === 'contain' && !media ? 'bg-white' : 'bg-plava-deep'}`}>
-            {media ?? (
-              <Pic
-                name={image}
-                priority
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                alt={alt}
-                className={`aspect-[4/3] h-full w-full lg:absolute lg:inset-0 lg:aspect-auto ${fit === 'contain' ? 'object-contain p-5' : 'object-cover'}`}
-              />
-            )}
-          </div>
-        </div>
+    <PageHero
+      badge={badge}
+      image={image}
+      fit={fit}
+      alt={alt}
+      title={
+        <h1 className="display text-[1.9rem] sm:text-5xl xl:text-[3.25rem]">
+          {main}
+          {tail && (
+            <span className="display-md mt-3 block text-lg text-fg-2 sm:text-2xl">{tail.charAt(0).toUpperCase() + tail.slice(1)}</span>
+          )}
+        </h1>
+      }
+      sub={<p className="mt-5 max-w-2xl text-fg-2">{subtitle}</p>}
+    >
+      <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a href={`tel:${SITE.phone}`} data-track="landing-hero" className="btn-signal">
+          <PhoneIcon className="h-5 w-5" /> {ctaSecondary} <span className="fig font-bold">{SITE.phoneDisplay}</span>
+        </a>
+        <a href="#kontakt" className="btn-ghost">
+          {ctaPrimary}
+        </a>
+        <a href={SITE.whatsapp} target="_blank" rel="noopener" data-track="landing-hero" className="btn link !px-2">
+          <WaIcon className="h-5 w-5" /> WhatsApp
+        </a>
       </div>
-    </section>
+      <ul className="mt-8 grid gap-x-6 gap-y-2 border-t border-rule pt-5 sm:grid-cols-3">
+        {trustPoints.map((p) => (
+          <li key={p} className="small flex gap-2 font-semibold">
+            <Tick />
+            {p}
+          </li>
+        ))}
+      </ul>
+    </PageHero>
   );
 }
 
-/** Two-column list of title + description items. */
-export function ItemList({ items, dark }: { items: { title: string; description: string }[]; dark?: boolean }) {
+/** Two-column list of title + description items. Not a sequence, so no numbers. */
+export function ItemList({ items }: { items: { title: string; description: string }[]; dark?: boolean }) {
   return (
-    <ul className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
+    <ul className="mt-10 grid gap-x-12 md:grid-cols-2 lg:mt-12">
       {items.map((it) => (
-        <li key={it.title} className={`border-t-[3px] pt-4 ${dark ? 'border-white' : 'border-ink'}`}>
-          <h3 className="font-cond text-[26px] font-bold leading-tight">{it.title}</h3>
-          <p className={`mt-2 max-w-[38rem] leading-relaxed ${dark ? 'text-plava-pale' : 'text-ink-3'}`}>{it.description}</p>
+        <li key={it.title} className="border-t border-rule py-6">
+          <h3 className="display-md text-xl">{it.title}</h3>
+          <p className="mt-2 text-fg-2">{it.description}</p>
         </li>
       ))}
     </ul>
   );
 }
 
-export function Section({ children, tone = 'paper', id }: { children: ReactNode; tone?: 'paper' | 'paper-2' | 'ink' | 'wash'; id?: string }) {
-  const bg = tone === 'ink' ? 'on-blue bg-plava-deep text-white' : tone === 'paper-2' ? 'bg-white' : tone === 'wash' ? 'bg-plava-wash' : '';
+/** Title and items beside a tall photo, to break up long runs of text. */
+export function SplitSection({
+  title,
+  lead,
+  items,
+  pic,
+  alt,
+  tone = 'petrol',
+}: {
+  title: string;
+  lead?: string;
+  items: { title: string; description: string }[];
+  pic: PicName;
+  alt: string;
+  tone?: Tone;
+}) {
   return (
-    <section id={id} className={`${bg} sec`}>
+    <section className={`${TONE[tone]} py-16 md:py-24`}>
+      <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-14">
+        <figure className="lit -mx-5 sm:mx-0 lg:col-span-5">
+          <Pic name={pic} alt={alt} sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[3/2] h-full w-full object-cover lg:aspect-auto lg:min-h-[420px]" />
+        </figure>
+        <div className="lg:col-span-7 lg:py-4">
+          <h2 className="display text-[1.75rem] sm:text-4xl lg:text-[2.5rem]">{title}</h2>
+          {lead && <p className="mt-5 max-w-2xl text-fg-2">{lead}</p>}
+          <ul className="mt-8">
+            {items.map((it) => (
+              <li key={it.title} className="border-t border-rule py-5">
+                <h3 className="display-md text-xl">{it.title}</h3>
+                <p className="mt-2 text-fg-2">{it.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+type Tone = 'paper' | 'paper-2' | 'ink' | 'petrol' | 'slab';
+const TONE: Record<Tone, string> = { paper: 'tone-hall', 'paper-2': 'tone-rise', ink: 'tone-deep', petrol: 'tone-petrol', slab: 'tone-slab' };
+
+export function Section({ children, tone = 'paper', id }: { children: ReactNode; tone?: Tone; id?: string }) {
+  return (
+    <section id={id} className={`${TONE[tone]} py-16 md:py-24`}>
       <div className="wrap">{children}</div>
     </section>
   );
 }
 
-/** Place names and site types, set as small plates. */
 export function Chips({ items }: { items: string[] }) {
   return (
-    <ul className="mt-8 flex flex-wrap gap-2">
+    <ul className="mt-10 flex flex-wrap gap-2.5">
       {items.map((c) => (
-        <li key={c} className="rounded-tag border-2 border-line bg-white px-3 py-1.5 font-cond text-[19px] font-semibold leading-tight">
+        <li key={c} className="border border-rule bg-fg/5 px-4 py-2 font-semibold">
           {c}
         </li>
       ))}
@@ -184,45 +243,51 @@ export function Chips({ items }: { items: string[] }) {
   );
 }
 
-/** Links to other pages: one plain surface each, the underlined name is the only link mark. */
-export function SignLinks({ links }: { links: { to: string; label: string; notes?: string[] }[] }) {
+/** Simple marked list for short statements. */
+export function TickList({ items, className = '' }: { items: string[]; className?: string }) {
   return (
-    <ul className="mt-8 grid gap-2.5 md:grid-cols-2">
-      {links.map((l) => (
-        <li key={l.to}>
-          <Link to={l.to} className={`on-light group block h-full rounded-plate bg-white px-4 py-3.5 text-ink sm:px-5 hover:bg-plava-wash`}>
-            <span className="link-u font-cond text-[23px] font-bold leading-tight group-hover:decoration-[3px]">{l.label}</span>
-            {l.notes && (
-              <span className="mt-1.5 flex flex-wrap gap-x-5 gap-y-0.5 text-base leading-snug text-ink-3">
-                {l.notes.map((n) => (
-                  <span key={n}>{n}</span>
-                ))}
-              </span>
-            )}
-          </Link>
+    <ul className={`border-b border-rule ${className}`}>
+      {items.map((b) => (
+        <li key={b} className="flex gap-3 border-t border-rule py-4">
+          <Tick />
+          {b}
         </li>
       ))}
     </ul>
   );
 }
 
-/** A real sequence of steps: numbered discs joined by a line. */
-export function Steps({ steps }: { steps: { t: string; d: string }[] }) {
-  const cols = steps.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4';
+/** FAQ with the title beside the list on wide screens. */
+export function FaqSection({ title, items, tone = 'paper' }: { title: string; items: { question: string; answer: string }[]; tone?: Tone }) {
   return (
-    <ol className={`mt-10 grid gap-y-0 lg:gap-x-6 ${cols}`}>
-      {steps.map((s, i) => (
-        <li key={s.t} className="relative grid grid-cols-[3rem_1fr] gap-x-4 pb-8 last:pb-0 lg:block lg:pb-0">
-          {i < steps.length - 1 && (
-            <span aria-hidden className="absolute bottom-0 left-[1.4rem] top-12 w-[3px] bg-plava lg:bottom-auto lg:left-12 lg:right-[-1.5rem] lg:top-[1.4rem] lg:h-[3px] lg:w-auto" />
-          )}
-          <span className="relative flex h-12 w-12 items-center justify-center rounded-full bg-plava font-cond text-[26px] font-extrabold leading-none text-white">{i + 1}</span>
-          <div className="lg:mt-4 lg:pr-2">
-            <h3 className="pt-2 font-cond text-[24px] font-bold leading-tight lg:pt-0">{s.t}</h3>
-            <p className="mt-1.5 leading-relaxed text-ink-3">{s.d}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
+    <section className={`${TONE[tone]} py-16 md:py-24`}>
+      <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-12">
+        <h2 className="display text-[1.75rem] sm:text-4xl lg:col-span-4 lg:text-[2.5rem]">{title}</h2>
+        <div className="lg:col-span-8">
+          <FaqList items={items} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Index of related pages. */
+export function LinkIndex({ title, links }: { title: string; links: { to: string; label: string }[] }) {
+  return (
+    <section className="tone-hall py-16 md:py-20">
+      <div className="wrap">
+        <h2 className="display-md text-2xl sm:text-3xl">{title}</h2>
+        <ul className="mt-8 grid border-b border-rule md:grid-cols-2 md:gap-x-12">
+          {links.map((l) => (
+            <li key={l.to} className="border-t border-rule">
+              <Link to={l.to} className="group flex min-h-[60px] items-center justify-between gap-4 py-3 font-semibold hover:text-signal">
+                {l.label}
+                <Arrow className="h-4 w-4 shrink-0 text-mark transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

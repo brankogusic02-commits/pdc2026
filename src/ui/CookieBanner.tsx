@@ -46,17 +46,17 @@ export function CookieBanner() {
     <div
       role="region"
       aria-label={t.more}
-      className="fixed inset-x-2 bottom-[calc(4.1rem+env(safe-area-inset-bottom))] z-50 rounded-plate border-2 border-ink bg-white px-3.5 py-3 text-ink md:inset-x-auto md:bottom-4 md:left-4 md:max-w-md md:p-4"
+      className="tone-slab fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-50 border-t-2 border-signal p-4 shadow-[0_-12px_40px_rgb(0_0_0/0.5)] md:bottom-5 md:left-5 md:right-auto md:max-w-md md:border-t-2 md:p-5"
     >
-      <p className="text-[15px] leading-snug text-ink-3 md:text-base">
+      <p className="text-[0.9375rem] leading-relaxed text-fg-2">
         {t.text}{' '}
-        <Link to="/privatnost" className="link-u font-semibold">{t.more}</Link>
+        <Link to="/privatnost" className="font-semibold underline underline-offset-2">{t.more}</Link>
       </p>
-      <div className="mt-2.5 flex gap-2">
-        <button type="button" onClick={() => choose('granted')} className="btn-ink min-h-[44px] flex-1">
+      <div className="mt-3 flex gap-2">
+        <button type="button" onClick={() => choose('granted')} className="btn-solid !min-h-[46px] flex-1 !px-4 text-[0.9375rem]">
           {t.accept}
         </button>
-        <button type="button" onClick={() => choose('denied')} className="btn-line min-h-[44px] flex-1">
+        <button type="button" onClick={() => choose('denied')} className="btn-ghost !min-h-[46px] flex-1 !px-4 text-[0.9375rem]">
           {t.decline}
         </button>
       </div>

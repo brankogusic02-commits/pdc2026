@@ -5,11 +5,12 @@ import { b2bLandingPages, b2bLandingPageOrder } from './b2bLandingPagesData';
 import { SITE } from '../site';
 import { Pic } from '../ui/Pic';
 import { homeFaq } from '../content/faq';
-import { FaqBlock, PhoneIcon, Review, SectionHead, WaIcon } from '../ui/bits';
-import { Sign, signForSlug } from '../ui/Signs';
+import { Arrow, FaqList, PhoneIcon, SectionHead, WaIcon } from '../ui/bits';
+import { proofCopy } from '../content/grindingProof';
 import { QuoteForm, serviceIndexFor } from '../ui/QuoteForm';
 import { GrindingFeature } from './GrindingParts';
-import { DirectLine, SignLinks, Steps } from './LandingParts';
+import { PIC_ALT } from './LandingParts';
+import type { PicName } from '../ui/Pic';
 
 const POLISH_CITIES = [
   ['brusenje-i-poliranje-betona-opatija', 'Opatija'],
@@ -17,41 +18,36 @@ const POLISH_CITIES = [
   ['brusenje-i-poliranje-betona-crikvenica', 'Crikvenica'],
 ] as const;
 
-// Field names on the site board. Short UI labels only, no new claims.
-const BOARD = {
-  hr: { works: 'Radovi', area: 'Područje', contractor: 'Izvođač', areaValue: 'Rijeka, Opatija, Krk, cijeli Kvarner', photo: 'Otvor u armiranobetonskom zidu, zidna pila', before: 'Prije nego nazovete' },
-  en: { works: 'Works', area: 'Area', contractor: 'Contractor', areaValue: 'Rijeka, Opatija, Krk, all of Kvarner', photo: 'Opening in a reinforced concrete wall, wall saw', before: 'Before you call' },
-  de: { works: 'Arbeiten', area: 'Gebiet', contractor: 'Ausführung', areaValue: 'Rijeka, Opatija, Krk, ganze Kvarner-Bucht', photo: 'Öffnung in Stahlbetonwand, Wandsäge', before: 'Bevor Sie anrufen' },
+const AREA = {
+  hr: 'Rijeka, Opatija, Krk i cijeli Kvarner',
+  en: 'Rijeka, Opatija, Krk and all of Kvarner',
+  de: 'Rijeka, Opatija, Krk und die ganze Kvarner-Bucht',
 };
 
-// "Before you call": four existing questions from the FAQ (dust, load-bearing wall, how soon, what to send).
-// They are shown high on the page and left out of the FAQ list at the bottom, so nothing is repeated.
-const BEFORE_CALL = [3, 7, 4, 8];
-const FAST = ['Rijeka', 'Viškovo'];
 const GRIND_SLUG = 'brusenje-i-poliranje-betona-rijeka';
 
-/** The two Google reviews, as one row. */
-export function Reviews() {
-  const { language } = useLanguage();
-  const c = homeCopy[language].contact;
-  const [first, second] = SITE.reviews;
+// Photo for each row of the equipment table, in the order of c.equipment.items.
+const EQUIP_PIC: { pic: PicName; plinth?: boolean }[] = [
+  { pic: 'ws482' },
+  { pic: 'dm400', plinth: true },
+  { pic: 'grinder', plinth: true },
+  { pic: 'qes40' },
+];
+
+function Tick() {
   return (
-    <div className="on-light">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h2 className="font-cond text-[24px] font-bold leading-tight text-ink">{c.reviewsTitle}</h2>
-        <a href={SITE.googleReviews} target="_blank" rel="noopener" className="link-u text-base font-semibold text-ink">
-          {c.reviewsLink}
-        </a>
-      </div>
-      <div className="mt-3 grid gap-3 md:grid-cols-12">
-        <div className="md:col-span-7">
-          <Review review={first} big />
-        </div>
-        <div className="md:col-span-5">
-          <Review review={second} big />
-        </div>
-      </div>
-    </div>
+    <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-mark" fill="none" aria-hidden>
+      <path d="m2.5 8.5 3.5 3.5 7.5-8" stroke="currentColor" strokeWidth="2" />
+    </svg>
+  );
+}
+
+function Pin() {
+  return (
+    <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-mark" fill="none" aria-hidden>
+      <path d="M8 14.5s4.5-4.2 4.5-8a4.5 4.5 0 0 0-9 0c0 3.8 4.5 8 4.5 8Z" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="8" cy="6.5" r="1.5" fill="currentColor" />
+    </svg>
   );
 }
 
@@ -59,236 +55,209 @@ export function HomePage() {
   const { language } = useLanguage();
   const c = homeCopy[language];
   const b2b = b2bLandingPages[language];
-  const board = BOARD[language];
-  const faq = homeFaq[language];
-  const works = [
-    { to: '/usluge/brusenje-i-poliranje-betona-rijeka', label: c.nav.grind, sign: 'grind' as const },
-    { to: '/usluge/rezanje-betona-rijeka', label: c.nav.cut, sign: 'cut' as const },
-    { to: '/usluge/busenje-betona-rijeka', label: c.nav.drill, sign: 'drill' as const },
-  ];
-  const col = 'px-4 sm:px-8 lg:col-span-7 lg:col-start-1 lg:px-11';
-  const row = 'grid grid-cols-[5.5rem_1fr] items-baseline gap-x-3 border-t-2 border-white/40 py-3 sm:grid-cols-[7.5rem_1fr]';
-  const field = 'font-cond text-[17px] font-semibold leading-tight text-plava-pale sm:text-[19px]';
+  const p = proofCopy[language];
   const grind = c.services.items.find((s) => s.slug === GRIND_SLUG)!;
-  const rest = c.services.items.filter((s) => s.slug !== GRIND_SLUG);
+  const otherServices = c.services.items.filter((s) => s.slug !== GRIND_SLUG);
 
   return (
     <>
-      {/* HERO: the site board. On phones the works row moves up under the title and the photo follows the buttons. */}
-      <section className="on-blue wrap pt-3 sm:pt-5">
-        <div className="board">
-          <div className="board-in grid lg:grid-cols-12 lg:grid-rows-[auto_auto_auto_auto_1fr]">
-            <h1 className={`${col} display order-1 pt-5 text-[2.75rem] sm:pt-9 sm:text-[4.5rem] lg:row-start-1 lg:pt-11 xl:text-[5.4rem]`}>
-              {c.hero.titleA} {c.hero.titleB}
-            </h1>
-
-            <p className={`${col} order-3 mt-4 max-w-[40rem] text-[17px] leading-relaxed text-white sm:text-xl lg:order-2 lg:row-start-2 lg:mt-5`}>{c.hero.lead}</p>
-
-            <div className={`${col} order-4 mt-5 lg:order-3 lg:row-start-3 lg:mt-7`}>
-              <DirectLine language={language} className="mb-2" />
-              <div className="flex flex-col gap-2.5 sm:flex-row sm:gap-3">
-                <a href={`tel:${SITE.phone}`} data-track="hero" className="btn-signal min-h-[56px] whitespace-nowrap text-[21px]">
-                  <PhoneIcon />
-                  {c.hero.call} <span>{SITE.phoneDisplay}</span>
-                </a>
-                <a href={SITE.whatsapp} target="_blank" rel="noopener" data-track="hero" className="btn-line-light min-h-[52px] px-3 sm:min-h-[56px] sm:px-5">
-                  <WaIcon className="h-5 w-5 shrink-0" />
-                  {c.hero.whatsapp}
-                </a>
-              </div>
-              <ul className="mt-3.5 flex flex-wrap gap-x-5 gap-y-1.5">
-                {c.hero.note.split(' · ').map((n) => (
-                  <li key={n} className="flex items-center gap-2 text-[17px] font-semibold leading-tight">
-                    <Sign kind="check" invert className="h-5 w-5" />
-                    {n.charAt(0).toUpperCase() + n.slice(1)}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <nav aria-label={board.works} className={`${col} order-2 mt-4 lg:order-4 lg:row-start-4 lg:mt-8`}>
-              <div className="items-center gap-x-3 lg:grid lg:grid-cols-[7.5rem_1fr] lg:border-t-2 lg:border-white/40 lg:py-3">
-                <span aria-hidden="true" className={`${field} hidden lg:block`}>{board.works}</span>
-                <ul className="flex flex-wrap gap-x-3.5 gap-y-2 sm:gap-x-6">
-                  {works.map((w) => (
-                    <li key={w.to}>
-                      <Link to={w.to} className="flex items-center gap-1.5 font-cond text-[20px] font-bold leading-none underline-offset-4 hover:underline sm:gap-2.5 sm:text-[24px]">
-                        <Sign kind={w.sign} invert className="h-7 w-7 sm:h-10 sm:w-10" />
-                        {w.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </nav>
-
-            <dl className={`${col} order-6 pb-2 pt-1 lg:order-5 lg:row-start-5 lg:pt-0`}>
-              <div className={`${row} border-t-0 lg:border-t-2`}>
-                <dt className={field}>{board.area}</dt>
-                <dd className="font-cond text-[21px] font-bold leading-tight sm:text-[24px]">{board.areaValue}</dd>
-              </div>
-              <div className={row}>
-                <dt className={field}>{board.contractor}</dt>
-                <dd className="font-cond text-[21px] font-bold leading-tight sm:text-[24px]">
-                  {SITE.legalName}, {SITE.address.city}
-                </dd>
-              </div>
-            </dl>
-
-            <figure className="relative order-5 mt-6 border-y-[3px] border-white bg-plava-deep lg:order-6 lg:col-span-5 lg:col-start-8 lg:row-span-5 lg:row-start-1 lg:mt-0 lg:border-y-0 lg:border-l-[3px]">
-              <Pic
-                name="hero-wall"
-                priority
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                alt="Operater uz zid od armiranog betona s izrezanim otvorom i zidnom pilom"
-                className="aspect-[5/4] h-full w-full object-cover lg:absolute lg:inset-0 lg:aspect-auto"
-              />
-              <figcaption className="tag absolute bottom-3 left-3 bg-white py-1.5 text-ink">{board.photo}</figcaption>
-            </figure>
-          </div>
+      {/* HERO: the machines under the site lamp */}
+      <section className="tone-hall relative isolate overflow-hidden">
+        <div className="relative h-[270px] sm:h-[420px] lg:h-[min(56vh,540px)]">
+          <Pic
+            name="lineup"
+            priority
+            sizes="100vw"
+            alt={PIC_ALT.lineup![language]}
+            className="lamp-on h-full w-full object-cover object-[70%_55%] lg:object-[50%_78%]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-hall via-hall/10 to-transparent" aria-hidden />
+          <p className="absolute right-0 top-0 bg-hall-deep/70 px-3 py-1 text-sm text-white/85">{language === 'de' ? 'Foto: Husqvarna' : language === 'en' ? 'Photo: Husqvarna' : 'Foto: Husqvarna'}</p>
         </div>
 
-        {/* Rating plate: the key figures, laid out like a machine nameplate */}
-        <dl className="on-light mt-3 grid grid-cols-2 overflow-hidden rounded-plate border-2 border-ink bg-white text-ink lg:grid-cols-4">
-          {c.facts.map((f, i) => (
-            <div key={f.label} className={`flex flex-col-reverse justify-end px-4 py-3.5 sm:px-6 sm:py-5 ${i % 2 ? 'border-l-2 border-ink' : ''} ${i > 1 ? 'border-t-2 border-ink lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l-2' : ''}`}>
-              <dt className="mt-1.5 max-w-[16rem] text-base leading-snug text-ink-3">{f.label}</dt>
-              <dd className="whitespace-nowrap">
-                <span className="display text-[2.6rem] sm:text-6xl">{f.value}</span>
-                <span className="ml-1.5 font-cond text-xl font-semibold text-ink-3">{f.unit}</span>
-              </dd>
+        <div className="wrap relative -mt-14 grid gap-10 pb-14 lg:-mt-24 lg:grid-cols-12 lg:items-start lg:gap-12 lg:pb-20">
+          <div className="lg:col-span-7">
+            <h1 className="display text-[1.95rem] sm:text-5xl xl:text-[3.6rem]">
+              {c.hero.titleA} {c.hero.titleB}
+            </h1>
+            <p className="mt-5 max-w-xl text-fg-2 sm:text-lg">{c.hero.lead}</p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <a href={`tel:${SITE.phone}`} data-track="hero" className="btn-signal">
+                <PhoneIcon className="h-5 w-5" />
+                {c.hero.call} <span className="fig font-bold">{SITE.phoneDisplay}</span>
+              </a>
+              <a href={SITE.whatsapp} target="_blank" rel="noopener" data-track="hero" className="btn-ghost">
+                <WaIcon className="h-5 w-5" />
+                {c.hero.whatsapp}
+              </a>
             </div>
-          ))}
-        </dl>
+            <ul className="small mt-6 flex flex-col gap-x-6 gap-y-1.5 text-fg-2 sm:flex-row sm:flex-wrap">
+              {c.hero.note.split(' · ').map((n) => (
+                <li key={n} className="flex items-center gap-2">
+                  <Tick />
+                  <span className="first-letter:uppercase">{n}</span>
+                </li>
+              ))}
+              <li className="flex items-center gap-2">
+                <Pin />
+                {AREA[language]}
+              </li>
+            </ul>
+          </div>
 
-        <div className="mt-8 md:mt-10">
-          <Reviews />
+          {/* Facts, set like the rating plate riveted to a machine */}
+          <div className="plate lg:col-span-5 lg:col-start-8 lg:-mt-16 xl:col-span-4 xl:col-start-9">
+            <p className="display-md border-b border-white/15 pb-3 text-[0.9375rem] text-white/80">{SITE.name}</p>
+            <dl>
+              {c.facts.map((f) => (
+                <div key={f.label} className="grid grid-cols-[6.4rem_1fr] items-baseline gap-4 border-b border-white/10 py-3 last:border-b-0 last:pb-1">
+                  <dd className="fig order-1 whitespace-nowrap text-[1.7rem] font-bold leading-none text-white">
+                    {f.value}
+                    <span className="ml-1 text-sm font-semibold text-signal">{f.unit}</span>
+                  </dd>
+                  <dt className="small order-2 leading-snug text-[#c6cfd5]">{f.label}</dt>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section id="usluge" className="tone-hall scroll-mt-20 pb-16 pt-6 md:pb-24 md:pt-16">
+        <div className="wrap">
+          <SectionHead title={c.services.title} lead={c.services.lead} />
+          <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-12">
+            <Link to={`/usluge/${grind.slug}`} className="lit group flex min-h-[340px] items-end lg:col-span-5 lg:min-h-[440px]">
+              <Pic name="sf-after" sizes="(min-width: 1024px) 40vw, 100vw" alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" />
+              <span className="absolute inset-0 bg-gradient-to-t from-hall-deep via-hall-deep/60 to-transparent" aria-hidden />
+              <span className="relative z-10 block p-6 sm:p-8">
+                <span className="display block text-2xl sm:text-3xl">{grind.name}</span>
+                <span className="mt-3 block max-w-md text-fg-2">{grind.use}</span>
+                <span className="mt-5 flex items-center gap-2 font-semibold text-signal">
+                  {c.services.more} <Arrow />
+                </span>
+                <span className="mt-4 block text-sm text-white/60">{p.credit}</span>
+              </span>
+            </Link>
+            <ul className="self-start border-b border-rule lg:col-span-7">
+              {otherServices.map((s) => (
+                <li key={s.slug} className="border-t border-rule">
+                  <Link to={`/usluge/${s.slug}`} className="group grid grid-cols-[1fr_auto] items-baseline gap-x-5 gap-y-1.5 py-5 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_7rem]">
+                    <span className="display-md text-xl group-hover:text-signal">{s.name}</span>
+                    <span className="fig whitespace-nowrap text-right font-semibold text-lamp md:order-3">{s.spec}</span>
+                    <span className="small col-span-2 text-fg-2 md:order-2 md:col-span-1">{s.use}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-1 text-fg-2">
+            <span>{c.services.cities}</span>
+            {POLISH_CITIES.map(([slug, city]) => (
+              <Link key={slug} to={`/usluge/${slug}`} className="link inline-flex min-h-[44px] items-center text-fg">
+                {city}
+              </Link>
+            ))}
+          </p>
         </div>
       </section>
 
       {/* GRINDING & POLISHING */}
-      <div className="mt-12 md:mt-16">
-        <GrindingFeature />
-      </div>
+      <GrindingFeature />
 
-      {/* BEFORE YOU CALL */}
-      <section className="sec">
+      {/* REVIEWS */}
+      <section className="tone-hall py-16 md:py-24">
         <div className="wrap">
-          <SectionHead title={board.before} />
-          <ul className="mt-8 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-            {BEFORE_CALL.map((i) => (
-              <li key={faq[i].question} className="grid grid-cols-[2.25rem_1fr] gap-x-3 rounded-plate bg-white px-4 py-4 sm:px-5 sm:py-5 xl:block">
-                <Sign kind="info" className="h-9 w-9" />
-                <div>
-                  <h3 className="pt-0.5 font-cond text-[24px] font-bold leading-tight xl:mt-3 xl:pt-0">{faq[i].question}</h3>
-                  <p className="mt-2 leading-relaxed text-ink-3">{faq[i].answer}</p>
+          <Reviews />
+        </div>
+      </section>
+
+      {/* PROCESS */}
+      <section className="tone-rise py-16 md:py-24">
+        <div className="wrap">
+          <SectionHead title={c.process.title} />
+          <ol className="mt-10 grid gap-y-0 lg:mt-14 lg:grid-cols-4 lg:gap-x-10">
+            {c.process.steps.map((s, i) => (
+              <li key={s.t} className="relative grid grid-cols-[3rem_1fr] gap-x-4 pb-9 last:pb-0 lg:block lg:pb-0">
+                <span className="absolute bottom-0 left-[1.45rem] top-12 w-px bg-rule lg:left-14 lg:right-0 lg:top-6 lg:h-px lg:w-auto" aria-hidden />
+                <span className="fig relative flex h-12 w-12 items-center justify-center border border-signal text-xl font-bold text-signal">{i + 1}</span>
+                <div className="lg:mt-6">
+                  <h3 className="display-md text-xl">{s.t}</h3>
+                  <p className="mt-2 text-fg-2">{s.d}</p>
                 </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* EQUIPMENT: the catalogue spread */}
+      <section className="tone-deep">
+        <div className="relative h-[42vh] min-h-[260px] md:h-[62vh]">
+          <Pic name="saw-cart" sizes="100vw" alt={PIC_ALT['saw-cart']![language]} className="h-full w-full object-cover object-[50%_35%]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-hall-deep via-hall-deep/40 to-transparent" aria-hidden />
+        </div>
+        <div className="wrap relative -mt-16 pb-16 md:-mt-28 md:pb-24">
+          <SectionHead title={c.equipment.title} lead={c.equipment.lead} />
+          <ul className="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+            {c.equipment.items.map((e, i) => {
+              const ph = EQUIP_PIC[i];
+              return (
+                <li key={e.name}>
+                  <Link to={e.href} className="group grid grid-cols-[7.5rem_1fr] gap-5 sm:block">
+                    <span className={`block overflow-hidden ${ph.plinth ? 'plinth' : 'lit'}`}>
+                      <Pic
+                        name={ph.pic}
+                        alt={PIC_ALT[ph.pic]?.[language] ?? `${e.name}, ${e.role}`}
+                        sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 120px"
+                        className={`aspect-[4/5] w-full transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none ${ph.plinth ? 'object-contain p-3 sm:p-7' : 'object-cover'}`}
+                      />
+                    </span>
+                    <span className="block sm:mt-5">
+                      <span className="small block text-fg-3">{e.role}</span>
+                      <span className="display-md mt-1 block text-lg group-hover:text-signal">{e.name}</span>
+                      <span className="fig mt-2 block font-semibold text-lamp">{e.spec}</span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {/* CONTRACTORS */}
+      <section className="tone-hall py-16 md:py-24">
+        <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <h2 className="display text-[1.75rem] sm:text-4xl lg:text-[2.75rem]">{c.contractors.title}</h2>
+            <p className="mt-5 text-fg-2">{c.contractors.lead}</p>
+          </div>
+          <ul className="self-start border-b border-rule lg:col-span-7">
+            {b2bLandingPageOrder.map((s) => (
+              <li key={s} className="border-t border-rule">
+                <Link to={`/${s}`} className="group flex items-center justify-between gap-6 py-5">
+                  <span>
+                    <span className="display-md block text-xl group-hover:text-signal">{b2b[s].breadcrumb}</span>
+                    <span className="small mt-1.5 block text-fg-3">{b2b[s].hero.trustPoints.slice(0, 2).join(', ')}</span>
+                  </span>
+                  <Arrow className="h-5 w-5 shrink-0 text-mark transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+                </Link>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* SERVICES: grinding first and largest, the rest as a plain list */}
-      <section id="usluge" className="sec scroll-mt-20 bg-white">
-        <div className="wrap">
-          <SectionHead title={c.services.title} lead={c.services.lead} />
-          <div className="mt-9 grid gap-8 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-5">
-              <Link to={`/usluge/${grind.slug}`} className="on-blue group block rounded-plate bg-plava px-5 py-6 text-white hover:bg-plava-hover sm:px-7 sm:py-7">
-                <Sign kind="grind" invert className="h-16 w-16 sm:h-20 sm:w-20" />
-                <span className="display mt-5 block text-[2.2rem] underline-offset-4 group-hover:underline sm:text-[2.75rem]">{grind.name}</span>
-                <span className="mt-3 block text-lg leading-relaxed">{grind.use}</span>
-                <span className="mt-4 flex flex-wrap gap-2">
-                  <span className="tag bg-white text-ink">{grind.spec}</span>
-                </span>
-              </Link>
-              <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-ink-3">
-                <span>{c.services.cities}</span>
-                {POLISH_CITIES.map(([slug, city]) => (
-                  <Link key={slug} to={`/usluge/${slug}`} className="link-u font-semibold text-ink">
-                    {city}
-                  </Link>
-                ))}
-              </p>
-            </div>
-            <ul className="border-b-[3px] border-ink lg:col-span-7">
-              {rest.map((s) => (
-                <li key={s.slug} className="border-t-[3px] border-ink">
-                  <Link to={`/usluge/${s.slug}`} className="group grid grid-cols-[3rem_1fr] items-start gap-x-4 py-4 sm:grid-cols-[3.5rem_1fr_auto] sm:items-center">
-                    <Sign kind={signForSlug(s.slug)} className="h-12 w-12 sm:h-14 sm:w-14" />
-                    <span>
-                      <span className="block font-cond text-[25px] font-bold leading-[1.05] underline-offset-4 group-hover:underline group-hover:decoration-2 sm:text-[27px]">{s.name}</span>
-                      <span className="mt-1 block leading-snug text-ink-3">{s.use}</span>
-                    </span>
-                    <span className="col-start-2 mt-2 sm:col-start-3 sm:mt-0">
-                      <span className="tag bg-paper text-ink">{s.spec}</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PROCESS */}
-      <section className="sec">
-        <div className="wrap">
-          <SectionHead title={c.process.title} />
-          <Steps steps={c.process.steps} />
-        </div>
-      </section>
-
-      {/* EQUIPMENT */}
-      <section className="sec bg-white">
-        <div className="wrap">
-          <SectionHead title={c.equipment.title} lead={c.equipment.lead} />
-          <div className="mt-9 grid gap-8 lg:grid-cols-2 lg:gap-12">
-            <table className="w-full self-start border-b-[3px] border-ink text-left">
-              <tbody>
-                {c.equipment.items.map((e) => (
-                  <tr key={e.name} className="border-t-[3px] border-ink">
-                    <th scope="row" className="block pb-2 pt-4 align-top font-normal sm:table-cell sm:pb-4 sm:pr-4">
-                      <span className="block text-base leading-tight text-ink-mute">{e.role}</span>
-                      <Link to={e.href} className="mt-1 inline-block font-cond text-[24px] font-bold leading-tight underline-offset-4 hover:underline">
-                        {e.name}
-                      </Link>
-                    </th>
-                    <td className="block pb-4 align-bottom sm:table-cell sm:pt-4 sm:text-right">
-                      <span className="tag bg-paper text-left leading-tight text-ink">{e.spec}</span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <figure>
-              <Pic name="blade" sizes="(min-width: 1024px) 45vw, 100vw" alt="Zidna pila s dijamantnim listom na betonskom zidu" className="aspect-[3/2] w-full object-cover" />
-              <figcaption className="small mt-2 text-ink-mute">{language === 'en' ? 'Photo: Husqvarna' : 'Foto: Husqvarna'}</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      {/* CONTRACTORS */}
-      <section className="on-blue sec bg-plava-deep text-white">
-        <div className="wrap">
-          <SectionHead dark title={c.contractors.title} lead={c.contractors.lead} />
-          <SignLinks links={b2bLandingPageOrder.map((s) => ({ to: `/${s}`, label: b2b[s].breadcrumb, notes: b2b[s].hero.trustPoints.slice(0, 2) }))} />
-        </div>
-      </section>
-
       {/* AREA */}
-      <section className="sec bg-white">
+      <section className="tone-rise py-16 md:py-24">
         <div className="wrap">
-          <SectionHead sign="pin" title={c.area.title} lead={c.area.lead} />
-          <ul className="mt-7 flex flex-wrap gap-2">
-            {c.area.places.map((p) => (
-              <li
-                key={p}
-                className={`rounded-tag px-3 py-1.5 font-cond text-[20px] font-semibold leading-tight ${FAST.includes(p) ? 'border-2 border-plava bg-plava text-white' : 'border-2 border-line bg-white text-ink'}`}
-              >
-                {p}
+          <SectionHead title={c.area.title} lead={c.area.lead} />
+          <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-2 sm:gap-x-10 sm:gap-y-3">
+            {c.area.places.map((pl, i) => (
+              <li key={pl} className={`display-md whitespace-nowrap text-xl sm:text-3xl ${i < 2 ? 'text-fg' : 'text-fg-2'}`}>
+                {pl}
               </li>
             ))}
           </ul>
@@ -296,65 +265,109 @@ export function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section className="sec">
-        <div className="wrap">
-          <FaqBlock title={c.faq.title} items={faq.filter((_, i) => !BEFORE_CALL.includes(i))} />
+      <section className="tone-hall py-16 md:py-24">
+        <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <h2 className="display text-[1.75rem] sm:text-4xl lg:col-span-4 lg:text-[2.75rem]">{c.faq.title}</h2>
+          <div className="lg:col-span-8">
+            <FaqList items={homeFaq[language]} />
+          </div>
         </div>
       </section>
 
       {/* CONTACT */}
-      <ContactSection source="naslovnica" />
+      <ContactSection source="naslovnica" reviews={false} />
     </>
   );
 }
 
-export function ContactSection({ source, title }: { source: string; title?: string; num?: string }) {
+/** The two Google reviews, quoted word for word. */
+export function Reviews() {
+  const { language } = useLanguage();
+  const c = homeCopy[language].contact;
+  return (
+    <div>
+      <h2 className="display-md text-2xl sm:text-3xl">{c.reviewsTitle}</h2>
+      <div className="mt-8 grid gap-10 md:grid-cols-2 md:gap-14">
+        {SITE.reviews.map((r) => (
+          <figure key={r.name} className="border-l-2 border-mark pl-5 sm:pl-7">
+            <p className="tracking-[0.2em] text-mark" role="img" aria-label={`${r.stars}/5`}>{'★'.repeat(r.stars)}</p>
+            <blockquote lang="hr" className="mt-3 text-lg leading-relaxed sm:text-xl sm:leading-relaxed">„{r.text}“</blockquote>
+            <figcaption className="small mt-4 text-fg-2">
+              <span className="font-bold text-fg">{r.name}</span>, {c.reviewSource}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <a href={SITE.googleReviews} target="_blank" rel="noopener" className="link mt-8 inline-flex min-h-[44px] items-center">
+        {c.reviewsLink}
+      </a>
+    </div>
+  );
+}
+
+/** Enquiry form and contact details on the pale "polished floor" surface. */
+export function ContactSection({ source, title, reviews = true }: { source: string; title?: string; num?: string; reviews?: boolean }) {
   const service = serviceIndexFor(source);
   const { language } = useLanguage();
   const c = homeCopy[language].contact;
-  const dt = 'text-base leading-tight text-ink-mute';
+  const rows: { k: string; v: JSX.Element }[] = [
+    {
+      k: c.whatsapp,
+      v: (
+        <a href={SITE.whatsapp} target="_blank" rel="noopener" data-track="contact" className="inline-flex min-h-[44px] items-center gap-2 font-semibold hover:underline">
+          <WaIcon className="h-5 w-5" /> <span className="fig">{SITE.phoneDisplay}</span>
+        </a>
+      ),
+    },
+    {
+      k: c.email,
+      v: (
+        <a href={`mailto:${SITE.email}`} data-track="contact" className="inline-flex min-h-[44px] items-center font-semibold hover:underline">
+          {SITE.email}
+        </a>
+      ),
+    },
+    { k: c.address, v: <>{SITE.address.street}, {SITE.address.zip} {SITE.address.city}</> },
+    { k: c.hours, v: <>{c.hoursValue}</> },
+  ];
   return (
-    <section id="kontakt" className="sec scroll-mt-20 bg-paper-2">
+    <section id="kontakt" className="tone-slab scroll-mt-16 py-16 md:py-24">
       <div className="wrap">
         <SectionHead title={title ?? c.title} lead={c.lead} />
-        <div className="mt-9 grid gap-10 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:order-2 lg:col-span-5">
-            <a href={`tel:${SITE.phone}`} data-track="contact" className="group block rounded-plate bg-signal p-1 text-ink hover:bg-signal-hover">
-              <span className="block rounded-[7px] border-2 border-ink px-4 py-4 sm:px-5">
-                <span className="flex items-center gap-2 text-[17px] font-semibold leading-tight">
-                  <PhoneIcon /> {c.phone}, {SITE.contactPerson}
-                </span>
-                <span className="display mt-1.5 block whitespace-nowrap text-[2.7rem] sm:text-[3.4rem]">{SITE.phoneDisplay}</span>
-              </span>
-            </a>
-            <a href={SITE.whatsapp} target="_blank" rel="noopener" data-track="contact" className="btn-line mt-3 w-full">
-              <WaIcon className="h-5 w-5" /> {c.whatsapp} {SITE.phoneDisplay}
-            </a>
-            <dl className="mt-6 grid gap-y-4 border-t-2 border-ink pt-5 text-lg">
-              <div>
-                <dt className={dt}>{c.email}</dt>
-                <dd>
-                  <a href={`mailto:${SITE.email}`} data-track="contact" className="link-u font-semibold">
-                    {SITE.email}
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt className={dt}>{c.address}</dt>
-                <dd>
-                  {SITE.address.street}, {SITE.address.zip} {SITE.address.city}
-                </dd>
-              </div>
-              <div>
-                <dt className={dt}>{c.hours}</dt>
-                <dd>{c.hoursValue}</dd>
-              </div>
+        <div className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-12">
+          <div className="lg:order-2 lg:col-span-5 lg:col-start-8">
+            <div className="bg-hall p-6 text-slab-light sm:p-8">
+              <p className="small text-[#c6cfd5]">{c.phone}, {SITE.contactPerson}</p>
+              <a href={`tel:${SITE.phone}`} data-track="contact" className="fig mt-1 block whitespace-nowrap text-[2rem] font-bold leading-tight text-white hover:text-signal sm:text-4xl">
+                {SITE.phoneDisplay}
+              </a>
+              <a href={`tel:${SITE.phone}`} data-track="contact" className="btn-signal mt-5 w-full">
+                <PhoneIcon className="h-5 w-5" /> {homeCopy[language].nav.call}
+              </a>
+            </div>
+            <dl className="mt-2">
+              {rows.map((r) => (
+                <div key={r.k} className="grid grid-cols-[7.5rem_1fr] items-baseline gap-4 border-b border-rule py-3">
+                  <dt className="small text-fg-3">{r.k}</dt>
+                  <dd>{r.v}</dd>
+                </div>
+              ))}
             </dl>
+            {!reviews && (
+              <a href={SITE.googleReviews} target="_blank" rel="noopener" className="link mt-4 inline-flex min-h-[44px] items-center">
+                {c.reviewsLink}
+              </a>
+            )}
           </div>
-          <div className="rounded-plate bg-white p-4 text-ink sm:p-7 lg:order-1 lg:col-span-7">
+          <div className="lg:order-1 lg:col-span-6">
             <QuoteForm source={source} service={service} />
           </div>
         </div>
+        {reviews && (
+          <div className="mt-16 border-t border-rule pt-12">
+            <Reviews />
+          </div>
+        )}
       </div>
     </section>
   );

@@ -4,52 +4,51 @@ import { useLanguage } from '../i18n';
 import { grindingCopy } from '../content/grinding';
 import { proofCopy, ECO_DATA, CITY_NOTES } from '../content/grindingProof';
 import type { LandingPageContent } from './landingPagesData';
-import { IMAGE_FOR, ItemList, Steps } from './LandingParts';
+import { IMAGE_FOR, ItemList, PLINTH_PICS } from './LandingParts';
 import { SITE } from '../site';
 import { Pic } from '../ui/Pic';
-import { PhoneIcon, SectionHead } from '../ui/bits';
-import { Sign } from '../ui/Signs';
-import { FloorSample } from '../ui/FloorSample';
+import { Arrow, PhoneIcon, SectionHead } from '../ui/bits';
 
 const POLISH_URL = '/usluge/brusenje-i-poliranje-betona-rijeka';
 
-/** Before/after with a draggable divider. Works without JS (shows 50/50). `fill` is the hero version: it fills its cell and loads first. */
-export function BeforeAfter({ fill }: { fill?: boolean }) {
+const SCHEMATIC = {
+  hr: 'Shematski prikaz, ne fotografija. Uzorak dogovaramo na vašem podu.',
+  en: 'Schematic drawing, not a photo. We agree the look on your own floor.',
+  de: 'Schematische Darstellung, kein Foto. Das Aussehen stimmen wir an Ihrem Boden ab.',
+};
+
+/** Before/after with a draggable divider. Works without JS (shows 50/50). */
+export function BeforeAfter() {
   const { language } = useLanguage();
   const p = proofCopy[language];
   const [pos, setPos] = useState(50);
-  const sizes = fill ? '(min-width: 1024px) 40vw, 100vw' : '(min-width: 1024px) 66vw, 100vw';
-  const frame = (
-    <div className={`relative w-full select-none overflow-hidden bg-ink focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 ${fill ? 'aspect-[4/3] h-full focus-within:outline-signal lg:absolute lg:inset-0 lg:aspect-auto' : 'aspect-[1241/690] focus-within:outline-ink'}`}>
-      <Pic name="sf-before" priority={fill} sizes={sizes} alt={`${p.before}: ${p.beforeAfterCaption}`} className="absolute inset-0 h-full w-full object-cover" />
-      <div className="absolute inset-0" style={{ clipPath: `inset(0 0 0 ${pos}%)` }}>
-        <Pic name="sf-after" priority={fill} sizes={sizes} alt={`${p.after}: ${p.beforeAfterCaption}`} className="h-full w-full object-cover" />
-      </div>
-      <div className="pointer-events-none absolute inset-y-0 w-1 -translate-x-1/2 bg-white" style={{ left: `${pos}%` }}>
-        <svg viewBox="0 0 48 48" className="absolute left-1/2 top-1/2 h-12 w-12 -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
-          <circle cx="24" cy="24" r="22.5" fill="#114B9B" stroke="#fff" strokeWidth="3" />
-          <path d="M20 15l-9 9 9 9ZM28 15l9 9-9 9Z" fill="#fff" />
-        </svg>
-      </div>
-      <span className="tag absolute left-2.5 top-2.5 bg-crvena px-2.5 py-1.5 text-white">{p.before}</span>
-      <span className="tag absolute right-2.5 top-2.5 bg-zelena px-2.5 py-1.5 text-white">{p.after}</span>
-      {fill && <span className="tag absolute bottom-2.5 left-2.5 max-w-[calc(100%-1.25rem)] bg-white py-1.5 leading-tight text-ink">{p.credit}</span>}
-      <input
-        type="range"
-        min={0}
-        max={100}
-        value={pos}
-        onChange={(e) => setPos(Number(e.target.value))}
-        aria-label={`${p.before} / ${p.after}`}
-        className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
-      />
-    </div>
-  );
-  if (fill) return frame;
   return (
     <figure>
-      {frame}
-      <figcaption className="small mt-2 flex flex-wrap justify-between gap-x-4 gap-y-1 text-ink-mute">
+      <div className="relative -mx-5 aspect-[1241/690] select-none overflow-hidden bg-hall-deep sm:mx-0">
+        <Pic name="sf-before" sizes="(min-width: 1024px) 66vw, 100vw" alt={`${p.before}: ${p.beforeAfterCaption}`} className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0" style={{ clipPath: `inset(0 0 0 ${pos}%)` }}>
+          <Pic name="sf-after" sizes="(min-width: 1024px) 66vw, 100vw" alt={`${p.after}: ${p.beforeAfterCaption}`} className="h-full w-full object-cover" />
+        </div>
+        <input
+          type="range"
+          min={0}
+          max={100}
+          value={pos}
+          onChange={(e) => setPos(Number(e.target.value))}
+          aria-label={`${p.before} / ${p.after}`}
+          className="peer absolute inset-0 z-10 h-full w-full cursor-ew-resize opacity-0"
+        />
+        <div className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-signal peer-focus-visible:w-1" style={{ left: `${pos}%` }}>
+          <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-signal text-hall shadow-[0_4px_18px_rgb(0_0_0/0.5)]">
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" aria-hidden>
+              <path d="m9 6-6 6 6 6M15 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" />
+            </svg>
+          </span>
+        </div>
+        <span className="small pointer-events-none absolute left-3 top-3 bg-hall-deep/90 px-3 py-1 font-semibold text-slab-light">{p.before}</span>
+        <span className="small pointer-events-none absolute right-3 top-3 bg-signal px-3 py-1 font-bold text-hall">{p.after}</span>
+      </div>
+      <figcaption className="small mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 text-fg-3">
         <span>{p.beforeAfterCaption}</span>
         <span>{p.credit}</span>
       </figcaption>
@@ -63,185 +62,217 @@ export function EcoChart() {
   const p = proofCopy[language];
   return (
     <div>
-      <div className="small flex flex-wrap gap-x-6 gap-y-2 text-ink-3">
-        <span className="flex items-center gap-2"><i className="inline-block h-3.5 w-7 bg-paper-3" />{p.ecoEpoxy}</span>
-        <span className="flex items-center gap-2"><i className="inline-block h-3.5 w-7 bg-plava" />{p.ecoGround}</span>
+      <div className="small flex flex-wrap gap-x-6 gap-y-2 text-fg-2">
+        <span className="flex items-center gap-2"><i className="inline-block h-3 w-6 bg-fg-3/60" />{p.ecoEpoxy}</span>
+        <span className="flex items-center gap-2"><i className="inline-block h-3 w-6 bg-signal" />{p.ecoGround}</span>
       </div>
-      <dl className="mt-5 space-y-5">
+      <dl className="mt-6 space-y-6">
         {ECO_DATA.map((d) => {
           const pct = (d.superfloor / d.epoxy) * 100;
           const less = Math.round(100 - pct);
           return (
             <div key={d.key}>
               <dt className="flex items-baseline justify-between gap-4">
-                <span className="font-semibold leading-snug">{p.ecoMetrics[d.key]}</span>
-                <span className="display whitespace-nowrap text-[28px] text-plava">−{less} %</span>
+                <span className="font-semibold">{p.ecoMetrics[d.key]}</span>
+                <span className="fig text-2xl font-bold text-lamp">−{less} %</span>
               </dt>
-              <dd className="mt-1.5 space-y-1">
-                <div className="h-4 w-full bg-paper-3" title={`${p.ecoEpoxy}: ${d.epoxy.toLocaleString('hr')} ${d.unit}/m²`} />
+              <dd className="mt-2 space-y-1.5">
+                <div className="h-3.5 w-full bg-fg-3/60" title={`${p.ecoEpoxy}: ${d.epoxy.toLocaleString('hr')} ${d.unit}/m²`} />
                 <div className="flex items-center gap-3">
-                  <div className="h-4 bg-plava" style={{ width: `${pct}%` }} title={`${p.ecoGround}: ${d.superfloor.toLocaleString('hr')} ${d.unit}/m²`} />
-                  <span className="font-cond text-[17px] font-semibold text-ink-3">{Math.round(pct)} %</span>
+                  <div className="h-3.5 bg-signal" style={{ width: `${pct}%` }} title={`${p.ecoGround}: ${d.superfloor.toLocaleString('hr')} ${d.unit}/m²`} />
+                  <span className="fig text-sm text-fg-2">{Math.round(pct)} %</span>
                 </div>
               </dd>
             </div>
           );
         })}
       </dl>
-      <p className="small mt-6 text-ink-mute">{p.ecoSource}</p>
+      <p className="mt-6 text-sm leading-relaxed text-fg-3">{p.ecoSource}</p>
     </div>
   );
 }
 
 function Meter({ n, label }: { n: number; label: string }) {
   return (
-    <span className="flex items-center gap-2 font-cond text-[17px] font-semibold text-ink-3">
+    <span className="small flex items-center justify-between gap-3 text-fg-2">
       {label}
-      <span className="flex gap-0.5" aria-label={`${n}/3`}>
+      <span className="flex gap-1" role="img" aria-label={`${n}/3`}>
         {[1, 2, 3].map((i) => (
-          <i key={i} className={`inline-block h-3 w-5 ${i <= n ? 'bg-ink' : 'bg-paper-3'}`} />
+          <i key={i} className={`inline-block h-2 w-5 ${i <= n ? 'bg-signal' : 'bg-fg/15'}`} />
         ))}
       </span>
     </span>
   );
 }
 
-const SAMPLE_NOTE = {
-  hr: 'Uzorci su ilustracija, ne fotografija.',
-  en: 'The samples are an illustration, not a photo.',
-  de: 'Die Muster sind eine Illustration, kein Foto.',
-};
+// Small deterministic generator so the server and the browser draw the same stones.
+function rng(seed: number) {
+  let a = seed;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
 
-/** The four Superfloor looks as drawn sample plates. */
-export function FinishSamples({ withText }: { withText?: boolean }) {
-  const { language } = useLanguage();
-  const g = grindingCopy[language];
+const STONE = ['#b4bcbf', '#56616a', '#d0d5d6', '#8d8377', '#3d4850', '#9ba5aa', '#6f6a63'];
+
+/**
+ * Drawn floor sample: how deep the grind goes sets how much stone shows,
+ * how far the polish goes sets how sharp the window reflection is.
+ */
+export function FinishSample({ aggregate, gloss }: { aggregate: number; gloss: number }) {
+  const r = rng(aggregate * 131 + gloss * 17);
+  const count = [46, 105, 170][aggregate - 1];
+  const [rMin, rMax] = [[0.5, 1.5], [0.9, 3.1], [1.3, 5.2]][aggregate - 1];
+  const stones = Array.from({ length: count }, () => ({
+    x: Math.round(r() * 2000) / 10,
+    y: Math.round(r() * 1300) / 10,
+    rx: Math.round((rMin + r() * (rMax - rMin)) * 10) / 10,
+    k: Math.round((0.6 + r() * 0.4) * 100) / 100,
+    rot: Math.round(r() * 180),
+    c: STONE[Math.floor(r() * STONE.length)],
+  }));
+  const id = `fs-${aggregate}${gloss}`;
+  const shine = [0.14, 0.3, 0.5][gloss - 1];
+  const blur = [11, 4.5, 0.8][gloss - 1];
+  const depth = [0, 0.1, 0.24][gloss - 1];
   return (
-    <div>
-      <ul className="grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 lg:grid-cols-4">
-        {g.finishes.map((f, i) => (
-          <li key={f.name}>
-            <FloorSample aggregate={f.aggregate} gloss={f.gloss} seed={i + 1} className="aspect-[4/3] w-full rounded-tag" />
-            <h3 className="mt-3 font-cond text-[23px] font-bold leading-tight sm:text-[26px]">{f.name.replace('Superfloor™ ', '')}</h3>
-            <div className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1">
-              <Meter n={f.aggregate} label={g.aggregateLabel} />
-              <Meter n={f.gloss} label={g.glossLabel} />
-            </div>
-            {withText && <p className="mt-2 leading-relaxed text-ink-3">{f.d}</p>}
-          </li>
-        ))}
-      </ul>
-      <p className="small mt-6 text-ink-mute">{SAMPLE_NOTE[language]}</p>
-    </div>
+    <svg viewBox="0 0 200 130" className="block aspect-[20/13] w-full" preserveAspectRatio="xMidYMid slice" aria-hidden>
+      <defs>
+        <filter id={id} x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation={blur} />
+        </filter>
+        <linearGradient id={`${id}-g`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#8a949a" />
+          <stop offset="1" stopColor="#6b757c" />
+        </linearGradient>
+        <linearGradient id={`${id}-w`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0.35" />
+        </linearGradient>
+      </defs>
+      <rect width="200" height="130" fill={`url(#${id}-g)`} />
+      {stones.map((s, i) => (
+        <ellipse key={i} cx={s.x} cy={s.y} rx={s.rx} ry={Math.round(s.rx * s.k * 10) / 10} fill={s.c} transform={`rotate(${s.rot} ${s.x} ${s.y})`} />
+      ))}
+      <rect width="200" height="130" fill="#0c141b" opacity={depth} />
+      <g filter={`url(#${id})`} fill={`url(#${id}-w)`} opacity={shine}>
+        <path d="M70 -8h42l-7.1 66H56.6Z" />
+        <path d="M55.2 64h48.9L96 138H40Z" />
+        <path d="M120 -8h42l-.9 66h-48.2Z" />
+        <path d="M112.1 64H161l-1 74h-56Z" />
+      </g>
+    </svg>
   );
 }
 
-export function TrainedBadge() {
+function TrainedBadge() {
   const { language } = useLanguage();
   const p = proofCopy[language];
   return (
-    <div className="flex items-start gap-4 rounded-plate bg-plava-wash px-4 py-4">
-      <Sign kind="check" className="mt-0.5 h-10 w-10" />
-      <div>
-        <div className="font-cond text-[23px] font-bold leading-tight">{p.trainedTitle}</div>
-        <div className="mt-1 text-base leading-snug text-ink-3">{p.trainedText}</div>
-      </div>
+    <div className="border-l-2 border-signal bg-fg/5 px-5 py-4">
+      <div className="display-md text-lg">{p.trainedTitle}</div>
+      <div className="small mt-1.5 text-fg-2">{p.trainedText}</div>
     </div>
   );
 }
 
-/** Key figures as rows of a nameplate: ruled, no boxes. */
-function StatPlates({ stats }: { stats: readonly { v: string; l: string }[] }) {
+function Stats({ items }: { items: { v: string; l: string }[] }) {
   return (
-    <ul className="border-b-[3px] border-ink">
-      {stats.map((s) => (
-        <li key={s.v} className="border-t-[3px] border-ink py-3">
-          <div className="display whitespace-nowrap text-[2.4rem]">{s.v}</div>
-          <div className="mt-0.5 leading-snug text-ink-3">{s.l}</div>
+    <ul className="border-b border-rule">
+      {items.map((s) => (
+        <li key={s.v} className="border-t border-rule py-4">
+          <div className="fig whitespace-nowrap text-3xl font-bold leading-tight text-lamp">{s.v}</div>
+          <div className="small mt-1 text-fg-2">{s.l}</div>
         </li>
       ))}
     </ul>
   );
 }
 
-/** Homepage feature: before/after, the four looks, benefits, key numbers, eco chart. */
+/** Homepage feature: before/after, finishes, benefits, key numbers, eco chart. */
 export function GrindingFeature() {
   const { language } = useLanguage();
   const g = grindingCopy[language];
   const p = proofCopy[language];
   return (
-    <section id="brusenje" className="sec scroll-mt-20 bg-white">
-      <div className="wrap">
-        <p className="mb-4 flex items-center gap-3 font-cond text-[22px] font-bold leading-tight sm:text-[26px]">
-          <Sign kind="grind" className="h-10 w-10 sm:h-12 sm:w-12" />
-          {g.kicker}
-        </p>
-        <SectionHead title={g.title} lead={g.lead} />
-
-        <div className="mt-9 grid gap-6 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-8">
-            <BeforeAfter />
+    <>
+      <section id="brusenje" className="tone-petrol scroll-mt-16 py-16 md:py-24">
+        <div className="wrap">
+          <p className="mb-3 font-semibold text-mark">{g.kicker}</p>
+          <SectionHead title={g.title} lead={g.lead} />
+          <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-8">
+              <BeforeAfter />
+            </div>
+            <div className="grid content-start gap-6 lg:col-span-4">
+              <TrainedBadge />
+              <Stats items={p.stats} />
+            </div>
           </div>
-          <div className="grid content-start gap-5 lg:col-span-4">
-            <StatPlates stats={p.stats} />
-            <TrainedBadge />
-          </div>
-        </div>
 
-        <div className="mt-12">
-          <h3 className="display-md text-[2rem] sm:text-[2.5rem]">{g.finishTitle}</h3>
-          <p className="mt-3 max-w-[42rem] text-lg leading-relaxed text-ink-3">{g.finishLead}</p>
-          <div className="mt-7">
-            <FinishSamples />
+          <div className="mt-16 grid gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-4">
+              <h3 className="display-md text-2xl sm:text-3xl">{g.finishTitle}</h3>
+              <p className="mt-4 text-fg-2">{g.finishLead}</p>
+            </div>
+            <div className="lg:col-span-8">
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-4">
+                {g.finishes.map((f) => (
+                  <li key={f.name}>
+                    <FinishSample aggregate={f.aggregate} gloss={f.gloss} />
+                    <h4 className="mt-3 font-bold leading-snug">{f.name}</h4>
+                    <div className="mt-2 grid gap-1">
+                      <Meter n={f.aggregate} label={g.aggregateLabel} />
+                      <Meter n={f.gloss} label={g.glossLabel} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-sm text-fg-3">{SCHEMATIC[language]}</p>
+            </div>
           </div>
-        </div>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-8">
-            <h3 className="display-md text-[2rem] sm:text-[2.5rem]">{g.benefitsTitle}</h3>
-            <ul className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+          <div className="mt-16">
+            <h3 className="display-md text-2xl sm:text-3xl">{g.benefitsTitle}</h3>
+            <ul className="mt-6 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
               {g.benefits.map((b) => (
-                <li key={b.t} className="border-t-[3px] border-ink pt-3">
-                  <h4 className="font-cond text-[24px] font-bold leading-tight">{b.t}</h4>
-                  <p className="mt-1.5 leading-relaxed text-ink-3">{b.d}</p>
+                <li key={b.t} className="border-t border-rule py-5">
+                  <h4 className="text-lg font-bold">{b.t}</h4>
+                  <p className="mt-1.5 text-fg-2">{b.d}</p>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="lg:col-span-4">
-            <h3 className="display-md text-[2rem] sm:text-[2.5rem]">{g.usesTitle}</h3>
-            <ul className="mt-6 border-b-[3px] border-ink">
-              {g.uses.map((u) => (
-                <li key={u} className="border-t-2 border-line py-2.5 text-lg font-semibold leading-tight first:border-t-[3px] first:border-ink">
-                  {u}
-                </li>
-              ))}
-            </ul>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link to={POLISH_URL} className="btn-solid">
+              {g.cta} <Arrow className="h-4 w-4" />
+            </Link>
+            <a href={`tel:${SITE.phone}`} className="btn-ghost">
+              <PhoneIcon className="h-5 w-5" /> {g.ctaCall}
+            </a>
           </div>
         </div>
+      </section>
 
-        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-          <Link to={POLISH_URL} className="btn-ink">
-            {g.cta}
-          </Link>
-          <a href={`tel:${SITE.phone}`} className="btn-line">
-            <PhoneIcon /> {g.ctaCall}
-          </a>
-        </div>
-
-        <div className="mt-12 rounded-plate bg-paper p-4 sm:p-8 lg:p-10">
-          <h3 className="display text-[2rem] sm:text-5xl">{p.ecoTitle}</h3>
-          <p className="mt-4 max-w-[42rem] text-lg leading-relaxed text-ink-3">{p.ecoLead}</p>
-          <div className="mt-8 grid gap-8 lg:grid-cols-2 lg:gap-12">
+      <section className="tone-deep py-16 md:py-24">
+        <div className="wrap">
+          <SectionHead title={p.ecoTitle} lead={p.ecoLead} />
+          <div className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-2">
             <EcoChart />
             <figure>
-              <Pic name="sf-hall" sizes="(min-width: 1024px) 40vw, 100vw" alt={p.hallAlt} className="aspect-[4/3] w-full object-cover object-top" />
-              <figcaption className="small mt-2 text-ink-mute">{p.credit}</figcaption>
+              <div className="lit">
+                <Pic name="sf-hall" sizes="(min-width: 1024px) 45vw, 100vw" alt={p.hallAlt} className="aspect-[4/3] w-full object-cover" />
+              </div>
+              <figcaption className="small mt-3 text-fg-3">{p.credit}</figcaption>
             </figure>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
 
@@ -254,68 +285,107 @@ export function GrindingPageBody({ page }: { page: LandingPageContent }) {
   const note = CITY_NOTES[city]?.[language];
   return (
     <>
-      <section className="sec bg-white">
-        <div className="wrap">
-          <SectionHead title={g.finishTitle} lead={g.finishLead} />
-          <div className="mt-9">
-            <FinishSamples withText />
-          </div>
-        </div>
-      </section>
-
-      <section className="sec">
+      <section className="tone-hall py-16 md:py-24">
         <div className="wrap">
           <SectionHead title={note?.title ?? page.useCases.title} lead={note?.text ?? page.useCases.intro} />
           <ItemList items={page.useCases.items} />
         </div>
       </section>
 
-      <section className="sec bg-white">
+      <section className="tone-petrol py-16 md:py-24">
+        <div className="wrap">
+          <SectionHead title={g.finishTitle} lead={g.finishLead} />
+          <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+            {g.finishes.map((f) => (
+              <li key={f.name}>
+                <FinishSample aggregate={f.aggregate} gloss={f.gloss} />
+                <h3 className="display-md mt-4 text-lg">{f.name}</h3>
+                <div className="mt-3 grid max-w-[14rem] gap-1.5">
+                  <Meter n={f.aggregate} label={g.aggregateLabel} />
+                  <Meter n={f.gloss} label={g.glossLabel} />
+                </div>
+                <p className="mt-3 text-fg-2">{f.d}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm text-fg-3">{SCHEMATIC[language]}</p>
+          <div className="mt-14 grid gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-8">
+              <BeforeAfter />
+            </div>
+            <div className="grid content-start gap-6 lg:col-span-4">
+              <TrainedBadge />
+              <a href={`tel:${SITE.phone}`} className="btn-signal">
+                <PhoneIcon className="h-5 w-5" /> {g.ctaCall}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="tone-rise py-16 md:py-24">
         <div className="wrap">
           <SectionHead title={g.stepsTitle} />
-          <Steps steps={g.steps} />
+          <ol className="mt-10 grid lg:mt-14 lg:grid-cols-5 lg:gap-x-8">
+            {g.steps.map((st, i) => (
+              <li key={st.t} className="relative grid grid-cols-[3rem_1fr] gap-x-4 pb-8 last:pb-0 lg:block lg:pb-0">
+                <span className="absolute bottom-0 left-[1.45rem] top-12 w-px bg-rule lg:left-14 lg:right-0 lg:top-6 lg:h-px lg:w-auto" aria-hidden />
+                <span className="fig relative flex h-12 w-12 items-center justify-center border border-signal text-xl font-bold text-signal">{i + 1}</span>
+                <div className="lg:mt-5">
+                  <h3 className="display-md text-lg">{st.t}</h3>
+                  <p className="mt-2 text-fg-2">{st.d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
           {page.equipment && (
-            <div className="mt-12 grid gap-10 lg:grid-cols-2">
+            <div className="mt-16 grid gap-10 lg:grid-cols-2 lg:gap-14">
               <div>
-                <h3 className="display-md text-[2rem] sm:text-[2.5rem]">{page.equipment.title}</h3>
-                <p className="mt-3 text-lg leading-relaxed text-ink-3">{page.equipment.intro}</p>
-                <h3 className="display-md mt-9 text-[2rem] sm:text-[2.5rem]">{p.maintenanceTitle}</h3>
-                <p className="mt-3 text-lg leading-relaxed text-ink-3">{p.maintenance}</p>
+                <h3 className="display-md text-2xl sm:text-3xl">{page.equipment.title}</h3>
+                <p className="mt-4 text-fg-2">{page.equipment.intro}</p>
+                <h3 className="display-md mt-10 text-2xl sm:text-3xl">{p.maintenanceTitle}</h3>
+                <p className="mt-4 text-fg-2">{p.maintenance}</p>
               </div>
-              <div className="grid grid-cols-2 gap-3">
-                {page.equipment.items.map((it) => (
-                  <figure key={it.caption}>
-                    <Pic name={IMAGE_FOR[it.imageKey]} alt={it.alt} sizes="(min-width: 1024px) 20vw, 50vw" className="aspect-square w-full bg-paper object-contain p-3" />
-                    <figcaption className="small mt-2 text-ink-3">{it.caption}</figcaption>
-                  </figure>
-                ))}
+              <div className="grid grid-cols-2 gap-4">
+                {page.equipment.items.map((it) => {
+                  const pic = IMAGE_FOR[it.imageKey];
+                  const plinth = PLINTH_PICS.includes(pic);
+                  return (
+                    <figure key={it.caption}>
+                      <div className={pic === 'grinder-heads' ? 'plinth-flat' : plinth ? 'plinth' : 'lit'}>
+                        <Pic name={pic} alt={it.alt} sizes="(min-width: 1024px) 22vw, 50vw" className={`aspect-square w-full ${plinth ? 'object-contain p-4' : 'object-cover'}`} />
+                      </div>
+                      <figcaption className="mt-2 text-sm text-fg-2">{it.caption}</figcaption>
+                    </figure>
+                  );
+                })}
               </div>
             </div>
           )}
         </div>
       </section>
 
-      <section className="sec">
+      <section className="tone-deep py-16 md:py-24">
         <div className="wrap">
           <SectionHead title={p.standardsTitle} lead={p.standardsNote} />
-          <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-12">
+          <div className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-2 lg:gap-14">
             <div>
-              <ul className="border-b-[3px] border-ink">
+              <ul className="border-b border-rule">
                 {p.standards.map((st) => (
-                  <li key={st.t} className="grid gap-1 border-t-[3px] border-ink py-3.5 sm:grid-cols-3 sm:gap-4">
-                    <span className="font-cond text-[21px] font-bold leading-tight">{st.t}</span>
-                    <span className="text-ink-3 sm:col-span-2">{st.d}</span>
+                  <li key={st.t} className="grid gap-1 border-t border-rule py-4 sm:grid-cols-3 sm:gap-4">
+                    <span className="font-bold">{st.t}</span>
+                    <span className="text-fg-2 sm:col-span-2">{st.d}</span>
                   </li>
                 ))}
               </ul>
               <div className="mt-8">
-                <StatPlates stats={p.stats.slice(0, 2)} />
+                <Stats items={p.stats.slice(0, 2)} />
               </div>
             </div>
-            <div className="rounded-plate bg-white p-4 sm:p-7">
-              <h3 className="display-md text-[2rem] sm:text-[2.5rem]">{p.ecoTitle}</h3>
-              <p className="mt-3 text-ink-3">{p.ecoLead}</p>
-              <div className="mt-6">
+            <div>
+              <h3 className="display-md text-2xl sm:text-3xl">{p.ecoTitle}</h3>
+              <p className="mt-4 text-fg-2">{p.ecoLead}</p>
+              <div className="mt-8">
                 <EcoChart />
               </div>
             </div>

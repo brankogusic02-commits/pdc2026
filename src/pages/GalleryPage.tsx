@@ -170,22 +170,24 @@ export function GalleryPage() {
   const lang = language === 'hr' ? 'hr' : 'en';
   return (
     <>
-      <section className="py-10 md:py-16">
+      <section className="tone-hall pb-16 pt-10 md:pb-24 md:pt-16">
         <div className="wrap">
           <SectionHead as="h1" title={c.title} lead={c.lead} />
-          <div className="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-2">
+          <div className="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-2 lg:mt-16">
             {gallery.map((g, i) => (
               <figure key={g.id} className={g.aspect === 'portrait' ? 'md:row-span-2' : ''}>
-                <Pic
-                  name={PIC[g.src]}
-                  alt={g[lang].alt}
-                  priority={i < 2}
-                  sizes="(min-width: 768px) 40vw, 100vw"
-                  className={`w-full ${g.fit === 'contain' ? 'aspect-[4/3] bg-white object-contain p-6' : g.aspect === 'portrait' ? 'aspect-[4/5] object-cover' : 'aspect-[3/2] object-cover'}`}
-                />
-                <figcaption className="mt-3 border-t-[3px] border-ink pt-3">
-                  <h2 className="font-cond text-[26px] font-bold leading-tight">{g[lang].title}</h2>
-                  <p className="mt-1.5 leading-relaxed text-ink-3">{g[lang].description}</p>
+                <div className={PIC[g.src] === 'grinder-heads' ? 'plinth-flat' : g.fit === 'contain' ? 'plinth' : 'lit'}>
+                  <Pic
+                    name={PIC[g.src]}
+                    alt={g[lang].alt}
+                    priority={i < 2}
+                    sizes="(min-width: 768px) 45vw, 100vw"
+                    className={`w-full ${g.fit === 'contain' ? 'aspect-[4/3] object-contain p-8' : g.aspect === 'portrait' ? 'aspect-[4/5] object-cover' : 'aspect-[3/2] object-cover'}`}
+                  />
+                </div>
+                <figcaption className="mt-5">
+                  <h2 className="display-md text-xl">{g[lang].title}</h2>
+                  <p className="mt-2 text-fg-2">{g[lang].description}</p>
                 </figcaption>
               </figure>
             ))}
