@@ -831,6 +831,10 @@ const SHARED: Record<
   {
     breadcrumb: (n: string) => string;
     title: (n: string) => string;
+    // Towns without their own grinding page: the page covers all three services.
+    allBreadcrumb: (n: string) => string;
+    allTitle: (n: string) => string;
+    allH1: (t: TownCopy) => string;
     description: (t: TownCopy) => string;
     badge: string;
     h1: (t: TownCopy) => string;
@@ -853,9 +857,12 @@ const SHARED: Record<
 > = {
   hr: {
     breadcrumb: (n) => `Rezanje i bušenje betona ${n}`,
+    allBreadcrumb: (n) => `Rezanje, bušenje i brušenje betona ${n}`,
+    allTitle: (n) => `Rezanje, bušenje i brušenje betona ${n} | PDC`,
+    allH1: (t) => `Rezanje, bušenje i brušenje betona ${t.loc}`,
     title: (n) => `Rezanje i bušenje betona ${n} | Dijamantno rezanje – PDC`,
     description: (t) =>
-      `Dijamantno rezanje i bušenje betona ${t.loc}: otvori za vrata i prozore, rupe za klimu, napu i instalacije. Rez do 430 mm, rupe Ø 32–160 mm. Zatražite ponudu.`,
+      `Dijamantno rezanje, bušenje i brušenje betona ${t.loc}: otvori za vrata i prozore, rupe za klimu i instalacije, brušeni podovi. Rez do 430 mm, rupe Ø 32–160 mm.`,
     badge: 'Rezanje i bušenje betona',
     h1: (t) => `Rezanje i bušenje betona ${t.loc}`,
     cta: ['Zatražite ponudu', 'Nazovite odmah'],
@@ -919,9 +926,12 @@ const SHARED: Record<
   },
   en: {
     breadcrumb: (n) => `Concrete cutting & drilling ${n}`,
+    allBreadcrumb: (n) => `Concrete cutting, drilling & grinding ${n}`,
+    allTitle: (n) => `Concrete Cutting, Drilling & Grinding ${n} | PDC`,
+    allH1: (t) => `Concrete cutting, drilling and grinding ${t.loc}`,
     title: (n) => `Concrete Cutting & Core Drilling ${n} | PDC`,
     description: (t) =>
-      `Diamond cutting and core drilling of concrete ${t.loc}: door and window openings, holes for air conditioning, hoods and services. Cuts up to 430 mm, holes Ø 32–160 mm.`,
+      `Diamond cutting, core drilling and grinding of concrete ${t.loc}: door and window openings, holes for air conditioning and services, ground floors. Cuts up to 430 mm, holes Ø 32–160 mm.`,
     badge: 'Concrete cutting & drilling',
     h1: (t) => `Concrete cutting and core drilling ${t.loc}`,
     cta: ['Request a quote', 'Call us'],
@@ -962,9 +972,12 @@ const SHARED: Record<
   },
   de: {
     breadcrumb: (n) => `Betonschneiden & Kernbohren ${n}`,
+    allBreadcrumb: (n) => `Beton schneiden, bohren & schleifen ${n}`,
+    allTitle: (n) => `Beton schneiden, bohren & schleifen ${n} | PDC`,
+    allH1: (t) => `Beton schneiden, bohren und schleifen ${t.loc}`,
     title: (n) => `Betonschneiden & Kernbohren ${n} | PDC`,
     description: (t) =>
-      `Diamantschneiden und Kernbohren in Beton ${t.loc}: Öffnungen für Türen und Fenster, Bohrungen für Klima, Dunstabzug und Leitungen. Schnitt bis 430 mm, Bohrungen Ø 32–160 mm.`,
+      `Diamantschneiden, Kernbohren und Schleifen von Beton ${t.loc}: Öffnungen für Türen und Fenster, Bohrungen für Klima und Leitungen, geschliffene Böden. Schnitt bis 430 mm, Bohrungen Ø 32–160 mm.`,
     badge: 'Betonschneiden & Kernbohren',
     h1: (t) => `Betonschneiden und Kernbohren ${t.loc}`,
     cta: ['Angebot anfordern', 'Rufen Sie uns an'],
@@ -1012,13 +1025,13 @@ function makeCuttingPage(town: Town, lang: Lang): LandingPageContent {
   const s = SHARED[lang];
   return {
     slug: cuttingSlug(town.slug),
-    breadcrumb: s.breadcrumb(t.name),
+    breadcrumb: town.noGrinding ? s.allBreadcrumb(t.name) : s.breadcrumb(t.name),
     serviceGroup: CUTTING_GROUP,
     town: town.slug,
-    meta: { title: s.title(t.name), description: s.description(t) },
+    meta: { title: town.noGrinding ? s.allTitle(t.name) : s.title(t.name), description: s.description(t) },
     hero: {
       badge: s.badge,
-      h1: s.h1(t),
+      h1: town.noGrinding ? s.allH1(t) : s.h1(t),
       subtitle: t.sub,
       ctaPrimary: s.cta[0],
       ctaSecondary: s.cta[1],

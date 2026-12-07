@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../i18n';
 import { grindingCopy } from '../content/grinding';
 import { proofCopy, ECO_DATA, CITY_NOTES } from '../content/grindingProof';
-import type { LandingPageContent } from './landingPagesData';
+import { landingPages, type LandingPageContent } from './landingPagesData';
+import { TOWNS, cuttingSlug } from './townPagesData';
+import { CUT_TEASER } from '../content/crossSell';
 import { IMAGE_FOR, ItemList, PLINTH_PICS } from './LandingParts';
 import { SITE } from '../site';
 import { Pic } from '../ui/Pic';
@@ -170,7 +172,7 @@ export function FinishSample({ aggregate, gloss }: { aggregate: number; gloss: n
   );
 }
 
-function TrainedBadge() {
+export function TrainedBadge() {
   const { language } = useLanguage();
   const p = proofCopy[language];
   return (
@@ -285,6 +287,7 @@ export function GrindingPageBody({ page }: { page: LandingPageContent }) {
   const p = proofCopy[language];
   const city = page.slug.replace('brusenje-i-poliranje-betona-', '');
   const note = CITY_NOTES[city]?.[language];
+  const cut = cuttingFor(city, language);
   return (
     <>
       <section className="tone-hall py-16 md:py-24">
@@ -396,6 +399,109 @@ export function GrindingPageBody({ page }: { page: LandingPageContent }) {
           </div>
         </div>
       </section>
+      <CuttingTeaser title={cut.title} text={cut.text} links={cut.links} />
     </>
+  );
+}
+
+const CUT_PREFIX = { hr: 'Rezanje i bušenje betona', en: 'Concrete cutting and drilling', de: 'Betonschneiden und -bohren' };
+const RIJEKA_LOC = { hr: 'u Rijeci', en: 'in Rijeka', de: 'in Rijeka' };
+
+/** Title, text and links of the cutting & drilling section for a grinding page. */
+function cuttingFor(city: string, language: 'hr' | 'en' | 'de') {
+  const lp = landingPages[language];
+  const town = TOWNS.find((t) => t.slug === city);
+  const loc = city === 'rijeka' ? RIJEKA_LOC[language] : town?.copy[language].loc;
+  const rijekaLinks = ['rezanje-betona-rijeka', 'busenje-betona-rijeka'].map((s) => ({ to: `/usluge/${s}`, label: lp[s].breadcrumb }));
+  return {
+    title: loc ? `${CUT_PREFIX[language]} ${loc}` : CUT_PREFIX[language],
+    text: (CUT_TEASER[city] ?? CUT_TEASER.default)[language],
+    links: town ? [{ to: `/usluge/${cuttingSlug(city)}`, label: lp[cuttingSlug(city)].breadcrumb }] : rijekaLinks,
+  };
+}
+
+const TEASER = {
+  hr: { more: 'Sve o brušenju betona', superfloor: 'Husqvarna Superfloor™', cutMore: 'Rezanje i bušenje', cut: 'najveća debljina reza', hole: 'najveći promjer rupe', depth: 'najveća dubina bušenja' },
+  en: { more: 'All about concrete grinding', superfloor: 'Husqvarna Superfloor™', cutMore: 'Cutting & drilling', cut: 'maximum cutting depth', hole: 'maximum hole diameter', depth: 'maximum drilling depth' },
+  de: { more: 'Alles zum Betonschleifen', superfloor: 'Husqvarna Superfloor™', cutMore: 'Schneiden & Bohren', cut: 'maximale Schnitttiefe', hole: 'maximaler Bohrdurchmesser', depth: 'maximale Bohrtiefe' },
+};
+
+/** Grinding section on cutting & drilling pages, written for that place. */
+export function GrindingTeaser({ title, text, moreTo }: { title: string; text: string; moreTo: string }) {
+  const { language } = useLanguage();
+  const g = grindingCopy[language];
+  const t = TEASER[language];
+  return (
+    <section className="tone-deep border-t border-rule py-16 md:py-24">
+      <div className="wrap">
+        <p className="mb-3 font-semibold text-mark">{g.kicker}</p>
+        <SectionHead title={title} lead={text} />
+        <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-8">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-4">
+              {g.finishes.map((f) => (
+                <li key={f.name}>
+                  <FinishSample aggregate={f.aggregate} gloss={f.gloss} />
+                  <h3 className="mt-3 font-bold leading-snug">{f.name}</h3>
+                  <div className="mt-2 grid gap-1">
+                    <Meter n={f.aggregate} label={g.aggregateLabel} />
+                    <Meter n={f.gloss} label={g.glossLabel} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="small mt-5 text-fg-3">{SCHEMATIC[language]}</p>
+          </div>
+          <div className="grid content-start gap-4 lg:col-span-4">
+            <TrainedBadge />
+            <Link to={moreTo} className="btn-solid mt-2">
+              {t.more} <Arrow className="h-4 w-4" />
+            </Link>
+            <Link to="/usluge/husqvarna-superfloor-polirani-beton" className="btn-ghost">
+              {t.superfloor}
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Cutting & drilling section on grinding pages, written for that place. */
+export function CuttingTeaser({ title, text, links }: { title: string; text: string; links: { to: string; label: string }[] }) {
+  const { language } = useLanguage();
+  const t = TEASER[language];
+  const figs = [
+    { l: t.cut, v: '430', u: 'mm' },
+    { l: t.hole, v: 'Ø 160', u: 'mm' },
+    { l: t.depth, v: '60', u: 'cm' },
+  ];
+  return (
+    <section className="tone-hall py-16 md:py-24">
+      <div className="wrap">
+        <p className="mb-3 font-semibold text-mark">{t.cutMore}</p>
+        <SectionHead title={title} lead={text} />
+        <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-12">
+          <dl className="grid grid-cols-3 gap-4 border-y border-rule py-6 lg:col-span-8">
+            {figs.map((f) => (
+              <div key={f.l} className="flex flex-col">
+                <dt className="small order-2 mt-1 text-fg-2">{f.l}</dt>
+                <dd className="fig order-1 whitespace-nowrap text-2xl font-bold text-lamp sm:text-4xl">
+                  {f.v}
+                  <span className="ml-1 text-base font-semibold text-signal">{f.u}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div className="grid content-start gap-4 lg:col-span-4">
+            {links.map((l, i) => (
+              <Link key={l.to} to={l.to} className={i === 0 ? 'btn-solid' : 'btn-ghost'}>
+                {l.label} {i === 0 && <Arrow className="h-4 w-4" />}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
