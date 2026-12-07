@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import { Sign, type SignKind } from './Signs';
+import { useLanguage } from '../i18n';
+import { homeCopy } from '../content/home';
 
 /** Section header: sign lettering, optionally with the pictogram that names the subject. */
 export function SectionHead({
@@ -31,30 +33,53 @@ export function SectionHead({
 /** FAQ using native details/summary: works without JavaScript and in prerendered HTML. */
 export function FaqList({ items, dark }: { items: { question: string; answer: string }[]; dark?: boolean }) {
   return (
-    <div className={`max-w-4xl border-b-2 ${dark ? 'border-white' : 'border-ink'}`}>
+    <div className={`border-b-2 ${dark ? 'border-white' : 'border-ink'}`}>
       {items.map((q) => (
         <details key={q.question} className={`group border-t-2 ${dark ? 'border-white' : 'border-ink'}`}>
           <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-4 font-cond text-[22px] font-bold leading-tight sm:text-2xl [&::-webkit-details-marker]:hidden">
             <span>{q.question}</span>
-            <svg viewBox="0 0 32 32" className="h-8 w-8 shrink-0" aria-hidden="true">
-              <circle cx="16" cy="16" r="16" fill={dark ? '#fff' : '#114B9B'} />
-              <path d="M8.5 16h15" stroke={dark ? '#114B9B' : '#fff'} strokeWidth="3" />
-              <path d="M16 8.5v15" stroke={dark ? '#114B9B' : '#fff'} strokeWidth="3" className="group-open:hidden" />
+            <svg viewBox="0 0 24 24" className={`h-6 w-6 shrink-0 ${dark ? 'text-white' : 'text-plava'}`} aria-hidden="true" stroke="currentColor" strokeWidth="3.5">
+              <path d="M3 12h18" />
+              <path d="M12 3v18" className="group-open:hidden" />
             </svg>
           </summary>
-          <p className={`max-w-3xl pb-6 text-lg leading-relaxed ${dark ? 'text-plava-pale' : 'text-ink-3'}`}>{q.answer}</p>
+          <p className={`max-w-[44rem] pb-6 text-lg leading-relaxed ${dark ? 'text-plava-pale' : 'text-ink-3'}`}>{q.answer}</p>
         </details>
       ))}
     </div>
   );
 }
 
-/** Direction-sign arrow. */
-export function Arrow({ className = 'h-4 w-4' }: { className?: string }) {
+/** FAQ section body: heading on the left, questions on the right, so the section fills the same width as the others. */
+export function FaqBlock({ title, items }: { title: string; items: { question: string; answer: string }[] }) {
   return (
-    <svg viewBox="0 0 20 16" fill="currentColor" className={className} aria-hidden="true">
-      <path d="M0 5.5h10.5V0L20 8l-9.5 8v-5.5H0Z" />
-    </svg>
+    <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+      <div className="lg:col-span-4">
+        <SectionHead title={title} />
+      </div>
+      <div className="lg:col-span-8">
+        <FaqList items={items} />
+      </div>
+    </div>
+  );
+}
+
+/** One of the two real Google reviews, quoted word for word. Reviews stay in Croatian. */
+export function Review({ review, big }: { review: { name: string; stars: number; text: string }; big?: boolean }) {
+  const { language } = useLanguage();
+  const source = homeCopy[language].contact.reviewSource;
+  return (
+    <figure className="flex h-full flex-col rounded-plate bg-white px-5 py-4 text-ink sm:px-6 sm:py-5">
+      <p className="flex gap-0.5 text-ink" aria-label={`${review.stars}/5`}>
+        {Array.from({ length: review.stars }, (_, i) => (
+          <svg key={i} viewBox="0 0 20 20" className="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L10 14.9l-5.3 2.8 1.1-5.9L1.5 7.7l5.9-.8Z" /></svg>
+        ))}
+      </p>
+      <blockquote lang="hr" className={`mt-2 leading-relaxed ${big ? 'text-lg sm:text-xl' : 'text-lg'}`}>„{review.text}“</blockquote>
+      <figcaption className="mt-auto pt-3 text-base text-ink-3">
+        <strong className="font-semibold text-ink">{review.name}</strong>, {source}
+      </figcaption>
+    </figure>
   );
 }
 

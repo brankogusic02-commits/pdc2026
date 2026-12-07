@@ -9,7 +9,7 @@ export default {
         ink: { DEFAULT: '#15191D', 2: '#1F252B', 3: '#333B43', mute: '#55606A', soft: '#8A949C' },
         line: { DEFAULT: '#B9C2C7', dark: '#2C4F86' },
         // Information / mandatory-sign blue: the main block colour
-        plava: { DEFAULT: '#114B9B', hover: '#0D3E82', deep: '#0B2E61', pale: '#C9DAF2', wash: '#E3ECF8' },
+        plava: { DEFAULT: '#114B9B', hover: '#0D3E82', deep: '#0B2E61', pale: '#D3E1F5', wash: '#E3ECF8' },
         // Logo yellow: reserved for "call" actions
         signal: { DEFAULT: '#F6C11F', hover: '#FFD445', ink: '#6B5200' },
         // Barrier red: "before", required fields, errors, dead end

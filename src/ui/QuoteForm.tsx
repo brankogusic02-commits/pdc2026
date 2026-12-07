@@ -21,6 +21,34 @@ export function serviceIndexFor(path: string): number | undefined {
   return undefined;
 }
 
+// Label of the photo picker, so the browser's own untranslated "Choose File" button is not shown.
+const PICK = { hr: 'Fotografija', en: 'Photo', de: 'Foto' } as const;
+
+/** File input drawn as a quiet outlined slot. The real input stays in the form under the same name. */
+function FilePick({ id, name, label, describedBy }: { id: string; name: string; label: string; describedBy: string }) {
+  const [file, setFile] = useState('');
+  return (
+    <div className="relative">
+      <input
+        id={id}
+        name={name}
+        type="file"
+        accept="image/*"
+        aria-label={label}
+        aria-describedby={describedBy}
+        onChange={(e) => setFile(e.target.files?.[0]?.name ?? '')}
+        className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0"
+      />
+      <span className={`flex min-h-[48px] items-center gap-2.5 rounded-tag border-2 px-3 py-2 text-base leading-tight peer-hover:bg-plava-wash peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink ${file ? 'border-ink bg-plava-wash text-ink' : 'border-dashed border-ink-soft text-ink-3'}`}>
+        <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+          {file ? <path d="M4 12.5l5.5 5.5L20 7" /> : <path d="M12 5v14M5 12h14" />}
+        </svg>
+        <span className="min-w-0 truncate font-semibold">{file || label}</span>
+      </span>
+    </div>
+  );
+}
+
 export function QuoteForm({ source, dark, service }: { source: string; dark?: boolean; service?: number }) {
   const { language } = useLanguage();
   const f = homeCopy[language].form;
@@ -54,7 +82,6 @@ export function QuoteForm({ source, dark, service }: { source: string; dark?: bo
       {' '}*<span className="sr-only"> ({f.required})</span>
     </span>
   );
-  const fileCls = `block w-full text-[15px] file:mr-4 file:rounded-tag file:border-0 file:bg-plava file:px-4 file:py-2.5 file:font-cond file:text-[17px] file:font-semibold file:text-white ${dark ? 'text-plava-pale' : 'text-ink-3'}`;
 
   if (state === 'ok') {
     return (
@@ -112,20 +139,20 @@ export function QuoteForm({ source, dark, service }: { source: string; dark?: bo
         <textarea id={`m-${source}`} name="poruka" rows={4} className="field resize-y" />
       </div>
       <div className="sm:col-span-2">
-        <label htmlFor={`f-${source}`} className={labelCls}>{f.photo}</label>
-        <div className="grid gap-3">
-          <input id={`f-${source}`} name="fotografija" type="file" accept="image/*" className={fileCls} />
-          <input name="fotografija2" type="file" accept="image/*" aria-label={`${f.photo} 2`} className={fileCls} />
-          <input name="fotografija3" type="file" accept="image/*" aria-label={`${f.photo} 3`} className={fileCls} />
+        <p id={`fl-${source}`} className={labelCls}>{f.photo}</p>
+        <div className="grid gap-2.5 sm:grid-cols-3">
+          <FilePick id={`f-${source}`} name="fotografija" label={`${PICK[language]} 1`} describedBy={`fl-${source}`} />
+          <FilePick id={`f2-${source}`} name="fotografija2" label={`${PICK[language]} 2`} describedBy={`fl-${source}`} />
+          <FilePick id={`f3-${source}`} name="fotografija3" label={`${PICK[language]} 3`} describedBy={`fl-${source}`} />
         </div>
       </div>
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className={`text-[15px] leading-snug ${dark ? 'text-plava-pale' : 'text-ink-mute'}`}>
+        <p className={`text-base leading-snug ${dark ? 'text-plava-pale' : 'text-ink-mute'}`}>
           <span aria-hidden="true"><span className="text-crvena">*</span> {f.required}. </span>
           {f.privacy}{' '}
           <Link to="/privatnost" className="link-u">{f.privacyLink}</Link>
         </p>
-        <button type="submit" className="btn-ink min-w-[220px] shrink-0" disabled={state === 'sending'}>
+        <button type="submit" className="btn-send min-w-[220px] shrink-0" disabled={state === 'sending'}>
           {state === 'sending' ? f.sending : f.submit}
         </button>
       </div>

@@ -1,7 +1,8 @@
 import { useLanguage } from '../i18n';
 import { b2bLandingPages, b2bLandingPageOrder, type B2BLandingPageSlug } from './b2bLandingPagesData';
 import { landingPages } from './landingPagesData';
-import { SectionHead, FaqList } from '../ui/bits';
+import { SectionHead, FaqBlock, Review } from '../ui/bits';
+import { SITE } from '../site';
 import { Sign, signForSlug } from '../ui/Signs';
 import { Breadcrumb, Chips, IMAGE_FOR, ItemList, LandingHero, PIC_ALT, Section, SignLinks } from './LandingParts';
 import type { PicName } from '../ui/Pic';
@@ -44,7 +45,12 @@ export function B2BLandingPage({ slug }: { slug: B2BLandingPageSlug }) {
         sign={signForSlug(slug)}
         fit={heroPic === 'dm400' ? 'contain' : undefined}
         alt={PIC_ALT[heroPic]?.[language] ?? p.hero.h1}
+        language={language}
       />
+
+      <div className="wrap mt-3">
+        <Review review={SITE.reviews[1]} />
+      </div>
 
       <Section>
         <SectionHead title={p.scenarios.title} lead={p.scenarios.intro} />
@@ -63,7 +69,7 @@ export function B2BLandingPage({ slug }: { slug: B2BLandingPageSlug }) {
 
       <Section>
         <SectionHead title={p.cooperation.title} lead={p.cooperation.intro} />
-        <ul className="mt-8 max-w-4xl border-b-[3px] border-ink">
+        <ul className="mt-8 grid gap-x-10 md:grid-cols-2">
           {p.cooperation.bullets.map((b) => (
             <li key={b} className="flex items-start gap-3 border-t-[3px] border-ink py-3.5 text-lg">
               <Sign kind="check" className="mt-0.5 h-7 w-7" />
@@ -79,10 +85,7 @@ export function B2BLandingPage({ slug }: { slug: B2BLandingPageSlug }) {
       </Section>
 
       <Section>
-        <SectionHead title={p.faq.title} />
-        <div className="mt-8">
-          <FaqList items={p.faq.items} />
-        </div>
+        <FaqBlock title={p.faq.title} items={p.faq.items} />
       </Section>
 
       <ContactSection source={p.slug} title={p.finalCta.title} />

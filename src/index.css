@@ -46,67 +46,43 @@
     line-height: 1.05;
   }
   /* Small sign text: field names on plates, captions */
-  .label {
-    @apply font-cond text-[15px] font-semibold leading-tight;
-    letter-spacing: 0.02em;
-  }
+  .label { @apply font-cond text-[17px] font-semibold leading-tight; }
+  /* Captions and small print: never below 16 px. */
+  .small { @apply text-base leading-snug; }
+  /* Shared vertical rhythm for sections. */
+  .sec { @apply py-12 md:py-16; }
 
-  /* Sign plates: rounded corners and a keyline set in from the edge. */
-  .plate-w {
-    @apply rounded-plate bg-white text-ink;
-    border: 4px solid #fff;
-    box-shadow: inset 0 0 0 2px #114b9b;
-  }
-  .plate-b {
-    @apply rounded-plate bg-plava text-white;
-    border: 4px solid #114b9b;
-    box-shadow: inset 0 0 0 2px #fff;
-  }
-  .plate-ink {
-    @apply rounded-plate bg-white text-ink;
-    border: 4px solid #fff;
-    box-shadow: inset 0 0 0 2px #15191d;
-  }
+  /* Plain plates: one surface, no keyline. The keyline is kept for the hero board and the call button only. */
+  .plate-w { @apply rounded-plate bg-white text-ink; }
   /* The site board: blue field, white keyline set in from the edge. */
   .board { @apply rounded-board bg-plava p-1.5 text-white; }
   .board-in { @apply overflow-hidden rounded-[11px] border-[3px] border-white; }
 
-  /* Buttons are small plates. */
   .btn {
-    @apply inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-btn px-5 font-cond text-[19px] font-bold leading-none transition-colors duration-150;
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-btn px-5 text-center font-cond text-[19px] font-bold leading-none transition-colors duration-150;
   }
+  /* The call button: the only button drawn as a small plate with a keyline. */
   .btn-signal {
     @apply btn bg-signal text-ink hover:bg-signal-hover;
     border: 3px solid #f6c11f;
     box-shadow: inset 0 0 0 2px #15191d;
   }
   .btn-signal:hover { border-color: #ffd445; }
-  .btn-ink {
-    @apply btn bg-plava text-white hover:bg-plava-hover;
-    border: 3px solid #114b9b;
-    box-shadow: inset 0 0 0 2px #fff;
-  }
-  .btn-ink:hover { border-color: #0d3e82; }
-  .btn-line {
-    @apply btn bg-white text-ink hover:bg-plava-wash;
-    border: 3px solid #fff;
-    box-shadow: inset 0 0 0 2px #15191d;
-  }
-  .btn-line:hover { border-color: #e3ecf8; }
-  .btn-line-light {
-    @apply btn text-white hover:bg-white hover:text-plava;
-    box-shadow: inset 0 0 0 2px #fff;
-  }
+  /* Yellow without the keyline: sending the form. */
+  .btn-send { @apply btn bg-signal text-ink hover:bg-signal-hover; }
+  .btn-ink { @apply btn bg-plava text-white hover:bg-plava-hover; }
+  .btn-line { @apply btn border-2 border-ink bg-white text-ink hover:bg-plava-wash; }
+  .btn-line-light { @apply btn border-2 border-white text-white hover:bg-white hover:text-plava; }
 
   /* Supplementary tag, the small plate under a sign */
   .tag {
-    @apply inline-flex items-center rounded-tag px-2 py-1 font-cond text-[15px] font-semibold leading-none;
+    @apply inline-flex items-center rounded-tag px-2 py-1 font-cond text-[17px] font-semibold leading-none;
   }
 
   /* Red-and-white barrier board. Used once per page, where the site ends. */
   .barrier {
-    height: 16px;
-    background: repeating-linear-gradient(135deg, #c3161c 0 22px, #fff 22px 44px);
+    height: 10px;
+    background: repeating-linear-gradient(135deg, #c3161c 0 18px, #fff 18px 36px);
   }
 
   .field {

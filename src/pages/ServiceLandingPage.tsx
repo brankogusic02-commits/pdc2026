@@ -2,7 +2,7 @@ import { useParams } from 'react-router-dom';
 import { useLanguage } from '../i18n';
 import { landingPages, landingPageOrder, type LandingPageSlug } from './landingPagesData';
 import { b2bLandingPages, b2bLandingPageOrder } from './b2bLandingPagesData';
-import { SectionHead, FaqList } from '../ui/bits';
+import { SectionHead, FaqBlock, Review } from '../ui/bits';
 import { signForSlug } from '../ui/Signs';
 import { Pic } from '../ui/Pic';
 import { Breadcrumb, Chips, IMAGE_FOR, ItemList, LandingHero, PIC_ALT, Section, SignLinks } from './LandingParts';
@@ -16,7 +16,8 @@ const HERO_PIC: Record<string, PicName> = {
   'dijamantno-busenje-rijeka': 'dm400',
 };
 import { ContactSection } from './HomePage';
-import { GrindingPageBody } from './GrindingParts';
+import { BeforeAfter, GrindingPageBody, TrainedBadge } from './GrindingParts';
+import { SITE } from '../site';
 import { NotFoundPage } from './NotFoundPage';
 
 const RELATED = { hr: 'Povezane usluge', en: 'Related services', de: 'Verwandte Leistungen' };
@@ -51,16 +52,27 @@ export function ServiceLandingPage() {
         sign={signForSlug(p.slug)}
         fit={polishing ? 'cover' : heroPic === 'dm400' ? 'contain' : p.hero.imageFit}
         alt={PIC_ALT[heroPic]?.[language] ?? p.hero.h1}
+        media={polishing ? <BeforeAfter fill /> : undefined}
+        language={language}
       />
+
+      {/* One real Google review right under the board. The grinding pages get the one about grinding. */}
+      <div className={`wrap mt-3 grid gap-3 lg:grid-cols-12 ${polishing ? 'mb-10 md:mb-12' : ''}`}>
+        <div className={polishing ? 'lg:col-span-7' : 'lg:col-span-12'}>
+          <Review review={SITE.reviews[polishing ? 0 : 1]} />
+        </div>
+        {polishing && (
+          <div className="lg:col-span-5 [&>div]:h-full [&>div]:bg-white">
+            <TrainedBadge />
+          </div>
+        )}
+      </div>
 
       {polishing ? (
         <>
           <GrindingPageBody page={p} />
-          <Section>
-            <SectionHead title={p.faq.title} />
-            <div className="mt-8">
-              <FaqList items={p.faq.items} />
-            </div>
+          <Section tone="paper-2">
+            <FaqBlock title={p.faq.title} items={p.faq.items} />
           </Section>
         </>
       ) : (
@@ -76,8 +88,8 @@ export function ServiceLandingPage() {
           <div className="mt-10 grid gap-6 sm:grid-cols-2">
             {p.equipment.items.map((it) => (
               <figure key={it.caption}>
-                <Pic name={IMAGE_FOR[it.imageKey]} eager alt={it.alt} sizes="(min-width: 640px) 40vw, 100vw" className="aspect-[4/3] w-full bg-paper object-contain p-4" />
-                <figcaption className="mt-2 text-[15px] leading-snug text-ink-3">{it.caption}</figcaption>
+                <Pic name={IMAGE_FOR[it.imageKey]} alt={it.alt} sizes="(min-width: 640px) 40vw, 100vw" className="aspect-[4/3] w-full bg-paper object-contain p-4" />
+                <figcaption className="small mt-2 text-ink-3">{it.caption}</figcaption>
               </figure>
             ))}
           </div>
@@ -89,9 +101,9 @@ export function ServiceLandingPage() {
         <ItemList items={p.whyPrecise.items} />
       </Section>
 
-      <Section tone="ink">
-        <SectionHead dark title={p.benefits.title} />
-        <ItemList dark items={p.benefits.items} />
+      <Section tone="wash">
+        <SectionHead title={p.benefits.title} />
+        <ItemList items={p.benefits.items} />
       </Section>
 
       <Section tone="paper-2">
@@ -100,10 +112,7 @@ export function ServiceLandingPage() {
       </Section>
 
       <Section>
-        <SectionHead title={p.faq.title} />
-        <div className="mt-8">
-          <FaqList items={p.faq.items} />
-        </div>
+        <FaqBlock title={p.faq.title} items={p.faq.items} />
       </Section>
 
         </>

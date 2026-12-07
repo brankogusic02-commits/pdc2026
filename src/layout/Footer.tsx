@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useLanguage } from '../i18n';
 import { homeCopy } from '../content/home';
 import { landingPages, landingPageOrder } from '../pages/landingPagesData';
@@ -11,11 +11,13 @@ export function Footer() {
   const lp = landingPages[language];
   const b2b = b2bLandingPages[language];
   const year = new Date().getFullYear();
+  // The barrier board closes the homepage only; repeated on every page it turns into decoration.
+  const home = useLocation().pathname === '/';
   const link = 'inline-block py-1 hover:underline hover:decoration-2 hover:underline-offset-4';
 
   return (
     <footer className="on-blue bg-plava-deep pb-28 text-plava-pale md:pb-12">
-      <div className="barrier" aria-hidden="true" />
+      {home && <div className="barrier" aria-hidden="true" />}
       <div className="wrap pt-12">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
@@ -74,7 +76,7 @@ export function Footer() {
             </ul>
           </nav>
         </div>
-        <p className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t-2 border-white/25 pt-5 text-[15px]">
+        <p className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t-2 border-white/25 pt-5 text-base">
           <span>© {year} {SITE.legalName} {c.footer.rights}</span>
           <Link to="/privatnost" className="underline underline-offset-4 hover:text-white">{c.form.privacyLink}</Link>
           <button type="button" onClick={() => window.dispatchEvent(new Event('pdc:open-consent'))} className="underline underline-offset-4 hover:text-white">

@@ -4,7 +4,7 @@ import { useLanguage } from '../i18n';
 import type { Language } from '../i18n/translations';
 import { homeCopy } from '../content/home';
 import { SITE } from '../site';
-import { Arrow, PhoneIcon } from '../ui/bits';
+import { PhoneIcon } from '../ui/bits';
 
 const LANGS: Language[] = ['hr', 'en', 'de'];
 
@@ -39,16 +39,16 @@ export function Header() {
   useEffect(() => setOpen(false), [pathname]);
 
   const links = [
+    { to: '/usluge/brusenje-i-poliranje-betona-rijeka', label: c.grind },
     { to: '/usluge/rezanje-betona-rijeka', label: c.cut },
     { to: '/usluge/busenje-betona-rijeka', label: c.drill },
-    { to: '/usluge/brusenje-i-poliranje-betona-rijeka', label: c.grind },
     { to: '/kooperanti-za-rezanje-betona', label: c.contractors },
     { to: '/galerija', label: c.gallery },
     { to: '/#kontakt', label: c.contact },
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b-[3px] border-plava bg-white">
+    <header className="sticky top-0 z-40 border-b-2 border-ink bg-white">
       <div className="wrap flex h-16 items-center justify-between gap-6 md:h-[72px]">
         <Link to="/" className="shrink-0" aria-label="PDC – naslovnica">
           <picture>
@@ -103,9 +103,8 @@ export function Header() {
         <div id="mobile-menu" className="on-blue max-h-[calc(100vh-4rem)] overflow-y-auto bg-plava text-white lg:hidden">
           <nav className="wrap flex flex-col pb-3 pt-1" aria-label="Mobilna navigacija">
             {links.map((l) => (
-              <Link key={l.to} to={l.to} className="flex items-center justify-between border-b-2 border-white/30 py-4 font-cond text-[26px] font-bold leading-none" onClick={() => setOpen(false)}>
+              <Link key={l.to} to={l.to} className="border-b-2 border-white/30 py-4 font-cond text-[26px] font-bold leading-none" onClick={() => setOpen(false)}>
                 {l.label}
-                <Arrow className="h-4 w-5" />
               </Link>
             ))}
             <div className="py-4">
