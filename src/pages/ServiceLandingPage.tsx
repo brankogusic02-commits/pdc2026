@@ -48,7 +48,12 @@ const SIDE_PIC: Record<string, PicName> = {
   'rezanje-i-busenje-betona-istra': 'opening',
 };
 import { ContactSection } from './HomePage';
-import { GrindingPageBody } from './GrindingParts';
+import { GrindingPageBody, GrindingTeaser } from './GrindingParts';
+import { GRIND_TEASER } from '../content/crossSell';
+import { TOWNS } from './townPagesData';
+
+const GRIND_PREFIX = { hr: 'Brušenje i poliranje betona', en: 'Concrete grinding and polishing', de: 'Beton schleifen und polieren' };
+const RIJEKA_LOC = { hr: 'u Rijeci', en: 'in Rijeka', de: 'in Rijeka' };
 import { NotFoundPage } from './NotFoundPage';
 import { ClientProof } from '../ui/Reviews';
 
@@ -74,6 +79,18 @@ export function ServiceLandingPage() {
   const sameGroup = others.filter((o) => p.serviceGroup && o.serviceGroup === p.serviceGroup && !sameTown.includes(o));
   const core = others.filter((o) => !sameTown.includes(o) && !sameGroup.includes(o) && !o.town && (!o.serviceGroup || o.isGroupPrimary || o.serviceGroup === POLISHING_GROUP));
   const related = [...sameTown, ...sameGroup, ...core];
+  // Grinding section for cutting & drilling pages: the town's own text, or Rijeka's on the Rijeka pages.
+  const grindKey = p.town ?? (p.slug.endsWith('-rijeka') ? 'rijeka' : undefined);
+  const grindLoc = grindKey === 'rijeka' ? RIJEKA_LOC[language] : TOWNS.find((t) => t.slug === grindKey)?.copy[language].loc;
+  const grindPage = `brusenje-i-poliranje-betona-${grindKey}`;
+  const grind =
+    !polishing && grindKey && GRIND_TEASER[grindKey]
+      ? {
+          title: `${GRIND_PREFIX[language]} ${grindLoc}`,
+          text: GRIND_TEASER[grindKey][language],
+          moreTo: `/usluge/${(landingPageOrder as readonly string[]).includes(grindPage) ? grindPage : 'brusenje-i-poliranje-betona-rijeka'}`,
+        }
+      : undefined;
   const relatedB2B = b2bLandingPageOrder.map((s) => b2bLandingPages[language][s]).filter((b) => b.relatedConsumerSlug === p.slug);
 
   return (
@@ -132,6 +149,8 @@ export function ServiceLandingPage() {
           </Section>
 
           <SplitSection title={p.benefits.title} items={p.benefits.items} pic={sidePic} alt={PIC_ALT[sidePic]?.[language] ?? p.benefits.title} />
+
+          {grind && <GrindingTeaser title={grind.title} text={grind.text} moreTo={grind.moreTo} />}
 
           <Section>
             <SectionHead title={p.serviceArea.title} lead={p.serviceArea.intro} />
