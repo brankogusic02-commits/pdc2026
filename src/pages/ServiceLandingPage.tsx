@@ -22,6 +22,11 @@ const HERO_PIC: Record<string, PicName> = {
   'rezanje-i-busenje-betona-viskovo': 'drilling',
   'rezanje-i-busenje-betona-kastav': 'opening',
   'rezanje-i-busenje-betona-novi-vinodolski': 'lineup',
+  'rezanje-i-busenje-betona-matulji': 'drill-setup',
+  'rezanje-i-busenje-betona-kostrena': 'hero-wall',
+  'rezanje-i-busenje-betona-bakar': 'saw-cart',
+  'rezanje-i-busenje-betona-gorski-kotar': 'drilling',
+  'rezanje-i-busenje-betona-istra': 'blade',
 };
 // Second photo further down the page, different from the hero.
 const SIDE_PIC: Record<string, PicName> = {
@@ -36,6 +41,11 @@ const SIDE_PIC: Record<string, PicName> = {
   'rezanje-i-busenje-betona-viskovo': 'hero-wall',
   'rezanje-i-busenje-betona-kastav': 'saw-cart',
   'rezanje-i-busenje-betona-novi-vinodolski': 'drill-setup',
+  'rezanje-i-busenje-betona-matulji': 'opening',
+  'rezanje-i-busenje-betona-kostrena': 'dm400',
+  'rezanje-i-busenje-betona-bakar': 'drilling',
+  'rezanje-i-busenje-betona-gorski-kotar': 'lineup',
+  'rezanje-i-busenje-betona-istra': 'opening',
 };
 import { ContactSection } from './HomePage';
 import { GrindingPageBody } from './GrindingParts';

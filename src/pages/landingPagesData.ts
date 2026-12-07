@@ -1798,6 +1798,11 @@ export const landingPageOrder = [
   'rezanje-i-busenje-betona-viskovo',
   'rezanje-i-busenje-betona-kastav',
   'rezanje-i-busenje-betona-novi-vinodolski',
+  'rezanje-i-busenje-betona-matulji',
+  'rezanje-i-busenje-betona-kostrena',
+  'rezanje-i-busenje-betona-bakar',
+  'rezanje-i-busenje-betona-gorski-kotar',
+  'rezanje-i-busenje-betona-istra',
 ] as const;
 
 export type LandingPageSlug = (typeof landingPageOrder)[number];
