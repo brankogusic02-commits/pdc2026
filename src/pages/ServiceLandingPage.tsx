@@ -1,6 +1,7 @@
 import { useParams } from 'react-router-dom';
 import { useLanguage } from '../i18n';
 import { landingPages, landingPageOrder, type LandingPageSlug } from './landingPagesData';
+import { POLISHING_GROUP } from './townPagesData';
 import { b2bLandingPages, b2bLandingPageOrder } from './b2bLandingPagesData';
 import { SectionHead } from '../ui/bits';
 import { Pic } from '../ui/Pic';
@@ -13,6 +14,14 @@ const HERO_PIC: Record<string, PicName> = {
   'selektivno-rusenje-rijeka': 'saw-cart',
   'busenje-betona-rijeka': 'dm400',
   'dijamantno-busenje-rijeka': 'dm400',
+  'husqvarna-superfloor-polirani-beton': 'sf-after',
+  'brusenje-terasa-i-stepenica': 'grinder',
+  'rezanje-i-busenje-betona-opatija': 'hero-wall',
+  'rezanje-i-busenje-betona-krk': 'saw-cart',
+  'rezanje-i-busenje-betona-crikvenica': 'blade',
+  'rezanje-i-busenje-betona-viskovo': 'drilling',
+  'rezanje-i-busenje-betona-kastav': 'opening',
+  'rezanje-i-busenje-betona-novi-vinodolski': 'lineup',
 };
 // Second photo further down the page, different from the hero.
 const SIDE_PIC: Record<string, PicName> = {
@@ -21,6 +30,12 @@ const SIDE_PIC: Record<string, PicName> = {
   'busenje-betona-rijeka': 'drilling',
   'dijamantno-busenje-rijeka': 'drilling',
   'selektivno-rusenje-rijeka': 'lineup',
+  'rezanje-i-busenje-betona-opatija': 'dm400',
+  'rezanje-i-busenje-betona-krk': 'drilling',
+  'rezanje-i-busenje-betona-crikvenica': 'opening',
+  'rezanje-i-busenje-betona-viskovo': 'hero-wall',
+  'rezanje-i-busenje-betona-kastav': 'saw-cart',
+  'rezanje-i-busenje-betona-novi-vinodolski': 'drill-setup',
 };
 import { ContactSection } from './HomePage';
 import { GrindingPageBody } from './GrindingParts';
@@ -39,14 +54,16 @@ export function ServiceLandingPage() {
   if (!slug || !(landingPageOrder as readonly string[]).includes(slug)) return <NotFoundPage />;
   const p = landingPages[language][slug as LandingPageSlug];
 
-  const polishing = p.slug.startsWith('brusenje-i-poliranje-betona');
-  const heroPic: PicName = polishing ? 'sf-hall' : HERO_PIC[p.slug] ?? IMAGE_FOR[p.hero.imageKey];
+  const polishing = p.serviceGroup === POLISHING_GROUP;
+  const heroPic: PicName = HERO_PIC[p.slug] ?? (polishing ? 'sf-hall' : IMAGE_FOR[p.hero.imageKey]);
   const sidePic: PicName = SIDE_PIC[p.slug] ?? 'lineup';
   const others = landingPageOrder.filter((s) => s !== p.slug).map((s) => landingPages[language][s]);
-  const related = [
-    ...others.filter((o) => p.serviceGroup && o.serviceGroup === p.serviceGroup),
-    ...others.filter((o) => !(p.serviceGroup && o.serviceGroup === p.serviceGroup) && (!o.serviceGroup || o.isGroupPrimary)),
-  ];
+  // Same town first (e.g. grinding <-> cutting in Krk), then the same service in
+  // other towns, then the main page of every other service.
+  const sameTown = others.filter((o) => p.town && o.town === p.town);
+  const sameGroup = others.filter((o) => p.serviceGroup && o.serviceGroup === p.serviceGroup && !sameTown.includes(o));
+  const core = others.filter((o) => !sameTown.includes(o) && !sameGroup.includes(o) && !o.town && (!o.serviceGroup || o.isGroupPrimary || o.serviceGroup === POLISHING_GROUP));
+  const related = [...sameTown, ...sameGroup, ...core];
   const relatedB2B = b2bLandingPageOrder.map((s) => b2bLandingPages[language][s]).filter((b) => b.relatedConsumerSlug === p.slug);
 
   return (
@@ -60,7 +77,7 @@ export function ServiceLandingPage() {
         ctaSecondary={p.hero.ctaSecondary}
         trustPoints={p.hero.trustPoints}
         image={heroPic}
-        fit={polishing ? 'cover' : heroPic === 'dm400' ? 'contain' : p.hero.imageFit}
+        fit={heroPic === 'dm400' || heroPic === 'grinder' ? 'contain' : polishing ? 'cover' : p.hero.imageFit}
         alt={PIC_ALT[heroPic]?.[language] ?? p.hero.h1}
       />
 
@@ -72,7 +89,8 @@ export function ServiceLandingPage() {
       ) : (
         <>
           <Section>
-            <SectionHead title={p.useCases.title} lead={p.useCases.intro} />
+            {/* Town pages open with a paragraph about that town instead of the generic intro. */}
+            <SectionHead title={p.localIntro?.title ?? p.useCases.title} lead={p.localIntro?.text ?? p.useCases.intro} />
             <ItemList items={p.useCases.items} />
           </Section>
 

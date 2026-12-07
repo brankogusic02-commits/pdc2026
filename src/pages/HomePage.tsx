@@ -17,7 +17,28 @@ const POLISH_CITIES = [
   ['brusenje-i-poliranje-betona-opatija', 'Opatija'],
   ['brusenje-i-poliranje-betona-krk', 'Krk'],
   ['brusenje-i-poliranje-betona-crikvenica', 'Crikvenica'],
+  ['brusenje-i-poliranje-betona-viskovo', 'Viškovo'],
+  ['brusenje-i-poliranje-betona-kastav', 'Kastav'],
+  ['brusenje-i-poliranje-betona-novi-vinodolski', 'Novi Vinodolski'],
 ] as const;
+
+// Places in the "where we work" list that have their own page.
+const PLACE_PAGE: Record<string, string> = {
+  Rijeka: '/usluge/rezanje-betona-rijeka',
+  Viškovo: '/usluge/rezanje-i-busenje-betona-viskovo',
+  Kastav: '/usluge/rezanje-i-busenje-betona-kastav',
+  Opatija: '/usluge/rezanje-i-busenje-betona-opatija',
+  Crikvenica: '/usluge/rezanje-i-busenje-betona-crikvenica',
+  'Novi Vinodolski': '/usluge/rezanje-i-busenje-betona-novi-vinodolski',
+  Krk: '/usluge/rezanje-i-busenje-betona-krk',
+};
+
+const GRIND_TOPICS = {
+  hr: [['husqvarna-superfloor-polirani-beton', 'Husqvarna Superfloor™'], ['brusenje-terasa-i-stepenica', 'Terase i stepenice'], ['brusenje-podova-hala-i-garaza', 'Hale i garaže']],
+  en: [['husqvarna-superfloor-polirani-beton', 'Husqvarna Superfloor™'], ['brusenje-terasa-i-stepenica', 'Terraces and stairs'], ['brusenje-podova-hala-i-garaza', 'Halls and garages']],
+  de: [['husqvarna-superfloor-polirani-beton', 'Husqvarna Superfloor™'], ['brusenje-terasa-i-stepenica', 'Terrassen und Treppen'], ['brusenje-podova-hala-i-garaza', 'Hallen und Garagen']],
+} as const;
+const GRIND_TOPICS_LABEL = { hr: 'Brušenje u detalje:', en: 'Grinding in detail:', de: 'Schleifen im Detail:' };
 
 const AREA = {
   hr: 'Rijeka, Opatija, Krk i cijeli Kvarner',
@@ -170,6 +191,14 @@ export function HomePage() {
               </Link>
             ))}
           </p>
+          <p className="flex flex-wrap items-center gap-x-5 gap-y-1 text-fg-2">
+            <span>{GRIND_TOPICS_LABEL[language]}</span>
+            {GRIND_TOPICS[language].map(([slug, label]) => (
+              <Link key={slug} to={`/usluge/${slug}`} className="link inline-flex min-h-[44px] items-center text-fg">
+                {label}
+              </Link>
+            ))}
+          </p>
         </div>
       </section>
 
@@ -260,7 +289,13 @@ export function HomePage() {
           <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-2 sm:gap-x-10 sm:gap-y-3">
             {c.area.places.map((pl, i) => (
               <li key={pl} className={`display-md whitespace-nowrap text-xl sm:text-3xl ${i < 2 ? 'text-fg' : 'text-fg-2'}`}>
-                {pl}
+                {PLACE_PAGE[pl] ? (
+                  <Link to={PLACE_PAGE[pl]} className="underline decoration-rule decoration-2 underline-offset-[6px] hover:text-signal hover:decoration-signal">
+                    {pl}
+                  </Link>
+                ) : (
+                  pl
+                )}
               </li>
             ))}
           </ul>

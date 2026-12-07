@@ -13,7 +13,8 @@ type State = 'idle' | 'sending' | 'ok' | 'err' | 'big';
  */
 /** Index into form.serviceOptions: 0 cutting, 1 drilling, 2 opening, 3 grinding, 4 selective demolition, 5 other. */
 export function serviceIndexFor(path: string): number | undefined {
-  if (/brusenje|poliranje/.test(path)) return 3;
+  if (/brusenje|poliranje|superfloor/.test(path)) return 3;
+  if (/rezanje-i-busenje/.test(path)) return undefined;
   if (/otvor|okna/.test(path)) return 2;
   if (/busenje/.test(path)) return 1;
   if (/rusenje/.test(path)) return 4;

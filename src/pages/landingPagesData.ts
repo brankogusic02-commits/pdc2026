@@ -1,3 +1,5 @@
+import { POLISHING_GROUP, POLISHING_TOWN_FAQ, townCuttingPages, grindingTopicPages } from './townPagesData';
+
 // Landing page content for service-specific pages.
 // Each landing page reuses the homepage design system (colors, typography, cards).
 // Content is written for Google Ads traffic and local SEO in the Rijeka / Kvarner area.
@@ -70,6 +72,10 @@ export type LandingPageContent = {
   // The canonical page of a group – the only grouped page surfaced inside the
   // "other services" grid on pages outside the group.
   isGroupPrimary?: boolean;
+  // Town this page is about (town pages only); links pages of the same town.
+  town?: string;
+  // Town-specific opening section shown before the use cases.
+  localIntro?: { title: string; text: string };
 };
 
 type LandingPagesByLang = {
@@ -87,7 +93,6 @@ const KVARNER_CITIES = ['Rijeka', 'Viškovo', 'Kastav', 'Opatija', 'Crikvenica',
 // maintain. Equipment focus: Husqvarna PG 5 planetary grinder + industrial
 // vacuum with fine filtration = virtually dust-free execution.
 
-const POLISHING_GROUP = 'concrete-polishing';
 
 type PolishingCity = {
   slug: string;
@@ -103,6 +108,9 @@ const POLISHING_CITIES: PolishingCity[] = [
   { slug: 'opatija', name: 'Opatija', hrLoc: 'u Opatiji', enLoc: 'in Opatija', deLoc: 'in Opatija' },
   { slug: 'krk', name: 'Krk', hrLoc: 'na Krku', enLoc: 'on Krk', deLoc: 'auf Krk' },
   { slug: 'crikvenica', name: 'Crikvenica', hrLoc: 'u Crikvenici', enLoc: 'in Crikvenica', deLoc: 'in Crikvenica' },
+  { slug: 'viskovo', name: 'Viškovo', hrLoc: 'u Viškovu', enLoc: 'in Viškovo', deLoc: 'in Viškovo' },
+  { slug: 'kastav', name: 'Kastav', hrLoc: 'u Kastvu', enLoc: 'in Kastav', deLoc: 'in Kastav' },
+  { slug: 'novi-vinodolski', name: 'Novi Vinodolski', hrLoc: 'u Novom Vinodolskom', enLoc: 'in Novi Vinodolski', deLoc: 'in Novi Vinodolski' },
 ];
 
 const polishingSlug = (city: PolishingCity) => `brusenje-i-poliranje-betona-${city.slug}`;
@@ -115,6 +123,7 @@ function makePolishingHr(city: PolishingCity): LandingPageContent {
     breadcrumb: `Brušenje i poliranje betona ${city.name}`,
     serviceGroup: POLISHING_GROUP,
     isGroupPrimary: city.primary,
+    town: city.primary ? undefined : city.slug,
     meta: {
       title: `Brušenje betona ${city.name} | Poliranje betona i brušeni podovi – PDC`,
       description: `Brušenje betona i poliranje betona ${city.hrLoc} i na Kvarneru: brušeni betonski podovi, terase, stepenice i hale. Husqvarna PG 5 s usisavačem, praktički bez prašine.`,
@@ -252,6 +261,7 @@ function makePolishingEn(city: PolishingCity): LandingPageContent {
     breadcrumb: `Concrete Polishing ${city.name}`,
     serviceGroup: POLISHING_GROUP,
     isGroupPrimary: city.primary,
+    town: city.primary ? undefined : city.slug,
     meta: {
       title: `Concrete Grinding & Polishing ${city.name} | Virtually Dust-free – PDC`,
       description: `Machine grinding and polishing of concrete floors ${city.enLoc} and across Kvarner. Husqvarna PG 5 with an industrial vacuum – virtually dust-free. Request a quote.`,
@@ -389,6 +399,7 @@ function makePolishingDe(city: PolishingCity): LandingPageContent {
     breadcrumb: `Betonschleifen ${city.name}`,
     serviceGroup: POLISHING_GROUP,
     isGroupPrimary: city.primary,
+    town: city.primary ? undefined : city.slug,
     meta: {
       title: `Beton schleifen & polieren ${city.name} | Nahezu staubfrei – PDC`,
       description: `Maschinelles Schleifen und Polieren von Betonböden ${city.deLoc} und in der Kvarner-Region. Husqvarna PG 5 mit Industriesauger – nahezu staubfrei. Angebot anfordern.`,
@@ -520,16 +531,22 @@ function makePolishingDe(city: PolishingCity): LandingPageContent {
   };
 }
 
-function polishingPagesFor(make: (city: PolishingCity) => LandingPageContent): Record<string, LandingPageContent> {
+function polishingPagesFor(make: (city: PolishingCity) => LandingPageContent, lang: 'hr' | 'en' | 'de'): Record<string, LandingPageContent> {
   return Object.fromEntries(
-    POLISHING_CITIES.map((city) => [polishingSlug(city), make(city)] as [string, LandingPageContent]),
+    POLISHING_CITIES.map((city) => {
+      const page = make(city);
+      // One question written for this town goes first.
+      const local = POLISHING_TOWN_FAQ[city.slug]?.[lang];
+      if (local) page.faq = { ...page.faq, items: [local, ...page.faq.items] };
+      return [polishingSlug(city), page] as [string, LandingPageContent];
+    }),
   );
 }
 
 const polishingPages = {
-  hr: polishingPagesFor(makePolishingHr),
-  en: polishingPagesFor(makePolishingEn),
-  de: polishingPagesFor(makePolishingDe),
+  hr: polishingPagesFor(makePolishingHr, 'hr'),
+  en: polishingPagesFor(makePolishingEn, 'en'),
+  de: polishingPagesFor(makePolishingDe, 'de'),
 };
 
 export const landingPages: LandingPagesByLang = {
@@ -1114,6 +1131,8 @@ export const landingPages: LandingPagesByLang = {
       },
     },
     ...polishingPages.hr,
+    ...grindingTopicPages.hr,
+    ...townCuttingPages.hr,
   },
 
   en: {
@@ -1431,6 +1450,8 @@ export const landingPages: LandingPagesByLang = {
       },
     },
     ...polishingPages.en,
+    ...grindingTopicPages.en,
+    ...townCuttingPages.en,
   },
 
   de: {
@@ -1747,6 +1768,8 @@ export const landingPages: LandingPagesByLang = {
       },
     },
     ...polishingPages.de,
+    ...grindingTopicPages.de,
+    ...townCuttingPages.de,
   },
 };
 
@@ -1761,6 +1784,20 @@ export const landingPageOrder = [
   'brusenje-i-poliranje-betona-opatija',
   'brusenje-i-poliranje-betona-krk',
   'brusenje-i-poliranje-betona-crikvenica',
+  'brusenje-i-poliranje-betona-viskovo',
+  'brusenje-i-poliranje-betona-kastav',
+  'brusenje-i-poliranje-betona-novi-vinodolski',
+  // Detailed grinding pages
+  'husqvarna-superfloor-polirani-beton',
+  'brusenje-terasa-i-stepenica',
+  'brusenje-podova-hala-i-garaza',
+  // Cutting & drilling per town
+  'rezanje-i-busenje-betona-opatija',
+  'rezanje-i-busenje-betona-krk',
+  'rezanje-i-busenje-betona-crikvenica',
+  'rezanje-i-busenje-betona-viskovo',
+  'rezanje-i-busenje-betona-kastav',
+  'rezanje-i-busenje-betona-novi-vinodolski',
 ] as const;
 
 export type LandingPageSlug = (typeof landingPageOrder)[number];

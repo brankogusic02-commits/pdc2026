@@ -4,6 +4,13 @@ import { homeCopy } from '../content/home';
 import { landingPages, landingPageOrder } from '../pages/landingPagesData';
 import { b2bLandingPages, b2bLandingPageOrder } from '../pages/b2bLandingPagesData';
 import { SITE } from '../site';
+import { TOWNS, cuttingSlug } from '../pages/townPagesData';
+
+const TOWN_LABELS = {
+  hr: { title: 'Po mjestima', cut: 'Rezanje i bušenje', grind: 'Brušenje' },
+  en: { title: 'By town', cut: 'Cutting & drilling', grind: 'Grinding' },
+  de: { title: 'Nach Ort', cut: 'Schneiden & Bohren', grind: 'Schleifen' },
+};
 
 export function Footer() {
   const { language } = useLanguage();
@@ -41,7 +48,7 @@ export function Footer() {
           <nav className="md:col-span-4" aria-label={c.footer.services}>
             <p className="display-md mb-4 text-lg">{c.footer.services}</p>
             <ul className="small text-fg-2">
-              {landingPageOrder.map((s) => (
+              {landingPageOrder.filter((s) => !lp[s].town).map((s) => (
                 <li key={s}>
                   <Link to={`/usluge/${s}`} className="block py-1.5 hover:text-fg hover:underline">
                     {lp[s].breadcrumb}
@@ -70,6 +77,22 @@ export function Footer() {
             </ul>
           </nav>
         </div>
+        <nav className="mt-12 border-t border-hall-edge pt-8" aria-label={TOWN_LABELS[language].title}>
+          <p className="display-md mb-4 text-lg">{TOWN_LABELS[language].title}</p>
+          <ul className="small grid gap-x-8 gap-y-4 text-fg-2 sm:grid-cols-2 lg:grid-cols-3">
+            {TOWNS.map((t) => (
+              <li key={t.slug}>
+                <span className="block font-semibold text-fg">{t.copy[language].name}</span>
+                <Link to={`/usluge/${cuttingSlug(t.slug)}`} className="inline-block py-1.5 pr-4 hover:text-fg hover:underline">
+                  {TOWN_LABELS[language].cut}
+                </Link>
+                <Link to={`/usluge/brusenje-i-poliranje-betona-${t.slug}`} className="inline-block py-1.5 hover:text-fg hover:underline">
+                  {TOWN_LABELS[language].grind}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <p className="small mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t border-hall-edge pt-6 text-fg-3">
           <span>© {year} PDC. {c.footer.rights}</span>
           <span>{SITE.legalName}, {SITE.legalAddress}, OIB {SITE.oib}</span>
