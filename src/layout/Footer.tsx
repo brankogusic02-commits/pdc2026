@@ -86,9 +86,11 @@ export function Footer() {
                 <Link to={`/usluge/${cuttingSlug(t.slug)}`} className="inline-block py-1.5 pr-4 hover:text-fg hover:underline">
                   {TOWN_LABELS[language].cut}
                 </Link>
-                <Link to={`/usluge/brusenje-i-poliranje-betona-${t.slug}`} className="inline-block py-1.5 hover:text-fg hover:underline">
-                  {TOWN_LABELS[language].grind}
-                </Link>
+                {!t.noGrinding && (
+                  <Link to={`/usluge/brusenje-i-poliranje-betona-${t.slug}`} className="inline-block py-1.5 hover:text-fg hover:underline">
+                    {TOWN_LABELS[language].grind}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

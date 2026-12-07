@@ -31,6 +31,11 @@ const PLACE_PAGE: Record<string, string> = {
   Crikvenica: '/usluge/rezanje-i-busenje-betona-crikvenica',
   'Novi Vinodolski': '/usluge/rezanje-i-busenje-betona-novi-vinodolski',
   Krk: '/usluge/rezanje-i-busenje-betona-krk',
+  Matulji: '/usluge/rezanje-i-busenje-betona-matulji',
+  Kostrena: '/usluge/rezanje-i-busenje-betona-kostrena',
+  Bakar: '/usluge/rezanje-i-busenje-betona-bakar',
+  'Gorski kotar': '/usluge/rezanje-i-busenje-betona-gorski-kotar',
+  Istra: '/usluge/rezanje-i-busenje-betona-istra',
 };
 
 const GRIND_TOPICS = {

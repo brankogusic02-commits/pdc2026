@@ -29,6 +29,8 @@ type TownCopy = {
 
 type Town = {
   slug: string;
+  // Towns without their own grinding page (cutting & drilling page only).
+  noGrinding?: boolean;
   nearby: string[];
   copy: Record<Lang, TownCopy>;
 };
@@ -468,6 +470,356 @@ export const TOWNS: Town[] = [
         faq: [
           { question: 'Kommen Sie auch nach Novi Vinodolski?', answer: 'Ja. Von Viškovo ist es weniger als eine Stunde; schicken Sie vorab Fotos und Maße, damit wir mit der richtigen Ausrüstung kommen und an einem Tag fertig werden.' },
           { question: 'Was muss ich vor Ihrem Besuch vorbereiten?', answer: 'Den Bereich um Schnitt oder Bohrung freiräumen, Wasser und Strom bereitstellen und bei tragenden Wänden oder Decken die Lösung des Statikers. Möbelschutz und Schuttabfuhr nach Vereinbarung.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'matulji',
+    noGrinding: true,
+    nearby: ['Matulji', 'Jušići', 'Jurdani', 'Rukavac', 'Mihotići', 'Opatija', 'Kastav'],
+    copy: {
+      hr: {
+        name: 'Matulji',
+        loc: 'u Matuljima',
+        sub: 'Rezanje i bušenje betona u Matuljima, Jušićima, Jurdanima, Rukavcu i ostalim mjestima općine, između Kastva i Opatije. Za obiteljske kuće, dogradnje i poslovne prostore.',
+        trust: 'Između Kastva i Opatije',
+        introTitle: 'Rezanje i bušenje betona u Matuljima',
+        intro:
+          'Općina Matulji spaja gusto naseljeno područje uz Opatiju i Kastav sa selima na obroncima Učke. Uz mora se uglavnom dograđuju i preuređuju obiteljske kuće s apartmanima, a u selima se obnavljaju stare kamene kuće kojima su kasnije dodavane betonske ploče i serklaži.',
+        uses: [
+          {
+            title: 'Dogradnje i kuće s apartmanima',
+            description: 'Otvori za vrata i prozore kod spajanja stare kuće s dogradnjom te prolazi za klimu i instalacije u svakoj jedinici.',
+          },
+          {
+            title: 'Obnova starih kuća u selima',
+            description: 'Rezanje betonskih ploča i serklaža dodanih u kamene kuće, bez udaraca koji bi oštetili kameni zid.',
+          },
+        ],
+        faq: [
+          {
+            question: 'Dolazite li i u sela iznad Matulja?',
+            answer: 'Dolazimo. Javite nam kakav je pristup do kuće i ima li vode i struje na objektu, jer režemo i bušimo s vodenim hlađenjem.',
+          },
+          {
+            question: 'Koliko brzo možete doći u Matulje?',
+            answer: 'Iz Viškova smo u Matuljima brzo, pa za hitne radove najčešće dolazimo u roku 24–48 sati. Za veće zahvate termin dogovaramo nakon pregleda.',
+          },
+        ],
+      },
+      en: {
+        name: 'Matulji',
+        loc: 'in Matulji',
+        sub: 'Concrete cutting and drilling in Matulji, Jušići, Jurdani, Rukavac and the other villages of the municipality, between Kastav and Opatija. For family homes, extensions and commercial premises.',
+        trust: 'Between Kastav and Opatija',
+        introTitle: 'Concrete cutting and drilling in Matulji',
+        intro:
+          'Matulji combines a built-up area next to Opatija and Kastav with villages on the slopes of Učka. Family houses with apartments are extended and converted, and in the villages old stone houses with concrete slabs and ring beams added later are being restored.',
+        uses: [
+          { title: 'Extensions and houses with apartments', description: 'Door and window openings when joining an old house to its extension, and holes for air conditioning and services in each unit.' },
+          { title: 'Restoring old village houses', description: 'Cutting concrete slabs and ring beams added to stone houses, without blows that would damage the stone walls.' },
+        ],
+        faq: [
+          { question: 'Do you come to the villages above Matulji?', answer: 'Yes. Tell us what access to the house is like and whether there is water and power, since we cut and drill with water cooling.' },
+          { question: 'How quickly can you come to Matulji?', answer: 'Matulji is close to Viškovo, so for urgent work we usually arrive within 24–48 hours. For larger jobs we set a date after a site visit.' },
+        ],
+      },
+      de: {
+        name: 'Matulji',
+        loc: 'in Matulji',
+        sub: 'Betonschneiden und -bohren in Matulji, Jušići, Jurdani, Rukavac und den anderen Orten der Gemeinde, zwischen Kastav und Opatija. Für Einfamilienhäuser, Anbauten und Gewerbeflächen.',
+        trust: 'Zwischen Kastav und Opatija',
+        introTitle: 'Betonschneiden und -bohren in Matulji',
+        intro:
+          'Die Gemeinde Matulji verbindet dicht bebaute Gebiete bei Opatija und Kastav mit Dörfern an den Hängen des Učka. Einfamilienhäuser mit Apartments werden erweitert und umgebaut, in den Dörfern werden alte Steinhäuser mit später eingebauten Betondecken und Ringankern saniert.',
+        uses: [
+          { title: 'Anbauten und Häuser mit Apartments', description: 'Tür- und Fensteröffnungen beim Verbinden von Altbau und Anbau sowie Bohrungen für Klima und Leitungen in jeder Einheit.' },
+          { title: 'Sanierung alter Dorfhäuser', description: 'Schneiden eingebauter Betondecken und Ringanker in Steinhäusern, ohne Schläge ins Mauerwerk.' },
+        ],
+        faq: [
+          { question: 'Kommen Sie auch in die Dörfer oberhalb von Matulji?', answer: 'Ja. Sagen Sie uns, wie die Zufahrt ist und ob Wasser und Strom vorhanden sind, denn wir arbeiten wassergekühlt.' },
+          { question: 'Wie schnell sind Sie in Matulji?', answer: 'Matulji liegt nah an Viškovo, bei dringenden Arbeiten sind wir meist innerhalb von 24–48 Stunden da. Größere Arbeiten planen wir nach einer Besichtigung.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'kostrena',
+    noGrinding: true,
+    nearby: ['Kostrena', 'Sveta Lucija', 'Sveta Barbara', 'Žuknica', 'Rijeka', 'Bakar'],
+    copy: {
+      hr: {
+        name: 'Kostrena',
+        loc: 'u Kostreni',
+        sub: 'Rezanje i bušenje betona u Kostreni, od granice s Rijekom do Bakarskog zaljeva. Za obiteljske kuće uz more, apartmane i dogradnje.',
+        trust: 'Odmah uz istočni dio Rijeke',
+        introTitle: 'Rezanje i bušenje betona u Kostreni',
+        intro:
+          'Kostrena je niz obiteljskih kuća i apartmana na strmom terenu prema moru, istočno od Rijeke. Kuće su često građene u etažama s betonskim pločama i potpornim zidovima, pa su česti novi otvori prema terasi i moru, prolazi za instalacije kroz ploče i rezanje kod preuređenja prizemlja u apartmane.',
+        uses: [
+          {
+            title: 'Otvori prema terasi i moru',
+            description: 'Proširenje prozora u balkonska vrata i novi otvori u betonskim zidovima prema terasi, prema rješenju statičara.',
+          },
+          {
+            title: 'Preuređenje prizemlja i podruma',
+            description: 'Otvori i prolazi kad se prizemlje, garaža ili podrum pretvaraju u stambeni prostor ili apartman.',
+          },
+        ],
+        faq: [
+          {
+            question: 'Kako dolazite do kuće na strmom terenu uz more?',
+            answer: 'Opremu do mjesta rada nosimo u dijelovima, pa ne treba prilaz vozilom do samih vrata. Javite nam ima li stuba i koliko je daleko parkiralište.',
+          },
+          {
+            question: 'Može li se rezati i potporni zid?',
+            answer: 'Može, ali samo prema rješenju projektanta, jer potporni zid drži teren. Dijamantna pila ne prenosi udarce na zid, pa ga ne slabi više nego što sam rez zahtijeva.',
+          },
+        ],
+      },
+      en: {
+        name: 'Kostrena',
+        loc: 'in Kostrena',
+        sub: 'Concrete cutting and drilling in Kostrena, from the Rijeka border to Bakar Bay. For seaside family homes, apartments and extensions.',
+        trust: 'Right next to eastern Rijeka',
+        introTitle: 'Concrete cutting and drilling in Kostrena',
+        intro:
+          'Kostrena is a string of family houses and apartments on steep ground down to the sea, east of Rijeka. Houses are often built in levels with concrete slabs and retaining walls, so typical jobs are new openings towards the terrace and sea, holes through slabs for services, and cutting when ground floors are turned into apartments.',
+        uses: [
+          { title: 'Openings towards the terrace and sea', description: 'Turning windows into balcony doors and new openings in concrete walls towards the terrace, to the engineer’s design.' },
+          { title: 'Converting ground floors and basements', description: 'Openings and holes when a ground floor, garage or basement becomes living space or an apartment.' },
+        ],
+        faq: [
+          { question: 'How do you reach a house on steep ground by the sea?', answer: 'We carry the equipment in parts, so no vehicle access to the door is needed. Tell us about stairs and how far the parking is.' },
+          { question: 'Can a retaining wall be cut?', answer: 'Yes, but only to the engineer’s design, because a retaining wall holds the ground. A diamond saw passes no blows to the wall, so it weakens it no more than the cut itself.' },
+        ],
+      },
+      de: {
+        name: 'Kostrena',
+        loc: 'in Kostrena',
+        sub: 'Betonschneiden und -bohren in Kostrena, von der Grenze zu Rijeka bis zur Bucht von Bakar. Für Einfamilienhäuser am Meer, Apartments und Anbauten.',
+        trust: 'Direkt neben dem Osten von Rijeka',
+        introTitle: 'Betonschneiden und -bohren in Kostrena',
+        intro:
+          'Kostrena ist eine Reihe von Einfamilienhäusern und Apartments am steilen Hang zum Meer, östlich von Rijeka. Die Häuser sind oft in Ebenen mit Betondecken und Stützmauern gebaut; typisch sind neue Öffnungen zur Terrasse, Durchbrüche durch Decken und Schnitte beim Umbau von Erdgeschossen zu Apartments.',
+        uses: [
+          { title: 'Öffnungen zur Terrasse und zum Meer', description: 'Fenster zu Balkontüren erweitern und neue Öffnungen in Betonwänden zur Terrasse, nach Vorgabe des Statikers.' },
+          { title: 'Umbau von Erdgeschoss und Keller', description: 'Öffnungen und Durchbrüche, wenn Erdgeschoss, Garage oder Keller zu Wohnraum oder Apartment werden.' },
+        ],
+        faq: [
+          { question: 'Wie kommen Sie zu einem Haus am steilen Hang?', answer: 'Wir tragen die Ausrüstung in Teilen, eine Zufahrt bis zur Tür ist nicht nötig. Sagen Sie uns, ob es Treppen gibt und wie weit der Parkplatz ist.' },
+          { question: 'Kann man eine Stützmauer schneiden?', answer: 'Ja, aber nur nach Vorgabe des Statikers, denn die Stützmauer hält das Gelände. Die Diamantsäge überträgt keine Schläge und schwächt die Mauer nicht mehr als der Schnitt selbst.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'bakar',
+    noGrinding: true,
+    nearby: ['Bakar', 'Kukuljanovo', 'Škrljevo', 'Hreljin', 'Praputnjak', 'Krasica', 'Kostrena', 'Kraljevica'],
+    copy: {
+      hr: {
+        name: 'Bakar',
+        loc: 'u Bakru',
+        sub: 'Rezanje i bušenje betona u Bakru, Kukuljanovu, Škrljevu, Hreljinu, Praputnjaku i Krasici. Za obiteljske kuće, stare kuće u Bakru i hale u poslovnoj zoni Kukuljanovo.',
+        trust: 'Bakar i zona Kukuljanovo',
+        introTitle: 'Rezanje i bušenje betona u Bakru',
+        intro:
+          'Grad Bakar čine dvije vrlo različite cjeline: stari grad uz zaljev s kamenim kućama i poslovna zona Kukuljanovo s halama, skladištima i proizvodnim pogonima. U starim kućama važno je rezati bez udaraca, a u halama su česti rezovi i prolazi u debelim armiranobetonskim podovima i zidovima.',
+        uses: [
+          {
+            title: 'Hale i pogoni u Kukuljanovu',
+            description: 'Rezanje podova za kanale i temelje strojeva, otvori za nova vrata i prolazi za instalacije kroz armirani beton.',
+          },
+          {
+            title: 'Kuće u starom Bakru i okolnim mjestima',
+            description: 'Otvori, stubišta i prolazi za instalacije u kućama kojima su kasnije dodavane betonske ploče, bez udaraca u kameni zid.',
+          },
+        ],
+        faq: [
+          {
+            question: 'Možete li raditi u hali dok pogon radi?',
+            answer: 'Najčešće možemo. Dijamantno rezanje i bušenje ne stvara udarce ni oblak prašine, a mulj od vodenog hlađenja skupljamo. Raspored i zaštitu prostora dogovaramo s vama prije početka.',
+          },
+          {
+            question: 'Koliko debeo pod ili zid možete prerezati?',
+            answer: 'Zidnom pilom režemo armirani beton do 430 mm debljine, a krunom bušimo rupe do Ø 160 mm i do 60 cm dubine. Za deblje elemente pošaljite mjere, predložit ćemo rješenje.',
+          },
+        ],
+      },
+      en: {
+        name: 'Bakar',
+        loc: 'in Bakar',
+        sub: 'Concrete cutting and drilling in Bakar, Kukuljanovo, Škrljevo, Hreljin, Praputnjak and Krasica. For family homes, old houses in Bakar and halls in the Kukuljanovo business zone.',
+        trust: 'Bakar and the Kukuljanovo zone',
+        introTitle: 'Concrete cutting and drilling in Bakar',
+        intro:
+          'Bakar has two very different parts: the old town on the bay with stone houses, and the Kukuljanovo business zone with halls, warehouses and plants. In old houses the cutting must be free of blows; in halls, cuts and holes in thick reinforced concrete floors and walls are common.',
+        uses: [
+          { title: 'Halls and plants in Kukuljanovo', description: 'Cutting floors for channels and machine bases, openings for new doors and holes for services through reinforced concrete.' },
+          { title: 'Houses in old Bakar and nearby villages', description: 'Openings, stairs and service holes in houses with concrete slabs added later, without blows to the stone walls.' },
+        ],
+        faq: [
+          { question: 'Can you work in a hall while it is running?', answer: 'Usually yes. Diamond cutting and drilling create no blows or dust cloud, and we collect the cooling slurry. We agree the schedule and protection before starting.' },
+          { question: 'How thick a floor or wall can you cut?', answer: 'We wall-saw reinforced concrete up to 430 mm thick and core drill up to Ø 160 mm and 60 cm deep. For thicker elements send measurements.' },
+        ],
+      },
+      de: {
+        name: 'Bakar',
+        loc: 'in Bakar',
+        sub: 'Betonschneiden und -bohren in Bakar, Kukuljanovo, Škrljevo, Hreljin, Praputnjak und Krasica. Für Einfamilienhäuser, Altbauten in Bakar und Hallen im Gewerbegebiet Kukuljanovo.',
+        trust: 'Bakar und Gewerbegebiet Kukuljanovo',
+        introTitle: 'Betonschneiden und -bohren in Bakar',
+        intro:
+          'Bakar besteht aus zwei sehr verschiedenen Teilen: der Altstadt an der Bucht mit Steinhäusern und dem Gewerbegebiet Kukuljanovo mit Hallen, Lagern und Betrieben. In Altbauten muss ohne Schläge geschnitten werden, in Hallen sind Schnitte und Bohrungen in dicken Stahlbetonböden und -wänden üblich.',
+        uses: [
+          { title: 'Hallen und Betriebe in Kukuljanovo', description: 'Bodenschnitte für Kanäle und Maschinenfundamente, Öffnungen für neue Tore und Durchbrüche für Leitungen durch Stahlbeton.' },
+          { title: 'Häuser in der Altstadt und Umgebung', description: 'Öffnungen, Treppen und Durchbrüche in Häusern mit später eingebauten Betondecken, ohne Schläge ins Mauerwerk.' },
+        ],
+        faq: [
+          { question: 'Können Sie in einer Halle im laufenden Betrieb arbeiten?', answer: 'Meist ja. Diamantschneiden und -bohren erzeugt keine Schläge und keine Staubwolke, den Kühlschlamm sammeln wir. Ablauf und Schutz stimmen wir vorher ab.' },
+          { question: 'Wie dick darf Boden oder Wand sein?', answer: 'Mit der Wandsäge schneiden wir Stahlbeton bis 430 mm, Kernbohrungen bis Ø 160 mm und 60 cm Tiefe. Für dickere Bauteile senden Sie uns Maße.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'gorski-kotar',
+    noGrinding: true,
+    nearby: ['Delnice', 'Čabar', 'Vrbovsko', 'Fužine', 'Lokve', 'Skrad', 'Ravna Gora', 'Mrkopalj'],
+    copy: {
+      hr: {
+        name: 'Gorski kotar',
+        loc: 'u Gorskom kotaru',
+        sub: 'Rezanje i bušenje betona u Delnicama, Fužinama, Lokvama, Čabru, Vrbovskom, Skradu, Ravnoj Gori i Mrkoplju. Za kuće, vikendice i obnovu starih objekata.',
+        trust: 'Delnice, Fužine, Čabar i okolica',
+        introTitle: 'Rezanje i bušenje betona u Gorskom kotaru',
+        intro:
+          'U Gorskom kotaru mnogo je starijih obiteljskih kuća i vikendica koje se obnavljaju, često s debelim zidovima od kamena i betona. Česti su novi otvori kod preuređenja, prolazi za dimnjake, peći i grijanje te rupe za instalacije kod uvođenja kupaonica i toplinskih pumpi.',
+        uses: [
+          {
+            title: 'Obnova kuća i vikendica',
+            description: 'Novi otvori za vrata i prozore te spajanje prostorija kod preuređenja starijih kuća.',
+          },
+          {
+            title: 'Grijanje, dimnjaci i instalacije',
+            description: 'Prolazi kroz zidove i ploče za dimovodne cijevi, grijanje, toplinske pumpe, vodovod i odvodnju.',
+          },
+        ],
+        faq: [
+          {
+            question: 'Možete li raditi zimi?',
+            answer: 'Unutra možemo. Režemo i bušimo s vodenim hlađenjem, pa vanjski radovi na temperaturi ispod nule nisu mogući. Njih planiramo za topliji dio godine.',
+          },
+          {
+            question: 'Dolazite li u Gorski kotar?',
+            answer: 'Dolazimo. Autocestom je Gorski kotar blizu Rijeke, ali pošaljite fotografije i mjere unaprijed, da dođemo s pravom opremom i posao napravimo u jednom dolasku.',
+          },
+        ],
+      },
+      en: {
+        name: 'Gorski kotar',
+        loc: 'in Gorski kotar',
+        sub: 'Concrete cutting and drilling in Delnice, Fužine, Lokve, Čabar, Vrbovsko, Skrad, Ravna Gora and Mrkopalj. For houses, holiday cottages and renovation of older buildings.',
+        trust: 'Delnice, Fužine, Čabar and around',
+        introTitle: 'Concrete cutting and drilling in Gorski kotar',
+        intro:
+          'Gorski kotar has many older family houses and holiday cottages being renovated, often with thick stone and concrete walls. Typical jobs are new openings, holes for chimneys, stoves and heating, and service holes when bathrooms and heat pumps are added.',
+        uses: [
+          { title: 'Renovating houses and cottages', description: 'New door and window openings and joining rooms when older houses are converted.' },
+          { title: 'Heating, chimneys and services', description: 'Holes through walls and slabs for flue pipes, heating, heat pumps, plumbing and drainage.' },
+        ],
+        faq: [
+          { question: 'Can you work in winter?', answer: 'Indoors, yes. We cut and drill with water cooling, so outdoor work below freezing is not possible; we plan it for the warmer part of the year.' },
+          { question: 'Do you come to Gorski kotar?', answer: 'Yes. It is close to Rijeka by motorway, but send photos and measurements in advance so we bring the right equipment and finish in one visit.' },
+        ],
+      },
+      de: {
+        name: 'Gorski kotar',
+        loc: 'im Gorski kotar',
+        sub: 'Betonschneiden und -bohren in Delnice, Fužine, Lokve, Čabar, Vrbovsko, Skrad, Ravna Gora und Mrkopalj. Für Häuser, Ferienhäuser und die Sanierung älterer Gebäude.',
+        trust: 'Delnice, Fužine, Čabar und Umgebung',
+        introTitle: 'Betonschneiden und -bohren im Gorski kotar',
+        intro:
+          'Im Gorski kotar werden viele ältere Einfamilien- und Ferienhäuser saniert, oft mit dicken Wänden aus Stein und Beton. Typisch sind neue Öffnungen, Durchbrüche für Kamine, Öfen und Heizung sowie Bohrungen für Leitungen beim Einbau von Bädern und Wärmepumpen.',
+        uses: [
+          { title: 'Sanierung von Häusern und Ferienhäusern', description: 'Neue Tür- und Fensteröffnungen und das Verbinden von Räumen beim Umbau älterer Häuser.' },
+          { title: 'Heizung, Kamine und Leitungen', description: 'Durchbrüche in Wänden und Decken für Rauchrohre, Heizung, Wärmepumpen, Wasser und Abwasser.' },
+        ],
+        faq: [
+          { question: 'Arbeiten Sie auch im Winter?', answer: 'Innen ja. Wir arbeiten wassergekühlt, daher sind Außenarbeiten bei Frost nicht möglich; diese planen wir für die wärmere Jahreszeit.' },
+          { question: 'Kommen Sie in den Gorski kotar?', answer: 'Ja. Über die Autobahn ist es nah an Rijeka, aber senden Sie vorab Fotos und Maße, damit wir mit der richtigen Ausrüstung kommen.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'istra',
+    noGrinding: true,
+    nearby: ['Pula', 'Rovinj', 'Poreč', 'Pazin', 'Labin', 'Umag', 'Buzet', 'Opatija'],
+    copy: {
+      hr: {
+        name: 'Istra',
+        loc: 'u Istri',
+        sub: 'Rezanje i bušenje betona u Puli, Rovinju, Poreču, Pazinu, Labinu i ostatku Istre. Za obnovu kamenih kuća, vile s bazenima i veće građevinske zahvate.',
+        trust: 'Po dogovoru u cijeloj Istri',
+        introTitle: 'Rezanje i bušenje betona u Istri',
+        intro:
+          'Kroz tunel Učka Istra nam je blizu. U Istri se mnogo obnavljaju stare kamene kuće i grade vile s bazenima za iznajmljivanje, pa su česti novi otvori u kamenim i betonskim zidovima, rezanje betonskih ploča kod pregradnje i prolazi za instalacije bazena i klimatizacije. U Istru dolazimo po dogovoru, najlakše kad se u jednom dolasku napravi cijeli posao.',
+        uses: [
+          {
+            title: 'Obnova kamenih kuća',
+            description: 'Novi otvori i proširenja u kamenim zidovima i betonskim pločama dodanim kroz godine, bez udaraca u stari zid.',
+          },
+          {
+            title: 'Vile s bazenima i apartmani',
+            description: 'Prolazi za cijevi bazena, strojarnice i klimatizaciju te otvori za staklene stijene prema terasi.',
+          },
+        ],
+        faq: [
+          {
+            question: 'Dolazite li u Istru i za manji posao?',
+            answer: 'Dolazimo po dogovoru. Pošaljite fotografije i mjere svih rezova i rupa, pa ćemo ih napraviti u jednom dolasku i lakše uskladiti termin.',
+          },
+          {
+            question: 'Možete li rezati kameni zid?',
+            answer: 'Dijamantni alat reže i prirodni kamen. Kod starih zidova najprije pogledamo zid i spojeve, jer o vezivu i stanju zida ovisi kako ćemo raditi. Za otvor u nosivom zidu treba rješenje statičara.',
+          },
+        ],
+      },
+      en: {
+        name: 'Istria',
+        loc: 'in Istria',
+        sub: 'Concrete cutting and drilling in Pula, Rovinj, Poreč, Pazin, Labin and the rest of Istria. For renovating stone houses, villas with pools and larger building jobs.',
+        trust: 'All of Istria by arrangement',
+        introTitle: 'Concrete cutting and drilling in Istria',
+        intro:
+          'Through the Učka tunnel, Istria is close to us. Many old stone houses are being restored there and villas with pools built for rental, so new openings in stone and concrete walls, cutting slabs during conversions and holes for pool and air-conditioning services are common. We come to Istria by arrangement, ideally doing the whole job in one visit.',
+        uses: [
+          { title: 'Restoring stone houses', description: 'New and widened openings in stone walls and concrete slabs added over the years, without blows to the old wall.' },
+          { title: 'Villas with pools and apartments', description: 'Holes for pool pipework, plant rooms and air conditioning, and openings for glass walls towards the terrace.' },
+        ],
+        faq: [
+          { question: 'Do you come to Istria for smaller jobs?', answer: 'By arrangement. Send photos and measurements of all cuts and holes, and we do them in one visit.' },
+          { question: 'Can you cut a stone wall?', answer: 'Diamond tools cut natural stone too. With old walls we first look at the wall and joints, because the mortar and condition decide how we work. An opening in a load-bearing wall needs an engineer’s design.' },
+        ],
+      },
+      de: {
+        name: 'Istrien',
+        loc: 'in Istrien',
+        sub: 'Betonschneiden und -bohren in Pula, Rovinj, Poreč, Pazin, Labin und im übrigen Istrien. Für die Sanierung von Steinhäusern, Villen mit Pool und größere Bauvorhaben.',
+        trust: 'Ganz Istrien nach Vereinbarung',
+        introTitle: 'Betonschneiden und -bohren in Istrien',
+        intro:
+          'Durch den Učka-Tunnel ist Istrien nah. Dort werden viele alte Steinhäuser saniert und Villen mit Pool für die Vermietung gebaut; häufig sind neue Öffnungen in Stein- und Betonwänden, Schnitte in Decken beim Umbau und Durchbrüche für Pool- und Klimatechnik. Nach Istrien kommen wir nach Vereinbarung, am besten für den ganzen Auftrag an einem Termin.',
+        uses: [
+          { title: 'Sanierung von Steinhäusern', description: 'Neue und erweiterte Öffnungen in Steinmauern und später eingebauten Betondecken, ohne Schläge ins alte Mauerwerk.' },
+          { title: 'Villen mit Pool und Apartments', description: 'Durchbrüche für Poolleitungen, Technikräume und Klimaanlagen sowie Öffnungen für Glaswände zur Terrasse.' },
+        ],
+        faq: [
+          { question: 'Kommen Sie auch für kleinere Arbeiten nach Istrien?', answer: 'Nach Vereinbarung. Senden Sie Fotos und Maße aller Schnitte und Bohrungen, dann erledigen wir alles bei einem Einsatz.' },
+          { question: 'Können Sie eine Steinmauer schneiden?', answer: 'Diamantwerkzeug schneidet auch Naturstein. Bei alten Mauern prüfen wir zuerst Mauer und Fugen. Für eine Öffnung in einer tragenden Wand ist die Lösung eines Statikers nötig.' },
         ],
       },
     },
