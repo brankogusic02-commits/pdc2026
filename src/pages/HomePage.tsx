@@ -77,12 +77,12 @@ export function HomePage() {
         </div>
 
         <div className="wrap relative -mt-14 grid gap-10 pb-14 lg:-mt-24 lg:grid-cols-12 lg:items-start lg:gap-12 lg:pb-20">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 xl:col-span-8">
             <h1 className="display text-[1.95rem] sm:text-5xl xl:text-[3.6rem]">
               {c.hero.titleA} {c.hero.titleB}
             </h1>
             <p className="mt-5 max-w-xl text-fg-2 sm:text-lg">{c.hero.lead}</p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap xl:[&>a]:px-4">
               <a href={`tel:${SITE.phone}`} data-track="hero" className="btn-signal">
                 <PhoneIcon className="h-5 w-5" />
                 {c.hero.call} <span className="fig font-bold">{SITE.phoneDisplay}</span>
@@ -90,6 +90,10 @@ export function HomePage() {
               <a href={SITE.whatsapp} target="_blank" rel="noopener" data-track="hero" className="btn-ghost">
                 <WaIcon className="h-5 w-5" />
                 {c.hero.whatsapp}
+              </a>
+              <a href="#kontakt" className="btn-ghost">
+                <FormIcon />
+                {c.contact.title}
               </a>
             </div>
             <ul className="small mt-6 flex flex-col gap-x-6 gap-y-1.5 text-fg-2 sm:flex-row sm:flex-wrap">
@@ -347,5 +351,14 @@ export function ContactSection({ source, title, reviews = true, reviewsWithoutPh
         </div>
       )}
     </section>
+  );
+}
+
+function FormIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M4 4h16v16H4z" />
+      <path d="M8 9h8M8 13h8M8 17h5" />
+    </svg>
   );
 }
