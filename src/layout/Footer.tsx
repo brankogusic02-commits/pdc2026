@@ -22,7 +22,7 @@ export function Footer() {
               <img src="/logo-light-240.png" width={240} height={120} alt="PDC" className="h-11 w-auto" loading="lazy" />
             </picture>
             <p className="small mt-6 max-w-xs text-fg-2">
-              {SITE.legalName}
+              PDC – Professional Diamond Cutting
               <br />
               {SITE.address.street}
               <br />
@@ -71,7 +71,8 @@ export function Footer() {
           </nav>
         </div>
         <p className="small mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t border-hall-edge pt-6 text-fg-3">
-          <span>© {year} {SITE.legalName} {c.footer.rights}</span>
+          <span>© {year} PDC. {c.footer.rights}</span>
+          <span>{SITE.legalName}, {SITE.legalAddress}, OIB {SITE.oib}</span>
           <Link to="/privatnost" className="underline underline-offset-4 hover:text-fg">{c.form.privacyLink}</Link>
           <button type="button" onClick={() => window.dispatchEvent(new Event('pdc:open-consent'))} className="underline underline-offset-4 hover:text-fg">
             {language === 'hr' ? 'Kolačići' : language === 'de' ? 'Cookies' : 'Cookies'}

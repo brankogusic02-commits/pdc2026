@@ -2,7 +2,11 @@
 export const SITE = {
   origin: 'https://pdc.hr',
   name: 'PDC – Professional Diamond Cutting',
-  legalName: 'PDC d.o.o.',
+  // PDC is the brand. The business is run by this sole trader (owner's details, 2026-12-07);
+  // there is no PDC d.o.o.
+  legalName: 'AUTOTAKSI MILE, obrt za usluge, vl. Mile Gušić',
+  legalAddress: 'Josipa Jurja Strossmayera 3, 51500 Krk',
+  oib: '58514309799',
   phone: '+385919451637',
   phoneDisplay: '+385 91 945 1637',
   email: 'info@pdc.hr',
