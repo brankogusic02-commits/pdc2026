@@ -1,7 +1,6 @@
 import { useLanguage } from '../i18n';
 import { partnerCopy } from '../content/partners';
-import { SectionHead } from '../ui/bits';
-import { Breadcrumb, Section } from './LandingParts';
+import { Breadcrumb, Section, TickList } from './LandingParts';
 import { ContactSection } from './HomePage';
 
 const L = {
@@ -32,26 +31,22 @@ export function HabitatGlassPage() {
   return (
     <>
       <Breadcrumb current="Habitat Glass" />
-      <section className="wrap pb-16 pt-8">
-        <p className="label inline-block bg-signal px-2 py-1 text-ink">PDC × Habitat Glass</p>
-        <h1 className="display mt-6 max-w-5xl text-5xl sm:text-7xl">{l.title}</h1>
-        <p className="mt-6 max-w-2xl text-xl text-ink-3">{o.subtitle}</p>
-        <div className="prose-pdc mt-10 grid max-w-5xl gap-6 text-lg leading-relaxed text-ink-3 md:grid-cols-2">
-          {o.intro.map((p: string) => (
-            <p key={p.slice(0, 20)}>{p}</p>
-          ))}
+      <section className="tone-hall pb-16 pt-6 md:pb-24 md:pt-12">
+        <div className="wrap">
+          <h1 className="display max-w-4xl text-[2rem] sm:text-5xl xl:text-[3.5rem]">{l.title}</h1>
+          <p className="mt-5 max-w-2xl text-lg text-fg sm:text-xl">{o.subtitle}</p>
+          <div className="mt-10 grid max-w-5xl gap-x-12 gap-y-5 border-t border-rule pt-8 text-fg-2 md:grid-cols-2">
+            {o.intro.map((p: string) => (
+              <p key={p.slice(0, 20)}>{p}</p>
+            ))}
+          </div>
         </div>
       </section>
       <Section tone="paper-2">
-        <SectionHead title={l.offer} />
-        <ul className="mt-10 border-b border-ink md:ml-[16.666%]">
-          {l.services.map((s) => (
-            <li key={s} className="flex gap-3 border-t border-ink py-4 text-lg">
-              <span className="mt-2.5 h-2 w-2 shrink-0 bg-signal" aria-hidden />
-              {s}
-            </li>
-          ))}
-        </ul>
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <h2 className="display text-[1.75rem] sm:text-4xl lg:col-span-5">{l.offer}</h2>
+          <TickList items={l.services} className="lg:col-span-7" />
+        </div>
       </Section>
       <ContactSection source="partners/habitat-glass" title={l.cta} />
     </>

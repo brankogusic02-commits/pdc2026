@@ -1,9 +1,9 @@
 import { useLanguage } from '../i18n';
 import { partnerCopy } from '../content/partners';
 import { PARTNER_SLUGS, type PartnerSlug } from '../lib/seo';
-import { Pic, type PicName } from '../ui/Pic';
+import type { PicName } from '../ui/Pic';
 import { SectionHead } from '../ui/bits';
-import { Breadcrumb, Section } from './LandingParts';
+import { Breadcrumb, PageHero, Section, TickList } from './LandingParts';
 import { ContactSection } from './HomePage';
 
 const PIC: Record<PartnerSlug, PicName> = { husqvarna: 'ws482', 'atlas-copco': 'qes40', hilti: 'hilti' };
@@ -23,29 +23,19 @@ export function PartnerPage({ slug }: { slug: PartnerSlug }) {
   return (
     <>
       <Breadcrumb current={item.title} />
-      <section className="wrap grid gap-10 pb-16 pt-8 lg:grid-cols-12 lg:gap-14">
-        <div className="lg:col-span-7">
-          <p className="label inline-block bg-signal px-2 py-1 text-ink">{item.title}</p>
-          <h1 className="display mt-6 text-5xl sm:text-6xl">{item.equipment.main}</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-3">{item.equipment.mainDescription}</p>
-        </div>
-        <div className="lg:col-span-5">
-          <Pic name={PIC[slug]} priority alt={item.equipment.main} sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[4/3] w-full object-cover" />
-        </div>
-      </section>
+      <PageHero
+        badge={item.title}
+        image={PIC[slug]}
+        alt={item.equipment.main}
+        title={<h1 className="display text-[2rem] sm:text-5xl xl:text-[3.25rem]">{item.equipment.main}</h1>}
+        sub={<p className="mt-5 max-w-2xl text-fg-2 sm:text-lg">{item.equipment.mainDescription}</p>}
+      />
       <Section tone="paper-2">
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-14">
           {[{ h: l.feat, items: item.features }, { h: l.acc, items: item.equipment.accessories }].map((b) => (
             <div key={b.h}>
-              <h2 className="display-md text-3xl">{b.h}</h2>
-              <ul className="mt-6 border-b border-ink">
-                {b.items.map((x: string) => (
-                  <li key={x} className="flex gap-3 border-t border-ink py-3.5">
-                    <span className="mt-2 h-2 w-2 shrink-0 bg-signal" aria-hidden />
-                    {x}
-                  </li>
-                ))}
-              </ul>
+              <h2 className="display-md text-2xl sm:text-3xl">{b.h}</h2>
+              <TickList items={b.items as string[]} className="mt-6" />
             </div>
           ))}
         </div>

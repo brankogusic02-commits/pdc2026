@@ -1,11 +1,9 @@
 import type { ReactNode } from 'react';
 
-/** Section header: mono number + condensed title, set on a hairline rule. */
+/** Section header: wide title on the left, the lead set beside it on large screens. */
 export function SectionHead({
-  num,
   title,
   lead,
-  dark,
   as: Tag = 'h2',
 }: {
   num?: string;
@@ -15,41 +13,37 @@ export function SectionHead({
   as?: 'h1' | 'h2';
 }) {
   return (
-    <div className={`grid gap-6 border-t pt-5 md:grid-cols-12 ${dark ? 'border-line-dark' : 'border-ink'}`}>
-      <div className={`label md:col-span-2 ${dark ? 'text-ink-soft' : 'text-ink-mute'}`}>{num ? `${num} /` : ''}</div>
-      <div className="md:col-span-10">
-        <Tag className={`display text-[2.6rem] sm:text-6xl lg:text-7xl ${dark ? 'text-paper-light' : 'text-ink'}`}>{title}</Tag>
-        {lead && (
-          <p className={`mt-5 max-w-2xl text-lg leading-relaxed ${dark ? 'text-paper-3' : 'text-ink-3'}`}>{lead}</p>
-        )}
-      </div>
+    <div className="grid gap-x-12 gap-y-5 lg:grid-cols-12 lg:items-start">
+      <Tag className={`display text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${lead ? 'lg:col-span-6' : 'lg:col-span-9'}`}>{title}</Tag>
+      {lead && <p className="max-w-2xl text-fg-2 lg:col-span-6 lg:pt-2">{lead}</p>}
     </div>
   );
 }
 
 /** FAQ using native details/summary: works without JavaScript and in prerendered HTML. */
-export function FaqList({ items, dark }: { items: { question: string; answer: string }[]; dark?: boolean }) {
+export function FaqList({ items }: { items: { question: string; answer: string }[]; dark?: boolean }) {
   return (
-    <div className={`divide-y border-y ${dark ? 'divide-line-dark border-line-dark' : 'divide-line border-line'}`}>
+    <div className="border-b border-rule">
       {items.map((q) => (
-        <details key={q.question} className="group">
-          <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+        <details key={q.question} className="group border-t border-rule">
+          <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-semibold leading-snug [&::-webkit-details-marker]:hidden">
             <span>{q.question}</span>
-            <span aria-hidden className="mt-1 font-mono text-xl leading-none transition-transform group-open:rotate-45">
-              +
-            </span>
+            <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-mark transition-transform duration-200 group-open:rotate-45" fill="none" aria-hidden>
+              <path d="M8 1v14M1 8h14" stroke="currentColor" strokeWidth="2" />
+            </svg>
           </summary>
-          <p className={`max-w-3xl pb-6 leading-relaxed ${dark ? 'text-paper-3' : 'text-ink-3'}`}>{q.answer}</p>
+          <p className="max-w-3xl pb-6 text-fg-2">{q.answer}</p>
         </details>
       ))}
     </div>
   );
 }
 
+/** Small chevron that marks a row as a link. */
 export function Arrow({ className = 'h-4 w-4' }: { className?: string }) {
   return (
     <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden>
-      <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" />
+      <path d="M5.5 2.5 11 8l-5.5 5.5" stroke="currentColor" strokeWidth="1.8" />
     </svg>
   );
 }
