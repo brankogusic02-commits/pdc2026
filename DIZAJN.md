@@ -22,7 +22,6 @@ Uz to, jedini inscenirani pokret: pri otvaranju stranice fotografija u zaglavlju
 - Činjenice s naslovnice su na "tipskoj pločici" sa zakovicama umjesto reda velikih brojki.
 - Kataloške fotografije strojeva na bijeloj pozadini stoje na svijetlom postolju, da se ne režu i ne bodu s tamnom stranicom.
 - Glavni gumb ima jedan odrezan kut, kao strojno obrađen dio.
-- Recenzije s Googlea (samo dvije postojeće) dobile su vlastitu sekciju na naslovnici, odmah nakon brušenja.
 - Na stranicama usluga dodana je druga fotografija niže na stranici, da dugi tekst ne ostane bez slike.
 
 ## Što sam namjerno izbjegao
@@ -32,5 +31,12 @@ Uz to, jedini inscenirani pokret: pri otvaranju stranice fotografija u zaglavlju
 - Identične zaobljene kartice sa sjenom i ulazne animacije na svakoj sekciji
 - Bojanje jedne riječi u naslovu
 
+## Dorada po željama vlasnika (prosinac 2026.)
+- **Crtež presjeka poda** (preuzet iz dizajna 01, `src/ui/FloorSection.tsx`): lijevo "Prije" s neravnom cementnom korom, desno "Poslije" sa žuto označenim skinutim slojem, crvenom linijom brušene površine (`#E03C18`) i zrnom prerezanim u ravnini. Beton je svijetlosiv, zrno u pet tonova s tamnim obrisom. Stoji na naslovnici ispod naslova "Beton koji je već tu, samo bolji" i na stranicama brušenja; na mobitelu je crtan u krupnijem mjerilu. Natpisi i legenda su HTML tekst od 16 do 18 px, na hr/en/de.
+- **Recenzije odmah ispod heroja**, u traci koja polako klizi zdesna nalijevo (`src/ui/Reviews.tsx`, oko 20 px u sekundi). Staje na hover i fokus, ima gumb "Zaustavi traku", a uz prefers-reduced-motion je obična lista koja se skrola rukom. Kopije kartica za petlju su `aria-hidden`. Veličina slova prati duljinu recenzije, pa kratke i duge popune kartice iste visine. Ocjene bez teksta (Lovro Skender, Tea Mlinarić) dijele jednu karticu s imenom i zvjezdicama, bez izmišljenog teksta.
+- **Fotografija klijenta** (`public/img/recenzija-zidna-pila`, 716 px): na kartici recenzije Sebastiana Lleshdedaja i, uz njegovu recenziju, kao zasebna sekcija na stranici Rezanje betona Rijeka. Potpis "Fotografija klijenta iz Google recenzije", nikad šira od 716 px.
+- **Čitljivost**: osnovni tekst 18 px (bio 17), sitni tekst 16 px (bio 15), ništa ispod 15 px.
+- **Mobitel**: niža fotografija u zaglavlju i niža traka za kolačiće, pa su gumbi za poziv i WhatsApp vidljivi u prvom ekranu i novom posjetitelju.
+
 ## Što nije dirano
-Tekstovi i činjenice, SEO, praćenje, logika i polja obrasca, rute, CSP. Dodani su samo kratki UI natpisi (hr/en/de): napomena uz shematske uzorke, opis jedne fotografije i "Foto: Husqvarna".
+Tekstovi i činjenice, SEO, praćenje, logika i polja obrasca, rute, CSP. U `src/site.ts` dodane su četiri Google recenzije koje je odobrio vlasnik (dvije s tekstom, dvije samo s ocjenom). Dodani su samo kratki UI natpisi (hr/en/de): napomena uz shematske uzorke, legenda crteža, potpis i opis fotografije klijenta, gumb za zaustavljanje trake i "Foto: Husqvarna".

@@ -8,6 +8,7 @@ import { IMAGE_FOR, ItemList, PLINTH_PICS } from './LandingParts';
 import { SITE } from '../site';
 import { Pic } from '../ui/Pic';
 import { Arrow, PhoneIcon, SectionHead } from '../ui/bits';
+import { FloorFigure } from '../ui/FloorSection';
 
 const POLISH_URL = '/usluge/brusenje-i-poliranje-betona-rijeka';
 
@@ -80,14 +81,14 @@ export function EcoChart() {
                 <div className="h-3.5 w-full bg-fg-3/60" title={`${p.ecoEpoxy}: ${d.epoxy.toLocaleString('hr')} ${d.unit}/m²`} />
                 <div className="flex items-center gap-3">
                   <div className="h-3.5 bg-signal" style={{ width: `${pct}%` }} title={`${p.ecoGround}: ${d.superfloor.toLocaleString('hr')} ${d.unit}/m²`} />
-                  <span className="fig text-sm text-fg-2">{Math.round(pct)} %</span>
+                  <span className="fig text-base text-fg-2">{Math.round(pct)} %</span>
                 </div>
               </dd>
             </div>
           );
         })}
       </dl>
-      <p className="mt-6 text-sm leading-relaxed text-fg-3">{p.ecoSource}</p>
+      <p className="small mt-6 text-fg-3">{p.ecoSource}</p>
     </div>
   );
 }
@@ -204,7 +205,8 @@ export function GrindingFeature() {
         <div className="wrap">
           <p className="mb-3 font-semibold text-mark">{g.kicker}</p>
           <SectionHead title={g.title} lead={g.lead} />
-          <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-12 lg:gap-12">
+          <FloorFigure className="mt-10 lg:mt-14" />
+          <div className="mt-14 grid gap-8 lg:mt-16 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-8">
               <BeforeAfter />
             </div>
@@ -232,7 +234,7 @@ export function GrindingFeature() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-5 text-sm text-fg-3">{SCHEMATIC[language]}</p>
+              <p className="small mt-5 text-fg-3">{SCHEMATIC[language]}</p>
             </div>
           </div>
 
@@ -294,6 +296,8 @@ export function GrindingPageBody({ page }: { page: LandingPageContent }) {
 
       <section className="tone-petrol py-16 md:py-24">
         <div className="wrap">
+          <SectionHead title={g.title} lead={g.lead} />
+          <FloorFigure className="mb-16 mt-10 md:mb-24 lg:mt-14" />
           <SectionHead title={g.finishTitle} lead={g.finishLead} />
           <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
             {g.finishes.map((f) => (
@@ -308,7 +312,7 @@ export function GrindingPageBody({ page }: { page: LandingPageContent }) {
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-sm text-fg-3">{SCHEMATIC[language]}</p>
+          <p className="small mt-6 text-fg-3">{SCHEMATIC[language]}</p>
           <div className="mt-14 grid gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-8">
               <BeforeAfter />
@@ -355,7 +359,7 @@ export function GrindingPageBody({ page }: { page: LandingPageContent }) {
                       <div className={pic === 'grinder-heads' ? 'plinth-flat' : plinth ? 'plinth' : 'lit'}>
                         <Pic name={pic} alt={it.alt} sizes="(min-width: 1024px) 22vw, 50vw" className={`aspect-square w-full ${plinth ? 'object-contain p-4' : 'object-cover'}`} />
                       </div>
-                      <figcaption className="mt-2 text-sm text-fg-2">{it.caption}</figcaption>
+                      <figcaption className="small mt-2 text-fg-2">{it.caption}</figcaption>
                     </figure>
                   );
                 })}

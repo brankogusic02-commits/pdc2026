@@ -25,6 +25,10 @@ const SIDE_PIC: Record<string, PicName> = {
 import { ContactSection } from './HomePage';
 import { GrindingPageBody } from './GrindingParts';
 import { NotFoundPage } from './NotFoundPage';
+import { ClientProof } from '../ui/Reviews';
+
+// The page whose job the client's photo shows.
+const PROOF_SLUG = 'rezanje-betona-rijeka';
 
 const RELATED = { hr: 'Povezane usluge', en: 'Related services', de: 'Verwandte Leistungen' };
 
@@ -72,6 +76,8 @@ export function ServiceLandingPage() {
             <ItemList items={p.useCases.items} />
           </Section>
 
+          {p.slug === PROOF_SLUG && <ClientProof />}
+
           {p.equipment && (
             <Section tone="ink">
               <SectionHead title={p.equipment.title} lead={p.equipment.intro} />
@@ -108,7 +114,7 @@ export function ServiceLandingPage() {
         </>
       )}
 
-      <ContactSection source={`usluge/${p.slug}`} title={p.finalCta.title} />
+      <ContactSection source={`usluge/${p.slug}`} title={p.finalCta.title} reviewsWithoutPhoto={p.slug === PROOF_SLUG} />
 
       <LinkIndex
         title={RELATED[language]}

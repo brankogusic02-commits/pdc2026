@@ -55,7 +55,7 @@ export function QuoteForm({ source, dark, service }: { source: string; dark?: bo
       {' '}*<span className="sr-only"> ({f.required})</span>
     </span>
   );
-  const fileCls = 'block w-full text-sm text-fg-2 file:mr-4 file:min-h-[44px] file:cursor-pointer file:border-0 file:bg-hall-edge file:px-4 file:py-2.5 file:font-semibold file:text-slab-light';
+  const fileCls = 'block w-full text-[0.9375rem] text-fg-2 file:mr-4 file:min-h-[44px] file:cursor-pointer file:border-0 file:bg-hall-edge file:px-4 file:py-2.5 file:font-semibold file:text-slab-light';
 
   if (state === 'ok') {
     return (
@@ -120,7 +120,7 @@ export function QuoteForm({ source, dark, service }: { source: string; dark?: bo
         </div>
       </div>
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-fg-3">
+        <p className="text-[0.9375rem] text-fg-3">
           <span aria-hidden="true">* {f.required}. </span>
           {f.privacy}{' '}
           <Link to="/privatnost" className="underline underline-offset-2">{f.privacyLink}</Link>
@@ -130,12 +130,12 @@ export function QuoteForm({ source, dark, service }: { source: string; dark?: bo
         </button>
       </div>
       {state === 'big' && (
-        <p className="text-sm font-semibold text-red-800 sm:col-span-2" role="alert">
+        <p className="text-[0.9375rem] font-semibold text-red-800 sm:col-span-2" role="alert">
           {f.tooBig} <a href={SITE.whatsapp} target="_blank" rel="noopener" className="underline">WhatsApp</a>
         </p>
       )}
       {state === 'err' && (
-        <p className="text-sm font-semibold text-red-800 sm:col-span-2" role="alert">
+        <p className="text-[0.9375rem] font-semibold text-red-800 sm:col-span-2" role="alert">
           {f.err} <a href={`tel:${SITE.phone}`} className="underline">{SITE.phoneDisplay}</a>
         </p>
       )}

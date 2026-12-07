@@ -46,17 +46,17 @@ export function CookieBanner() {
     <div
       role="region"
       aria-label={t.more}
-      className="tone-slab fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-50 border-t-2 border-signal p-4 shadow-[0_-12px_40px_rgb(0_0_0/0.5)] md:bottom-5 md:left-5 md:right-auto md:max-w-md md:border-t-2 md:p-5"
+      className="tone-slab fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-50 border-t-2 border-signal px-4 py-3 shadow-[0_-12px_40px_rgb(0_0_0/0.5)] md:bottom-5 md:left-5 md:right-auto md:max-w-md md:border-t-2 md:p-5"
     >
-      <p className="text-[0.9375rem] leading-relaxed text-fg-2">
+      <p className="text-[0.9375rem] leading-snug text-fg-2 md:leading-relaxed">
         {t.text}{' '}
         <Link to="/privatnost" className="font-semibold underline underline-offset-2">{t.more}</Link>
       </p>
-      <div className="mt-3 flex gap-2">
-        <button type="button" onClick={() => choose('granted')} className="btn-solid !min-h-[46px] flex-1 !px-4 text-[0.9375rem]">
+      <div className="mt-2.5 flex gap-2 md:mt-3">
+        <button type="button" onClick={() => choose('granted')} className="btn-solid !min-h-[44px] flex-1 !px-4 text-[0.9375rem]">
           {t.accept}
         </button>
-        <button type="button" onClick={() => choose('denied')} className="btn-ghost !min-h-[46px] flex-1 !px-4 text-[0.9375rem]">
+        <button type="button" onClick={() => choose('denied')} className="btn-ghost !min-h-[44px] flex-1 !px-4 text-[0.9375rem]">
           {t.decline}
         </button>
       </div>

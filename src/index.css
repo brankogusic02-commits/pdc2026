@@ -47,7 +47,7 @@
   body {
     @apply bg-hall font-sans antialiased;
     font-stretch: 100%;
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
     line-height: 1.6;
   }
   h1, h2, h3, h4 { text-wrap: balance; }
@@ -98,7 +98,7 @@
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.01em;
   }
-  .small { @apply text-[0.9375rem] leading-normal; }
+  .small { @apply text-base leading-normal; }
 
   .btn {
     @apply inline-flex min-h-[52px] items-center justify-center gap-2.5 px-6 text-base font-semibold transition-colors duration-150;
@@ -154,6 +154,40 @@
   .field:focus { border-color: #141d26; }
 
   .prose-pdc p + p { @apply mt-4; }
+
+  /* Review strip: three identical sets side by side, the track slides by exactly one set */
+  .marquee {
+    --edge: 1.25rem;
+    overflow: hidden;
+  }
+  .marquee-track { display: flex; width: max-content; }
+  .marquee-set { display: flex; align-items: stretch; gap: 1.25rem; padding-right: 1.25rem; }
+  /* Stopped by the visitor: an ordinary list scrolled by hand */
+  .marquee.is-static { overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--edge); }
+  .marquee.is-static .marquee-track { animation: none; padding: 0 calc(var(--edge) - 1.25rem) 0.75rem var(--edge); }
+  .marquee.is-static .marquee-clone { display: none; }
+  .marquee.is-static .marquee-set > li { scroll-snap-align: start; }
+}
+
+@media (min-width: 640px) {
+  .marquee { --edge: 2rem; }
+}
+@media (min-width: 1024px) {
+  .marquee { --edge: max(3rem, calc((100vw - 82rem) / 2 + 3rem)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track { animation: marquee 90s linear infinite; }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track { animation-play-state: paused; }
+  @keyframes marquee {
+    to { transform: translateX(calc(-100% / 3)); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--edge); }
+  .marquee-track { padding: 0 calc(var(--edge) - 1.25rem) 0.75rem var(--edge); }
+  .marquee-clone { display: none; }
+  .marquee-set > li { scroll-snap-align: start; }
 }
 
 /* The one staged moment: the site lamp strikes when the page opens */

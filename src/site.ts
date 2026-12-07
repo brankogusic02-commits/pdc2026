@@ -14,6 +14,11 @@ export const SITE = {
   reviews: [
     { name: 'Zoran Jurić', stars: 5, text: 'Velika preporuka za PDC! Branko je odradio sjajan posao s brušenjem betona vidi se iskustvo, pedantnost i posvećenost detaljima. Jako sam zadovoljan krajnjim rezultatom dvorišta!' },
     { name: 'Franz Art', stars: 5, text: 'Super usluga,jako sam zadovoljan. Radovi su prošli odlično! Korektni i dragi ljudi. Preporuke!!!!' },
+    // Added 2026-12-07 from the owner's list of Google reviews. An empty text means a star rating without a comment.
+    { name: 'Sebastian Lleshdedaj', stars: 5, text: 'Sve po dogovoru, dečki došli na vrijeme i odradili posao brzo i bez ikakvih problema. Rezanje betona vrhunski odrađeno i sve ostavljeno čisto i kako treba. Svaka čast ekipi iz PDC-a, definitivno preporučujem!' },
+    { name: 'Renato Šutić', stars: 5, text: 'Profesionalno i uljudno osoblje, svaka preporuka' },
+    { name: 'Lovro Skender', stars: 5, text: '' },
+    { name: 'Tea Mlinarić', stars: 5, text: '' },
   ],
   address: {
     street: 'Lučinići 19, Marinići',

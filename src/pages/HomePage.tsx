@@ -8,6 +8,7 @@ import { homeFaq } from '../content/faq';
 import { Arrow, FaqList, PhoneIcon, SectionHead, WaIcon } from '../ui/bits';
 import { proofCopy } from '../content/grindingProof';
 import { QuoteForm, serviceIndexFor } from '../ui/QuoteForm';
+import { Reviews } from '../ui/Reviews';
 import { GrindingFeature } from './GrindingParts';
 import { PIC_ALT } from './LandingParts';
 import type { PicName } from '../ui/Pic';
@@ -63,7 +64,7 @@ export function HomePage() {
     <>
       {/* HERO: the machines under the site lamp */}
       <section className="tone-hall relative isolate overflow-hidden">
-        <div className="relative h-[270px] sm:h-[420px] lg:h-[min(56vh,540px)]">
+        <div className="relative h-[212px] sm:h-[420px] lg:h-[min(56vh,540px)]">
           <Pic
             name="lineup"
             priority
@@ -72,7 +73,7 @@ export function HomePage() {
             className="lamp-on h-full w-full object-cover object-[70%_55%] lg:object-[50%_78%]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-hall via-hall/10 to-transparent" aria-hidden />
-          <p className="absolute right-0 top-0 bg-hall-deep/70 px-3 py-1 text-sm text-white/85">{language === 'de' ? 'Foto: Husqvarna' : language === 'en' ? 'Photo: Husqvarna' : 'Foto: Husqvarna'}</p>
+          <p className="absolute right-0 top-0 bg-hall-deep/70 px-3 py-1 text-[0.9375rem] text-white/90">{language === 'de' ? 'Foto: Husqvarna' : language === 'en' ? 'Photo: Husqvarna' : 'Foto: Husqvarna'}</p>
         </div>
 
         <div className="wrap relative -mt-14 grid gap-10 pb-14 lg:-mt-24 lg:grid-cols-12 lg:items-start lg:gap-12 lg:pb-20">
@@ -113,7 +114,7 @@ export function HomePage() {
                 <div key={f.label} className="grid grid-cols-[6.4rem_1fr] items-baseline gap-4 border-b border-white/10 py-3 last:border-b-0 last:pb-1">
                   <dd className="fig order-1 whitespace-nowrap text-[1.7rem] font-bold leading-none text-white">
                     {f.value}
-                    <span className="ml-1 text-sm font-semibold text-signal">{f.unit}</span>
+                    <span className="ml-1 text-base font-semibold text-signal">{f.unit}</span>
                   </dd>
                   <dt className="small order-2 leading-snug text-[#c6cfd5]">{f.label}</dt>
                 </div>
@@ -123,8 +124,13 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* REVIEWS: straight after the hero, where a homeowner looks for proof */}
+      <section className="tone-rise border-y border-rule py-12 md:py-16">
+        <Reviews />
+      </section>
+
       {/* SERVICES */}
-      <section id="usluge" className="tone-hall scroll-mt-20 pb-16 pt-6 md:pb-24 md:pt-16">
+      <section id="usluge" className="tone-hall scroll-mt-20 py-16 md:py-24">
         <div className="wrap">
           <SectionHead title={c.services.title} lead={c.services.lead} />
           <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-12">
@@ -137,7 +143,7 @@ export function HomePage() {
                 <span className="mt-5 flex items-center gap-2 font-semibold text-signal">
                   {c.services.more} <Arrow />
                 </span>
-                <span className="mt-4 block text-sm text-white/60">{p.credit}</span>
+                <span className="mt-4 block text-[0.9375rem] text-white/75">{p.credit}</span>
               </span>
             </Link>
             <ul className="self-start border-b border-rule lg:col-span-7">
@@ -165,13 +171,6 @@ export function HomePage() {
 
       {/* GRINDING & POLISHING */}
       <GrindingFeature />
-
-      {/* REVIEWS */}
-      <section className="tone-hall py-16 md:py-24">
-        <div className="wrap">
-          <Reviews />
-        </div>
-      </section>
 
       {/* PROCESS */}
       <section className="tone-rise py-16 md:py-24">
@@ -280,33 +279,8 @@ export function HomePage() {
   );
 }
 
-/** The two Google reviews, quoted word for word. */
-export function Reviews() {
-  const { language } = useLanguage();
-  const c = homeCopy[language].contact;
-  return (
-    <div>
-      <h2 className="display-md text-2xl sm:text-3xl">{c.reviewsTitle}</h2>
-      <div className="mt-8 grid gap-10 md:grid-cols-2 md:gap-14">
-        {SITE.reviews.map((r) => (
-          <figure key={r.name} className="border-l-2 border-mark pl-5 sm:pl-7">
-            <p className="tracking-[0.2em] text-mark" role="img" aria-label={`${r.stars}/5`}>{'★'.repeat(r.stars)}</p>
-            <blockquote lang="hr" className="mt-3 text-lg leading-relaxed sm:text-xl sm:leading-relaxed">„{r.text}“</blockquote>
-            <figcaption className="small mt-4 text-fg-2">
-              <span className="font-bold text-fg">{r.name}</span>, {c.reviewSource}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-      <a href={SITE.googleReviews} target="_blank" rel="noopener" className="link mt-8 inline-flex min-h-[44px] items-center">
-        {c.reviewsLink}
-      </a>
-    </div>
-  );
-}
-
 /** Enquiry form and contact details on the pale "polished floor" surface. */
-export function ContactSection({ source, title, reviews = true }: { source: string; title?: string; num?: string; reviews?: boolean }) {
+export function ContactSection({ source, title, reviews = true, reviewsWithoutPhoto }: { source: string; title?: string; num?: string; reviews?: boolean; reviewsWithoutPhoto?: boolean }) {
   const service = serviceIndexFor(source);
   const { language } = useLanguage();
   const c = homeCopy[language].contact;
@@ -363,12 +337,15 @@ export function ContactSection({ source, title, reviews = true }: { source: stri
             <QuoteForm source={source} service={service} />
           </div>
         </div>
-        {reviews && (
-          <div className="mt-16 border-t border-rule pt-12">
-            <Reviews />
-          </div>
-        )}
       </div>
+      {reviews && (
+        <div className="mt-16">
+          <div className="wrap">
+            <div className="border-t border-rule pt-12" />
+          </div>
+          <Reviews withoutPhoto={reviewsWithoutPhoto} />
+        </div>
+      )}
     </section>
   );
 }
