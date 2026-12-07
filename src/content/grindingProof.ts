@@ -146,6 +146,21 @@ export const CITY_NOTES: Record<string, Record<'hr' | 'en' | 'de', CityNote>> = 
     en: { title: 'Concrete grinding in Crikvenica', text: 'In Crikvenica and Vinodol we work for apartments, restaurants, shops and family homes. Common jobs are substrate preparation for microcement or epoxy in bathrooms and shops, and polished concrete in new builds.' },
     de: { title: 'Betonschleifen in Crikvenica', text: 'In Crikvenica und Vinodol arbeiten wir für Apartments, Restaurants, Läden und Einfamilienhäuser. Häufig sind Untergrundvorbereitung für Mikrozement oder Epoxid in Bädern und Läden sowie polierter Beton im Neubau.' },
   },
+  viskovo: {
+    hr: { title: 'Brušenje betona u Viškovu', text: 'U Viškovu se gradi mnogo novih obiteljskih kuća, a brušeni beton tu ima smisla kao gotov pod u garaži, podrumu, natkrivenoj terasi ili cijelom prizemlju. Novu ploču moguće je brusiti već 5–7 dana nakon lijevanja. Sjedište nam je u Viškovu, pa na pregled poda dolazimo brzo.' },
+    en: { title: 'Concrete grinding in Viškovo', text: 'Many new family houses are being built in Viškovo, and ground concrete makes sense here as the finished floor of a garage, basement, covered terrace or a whole ground floor. A new slab can be ground as early as 5–7 days after pouring. We are based in Viškovo, so we come to look at the floor quickly.' },
+    de: { title: 'Betonschleifen in Viškovo', text: 'In Viškovo entstehen viele neue Einfamilienhäuser, und geschliffener Beton ist hier als fertiger Boden in Garage, Keller, überdachter Terrasse oder im ganzen Erdgeschoss sinnvoll. Eine neue Platte kann schon 5–7 Tage nach dem Gießen geschliffen werden. Unser Sitz ist in Viškovo, daher sind wir schnell zur Besichtigung da.' },
+  },
+  kastav: {
+    hr: { title: 'Brušenje betona u Kastvu', text: 'U Kastvu i susjednim Matuljima mnogo je obiteljskih kuća s garažama, podrumima i terasama, a kod adaptacije starijih kuća ispod obloga često se pojavi stara betonska ploča. Brušenjem je možemo očistiti od ljepila i premaza i pripremiti za novi pod, ili od nje napraviti brušeni beton koji ostaje vidljiv.' },
+    en: { title: 'Concrete grinding in Kastav', text: 'Kastav and neighbouring Matulji have many family houses with garages, basements and terraces, and when older houses are renovated an old concrete slab often appears under the coverings. Grinding can clean it of adhesive and coatings and prepare it for a new floor, or turn it into ground concrete that stays visible.' },
+    de: { title: 'Betonschleifen in Kastav', text: 'In Kastav und im benachbarten Matulji gibt es viele Einfamilienhäuser mit Garagen, Kellern und Terrassen; bei der Renovierung älterer Häuser kommt unter den Belägen oft eine alte Betonplatte zum Vorschein. Durch Schleifen wird sie von Kleber und Beschichtungen befreit und für einen neuen Boden vorbereitet, oder sie wird zu sichtbarem geschliffenem Beton.' },
+  },
+  'novi-vinodolski': {
+    hr: { title: 'Brušenje betona u Novom Vinodolskom', text: 'U apartmanima i kućama za odmor uz more brušeni beton ima dvije prednosti: nema fuga u kojima se skuplja pijesak i lako se pere vodom. Pod brusimo suho, uz industrijski usisavač, pa se može raditi i u prostoru koji je već uređen. Termin je najbolje dogovoriti prije sezone.' },
+    en: { title: 'Concrete grinding in Novi Vinodolski', text: 'In seaside apartments and holiday homes ground concrete has two advantages: there are no grout lines to trap sand, and it washes easily with water. We grind dry with an industrial vacuum, so the work can be done in a space that is already furnished. It is best to book before the season.' },
+    de: { title: 'Betonschleifen in Novi Vinodolski', text: 'In Ferienwohnungen und -häusern am Meer hat geschliffener Beton zwei Vorteile: keine Fugen, in denen sich Sand sammelt, und einfache Reinigung mit Wasser. Wir schleifen trocken mit Industriesauger, daher auch in bereits eingerichteten Räumen. Termine am besten vor der Saison.' },
+  },
 };
 
 export const proofCopy: Record<Language, ProofCopy> = { hr, en, de };
