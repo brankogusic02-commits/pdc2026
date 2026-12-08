@@ -505,3 +505,59 @@ export function CuttingTeaser({ title, text, links }: { title: string; text: str
     </section>
   );
 }
+
+const USES = {
+  hr: {
+    title: 'Što brusimo',
+    items: [
+      { t: 'Podovi u kućama i stanovima', d: 'Polirani beton kao gotov pod, od mat do visokog sjaja, po Husqvarna Superfloor™ postupku.', to: '/usluge/husqvarna-superfloor-polirani-beton' },
+      { t: 'Terase, balkoni i stepenice', d: 'Skidanje starih premaza i ljepila, izravnavanje i mat završna obrada koja nije skliska.', to: '/usluge/brusenje-terasa-i-stepenica' },
+      { t: 'Garaže, hale i skladišta', d: 'Pod koji se ne praši, lako se čisti i podnosi promet, bez premaza koji se ljušti.', to: '/usluge/brusenje-podova-hala-i-garaza' },
+      { t: 'Priprema za epoksid i mikrocement', d: 'Brušenjem skidamo slab površinski sloj, pa novi premaz ili obloga dobro prianja.', to: '' },
+    ],
+  },
+  en: {
+    title: 'What we grind',
+    items: [
+      { t: 'Floors in houses and flats', d: 'Polished concrete as the finished floor, matte to high gloss, to the Husqvarna Superfloor™ method.', to: '/usluge/husqvarna-superfloor-polirani-beton' },
+      { t: 'Terraces, balconies and stairs', d: 'Removing old coatings and adhesive, levelling, and a matte finish that is not slippery.', to: '/usluge/brusenje-terasa-i-stepenica' },
+      { t: 'Garages, halls and warehouses', d: 'A floor that does not dust, cleans easily and takes traffic, with no coating to peel.', to: '/usluge/brusenje-podova-hala-i-garaza' },
+      { t: 'Preparation for epoxy and microcement', d: 'Grinding removes the weak surface layer, so a new coating or covering bonds well.', to: '' },
+    ],
+  },
+  de: {
+    title: 'Was wir schleifen',
+    items: [
+      { t: 'Böden in Häusern und Wohnungen', d: 'Polierter Beton als fertiger Boden, matt bis Hochglanz, nach dem Husqvarna Superfloor™-Verfahren.', to: '/usluge/husqvarna-superfloor-polirani-beton' },
+      { t: 'Terrassen, Balkone und Treppen', d: 'Alte Beschichtungen und Kleber entfernen, ebnen und ein mattes, rutschhemmendes Finish.', to: '/usluge/brusenje-terasa-i-stepenica' },
+      { t: 'Garagen, Hallen und Lager', d: 'Ein Boden, der nicht staubt, leicht zu reinigen und belastbar ist, ohne abblätternde Beschichtung.', to: '/usluge/brusenje-podova-hala-i-garaza' },
+      { t: 'Vorbereitung für Epoxid und Mikrozement', d: 'Schleifen entfernt die schwache Oberschicht, damit neue Beschichtung oder Belag gut haftet.', to: '' },
+    ],
+  },
+};
+
+/** Second grinding section on cutting & drilling pages: what we grind, each linking to its page. */
+export function GrindingUses({ loc, townGrindTo }: { loc?: string; townGrindTo: string }) {
+  const { language } = useLanguage();
+  const u = USES[language];
+  return (
+    <section className="tone-hall py-16 md:py-24">
+      <div className="wrap">
+        <SectionHead title={loc ? `${u.title} ${loc}` : u.title} />
+        <ul className="mt-10 grid gap-x-12 border-b border-rule md:grid-cols-2 lg:mt-12">
+          {u.items.map((it) => (
+            <li key={it.t} className="border-t border-rule">
+              <Link to={it.to || townGrindTo} className="group block py-6">
+                <span className="display-md flex items-center justify-between gap-4 text-xl group-hover:text-signal">
+                  {it.t}
+                  <Arrow className="h-4 w-4 shrink-0 text-mark transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+                </span>
+                <span className="mt-2 block text-fg-2">{it.d}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

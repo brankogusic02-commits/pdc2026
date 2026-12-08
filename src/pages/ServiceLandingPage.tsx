@@ -48,12 +48,17 @@ const SIDE_PIC: Record<string, PicName> = {
   'rezanje-i-busenje-betona-istra': 'opening',
 };
 import { ContactSection } from './HomePage';
-import { GrindingPageBody, GrindingTeaser } from './GrindingParts';
+import { GrindingPageBody, GrindingTeaser, GrindingUses } from './GrindingParts';
 import { GRIND_TEASER } from '../content/crossSell';
 import { TOWNS } from './townPagesData';
 
 const GRIND_PREFIX = { hr: 'Brušenje i poliranje betona', en: 'Concrete grinding and polishing', de: 'Beton schleifen und polieren' };
 const RIJEKA_LOC = { hr: 'u Rijeci', en: 'in Rijeka', de: 'in Rijeka' };
+const FORM_NOTE = {
+  hr: { title: 'Trebate i brušenje poda?', text: 'U polju „Što treba“ odaberite Brušenje / poliranje i upišite približnu kvadraturu. Fotografije poda pomažu da odmah predložimo izgled i postupak.' },
+  en: { title: 'Need floor grinding too?', text: 'Under “What do you need” choose Grinding / polishing and add the approximate floor area. Photos of the floor help us propose a look and method straight away.' },
+  de: { title: 'Auch Boden schleifen?', text: 'Wählen Sie bei „Was wird benötigt“ Schleifen / Polieren und geben Sie die ungefähre Fläche an. Fotos vom Boden helfen uns, gleich Optik und Verfahren vorzuschlagen.' },
+};
 import { NotFoundPage } from './NotFoundPage';
 import { ClientProof } from '../ui/Reviews';
 
@@ -121,6 +126,13 @@ export function ServiceLandingPage() {
             <ItemList items={p.useCases.items} />
           </Section>
 
+          {grind && (
+            <>
+              <GrindingTeaser title={grind.title} text={grind.text} moreTo={grind.moreTo} />
+              <GrindingUses loc={grindLoc} townGrindTo={grind.moreTo} />
+            </>
+          )}
+
           {p.slug === PROOF_SLUG && <ClientProof />}
 
           {p.equipment && (
@@ -150,8 +162,6 @@ export function ServiceLandingPage() {
 
           <SplitSection title={p.benefits.title} items={p.benefits.items} pic={sidePic} alt={PIC_ALT[sidePic]?.[language] ?? p.benefits.title} />
 
-          {grind && <GrindingTeaser title={grind.title} text={grind.text} moreTo={grind.moreTo} />}
-
           <Section>
             <SectionHead title={p.serviceArea.title} lead={p.serviceArea.intro} />
             <Chips items={p.serviceArea.cities} />
@@ -161,7 +171,13 @@ export function ServiceLandingPage() {
         </>
       )}
 
-      <ContactSection source={`usluge/${p.slug}`} title={p.finalCta.title} reviewsWithoutPhoto={p.slug === PROOF_SLUG} />
+      <ContactSection
+        source={`usluge/${p.slug}`}
+        title={p.finalCta.title}
+        lead={p.town ? p.finalCta.description : undefined}
+        note={grind ? FORM_NOTE[language] : undefined}
+        reviewsWithoutPhoto={p.slug === PROOF_SLUG}
+      />
 
       <LinkIndex
         title={RELATED[language]}

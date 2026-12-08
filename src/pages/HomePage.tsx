@@ -324,7 +324,7 @@ export function HomePage() {
 }
 
 /** Enquiry form and contact details on the pale "polished floor" surface. */
-export function ContactSection({ source, title, reviews = true, reviewsWithoutPhoto }: { source: string; title?: string; num?: string; reviews?: boolean; reviewsWithoutPhoto?: boolean }) {
+export function ContactSection({ source, title, lead, note, reviews = true, reviewsWithoutPhoto }: { source: string; title?: string; lead?: string; note?: { title: string; text: string }; num?: string; reviews?: boolean; reviewsWithoutPhoto?: boolean }) {
   const service = serviceIndexFor(source);
   const { language } = useLanguage();
   const c = homeCopy[language].contact;
@@ -351,7 +351,7 @@ export function ContactSection({ source, title, reviews = true, reviewsWithoutPh
   return (
     <section id="kontakt" className="tone-slab scroll-mt-16 py-16 md:py-24">
       <div className="wrap">
-        <SectionHead title={title ?? c.title} lead={c.lead} />
+        <SectionHead title={title ?? c.title} lead={lead ?? c.lead} />
         <div className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-12">
           <div className="lg:order-2 lg:col-span-5 lg:col-start-8">
             <div className="bg-hall p-6 text-slab-light sm:p-8">
@@ -378,6 +378,12 @@ export function ContactSection({ source, title, reviews = true, reviewsWithoutPh
             )}
           </div>
           <div className="lg:order-1 lg:col-span-6">
+            {note && (
+              <div className="mb-8 border-l-2 border-signal bg-hall/5 px-5 py-4">
+                <p className="font-bold">{note.title}</p>
+                <p className="small mt-1.5">{note.text}</p>
+              </div>
+            )}
             <QuoteForm source={source} service={service} />
           </div>
         </div>

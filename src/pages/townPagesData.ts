@@ -835,6 +835,8 @@ const SHARED: Record<
     allBreadcrumb: (n: string) => string;
     allTitle: (n: string) => string;
     allH1: (t: TownCopy) => string;
+    subGrind: string;
+    trustGrind: string;
     description: (t: TownCopy) => string;
     badge: string;
     h1: (t: TownCopy) => string;
@@ -851,6 +853,7 @@ const SHARED: Record<
     areaIntro: (t: TownCopy) => string;
     faqTitle: (t: TownCopy) => string;
     faq: QA[];
+    grindFaq: (t: TownCopy) => QA;
     ctaTitle: (t: TownCopy) => string;
     ctaText: string;
   }
@@ -860,10 +863,12 @@ const SHARED: Record<
     allBreadcrumb: (n) => `Rezanje, bušenje i brušenje betona ${n}`,
     allTitle: (n) => `Rezanje, bušenje i brušenje betona ${n} | PDC`,
     allH1: (t) => `Rezanje, bušenje i brušenje betona ${t.loc}`,
+    subGrind: 'Brusimo i poliramo i betonske podove: garaže, terase, stepenice, hale i stanove.',
+    trustGrind: 'Brušenje i poliranje podova',
     title: (n) => `Rezanje i bušenje betona ${n} | Dijamantno rezanje – PDC`,
     description: (t) =>
       `Dijamantno rezanje, bušenje i brušenje betona ${t.loc}: otvori za vrata i prozore, rupe za klimu i instalacije, brušeni podovi. Rez do 430 mm, rupe Ø 32–160 mm.`,
-    badge: 'Rezanje i bušenje betona',
+    badge: 'Rezanje, bušenje i brušenje betona',
     h1: (t) => `Rezanje i bušenje betona ${t.loc}`,
     cta: ['Zatražite ponudu', 'Nazovite odmah'],
     trust: ['Rez do 430 mm debljine', 'Rupe Ø 32–160 mm, do 60 cm'],
@@ -908,8 +913,8 @@ const SHARED: Record<
       },
     ],
     areaTitle: (n) => `Područje rada – ${n} i okolica`,
-    areaIntro: (t) => `Režemo i bušimo ${t.loc} i u okolnim mjestima, a po dogovoru i na cijelom Kvarneru.`,
-    faqTitle: (t) => `Česta pitanja o rezanju i bušenju betona ${t.loc}`,
+    areaIntro: (t) => `Režemo, bušimo i brusimo ${t.loc} i u okolnim mjestima, a po dogovoru i na cijelom Kvarneru.`,
+    faqTitle: (t) => `Česta pitanja o rezanju, bušenju i brušenju betona ${t.loc}`,
     faq: [
       {
         question: 'Do koje debljine režete i koliko velike rupe bušite?',
@@ -921,18 +926,21 @@ const SHARED: Record<
         answer: 'Po dogovoru. U ponudi piše je li odvoz uključen ili ga preuzima drugi izvođač.',
       },
     ],
-    ctaTitle: (t) => `Trebate rezanje ili bušenje betona ${t.loc}?`,
-    ctaText: 'Pošaljite fotografije, mjere i kratak opis zahvata. Javljamo se s prijedlogom izvedbe i ponudom.',
+    grindFaq: (t) => ({ question: `Brusite li i betonske podove ${t.loc}?`, answer: 'Brusimo. Podove brusimo i poliramo Husqvarna PG 5 brusilicom spojenom na industrijski usisavač, praktički bez prašine: garaže, terase, stepenice, hale i stanove. Pošaljite približnu kvadraturu i fotografije poda.' }),
+    ctaTitle: (t) => `Trebate rezanje, bušenje ili brušenje betona ${t.loc}?`,
+    ctaText: 'Za rezanje i bušenje pošaljite fotografije i mjere, a za brušenje kvadraturu i fotografije poda. Javljamo se s prijedlogom izvedbe i ponudom.',
   },
   en: {
     breadcrumb: (n) => `Concrete cutting & drilling ${n}`,
     allBreadcrumb: (n) => `Concrete cutting, drilling & grinding ${n}`,
     allTitle: (n) => `Concrete Cutting, Drilling & Grinding ${n} | PDC`,
     allH1: (t) => `Concrete cutting, drilling and grinding ${t.loc}`,
+    subGrind: 'We also grind and polish concrete floors: garages, terraces, stairs, halls and homes.',
+    trustGrind: 'Floor grinding and polishing',
     title: (n) => `Concrete Cutting & Core Drilling ${n} | PDC`,
     description: (t) =>
       `Diamond cutting, core drilling and grinding of concrete ${t.loc}: door and window openings, holes for air conditioning and services, ground floors. Cuts up to 430 mm, holes Ø 32–160 mm.`,
-    badge: 'Concrete cutting & drilling',
+    badge: 'Concrete cutting, drilling & grinding',
     h1: (t) => `Concrete cutting and core drilling ${t.loc}`,
     cta: ['Request a quote', 'Call us'],
     trust: ['Cuts up to 430 mm thick', 'Holes Ø 32–160 mm, up to 60 cm'],
@@ -961,24 +969,27 @@ const SHARED: Record<
       { title: 'Husqvarna DM 400 core drill on stand', description: 'Holes from Ø 32 to Ø 160 mm and up to 60 cm deep, water-cooled, through walls and slabs.' },
     ],
     areaTitle: (n) => `Service area – ${n} and surroundings`,
-    areaIntro: (t) => `We cut and drill ${t.loc} and nearby, and by arrangement across Kvarner.`,
-    faqTitle: (t) => `FAQ about concrete cutting and drilling ${t.loc}`,
+    areaIntro: (t) => `We cut, drill and grind ${t.loc} and nearby, and by arrangement across Kvarner.`,
+    faqTitle: (t) => `FAQ about concrete cutting, drilling and grinding ${t.loc}`,
     faq: [
       { question: 'How thick can you cut and how large can you drill?', answer: 'We wall-saw reinforced concrete up to 430 mm thick and core drill holes from Ø 32 to Ø 160 mm, up to 60 cm deep. For larger jobs send measurements and photos.' },
       { question: 'Is rubble removal included?', answer: 'By arrangement. The quote states whether removal is included or handled by another contractor.' },
     ],
-    ctaTitle: (t) => `Need concrete cutting or drilling ${t.loc}?`,
-    ctaText: 'Send photos, measurements and a short description. We reply with an execution proposal and a quote.',
+    grindFaq: (t) => ({ question: `Do you also grind concrete floors ${t.loc}?`, answer: 'Yes. We grind and polish floors with a Husqvarna PG 5 grinder connected to an industrial vacuum, virtually dust-free: garages, terraces, stairs, halls and homes. Send the approximate area and photos of the floor.' }),
+    ctaTitle: (t) => `Need concrete cutting, drilling or grinding ${t.loc}?`,
+    ctaText: 'For cutting and drilling send photos and measurements; for grinding, the floor area and photos of the floor. We reply with a proposal and a quote.',
   },
   de: {
     breadcrumb: (n) => `Betonschneiden & Kernbohren ${n}`,
     allBreadcrumb: (n) => `Beton schneiden, bohren & schleifen ${n}`,
     allTitle: (n) => `Beton schneiden, bohren & schleifen ${n} | PDC`,
     allH1: (t) => `Beton schneiden, bohren und schleifen ${t.loc}`,
+    subGrind: 'Wir schleifen und polieren auch Betonböden: Garagen, Terrassen, Treppen, Hallen und Wohnungen.',
+    trustGrind: 'Böden schleifen und polieren',
     title: (n) => `Betonschneiden & Kernbohren ${n} | PDC`,
     description: (t) =>
       `Diamantschneiden, Kernbohren und Schleifen von Beton ${t.loc}: Öffnungen für Türen und Fenster, Bohrungen für Klima und Leitungen, geschliffene Böden. Schnitt bis 430 mm, Bohrungen Ø 32–160 mm.`,
-    badge: 'Betonschneiden & Kernbohren',
+    badge: 'Beton schneiden, bohren & schleifen',
     h1: (t) => `Betonschneiden und Kernbohren ${t.loc}`,
     cta: ['Angebot anfordern', 'Rufen Sie uns an'],
     trust: ['Schnitt bis 430 mm Stärke', 'Bohrungen Ø 32–160 mm, bis 60 cm'],
@@ -1007,14 +1018,15 @@ const SHARED: Record<
       { title: 'Kernbohrgerät Husqvarna DM 400 im Ständer', description: 'Bohrungen von Ø 32 bis Ø 160 mm und bis 60 cm tief, wassergekühlt, durch Wände und Decken.' },
     ],
     areaTitle: (n) => `Einsatzgebiet – ${n} und Umgebung`,
-    areaIntro: (t) => `Wir schneiden und bohren ${t.loc} und Umgebung, nach Vereinbarung in der ganzen Kvarner-Region.`,
-    faqTitle: (t) => `Häufige Fragen zum Betonschneiden und -bohren ${t.loc}`,
+    areaIntro: (t) => `Wir schneiden, bohren und schleifen ${t.loc} und Umgebung, nach Vereinbarung in der ganzen Kvarner-Region.`,
+    faqTitle: (t) => `Häufige Fragen zum Schneiden, Bohren und Schleifen von Beton ${t.loc}`,
     faq: [
       { question: 'Wie dick schneiden und wie groß bohren Sie?', answer: 'Mit der Wandsäge schneiden wir Stahlbeton bis 430 mm Stärke, Kernbohrungen von Ø 32 bis Ø 160 mm und bis 60 cm tief. Für größere Arbeiten senden Sie uns Maße und Fotos.' },
       { question: 'Ist der Schuttabtransport enthalten?', answer: 'Nach Vereinbarung. Im Angebot steht, ob der Abtransport enthalten ist oder von einem anderen Unternehmer übernommen wird.' },
     ],
-    ctaTitle: (t) => `Benötigen Sie Betonschneiden oder Kernbohren ${t.loc}?`,
-    ctaText: 'Senden Sie Fotos, Maße und eine kurze Beschreibung. Wir melden uns mit einem Ausführungsvorschlag und einem Angebot.',
+    grindFaq: (t) => ({ question: `Schleifen Sie auch Betonböden ${t.loc}?`, answer: 'Ja. Wir schleifen und polieren Böden mit dem Husqvarna PG 5 und angeschlossenem Industriesauger, nahezu staubfrei: Garagen, Terrassen, Treppen, Hallen und Wohnungen. Senden Sie ungefähre Fläche und Fotos des Bodens.' }),
+    ctaTitle: (t) => `Benötigen Sie Betonschneiden, Kernbohren oder Betonschleifen ${t.loc}?`,
+    ctaText: 'Für Schneiden und Bohren senden Sie Fotos und Maße, fürs Schleifen Fläche und Fotos des Bodens. Wir melden uns mit Vorschlag und Angebot.',
   },
 };
 
@@ -1025,18 +1037,18 @@ function makeCuttingPage(town: Town, lang: Lang): LandingPageContent {
   const s = SHARED[lang];
   return {
     slug: cuttingSlug(town.slug),
-    breadcrumb: town.noGrinding ? s.allBreadcrumb(t.name) : s.breadcrumb(t.name),
+    breadcrumb: s.allBreadcrumb(t.name),
     serviceGroup: CUTTING_GROUP,
     town: town.slug,
-    meta: { title: town.noGrinding ? s.allTitle(t.name) : s.title(t.name), description: s.description(t) },
+    meta: { title: s.allTitle(t.name), description: s.description(t) },
     hero: {
       badge: s.badge,
-      h1: town.noGrinding ? s.allH1(t) : s.h1(t),
-      subtitle: t.sub,
+      h1: s.allH1(t),
+      subtitle: `${t.sub} ${s.subGrind}`,
       ctaPrimary: s.cta[0],
       ctaSecondary: s.cta[1],
       imageKey: 'diamondCutting',
-      trustPoints: [t.trust, ...s.trust],
+      trustPoints: [t.trust, s.trust[0], s.trustGrind],
     },
     localIntro: { title: t.introTitle, text: t.intro },
     useCases: {
@@ -1047,7 +1059,7 @@ function makeCuttingPage(town: Town, lang: Lang): LandingPageContent {
     whyPrecise: { title: s.whyTitle, intro: s.whyIntro, items: s.why },
     benefits: { title: s.benefitsTitle, items: s.benefits },
     serviceArea: { title: s.areaTitle(t.name), intro: s.areaIntro(t), cities: town.nearby },
-    faq: { title: s.faqTitle(t), items: [...t.faq, ...s.faq] },
+    faq: { title: s.faqTitle(t), items: [...t.faq, s.grindFaq(t), ...s.faq] },
     finalCta: { title: s.ctaTitle(t), description: s.ctaText },
   };
 }
