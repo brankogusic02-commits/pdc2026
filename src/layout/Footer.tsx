@@ -7,9 +7,9 @@ import { SITE } from '../site';
 import { TOWNS, cuttingSlug } from '../pages/townPagesData';
 
 const TOWN_LABELS = {
-  hr: { title: 'Po mjestima', cut: 'Rezanje i bušenje', grind: 'Brušenje' },
-  en: { title: 'By town', cut: 'Cutting & drilling', grind: 'Grinding' },
-  de: { title: 'Nach Ort', cut: 'Schneiden & Bohren', grind: 'Schleifen' },
+  hr: { title: 'Po mjestima', cut: 'Rezanje i bušenje', all: 'Rezanje, bušenje i brušenje', grind: 'Brušenje' },
+  en: { title: 'By town', cut: 'Cutting & drilling', all: 'Cutting, drilling & grinding', grind: 'Grinding' },
+  de: { title: 'Nach Ort', cut: 'Schneiden & Bohren', all: 'Schneiden, Bohren & Schleifen', grind: 'Schleifen' },
 };
 
 export function Footer() {
@@ -84,7 +84,7 @@ export function Footer() {
               <li key={t.slug}>
                 <span className="block font-semibold text-fg">{t.copy[language].name}</span>
                 <Link to={`/usluge/${cuttingSlug(t.slug)}`} className="inline-block py-1.5 pr-4 hover:text-fg hover:underline">
-                  {TOWN_LABELS[language].cut}
+                  {t.noGrinding ? TOWN_LABELS[language].all : TOWN_LABELS[language].cut}
                 </Link>
                 {!t.noGrinding && (
                   <Link to={`/usluge/brusenje-i-poliranje-betona-${t.slug}`} className="inline-block py-1.5 hover:text-fg hover:underline">
