@@ -7,3 +7,7 @@ http://www.pdc.hr/*   https://pdc.hr/:splat  301!
 /index.html           /                      301
 
 # Every page is prerendered to its own HTML file; unknown URLs get dist/404.html with status 404.
+
+# English and German pages live under /en and /de; unknown URLs there get the 404 page in that language.
+/en/*  /en/404.html  404
+/de/*  /de/404.html  404

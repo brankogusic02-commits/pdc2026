@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { useLanguage } from '../i18n';
+import { Link, useLanguage } from '../i18n';
 import { grindingCopy } from '../content/grinding';
 import { proofCopy, ECO_DATA, CITY_NOTES } from '../content/grindingProof';
 import { landingPages, type LandingPageContent } from './landingPagesData';

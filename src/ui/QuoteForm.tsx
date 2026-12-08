@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
-import { useLanguage } from '../i18n';
+import { Link, useLanguage } from '../i18n';
 import { homeCopy } from '../content/home';
 import { SITE } from '../site';
 import { trackLead } from '../lib/track';

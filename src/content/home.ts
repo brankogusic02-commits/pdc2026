@@ -259,7 +259,17 @@ const de: HomeCopy = {
       { t: 'Reinigung und Übergabe', d: 'Abtransport und Abdeckung vereinbaren wir vorab. Wir übergeben einen gereinigten Raum oder einen fertig geschliffenen Boden.' },
     ],
   },
-  equipment: { ...en.equipment, title: 'Ausrüstung', lead: 'Wir arbeiten mit eigenen Maschinen. Ohne Strom auf der Baustelle bringen wir einen Generator mit.' },
+  equipment: {
+    ...en.equipment,
+    title: 'Ausrüstung',
+    lead: 'Wir arbeiten mit eigenen Maschinen. Ohne Strom auf der Baustelle bringen wir einen Generator mit.',
+    items: [
+      { name: 'Husqvarna WS 482 HF', role: 'Wandsäge', spec: 'Schnitte bis 430 mm', href: '/partners/husqvarna' },
+      { name: 'Husqvarna DM 400 · Hilti DD 250-E', role: 'Kernbohrung', spec: 'Ø 32–160 mm, bis 60 cm tief', href: '/usluge/busenje-betona-rijeka' },
+      { name: 'Husqvarna PG 5', role: 'Planetenschleifer', spec: 'mit Industriesauger', href: '/usluge/brusenje-i-poliranje-betona-rijeka' },
+      { name: 'Atlas Copco QES 40', role: 'Geräuscharmer Stromerzeuger', spec: '40 kVA', href: '/partners/atlas-copco' },
+    ],
+  },
   contractors: { ...en.contractors, title: 'Für Bauunternehmen und Investoren', lead: 'Wir arbeiten als spezialisierter Subunternehmer: Schneiden nach Plan, Abstimmung mit der Bauleitung, Arbeit in Phasen und außerhalb der Arbeitszeit.' },
   area: { ...en.area, title: 'Einsatzgebiet', lead: 'Unser Sitz ist in Viškovo, daher sind wir in Rijeka und Umgebung am schnellsten. Größere Projekte in ganz Kroatien.' },
   faq: { num: '07', title: 'Häufige Fragen' },

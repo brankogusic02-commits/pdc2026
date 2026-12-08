@@ -5,8 +5,8 @@
 > (Croatian: dijamantno rezanje, bušenje i brušenje betona). It works in
 > Rijeka, Viškovo, Kastav, Opatija, Matulji, Kostrena, Bakar, Crikvenica,
 > Novi Vinodolski, on the island of Krk, in Gorski kotar and Istria, and
-> across Croatia for larger jobs. The site is in Croatian; visitors can
-> switch the text to English or German.
+> across Croatia for larger jobs. The site is in Croatian, with full English
+> (https://pdc.hr/en/) and German (https://pdc.hr/de/) versions at their own URLs.
 
 ## PDC in brief
 

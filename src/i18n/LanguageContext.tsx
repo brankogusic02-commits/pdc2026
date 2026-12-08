@@ -1,11 +1,10 @@
-import { createContext, useCallback, useContext, useEffect, useState, ReactNode } from 'react';
+import { createContext, useContext, useEffect, ReactNode } from 'react';
+import { useLocation } from 'react-router-dom';
 import { translations, Language } from './translations';
-
-const STORAGE_KEY = 'pdc-lang';
+import { langFromPath } from './paths';
 
 interface LanguageContextType {
     language: Language;
-    setLanguage: (lang: Language) => void;
     t: typeof translations.hr;
 }
 
@@ -15,37 +14,20 @@ interface LanguageProviderProps {
     children: ReactNode;
 }
 
+/**
+ * The language comes from the URL: /en/... is English, /de/... German and
+ * everything else Croatian. Must be rendered inside the router.
+ */
 export function LanguageProvider({ children }: LanguageProviderProps) {
-    // Croatian is the default language
-    const [language, setLanguageState] = useState<Language>('hr');
-
-    // Remember the visitor's choice across reloads. Read it after mount so the
-    // prerendered Croatian HTML hydrates without a mismatch.
-    useEffect(() => {
-        try {
-            const saved = window.localStorage.getItem(STORAGE_KEY);
-            if (saved === 'en' || saved === 'de') setLanguageState(saved);
-        } catch {
-            /* storage blocked: stay on Croatian */
-        }
-    }, []);
+    const { pathname } = useLocation();
+    const language = langFromPath(pathname);
 
     useEffect(() => {
         document.documentElement.lang = language;
     }, [language]);
 
-    const setLanguage = useCallback((lang: Language) => {
-        setLanguageState(lang);
-        try {
-            window.localStorage.setItem(STORAGE_KEY, lang);
-        } catch {
-            /* ignore */
-        }
-    }, []);
-
     const value: LanguageContextType = {
         language,
-        setLanguage,
         t: translations[language],
     };
 

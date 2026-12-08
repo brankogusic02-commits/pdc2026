@@ -1,5 +1,4 @@
-import { Link } from 'react-router-dom';
-import { useLanguage } from '../i18n';
+import { Link, useLanguage } from '../i18n';
 import { homeCopy } from '../content/home';
 import { b2bLandingPages, b2bLandingPageOrder } from './b2bLandingPagesData';
 import { SITE } from '../site';
@@ -37,6 +36,8 @@ const PLACE_PAGE: Record<string, string> = {
   'Gorski kotar': '/usluge/rezanje-i-busenje-betona-gorski-kotar',
   Istra: '/usluge/rezanje-i-busenje-betona-istra',
 };
+// Names that differ from Croatian in the other languages.
+const PLACE_NAME: Record<string, Record<string, string>> = { hr: {}, en: { Istra: 'Istria' }, de: { Istra: 'Istrien' } };
 
 const GRIND_TOPICS = {
   hr: [['husqvarna-superfloor-polirani-beton', 'Husqvarna Superfloor™'], ['brusenje-terasa-i-stepenica', 'Terase i stepenice'], ['brusenje-podova-hala-i-garaza', 'Hale i garaže']],
@@ -296,10 +297,10 @@ export function HomePage() {
               <li key={pl} className={`display-md whitespace-nowrap text-xl sm:text-3xl ${i < 2 ? 'text-fg' : 'text-fg-2'}`}>
                 {PLACE_PAGE[pl] ? (
                   <Link to={PLACE_PAGE[pl]} className="underline decoration-rule decoration-2 underline-offset-[6px] hover:text-signal hover:decoration-signal">
-                    {pl}
+                    {PLACE_NAME[language][pl] ?? pl}
                   </Link>
                 ) : (
-                  pl
+                  PLACE_NAME[language][pl] ?? pl
                 )}
               </li>
             ))}

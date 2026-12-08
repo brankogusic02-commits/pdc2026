@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { SITE } from '../site';
 import { getSeo, type PageSeo } from './seo';
-import { useLanguage } from '../i18n';
 
 function meta(attr: 'name' | 'property', key: string, value: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -15,7 +14,7 @@ function meta(attr: 'name' | 'property', key: string, value: string) {
 }
 
 export function applySeo(seo: PageSeo) {
-  const url = `${SITE.origin}${seo.path === '/' ? '/' : seo.path}`;
+  const url = `${SITE.origin}${seo.path}`;
   document.title = seo.title;
   meta('name', 'description', seo.description);
   meta('name', 'robots', seo.noindex ? 'noindex, follow' : 'index, follow');
@@ -23,6 +22,7 @@ export function applySeo(seo: PageSeo) {
   meta('property', 'og:description', seo.description);
   meta('property', 'og:url', url);
   meta('property', 'og:image', seo.image);
+  meta('property', 'og:locale', seo.locale);
   meta('name', 'twitter:title', seo.title);
   meta('name', 'twitter:description', seo.description);
   meta('name', 'twitter:image', seo.image);
@@ -33,6 +33,14 @@ export function applySeo(seo: PageSeo) {
     document.head.appendChild(link);
   }
   link.href = url;
+  document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+  for (const alt of seo.alternates) {
+    const el = document.createElement('link');
+    el.rel = 'alternate';
+    el.hreflang = alt.hreflang;
+    el.href = alt.href;
+    document.head.appendChild(el);
+  }
   let ld = document.getElementById('ld-page');
   if (!ld) {
     ld = document.createElement('script');
@@ -43,11 +51,10 @@ export function applySeo(seo: PageSeo) {
   ld.textContent = JSON.stringify(seo.jsonLd);
 }
 
-/** Keeps <head> in sync with the current route and language. */
+/** Keeps <head> in sync with the current route; the language is part of the URL. */
 export function useRouteSeo() {
   const { pathname } = useLocation();
-  const { language } = useLanguage();
   useEffect(() => {
-    applySeo(getSeo(pathname, language));
-  }, [pathname, language]);
+    applySeo(getSeo(pathname));
+  }, [pathname]);
 }

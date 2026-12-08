@@ -1,11 +1,11 @@
-import { Link } from 'react-router-dom';
-import { useLanguage } from '../i18n';
+import { Link, useLanguage } from '../i18n';
 import { homeCopy } from '../content/home';
 import { landingPages, landingPageOrder } from '../pages/landingPagesData';
 import { b2bLandingPages, b2bLandingPageOrder } from '../pages/b2bLandingPagesData';
 import { SITE } from '../site';
 import { TOWNS, cuttingSlug } from '../pages/townPagesData';
 
+const COUNTRY = { hr: 'Hrvatska', en: 'Croatia', de: 'Kroatien' };
 const TOWN_LABELS = {
   hr: { title: 'Po mjestima', cut: 'Rezanje i bušenje', all: 'Rezanje, bušenje i brušenje', grind: 'Brušenje' },
   en: { title: 'By town', cut: 'Cutting & drilling', all: 'Cutting, drilling & grinding', grind: 'Grinding' },
@@ -33,7 +33,7 @@ export function Footer() {
               <br />
               {SITE.address.street}
               <br />
-              {SITE.address.zip} {SITE.address.city}, Hrvatska
+              {SITE.address.zip} {SITE.address.city}, {COUNTRY[language]}
             </p>
             <p className="mt-5">
               <a href={`tel:${SITE.phone}`} data-track="footer" className="fig block py-1 text-xl font-bold hover:text-signal">

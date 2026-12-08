@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../i18n';
 import type { ReactNode } from 'react';
 import { SITE } from '../site';
 import { Pic, type PicName } from '../ui/Pic';

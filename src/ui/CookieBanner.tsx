@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { useLanguage } from '../i18n';
+import { Link, useLanguage } from '../i18n';
 import { getConsent, setConsent, OPEN_CONSENT_EVENT } from '../lib/consent';
 
 const T = {

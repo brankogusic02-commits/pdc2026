@@ -22,6 +22,11 @@ type GalleryItem = {
     description: string;
     alt: string;
   };
+  de: {
+    title: string;
+    description: string;
+    alt: string;
+  };
 };
 
 const gallery: GalleryItem[] = [
@@ -41,6 +46,12 @@ const gallery: GalleryItem[] = [
         'Wall saws, handheld cutters and drills for diamond cutting and drilling of concrete. This is the kind of equipment we use on sites in Rijeka and Kvarner. Photo: Husqvarna.',
       alt: 'Wall saws, handheld cutters and drills for diamond concrete cutting',
     },
+    de: {
+      title: 'Diamanttechnik für Beton',
+      description:
+        'Wandsägen, Handtrennschleifer und Bohrgeräte zum Diamantschneiden und Kernbohren von Beton. Mit dieser Art von Ausrüstung arbeiten wir auf Baustellen in Rijeka und der Kvarner-Bucht. Foto: Husqvarna.',
+      alt: 'Wandsägen, Handtrennschleifer und Bohrgeräte zum Diamantschneiden von Beton',
+    },
   },
   {
     id: 'diamond-drilling-setup',
@@ -57,6 +68,12 @@ const gallery: GalleryItem[] = [
       description:
         'The drill is fixed to a stand so the hole runs straight and exactly where it should. We drill up to Ø 160 mm, with water cooling. Photo: equipment manufacturer.',
       alt: 'Stand-mounted diamond drill for reinforced concrete',
+    },
+    de: {
+      title: 'Kernbohrgerät im Bohrständer',
+      description:
+        'Das Bohrgerät wird am Ständer befestigt, damit die Bohrung gerade und genau an der richtigen Stelle sitzt. Wir bohren bis Ø 160 mm, wassergekühlt. Foto: Gerätehersteller.',
+      alt: 'Kernbohrgerät im Bohrständer zum Bohren von Stahlbeton',
     },
   },
   {
@@ -75,6 +92,12 @@ const gallery: GalleryItem[] = [
         'A floor saw cuts slabs and floors from above, for example trenches and joints in garages and halls. Photo: Husqvarna.',
       alt: 'Floor saw cutting a concrete floor in a garage',
     },
+    de: {
+      title: 'Fugenschneider für Betonplatten',
+      description:
+        'Der Fugenschneider schneidet Betonplatten und Böden von oben, zum Beispiel für Kanäle und Dehnungsfugen in Garagen und Hallen. Foto: Husqvarna.',
+      alt: 'Fugenschneider beim Schneiden eines Betonbodens in einer Garage',
+    },
   },
   {
     id: 'opening-result',
@@ -92,6 +115,12 @@ const gallery: GalleryItem[] = [
         'This is what an opening cut with a diamond wall saw looks like: straight edges, no impact on the rest of the wall, ready for the frame. Photo: Husqvarna.',
       alt: 'Clean rectangular opening in a reinforced concrete wall with a diamond wall saw in the background',
     },
+    de: {
+      title: 'Mit der Wandsäge geschnittene Öffnung',
+      description:
+        'So sieht eine mit der Diamant-Wandsäge geschnittene Öffnung aus: gerade Kanten, keine Schläge in die übrige Wand, bereit für den Einbau von Türen oder Fenstern. Foto: Husqvarna.',
+      alt: 'Saubere rechteckige Öffnung in einer Stahlbetonwand, im Hintergrund die Diamant-Wandsäge',
+    },
   },
   {
     id: 'wall-saw-track',
@@ -108,6 +137,12 @@ const gallery: GalleryItem[] = [
       description:
         'The saw runs on a track fixed to the wall, so the cut is straight. We cut up to 430 mm thick, in several passes. Photo: Husqvarna.',
       alt: 'Wall saw on a track for concrete cutting',
+    },
+    de: {
+      title: 'Wandsäge auf der Schiene',
+      description:
+        'Die Säge läuft auf einer an der Wand befestigten Schiene, der Schnitt wird gerade. Wir schneiden bis 430 mm Stärke, in mehreren Durchgängen. Foto: Husqvarna.',
+      alt: 'Wandsäge auf der Schiene zum Betonschneiden',
     },
   },
   {
@@ -127,6 +162,12 @@ const gallery: GalleryItem[] = [
         'Professional planetary grinder we use to grind and polish concrete floors in apartments, garages, commercial and industrial spaces. It covers larger areas quickly with an even, flat result.',
       alt: 'Husqvarna PG 5 planetary grinder for concrete grinding and polishing',
     },
+    de: {
+      title: 'Husqvarna PG 5 – Planetenschleifer für Beton',
+      description:
+        'Professioneller Planetenschleifer, mit dem wir Betonböden in Wohnungen, Garagen sowie Gewerbe- und Industrieräumen schleifen und polieren. Er bearbeitet größere Flächen schnell und liefert ein gleichmäßiges, ebenes Ergebnis.',
+      alt: 'Husqvarna PG 5 Planetenschleifer zum Schleifen und Polieren von Beton',
+    },
   },
   {
     id: 'pg5-heads',
@@ -144,6 +185,12 @@ const gallery: GalleryItem[] = [
       description:
         'Three rotating grinding heads and a protective skirt connected to an industrial vacuum. Dust is captured at the source, so grinding is practically dust-free – ideal for occupied spaces.',
       alt: 'Grinding heads and dust-extraction skirt on the Husqvarna PG 5',
+    },
+    de: {
+      title: 'Schleifköpfe und Staubabsaugung',
+      description:
+        'Drei rotierende Schleifköpfe und eine Schutzmanschette, die an einen Industriesauger angeschlossen ist. Der Staub wird an der Quelle erfasst, das Schleifen erfolgt praktisch staubfrei – ideal für bewohnte Räume.',
+      alt: 'Schleifköpfe und Absaugmanschette am Husqvarna PG 5',
     },
   },
 ];
@@ -167,7 +214,6 @@ const COPY = {
 export function GalleryPage() {
   const { language } = useLanguage();
   const c = COPY[language];
-  const lang = language === 'hr' ? 'hr' : 'en';
   return (
     <>
       <section className="tone-hall pb-16 pt-10 md:pb-24 md:pt-16">
@@ -179,15 +225,15 @@ export function GalleryPage() {
                 <div className={PIC[g.src] === 'grinder-heads' ? 'plinth-flat' : g.fit === 'contain' ? 'plinth' : 'lit'}>
                   <Pic
                     name={PIC[g.src]}
-                    alt={g[lang].alt}
+                    alt={g[language].alt}
                     priority={i < 2}
                     sizes="(min-width: 768px) 45vw, 100vw"
                     className={`w-full ${g.fit === 'contain' ? 'aspect-[4/3] object-contain p-8' : g.aspect === 'portrait' ? 'aspect-[4/5] object-cover' : 'aspect-[3/2] object-cover'}`}
                   />
                 </div>
                 <figcaption className="mt-5">
-                  <h2 className="display-md text-xl">{g[lang].title}</h2>
-                  <p className="mt-2 text-fg-2">{g[lang].description}</p>
+                  <h2 className="display-md text-xl">{g[language].title}</h2>
+                  <p className="mt-2 text-fg-2">{g[language].description}</p>
                 </figcaption>
               </figure>
             ))}
