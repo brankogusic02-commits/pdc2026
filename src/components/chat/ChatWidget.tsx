@@ -165,7 +165,7 @@ export function ChatWidget() {
         .map((m) => ({ role: m.role, text: m.text }))
         .slice(-10);
 
-      const res = await fetch('/.netlify/functions/chat', {
+      const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: apiMessages }),

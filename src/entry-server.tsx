@@ -3,6 +3,7 @@ import { createStaticHandler, createStaticRouter, StaticRouterProvider } from 'r
 import { LanguageProvider } from './i18n';
 import { routes } from './routes';
 export { getSeo, allPaths } from './lib/seo';
+export { SITE } from './site';
 
 export async function render(path: string) {
   const handler = createStaticHandler(routes);
