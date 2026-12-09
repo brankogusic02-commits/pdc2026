@@ -129,19 +129,19 @@ const gallery: GalleryItem[] = [
     hr: {
       title: 'Zidna pila na tračnici',
       description:
-        'Pila se vodi po tračnici pričvršćenoj na zid, pa je rez ravan. Režemo do 430 mm debljine, u više prolaza. Foto: Husqvarna.',
+        'Pila se vodi po tračnici pričvršćenoj na zid, pa je rez ravan. Režemo do 730 mm debljine, u više prolaza. Foto: Husqvarna.',
       alt: 'Zidna pila na tračnici za rezanje betona',
     },
     en: {
       title: 'Wall saw on a track',
       description:
-        'The saw runs on a track fixed to the wall, so the cut is straight. We cut up to 430 mm thick, in several passes. Photo: Husqvarna.',
+        'The saw runs on a track fixed to the wall, so the cut is straight. We cut up to 730 mm thick, in several passes. Photo: Husqvarna.',
       alt: 'Wall saw on a track for concrete cutting',
     },
     de: {
       title: 'Wandsäge auf der Schiene',
       description:
-        'Die Säge läuft auf einer an der Wand befestigten Schiene, der Schnitt wird gerade. Wir schneiden bis 430 mm Stärke, in mehreren Durchgängen. Foto: Husqvarna.',
+        'Die Säge läuft auf einer an der Wand befestigten Schiene, der Schnitt wird gerade. Wir schneiden bis 730 mm Stärke, in mehreren Durchgängen. Foto: Husqvarna.',
       alt: 'Wandsäge auf der Schiene zum Betonschneiden',
     },
   },

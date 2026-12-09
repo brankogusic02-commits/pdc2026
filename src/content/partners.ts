@@ -12,9 +12,9 @@ const hr: Copy = {
     description:
       'Husqvarna Construction je švedski proizvođač strojeva i dijamantnog alata za rezanje, bušenje i brušenje betona. Od Husqvarne imamo zidnu pilu i brusilicu za podove, a školovali smo se u Husqvarna Experience Centru u Athu (Belgija) 2026.',
     mainDescription:
-      'Zidna pila visoke frekvencije koju vodimo po tračnici pričvršćenoj na zid ili ploču. Režemo armirani beton, kamen i ciglu do 430 mm debljine, u više prolaza i uz vodeno hlađenje. Koristimo je za otvore za vrata, prozore, stubišta i instalacije.',
+      'Zidna pila visoke frekvencije koju vodimo po tračnici pričvršćenoj na zid ili ploču. Režemo armirani beton, kamen i ciglu do 730 mm debljine, u više prolaza i uz vodeno hlađenje. Koristimo je za otvore za vrata, prozore, stubišta i instalacije.',
     features: [
-      'Rez do 430 mm debljine',
+      'Rez do 730 mm debljine',
       'Električni pogon, bez ispušnih plinova u zatvorenom prostoru',
       'Rez bez udaraca i vibracija u konstrukciji',
       'Ravan rub koji ne treba dodatno obrađivati',
@@ -52,8 +52,8 @@ const en: Copy = {
     description:
       'Husqvarna Construction is a Swedish maker of machines and diamond tools for cutting, drilling and grinding concrete. Our wall saw and floor grinder are Husqvarna, and we trained at the Husqvarna Experience Center in Ath, Belgium, in 2026.',
     mainDescription:
-      'A high-frequency wall saw that runs on a track fixed to the wall or slab. It cuts reinforced concrete, stone and brick up to 430 mm thick, in several passes with water cooling. We use it for door, window, stair and service openings.',
-    features: ['Cuts up to 430 mm thick', 'Electric drive, no exhaust indoors', 'No impact or vibration in the structure', 'Straight edge that needs no finishing'],
+      'A high-frequency wall saw that runs on a track fixed to the wall or slab. It cuts reinforced concrete, stone and brick up to 730 mm thick, in several passes with water cooling. We use it for door, window, stair and service openings.',
+    features: ['Cuts up to 730 mm thick', 'Electric drive, no exhaust indoors', 'No impact or vibration in the structure', 'Straight edge that needs no finishing'],
     accessories: ['Track for guiding the saw', 'Diamond blades in several diameters', 'Water cooling that binds dust', 'High-frequency power pack'],
   },
   hilti: {
@@ -85,8 +85,8 @@ const de: Copy = {
     description:
       'Husqvarna Construction ist ein schwedischer Hersteller von Maschinen und Diamantwerkzeugen zum Schneiden, Bohren und Schleifen von Beton. Unsere Wandsäge und Bodenschleifmaschine sind von Husqvarna, geschult wurden wir 2026 im Husqvarna Experience Center in Ath (Belgien).',
     mainDescription:
-      'Hochfrequenz-Wandsäge auf einer Schiene, die an Wand oder Decke befestigt wird. Sie schneidet Stahlbeton, Stein und Ziegel bis 430 mm Stärke, in mehreren Durchgängen und wassergekühlt. Für Tür-, Fenster-, Treppen- und Installationsöffnungen.',
-    features: ['Schnitte bis 430 mm Stärke', 'Elektroantrieb, keine Abgase in Innenräumen', 'Keine Schläge oder Vibrationen im Bauwerk', 'Gerade Kante ohne Nacharbeit'],
+      'Hochfrequenz-Wandsäge auf einer Schiene, die an Wand oder Decke befestigt wird. Sie schneidet Stahlbeton, Stein und Ziegel bis 730 mm Stärke, in mehreren Durchgängen und wassergekühlt. Für Tür-, Fenster-, Treppen- und Installationsöffnungen.',
+    features: ['Schnitte bis 730 mm Stärke', 'Elektroantrieb, keine Abgase in Innenräumen', 'Keine Schläge oder Vibrationen im Bauwerk', 'Gerade Kante ohne Nacharbeit'],
     accessories: ['Führungsschiene', 'Diamantsägeblätter in mehreren Durchmessern', 'Wasserkühlung, die Staub bindet', 'Hochfrequenz-Antriebseinheit'],
   },
   hilti: {

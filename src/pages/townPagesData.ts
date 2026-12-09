@@ -4,7 +4,7 @@
 // Every town page has its own intro, use cases and FAQ written for that town,
 // so the pages are not copies with the town name swapped. Shared parts only
 // state the true equipment limits: wall saw Husqvarna WS 482 HF, cut up to
-// 430 mm; core drill Husqvarna DM 400, Ø 32–160 mm, depth up to 60 cm.
+// 730 mm; core drill Husqvarna DM 400, Ø 32–160 mm, depth up to 60 cm.
 // No prices anywhere (owner's rule).
 
 import type { LandingPageContent } from './landingPagesData';
@@ -644,7 +644,7 @@ export const TOWNS: Town[] = [
           },
           {
             question: 'Koliko debeo pod ili zid možete prerezati?',
-            answer: 'Zidnom pilom režemo armirani beton do 430 mm debljine, a krunom bušimo rupe do Ø 160 mm i do 60 cm dubine. Za deblje elemente pošaljite mjere, predložit ćemo rješenje.',
+            answer: 'Zidnom pilom režemo armirani beton do 730 mm debljine, a krunom bušimo rupe do Ø 160 mm i do 60 cm dubine. Za deblje elemente pošaljite mjere, predložit ćemo rješenje.',
           },
         ],
       },
@@ -662,7 +662,7 @@ export const TOWNS: Town[] = [
         ],
         faq: [
           { question: 'Can you work in a hall while it is running?', answer: 'Usually yes. Diamond cutting and drilling create no blows or dust cloud, and we collect the cooling slurry. We agree the schedule and protection before starting.' },
-          { question: 'How thick a floor or wall can you cut?', answer: 'We wall-saw reinforced concrete up to 430 mm thick and core drill up to Ø 160 mm and 60 cm deep. For thicker elements send measurements.' },
+          { question: 'How thick a floor or wall can you cut?', answer: 'We wall-saw reinforced concrete up to 730 mm thick and core drill up to Ø 160 mm and 60 cm deep. For thicker elements send measurements.' },
         ],
       },
       de: {
@@ -679,7 +679,7 @@ export const TOWNS: Town[] = [
         ],
         faq: [
           { question: 'Können Sie in einer Halle im laufenden Betrieb arbeiten?', answer: 'Meist ja. Diamantschneiden und -bohren erzeugt keine Schläge und keine Staubwolke, den Kühlschlamm sammeln wir. Ablauf und Schutz stimmen wir vorher ab.' },
-          { question: 'Wie dick darf Boden oder Wand sein?', answer: 'Mit der Wandsäge schneiden wir Stahlbeton bis 430 mm, Kernbohrungen bis Ø 160 mm und 60 cm Tiefe. Für dickere Bauteile senden Sie uns Maße.' },
+          { question: 'Wie dick darf Boden oder Wand sein?', answer: 'Mit der Wandsäge schneiden wir Stahlbeton bis 730 mm, Kernbohrungen bis Ø 160 mm und 60 cm Tiefe. Für dickere Bauteile senden Sie uns Maße.' },
         ],
       },
     },
@@ -867,17 +867,17 @@ const SHARED: Record<
     trustGrind: 'Brušenje i poliranje podova',
     title: (n) => `Rezanje i bušenje betona ${n} | Dijamantno rezanje – PDC`,
     description: (t) =>
-      `Dijamantno rezanje, bušenje i brušenje betona ${t.loc}: otvori za vrata i prozore, rupe za klimu i instalacije, brušeni podovi. Rez do 430 mm, rupe Ø 32–160 mm.`,
+      `Dijamantno rezanje, bušenje i brušenje betona ${t.loc}: otvori za vrata i prozore, rupe za klimu i instalacije, brušeni podovi. Rez do 730 mm, rupe Ø 32–160 mm.`,
     badge: 'Rezanje, bušenje i brušenje betona',
     h1: (t) => `Rezanje i bušenje betona ${t.loc}`,
     cta: ['Zatražite ponudu', 'Nazovite odmah'],
-    trust: ['Rez do 430 mm debljine', 'Rupe Ø 32–160 mm, do 60 cm'],
+    trust: ['Rez do 730 mm debljine', 'Rupe Ø 32–160 mm, do 60 cm'],
     usesTitle: (t) => `Što najčešće režemo i bušimo ${t.loc}`,
     uses: [
       {
         title: 'Otvori za vrata, prozore i stubišta',
         description:
-          'Zidnom pilom Husqvarna WS 482 HF režemo armirani beton do 430 mm debljine. Za otvore u nosivim zidovima rješenje i nadvoj određuje statičar (projektant); mi režemo prema tom rješenju.',
+          'Zidnom pilom Husqvarna WS 482 HF režemo armirani beton do 730 mm debljine. Za otvore u nosivim zidovima rješenje i nadvoj određuje statičar (projektant); mi režemo prema tom rješenju.',
       },
       {
         title: 'Rupe za napu, klimu i instalacije',
@@ -905,7 +905,7 @@ const SHARED: Record<
     benefits: [
       {
         title: 'Zidna pila Husqvarna WS 482 HF',
-        description: 'Reže armirani beton do 430 mm debljine, tiše i čišće od štemanja. Za deblje elemente pošaljite mjere i fotografije, predložit ćemo rješenje.',
+        description: 'Reže armirani beton do 730 mm debljine, tiše i čišće od štemanja. Za deblje elemente pošaljite mjere i fotografije, predložit ćemo rješenje.',
       },
       {
         title: 'Bušilica Husqvarna DM 400 na stalku',
@@ -919,7 +919,7 @@ const SHARED: Record<
       {
         question: 'Do koje debljine režete i koliko velike rupe bušite?',
         answer:
-          'Zidnom pilom režemo armirani beton do 430 mm debljine. Krunom bušimo rupe od Ø 32 do Ø 160 mm i do 60 cm dubine. Za veće zahvate pošaljite mjere i fotografije.',
+          'Zidnom pilom režemo armirani beton do 730 mm debljine. Krunom bušimo rupe od Ø 32 do Ø 160 mm i do 60 cm dubine. Za veće zahvate pošaljite mjere i fotografije.',
       },
       {
         question: 'Je li odvoz šute uključen?',
@@ -939,17 +939,17 @@ const SHARED: Record<
     trustGrind: 'Floor grinding and polishing',
     title: (n) => `Concrete Cutting & Core Drilling ${n} | PDC`,
     description: (t) =>
-      `Diamond cutting, core drilling and grinding of concrete ${t.loc}: door and window openings, holes for air conditioning and services, ground floors. Cuts up to 430 mm, holes Ø 32–160 mm.`,
+      `Diamond cutting, core drilling and grinding of concrete ${t.loc}: door and window openings, holes for air conditioning and services, ground floors. Cuts up to 730 mm, holes Ø 32–160 mm.`,
     badge: 'Concrete cutting, drilling & grinding',
     h1: (t) => `Concrete cutting and core drilling ${t.loc}`,
     cta: ['Request a quote', 'Call us'],
-    trust: ['Cuts up to 430 mm thick', 'Holes Ø 32–160 mm, up to 60 cm'],
+    trust: ['Cuts up to 730 mm thick', 'Holes Ø 32–160 mm, up to 60 cm'],
     usesTitle: (t) => `What we cut and drill most often ${t.loc}`,
     uses: [
       {
         title: 'Openings for doors, windows and stairs',
         description:
-          'With the Husqvarna WS 482 HF wall saw we cut reinforced concrete up to 430 mm thick. For openings in load-bearing walls, the structural engineer defines the solution and lintel; we cut to that design.',
+          'With the Husqvarna WS 482 HF wall saw we cut reinforced concrete up to 730 mm thick. For openings in load-bearing walls, the structural engineer defines the solution and lintel; we cut to that design.',
       },
       {
         title: 'Holes for hoods, air conditioning and services',
@@ -965,14 +965,14 @@ const SHARED: Record<
     ],
     benefitsTitle: 'The equipment we bring',
     benefits: [
-      { title: 'Husqvarna WS 482 HF wall saw', description: 'Cuts reinforced concrete up to 430 mm thick, quieter and cleaner than jackhammering. For thicker elements send measurements and photos.' },
+      { title: 'Husqvarna WS 482 HF wall saw', description: 'Cuts reinforced concrete up to 730 mm thick, quieter and cleaner than jackhammering. For thicker elements send measurements and photos.' },
       { title: 'Husqvarna DM 400 core drill on stand', description: 'Holes from Ø 32 to Ø 160 mm and up to 60 cm deep, water-cooled, through walls and slabs.' },
     ],
     areaTitle: (n) => `Service area – ${n} and surroundings`,
     areaIntro: (t) => `We cut, drill and grind ${t.loc} and nearby, and by arrangement across Kvarner.`,
     faqTitle: (t) => `FAQ about concrete cutting, drilling and grinding ${t.loc}`,
     faq: [
-      { question: 'How thick can you cut and how large can you drill?', answer: 'We wall-saw reinforced concrete up to 430 mm thick and core drill holes from Ø 32 to Ø 160 mm, up to 60 cm deep. For larger jobs send measurements and photos.' },
+      { question: 'How thick can you cut and how large can you drill?', answer: 'We wall-saw reinforced concrete up to 730 mm thick and core drill holes from Ø 32 to Ø 160 mm, up to 60 cm deep. For larger jobs send measurements and photos.' },
       { question: 'Is rubble removal included?', answer: 'By arrangement. The quote states whether removal is included or handled by another contractor.' },
     ],
     grindFaq: (t) => ({ question: `Do you also grind concrete floors ${t.loc}?`, answer: 'Yes. We grind and polish floors with a Husqvarna PG 5 grinder connected to an industrial vacuum, virtually dust-free: garages, terraces, stairs, halls and homes. Send the approximate area and photos of the floor.' }),
@@ -988,17 +988,17 @@ const SHARED: Record<
     trustGrind: 'Böden schleifen und polieren',
     title: (n) => `Betonschneiden & Kernbohren ${n} | PDC`,
     description: (t) =>
-      `Diamantschneiden, Kernbohren und Schleifen von Beton ${t.loc}: Öffnungen für Türen und Fenster, Bohrungen für Klima und Leitungen, geschliffene Böden. Schnitt bis 430 mm, Bohrungen Ø 32–160 mm.`,
+      `Diamantschneiden, Kernbohren und Schleifen von Beton ${t.loc}: Öffnungen für Türen und Fenster, Bohrungen für Klima und Leitungen, geschliffene Böden. Schnitt bis 730 mm, Bohrungen Ø 32–160 mm.`,
     badge: 'Beton schneiden, bohren & schleifen',
     h1: (t) => `Betonschneiden und Kernbohren ${t.loc}`,
     cta: ['Angebot anfordern', 'Rufen Sie uns an'],
-    trust: ['Schnitt bis 430 mm Stärke', 'Bohrungen Ø 32–160 mm, bis 60 cm'],
+    trust: ['Schnitt bis 730 mm Stärke', 'Bohrungen Ø 32–160 mm, bis 60 cm'],
     usesTitle: (t) => `Was wir ${t.loc} am häufigsten schneiden und bohren`,
     uses: [
       {
         title: 'Öffnungen für Türen, Fenster und Treppen',
         description:
-          'Mit der Wandsäge Husqvarna WS 482 HF schneiden wir Stahlbeton bis 430 mm Stärke. Bei tragenden Wänden legt der Statiker Lösung und Sturz fest; wir schneiden danach.',
+          'Mit der Wandsäge Husqvarna WS 482 HF schneiden wir Stahlbeton bis 730 mm Stärke. Bei tragenden Wänden legt der Statiker Lösung und Sturz fest; wir schneiden danach.',
       },
       {
         title: 'Bohrungen für Dunstabzug, Klima und Leitungen',
@@ -1014,14 +1014,14 @@ const SHARED: Record<
     ],
     benefitsTitle: 'Unsere Ausrüstung',
     benefits: [
-      { title: 'Wandsäge Husqvarna WS 482 HF', description: 'Schneidet Stahlbeton bis 430 mm Stärke, leiser und sauberer als Stemmen. Für dickere Bauteile senden Sie uns Maße und Fotos.' },
+      { title: 'Wandsäge Husqvarna WS 482 HF', description: 'Schneidet Stahlbeton bis 730 mm Stärke, leiser und sauberer als Stemmen. Für dickere Bauteile senden Sie uns Maße und Fotos.' },
       { title: 'Kernbohrgerät Husqvarna DM 400 im Ständer', description: 'Bohrungen von Ø 32 bis Ø 160 mm und bis 60 cm tief, wassergekühlt, durch Wände und Decken.' },
     ],
     areaTitle: (n) => `Einsatzgebiet – ${n} und Umgebung`,
     areaIntro: (t) => `Wir schneiden, bohren und schleifen ${t.loc} und Umgebung, nach Vereinbarung in der ganzen Kvarner-Region.`,
     faqTitle: (t) => `Häufige Fragen zum Schneiden, Bohren und Schleifen von Beton ${t.loc}`,
     faq: [
-      { question: 'Wie dick schneiden und wie groß bohren Sie?', answer: 'Mit der Wandsäge schneiden wir Stahlbeton bis 430 mm Stärke, Kernbohrungen von Ø 32 bis Ø 160 mm und bis 60 cm tief. Für größere Arbeiten senden Sie uns Maße und Fotos.' },
+      { question: 'Wie dick schneiden und wie groß bohren Sie?', answer: 'Mit der Wandsäge schneiden wir Stahlbeton bis 730 mm Stärke, Kernbohrungen von Ø 32 bis Ø 160 mm und bis 60 cm tief. Für größere Arbeiten senden Sie uns Maße und Fotos.' },
       { question: 'Ist der Schuttabtransport enthalten?', answer: 'Nach Vereinbarung. Im Angebot steht, ob der Abtransport enthalten ist oder von einem anderen Unternehmer übernommen wird.' },
     ],
     grindFaq: (t) => ({ question: `Schleifen Sie auch Betonböden ${t.loc}?`, answer: 'Ja. Wir schleifen und polieren Böden mit dem Husqvarna PG 5 und angeschlossenem Industriesauger, nahezu staubfrei: Garagen, Terrassen, Treppen, Hallen und Wohnungen. Senden Sie ungefähre Fläche und Fotos des Bodens.' }),

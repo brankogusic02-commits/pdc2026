@@ -471,7 +471,7 @@ export function CuttingTeaser({ title, text, links }: { title: string; text: str
   const { language } = useLanguage();
   const t = TEASER[language];
   const figs = [
-    { l: t.cut, v: '430', u: 'mm' },
+    { l: t.cut, v: '730', u: 'mm' },
     { l: t.hole, v: 'Ø 160', u: 'mm' },
     { l: t.depth, v: '60', u: 'cm' },
   ];

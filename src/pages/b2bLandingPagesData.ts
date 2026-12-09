@@ -69,17 +69,17 @@ export const b2bLandingPages: B2BPagesByLang = {
       meta: {
         title: 'PDC kao kooperant za rezanje i bušenje betona | Rijeka, Kvarner',
         description:
-          'PDC radi kao kooperant (podizvođač) za dijamantno rezanje i bušenje armiranog betona. Zidna pila do 430 mm, bušenje Ø 32–160 mm. Hitni radovi najčešće u roku 24–48 sati.',
+          'PDC radi kao kooperant (podizvođač) za dijamantno rezanje i bušenje armiranog betona. Zidna pila do 730 mm, bušenje Ø 32–160 mm. Hitni radovi najčešće u roku 24–48 sati.',
       },
       hero: {
         badge: 'Za izvođače i investitore',
         h1: 'PDC kao kooperant za rezanje i bušenje betona',
         subtitle:
-          'Glavni izvođač nas angažira za dio posla u armiranom betonu: rezanje zidnom pilom do 430 mm debljine, bušenje Ø 32–160 mm, selektivno rušenje i brušenje podova. Ostale radove ne preuzimamo.',
+          'Glavni izvođač nas angažira za dio posla u armiranom betonu: rezanje zidnom pilom do 730 mm debljine, bušenje Ø 32–160 mm, selektivno rušenje i brušenje podova. Ostale radove ne preuzimamo.',
         ctaPrimary: 'Pošaljite opis posla',
         ctaSecondary: 'Nazovite',
         imageKey: 'diamondCutting',
-        trustPoints: ['Hitni radovi najčešće u roku 24–48 h', 'Rezanje do 430 mm, bušenje do Ø 160 mm', 'Rad prema projektu i statici'],
+        trustPoints: ['Hitni radovi najčešće u roku 24–48 h', 'Rezanje do 730 mm, bušenje do Ø 160 mm', 'Rad prema projektu i statici'],
       },
       scenarios: {
         title: 'Kada nas izvođači zovu',
@@ -88,7 +88,7 @@ export const b2bLandingPages: B2BPagesByLang = {
           { title: 'Zgrade koje se koriste', description: 'Rezanje i bušenje bez udaraca, tiše od štemanja, u stanovima, uredima i trgovinama koji rade.' },
           { title: 'Kad vašem timu fale ljudi', description: 'Preuzimamo rezanje i bušenje dok vaš tim radi ostalo.' },
           { title: 'Hitne intervencije', description: 'Izmjena projekta ili greška u izvedbi: za hitne radove dolazimo najčešće u roku 24–48 sati.' },
-          { title: 'Zahtjevne pozicije', description: 'Rezovi do 430 mm debljine, rad na visini i u skučenim prostorima.' },
+          { title: 'Zahtjevne pozicije', description: 'Rezovi do 730 mm debljine, rad na visini i u skučenim prostorima.' },
           { title: 'Brušenje betonskih podova', description: 'Priprema podloge za epoksid, mikrocement ili završne obloge te polirani beton. Husqvarna Superfloor™ izvođač, školovani u Husqvarna Experience Centru u Athu, Belgija (2026.).' },
         ],
       },
@@ -105,7 +105,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         items: [
           { title: 'Specijalizirani podizvođač', description: 'Bavimo se rezanjem, bušenjem i brušenjem betona te selektivnim rušenjem.' },
           { title: 'Rijeka i Kvarner', description: 'Rijeka, Viškovo, Kastav, Opatija, Crikvenica i Krk. Hitni radovi najčešće u roku 24–48 sati.' },
-          { title: 'Oprema', description: 'Zidna pila Husqvarna WS 482 HF (do 430 mm), bušilice Hilti DD 250-E, DD 150-U i Husqvarna DM 400 sa stalkom. Režemo i bušimo s vodenim hlađenjem.' },
+          { title: 'Oprema', description: 'Zidna pila Husqvarna WS 482 HF (do 730 mm), bušilice Hilti DD 250-E, DD 150-U i Husqvarna DM 400 sa stalkom. Režemo i bušimo s vodenim hlađenjem.' },
           { title: 'Dogovor s voditeljem gradilišta', description: 'Termin, pristup, zaštitu i čišćenje dogovaramo s voditeljem gradilišta. Odvoz otpada po dogovoru.' },
         ],
       },
@@ -137,7 +137,7 @@ export const b2bLandingPages: B2BPagesByLang = {
           { question: 'Možete li doći samo za jednu fazu?', answer: 'Da. Dolazimo za dogovoreno rezanje, bušenje ili brušenje; ostale radove ne preuzimamo.' },
           { question: 'Kako se dogovara suradnja?', answer: 'Radimo kao podizvođač glavnog izvođača ili izravno za investitora. Opseg i termin upisujemo u ponudu ili ugovor.' },
           { question: 'Koliko brzo možete doći?', answer: 'Za hitne radove u Rijeci i na Kvarneru najčešće u roku 24–48 sati. Planirane radove usklađujemo s rasporedom gradilišta.' },
-          { question: 'Što ako je beton deblji od 430 mm?', answer: 'Zidnom pilom režemo do 430 mm debljine. Za deblje elemente pošaljite mjere i fotografije, predložit ćemo rješenje.' },
+          { question: 'Što ako je beton deblji od 730 mm?', answer: 'Zidnom pilom režemo do 730 mm debljine. Za deblje elemente pošaljite mjere i fotografije, predložit ćemo rješenje.' },
           { question: 'Radite li prema projektu i statici?', answer: 'Da. Za otvore u nosivim zidovima rješenje i nadvoj određuje statičar (projektant); mi režemo prema tom rješenju.' },
         ],
       },
@@ -154,7 +154,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       meta: {
         title: 'Industrijsko rezanje armiranog betona | PDC Rijeka',
         description:
-          'Dijamantno rezanje armiranog betona u halama, skladištima i garažama, do 430 mm debljine. Bez udaraca, s vodenim hlađenjem, prema pravilima zaštite na radu objekta.',
+          'Dijamantno rezanje armiranog betona u halama, skladištima i garažama, do 730 mm debljine. Bez udaraca, s vodenim hlađenjem, prema pravilima zaštite na radu objekta.',
       },
       hero: {
         badge: 'Industrijski objekti',
@@ -164,7 +164,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         ctaPrimary: 'Pošaljite opis posla',
         ctaSecondary: 'Nazovite',
         imageKey: 'diamondCutting',
-        trustPoints: ['Bez udarnih vibracija', 'Rezanje do 430 mm debljine', 'Termini izvan smjene po dogovoru'],
+        trustPoints: ['Bez udarnih vibracija', 'Rezanje do 730 mm debljine', 'Termini izvan smjene po dogovoru'],
       },
       scenarios: {
         title: 'Tipični zahvati',
@@ -188,7 +188,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       whyChoose: {
         title: 'Zašto PDC',
         items: [
-          { title: 'Zidna pila do 430 mm', description: 'Husqvarna WS 482 HF reže armirani beton do 430 mm debljine. Za deblje elemente pošaljite mjere i fotografije, predložit ćemo rješenje.' },
+          { title: 'Zidna pila do 730 mm', description: 'Husqvarna WS 482 HF reže armirani beton do 730 mm debljine. Za deblje elemente pošaljite mjere i fotografije, predložit ćemo rješenje.' },
           { title: 'Pravila objekta', description: 'Radimo prema pravilima zaštite na radu i internim pravilima objekta, uz dozvole za rad i zaštitnu opremu.' },
           { title: 'Čišćenje nakon rada', description: 'Radno mjesto čistimo od mulja. Odvoz otpada po dogovoru.' },
         ],
@@ -302,8 +302,8 @@ export const b2bLandingPages: B2BPagesByLang = {
       faq: {
         title: 'Česta pitanja o dijamantnom bušenju',
         items: [
-          { question: 'Koji promjeri i dubine su mogući?', answer: 'Promjeri Ø 32–160 mm, dubina do 60 cm, u armiranom betonu, opeci i kamenu. Za veće prolaze otvor režemo zidnom pilom (do 430 mm debljine).' },
-          { question: 'Što ako je element deblji?', answer: 'Bušimo do 60 cm dubine, a zidnom pilom režemo do 430 mm debljine. Za deblje elemente pošaljite mjere i fotografije, predložit ćemo rješenje.' },
+          { question: 'Koji promjeri i dubine su mogući?', answer: 'Promjeri Ø 32–160 mm, dubina do 60 cm, u armiranom betonu, opeci i kamenu. Za veće prolaze otvor režemo zidnom pilom (do 730 mm debljine).' },
+          { question: 'Što ako je element deblji?', answer: 'Bušimo do 60 cm dubine, a zidnom pilom režemo do 730 mm debljine. Za deblje elemente pošaljite mjere i fotografije, predložit ćemo rješenje.' },
           { question: 'Može li se bušiti u nosivim elementima?', answer: 'Može, prema projektu i statičkim crtežima. Prije bušenja u nosivim elementima provjerimo položaj; kruna armaturu reže čisto, bez lomljenja betona oko rupe.' },
           { question: 'Koliko traje posao?', answer: 'Ovisi o broju rupa, promjerima i pristupu. Termin dogovaramo s voditeljem gradilišta.' },
         ],
@@ -321,17 +321,17 @@ export const b2bLandingPages: B2BPagesByLang = {
       meta: {
         title: 'Rezanje betonskih ploča i temelja | Armirani beton – PDC',
         description:
-          'Dijamantno rezanje betonskih ploča i armiranih temelja do 430 mm debljine u Rijeci i na Kvarneru. Otvori, sanacije i prolazi instalacija prema projektu.',
+          'Dijamantno rezanje betonskih ploča i armiranih temelja do 730 mm debljine u Rijeci i na Kvarneru. Otvori, sanacije i prolazi instalacija prema projektu.',
       },
       hero: {
         badge: 'Ploče i temelji',
         h1: 'Rezanje betonskih ploča i armiranih temelja',
         subtitle:
-          'Režemo ploče, podove i temelje do 430 mm debljine za otvore, sanacije i prolaze instalacija. Za deblji beton pošaljite mjere i fotografije, predložit ćemo rješenje.',
+          'Režemo ploče, podove i temelje do 730 mm debljine za otvore, sanacije i prolaze instalacija. Za deblji beton pošaljite mjere i fotografije, predložit ćemo rješenje.',
         ctaPrimary: 'Pošaljite opis zahvata',
         ctaSecondary: 'Nazovite',
         imageKey: 'diamondCutting',
-        trustPoints: ['Rezanje do 430 mm debljine', 'Rad prema projektu i statici', 'Bez udarnih vibracija'],
+        trustPoints: ['Rezanje do 730 mm debljine', 'Rad prema projektu i statici', 'Bez udarnih vibracija'],
       },
       scenarios: {
         title: 'Kada režemo ploče i temelje',
@@ -356,7 +356,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       whyChoose: {
         title: 'Zašto PDC',
         items: [
-          { title: 'Rezovi do 430 mm', description: 'Zidna pila Husqvarna WS 482 HF reže do 430 mm debljine. Za deblje ploče i temelje pošaljite mjere i fotografije, predložit ćemo rješenje.' },
+          { title: 'Rezovi do 730 mm', description: 'Zidna pila Husqvarna WS 482 HF reže do 730 mm debljine. Za deblje ploče i temelje pošaljite mjere i fotografije, predložit ćemo rješenje.' },
           { title: 'Podrumi i skučeni prostori', description: 'Radimo i ondje gdje je pristup ograničen.' },
           { title: 'Dogovor s glavnim izvođačem', description: 'Termin, pristup i predaju radnog mjesta usklađujemo s voditeljem gradilišta.' },
         ],
@@ -386,7 +386,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       faq: {
         title: 'Česta pitanja o rezanju ploča i temelja',
         items: [
-          { question: 'Koliko debelu ploču možete prerezati?', answer: 'Do 430 mm. Za deblje ploče i temelje pošaljite mjere i fotografije, predložit ćemo rješenje.' },
+          { question: 'Koliko debelu ploču možete prerezati?', answer: 'Do 730 mm. Za deblje ploče i temelje pošaljite mjere i fotografije, predložit ćemo rješenje.' },
           { question: 'Treba li statička analiza?', answer: 'Za nosive ploče i temelje treba. Rješenje određuje statičar (projektant); mi režemo prema tom rješenju.' },
           { question: 'Možete li raditi u podrumima?', answer: 'Možemo, i u skučenim prostorima i dok druge struke rade.' },
           { question: 'Koliko traje posao?', answer: 'Ovisi o debljini, armaturi i broju rezova. Termin predlažemo nakon pregleda nacrta ili gradilišta.' },
@@ -405,7 +405,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       meta: {
         title: 'Probijanje okna dizala | Dijamantno rezanje – PDC',
         description:
-          'Izrada okna dizala u postojećim zgradama: dijamantno rezanje međukatnih ploča i zidova do 430 mm debljine, prema projektu i rješenju statičara.',
+          'Izrada okna dizala u postojećim zgradama: dijamantno rezanje međukatnih ploča i zidova do 730 mm debljine, prema projektu i rješenju statičara.',
       },
       hero: {
         badge: 'Okno dizala u postojećoj zgradi',
@@ -415,7 +415,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         ctaPrimary: 'Pošaljite projekt okna',
         ctaSecondary: 'Nazovite',
         imageKey: 'openingCreation',
-        trustPoints: ['Rezanje prema projektu i statici', 'Rezovi do 430 mm debljine', 'Tiše od štemanja'],
+        trustPoints: ['Rezanje prema projektu i statici', 'Rezovi do 730 mm debljine', 'Tiše od štemanja'],
       },
       scenarios: {
         title: 'Kada se probija okno dizala',
@@ -440,7 +440,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       whyChoose: {
         title: 'Zašto PDC za okna dizala',
         items: [
-          { title: 'Oprema', description: 'Zidna pila Husqvarna WS 482 HF (do 430 mm debljine) i dijamantne bušilice. Za deblje elemente pošaljite mjere i fotografije, predložit ćemo rješenje.' },
+          { title: 'Oprema', description: 'Zidna pila Husqvarna WS 482 HF (do 730 mm debljine) i dijamantne bušilice. Za deblje elemente pošaljite mjere i fotografije, predložit ćemo rješenje.' },
           { title: 'Rad s projektantom', description: 'Režemo prema projektu dizala, u dogovoru s projektantom konstrukcije i nadzornim inženjerom.' },
           { title: 'Manje prašine, tiše od štemanja', description: 'Vodeno hlađenje i rad bez udaraca omogućuju rad u zgradi koja se koristi.' },
         ],
@@ -490,17 +490,17 @@ export const b2bLandingPages: B2BPagesByLang = {
       meta: {
         title: 'PDC as a Subcontractor for Concrete Cutting and Drilling | Rijeka, Kvarner',
         description:
-          'PDC works as a subcontractor for diamond cutting and drilling of reinforced concrete. Wall saw up to 430 mm, core drilling Ø 32–160 mm. Urgent jobs usually within 24–48 hours.',
+          'PDC works as a subcontractor for diamond cutting and drilling of reinforced concrete. Wall saw up to 730 mm, core drilling Ø 32–160 mm. Urgent jobs usually within 24–48 hours.',
       },
       hero: {
         badge: 'For contractors and investors',
         h1: 'PDC as a subcontractor for concrete cutting and drilling',
         subtitle:
-          'Main contractors hire us for one part of the reinforced concrete work: wall sawing up to 430 mm thick, core drilling Ø 32–160 mm, selective demolition and floor grinding. We do not take over other trades.',
+          'Main contractors hire us for one part of the reinforced concrete work: wall sawing up to 730 mm thick, core drilling Ø 32–160 mm, selective demolition and floor grinding. We do not take over other trades.',
         ctaPrimary: 'Send job details',
         ctaSecondary: 'Call',
         imageKey: 'diamondCutting',
-        trustPoints: ['Urgent jobs usually within 24–48 h', 'Cutting up to 430 mm, drilling up to Ø 160 mm', 'Work per drawings and statics'],
+        trustPoints: ['Urgent jobs usually within 24–48 h', 'Cutting up to 730 mm, drilling up to Ø 160 mm', 'Work per drawings and statics'],
       },
       scenarios: {
         title: 'When contractors call us',
@@ -509,7 +509,7 @@ export const b2bLandingPages: B2BPagesByLang = {
           { title: 'Buildings in use', description: 'Cutting and drilling without impact, quieter than jackhammering, in flats, offices and shops that stay open.' },
           { title: 'When your team is short-handed', description: 'We take over cutting and drilling while your team does the rest.' },
           { title: 'Urgent jobs', description: 'Design change or execution error: for urgent work we usually arrive within 24–48 hours.' },
-          { title: 'Difficult positions', description: 'Cuts up to 430 mm thick, work at height and in tight spaces.' },
+          { title: 'Difficult positions', description: 'Cuts up to 730 mm thick, work at height and in tight spaces.' },
           { title: 'Concrete floor grinding', description: 'Substrate preparation for epoxy, microcement or final finishes, and polished concrete. Husqvarna Superfloor™ contractor, trained at the Husqvarna Experience Center in Ath, Belgium (2026).' },
         ],
       },
@@ -526,7 +526,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         items: [
           { title: 'Specialist subcontractor', description: 'We do concrete cutting, drilling, grinding and selective demolition.' },
           { title: 'Rijeka and Kvarner', description: 'Rijeka, Viškovo, Kastav, Opatija, Crikvenica and Krk. Urgent jobs usually within 24–48 hours.' },
-          { title: 'Equipment', description: 'Husqvarna WS 482 HF wall saw (up to 430 mm), Hilti DD 250-E and DD 150-U drills and a Husqvarna DM 400 with stand. Cutting and drilling are water-cooled.' },
+          { title: 'Equipment', description: 'Husqvarna WS 482 HF wall saw (up to 730 mm), Hilti DD 250-E and DD 150-U drills and a Husqvarna DM 400 with stand. Cutting and drilling are water-cooled.' },
           { title: 'Agreed with the site manager', description: 'Schedule, access, protection and cleanup are agreed with the site manager. Waste removal by arrangement.' },
         ],
       },
@@ -558,7 +558,7 @@ export const b2bLandingPages: B2BPagesByLang = {
           { question: 'Can you come for one phase only?', answer: 'Yes. We come for the agreed cutting, drilling or grinding; we do not take over other trades.' },
           { question: 'How is the cooperation arranged?', answer: 'We work as a subcontractor to the main contractor or directly for the investor. Scope and schedule go into the quote or contract.' },
           { question: 'How fast can you come?', answer: 'For urgent jobs in Rijeka and Kvarner, usually within 24–48 hours. Planned work follows the site schedule.' },
-          { question: 'What if the concrete is thicker than 430 mm?', answer: 'Our wall saw cuts up to 430 mm. For thicker elements, send dimensions and photos and we will propose a solution.' },
+          { question: 'What if the concrete is thicker than 730 mm?', answer: 'Our wall saw cuts up to 730 mm. For thicker elements, send dimensions and photos and we will propose a solution.' },
           { question: 'Do you work per drawings and statics?', answer: 'Yes. For openings in load-bearing walls, the structural engineer (designer) specifies the solution and the lintel; we cut according to that solution.' },
         ],
       },
@@ -575,7 +575,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       meta: {
         title: 'Industrial Reinforced Concrete Cutting | PDC Rijeka',
         description:
-          'Diamond cutting of reinforced concrete in halls, warehouses and garages, up to 430 mm thick. No impact, water-cooled, following the facility’s health and safety rules.',
+          'Diamond cutting of reinforced concrete in halls, warehouses and garages, up to 730 mm thick. No impact, water-cooled, following the facility’s health and safety rules.',
       },
       hero: {
         badge: 'Industrial facilities',
@@ -585,7 +585,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         ctaPrimary: 'Send job details',
         ctaSecondary: 'Call',
         imageKey: 'diamondCutting',
-        trustPoints: ['No impact vibration', 'Cutting up to 430 mm thick', 'Off-shift work by arrangement'],
+        trustPoints: ['No impact vibration', 'Cutting up to 730 mm thick', 'Off-shift work by arrangement'],
       },
       scenarios: {
         title: 'Typical jobs',
@@ -609,7 +609,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       whyChoose: {
         title: 'Why PDC',
         items: [
-          { title: 'Wall saw up to 430 mm', description: 'The Husqvarna WS 482 HF cuts reinforced concrete up to 430 mm thick. For thicker elements, send dimensions and photos and we will propose a solution.' },
+          { title: 'Wall saw up to 730 mm', description: 'The Husqvarna WS 482 HF cuts reinforced concrete up to 730 mm thick. For thicker elements, send dimensions and photos and we will propose a solution.' },
           { title: 'Facility rules', description: 'We follow the facility’s health and safety and internal rules, with work permits and protective equipment.' },
           { title: 'Cleanup after work', description: 'We clean slurry from the work area. Waste removal by arrangement.' },
         ],
@@ -723,8 +723,8 @@ export const b2bLandingPages: B2BPagesByLang = {
       faq: {
         title: 'FAQ on diamond drilling',
         items: [
-          { question: 'What diameters and depths are possible?', answer: 'Diameters Ø 32–160 mm, depth up to 60 cm, in reinforced concrete, brick and stone. For larger openings we cut with a wall saw (up to 430 mm thick).' },
-          { question: 'What if the element is thicker?', answer: 'We drill up to 60 cm deep and saw up to 430 mm thick. For thicker elements, send dimensions and photos and we will propose a solution.' },
+          { question: 'What diameters and depths are possible?', answer: 'Diameters Ø 32–160 mm, depth up to 60 cm, in reinforced concrete, brick and stone. For larger openings we cut with a wall saw (up to 730 mm thick).' },
+          { question: 'What if the element is thicker?', answer: 'We drill up to 60 cm deep and saw up to 730 mm thick. For thicker elements, send dimensions and photos and we will propose a solution.' },
           { question: 'Can you drill in load-bearing elements?', answer: 'Yes, per design and structural drawings. Before drilling in load-bearing elements we check the position; the core bit cuts rebar cleanly, without breaking the concrete around the hole.' },
           { question: 'How long does the job take?', answer: 'It depends on the number of holes, diameters and access. The schedule is agreed with the site manager.' },
         ],
@@ -742,17 +742,17 @@ export const b2bLandingPages: B2BPagesByLang = {
       meta: {
         title: 'Concrete Slab and Foundation Cutting | Reinforced Concrete – PDC',
         description:
-          'Diamond cutting of concrete slabs and reinforced foundations up to 430 mm thick in Rijeka and Kvarner. Openings, repairs and service penetrations per design.',
+          'Diamond cutting of concrete slabs and reinforced foundations up to 730 mm thick in Rijeka and Kvarner. Openings, repairs and service penetrations per design.',
       },
       hero: {
         badge: 'Slabs and foundations',
         h1: 'Cutting concrete slabs and reinforced foundations',
         subtitle:
-          'We cut slabs, floors and foundations up to 430 mm thick for openings, repairs and service penetrations. For thicker concrete, send dimensions and photos and we will propose a solution.',
+          'We cut slabs, floors and foundations up to 730 mm thick for openings, repairs and service penetrations. For thicker concrete, send dimensions and photos and we will propose a solution.',
         ctaPrimary: 'Send job details',
         ctaSecondary: 'Call',
         imageKey: 'diamondCutting',
-        trustPoints: ['Cutting up to 430 mm thick', 'Work per design and statics', 'No impact vibration'],
+        trustPoints: ['Cutting up to 730 mm thick', 'Work per design and statics', 'No impact vibration'],
       },
       scenarios: {
         title: 'When we cut slabs and foundations',
@@ -777,7 +777,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       whyChoose: {
         title: 'Why PDC',
         items: [
-          { title: 'Cuts up to 430 mm', description: 'The Husqvarna WS 482 HF wall saw cuts up to 430 mm thick. For thicker slabs and foundations, send dimensions and photos and we will propose a solution.' },
+          { title: 'Cuts up to 730 mm', description: 'The Husqvarna WS 482 HF wall saw cuts up to 730 mm thick. For thicker slabs and foundations, send dimensions and photos and we will propose a solution.' },
           { title: 'Basements and tight spaces', description: 'We also work where access is limited.' },
           { title: 'Coordination with the main contractor', description: 'Schedule, access and handover of the work area are agreed with the site manager.' },
         ],
@@ -807,7 +807,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       faq: {
         title: 'FAQ on slab and foundation cutting',
         items: [
-          { question: 'How thick a slab can you cut?', answer: 'Up to 430 mm. For thicker slabs and foundations, send dimensions and photos and we will propose a solution.' },
+          { question: 'How thick a slab can you cut?', answer: 'Up to 730 mm. For thicker slabs and foundations, send dimensions and photos and we will propose a solution.' },
           { question: 'Is a structural analysis needed?', answer: 'For load-bearing slabs and foundations, yes. The structural engineer (designer) specifies the solution; we cut according to it.' },
           { question: 'Can you work in basements?', answer: 'Yes, including tight spaces and while other trades are working.' },
           { question: 'How long does the job take?', answer: 'It depends on thickness, reinforcement and number of cuts. We propose a schedule after reviewing the drawings or the site.' },
@@ -826,7 +826,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       meta: {
         title: 'Lift Shaft Openings | Diamond Cutting – PDC',
         description:
-          'Lift shafts in existing buildings: diamond cutting of floor slabs and walls up to 430 mm thick, per design and the structural engineer’s solution.',
+          'Lift shafts in existing buildings: diamond cutting of floor slabs and walls up to 730 mm thick, per design and the structural engineer’s solution.',
       },
       hero: {
         badge: 'Lift shaft in an existing building',
@@ -836,7 +836,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         ctaPrimary: 'Send the shaft design',
         ctaSecondary: 'Call',
         imageKey: 'openingCreation',
-        trustPoints: ['Cutting per design and statics', 'Cuts up to 430 mm thick', 'Quieter than jackhammering'],
+        trustPoints: ['Cutting per design and statics', 'Cuts up to 730 mm thick', 'Quieter than jackhammering'],
       },
       scenarios: {
         title: 'When a lift shaft is cut',
@@ -861,7 +861,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       whyChoose: {
         title: 'Why PDC for lift shafts',
         items: [
-          { title: 'Equipment', description: 'Husqvarna WS 482 HF wall saw (up to 430 mm thick) and diamond core drills. For thicker elements, send dimensions and photos and we will propose a solution.' },
+          { title: 'Equipment', description: 'Husqvarna WS 482 HF wall saw (up to 730 mm thick) and diamond core drills. For thicker elements, send dimensions and photos and we will propose a solution.' },
           { title: 'Work with the designer', description: 'We cut per the lift design, in coordination with the structural designer and supervising engineer.' },
           { title: 'Less dust, quieter than jackhammering', description: 'Water cooling and impact-free cutting allow work in a building that is in use.' },
         ],
@@ -911,17 +911,17 @@ export const b2bLandingPages: B2BPagesByLang = {
       meta: {
         title: 'PDC als Subunternehmer für Betonschneiden und Kernbohren | Rijeka, Kvarner',
         description:
-          'PDC arbeitet als Subunternehmer für Diamantschneiden und Kernbohren in Stahlbeton. Wandsäge bis 430 mm, Kernbohrungen Ø 32–160 mm. Dringende Arbeiten meist innerhalb von 24–48 Stunden.',
+          'PDC arbeitet als Subunternehmer für Diamantschneiden und Kernbohren in Stahlbeton. Wandsäge bis 730 mm, Kernbohrungen Ø 32–160 mm. Dringende Arbeiten meist innerhalb von 24–48 Stunden.',
       },
       hero: {
         badge: 'Für Bauunternehmen und Bauherren',
         h1: 'PDC als Subunternehmer für Betonschneiden und Kernbohren',
         subtitle:
-          'Generalunternehmer beauftragen uns mit einem Teil der Stahlbetonarbeiten: Wandsägen bis 430 mm Stärke, Kernbohrungen Ø 32–160 mm, selektiven Rückbau und Bodenschleifen. Andere Gewerke übernehmen wir nicht.',
+          'Generalunternehmer beauftragen uns mit einem Teil der Stahlbetonarbeiten: Wandsägen bis 730 mm Stärke, Kernbohrungen Ø 32–160 mm, selektiven Rückbau und Bodenschleifen. Andere Gewerke übernehmen wir nicht.',
         ctaPrimary: 'Auftrag beschreiben',
         ctaSecondary: 'Anrufen',
         imageKey: 'diamondCutting',
-        trustPoints: ['Dringende Arbeiten meist in 24–48 h', 'Schneiden bis 430 mm, Bohren bis Ø 160 mm', 'Nach Plan und Statik'],
+        trustPoints: ['Dringende Arbeiten meist in 24–48 h', 'Schneiden bis 730 mm, Bohren bis Ø 160 mm', 'Nach Plan und Statik'],
       },
       scenarios: {
         title: 'Wann Bauunternehmen uns rufen',
@@ -930,7 +930,7 @@ export const b2bLandingPages: B2BPagesByLang = {
           { title: 'Genutzte Gebäude', description: 'Schneiden und Bohren ohne Schläge, leiser als Stemmen, in Wohnungen, Büros und Geschäften im laufenden Betrieb.' },
           { title: 'Wenn Ihrem Team Leute fehlen', description: 'Wir übernehmen Schneiden und Bohren, Ihr Team erledigt den Rest.' },
           { title: 'Dringende Einsätze', description: 'Planänderung oder Ausführungsfehler: Bei dringenden Arbeiten sind wir meist innerhalb von 24–48 Stunden vor Ort.' },
-          { title: 'Schwierige Positionen', description: 'Schnitte bis 430 mm Stärke, Arbeit in der Höhe und auf engem Raum.' },
+          { title: 'Schwierige Positionen', description: 'Schnitte bis 730 mm Stärke, Arbeit in der Höhe und auf engem Raum.' },
           { title: 'Betonbodenschleifen', description: 'Untergrundvorbereitung für Epoxid, Mikrozement oder Beläge sowie polierter Beton. Husqvarna Superfloor™ Ausführer, geschult im Husqvarna Experience Center in Ath, Belgien (2026).' },
         ],
       },
@@ -947,7 +947,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         items: [
           { title: 'Spezialisierter Subunternehmer', description: 'Wir machen Betonschneiden, Kernbohren, Betonschleifen und selektiven Rückbau.' },
           { title: 'Rijeka und Kvarner', description: 'Rijeka, Viškovo, Kastav, Opatija, Crikvenica und Krk. Dringende Arbeiten meist innerhalb von 24–48 Stunden.' },
-          { title: 'Ausrüstung', description: 'Wandsäge Husqvarna WS 482 HF (bis 430 mm), Bohrgeräte Hilti DD 250-E und DD 150-U sowie Husqvarna DM 400 mit Ständer. Schneiden und Bohren mit Wasserkühlung.' },
+          { title: 'Ausrüstung', description: 'Wandsäge Husqvarna WS 482 HF (bis 730 mm), Bohrgeräte Hilti DD 250-E und DD 150-U sowie Husqvarna DM 400 mit Ständer. Schneiden und Bohren mit Wasserkühlung.' },
           { title: 'Abstimmung mit der Bauleitung', description: 'Termin, Zugang, Schutz und Reinigung stimmen wir mit der Bauleitung ab. Abfallentsorgung nach Vereinbarung.' },
         ],
       },
@@ -979,7 +979,7 @@ export const b2bLandingPages: B2BPagesByLang = {
           { question: 'Können Sie nur für eine Phase kommen?', answer: 'Ja. Wir kommen für das vereinbarte Schneiden, Bohren oder Schleifen; andere Gewerke übernehmen wir nicht.' },
           { question: 'Wie wird die Zusammenarbeit geregelt?', answer: 'Wir arbeiten als Subunternehmer des Generalunternehmers oder direkt für den Bauherrn. Umfang und Termin stehen im Angebot oder Vertrag.' },
           { question: 'Wie schnell können Sie kommen?', answer: 'Bei dringenden Arbeiten in Rijeka und im Kvarner meist innerhalb von 24–48 Stunden. Geplante Arbeiten richten sich nach dem Bauzeitenplan.' },
-          { question: 'Was, wenn der Beton dicker als 430 mm ist?', answer: 'Mit der Wandsäge schneiden wir bis 430 mm. Bei dickeren Bauteilen senden Sie uns Maße und Fotos, wir schlagen eine Lösung vor.' },
+          { question: 'Was, wenn der Beton dicker als 730 mm ist?', answer: 'Mit der Wandsäge schneiden wir bis 730 mm. Bei dickeren Bauteilen senden Sie uns Maße und Fotos, wir schlagen eine Lösung vor.' },
           { question: 'Arbeiten Sie nach Plan und Statik?', answer: 'Ja. Bei Öffnungen in tragenden Wänden legt der Statiker (Planer) Lösung und Sturz fest; wir schneiden nach dieser Lösung.' },
         ],
       },
@@ -996,7 +996,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       meta: {
         title: 'Industrielles Stahlbetonschneiden | PDC Rijeka',
         description:
-          'Diamantschneiden von Stahlbeton in Hallen, Lagern und Garagen, bis 430 mm Stärke. Ohne Schläge, wassergekühlt, nach den Arbeitsschutzregeln des Betriebs.',
+          'Diamantschneiden von Stahlbeton in Hallen, Lagern und Garagen, bis 730 mm Stärke. Ohne Schläge, wassergekühlt, nach den Arbeitsschutzregeln des Betriebs.',
       },
       hero: {
         badge: 'Industriegebäude',
@@ -1006,7 +1006,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         ctaPrimary: 'Auftrag beschreiben',
         ctaSecondary: 'Anrufen',
         imageKey: 'diamondCutting',
-        trustPoints: ['Keine Schlagvibrationen', 'Schneiden bis 430 mm Stärke', 'Arbeit außerhalb der Schicht nach Vereinbarung'],
+        trustPoints: ['Keine Schlagvibrationen', 'Schneiden bis 730 mm Stärke', 'Arbeit außerhalb der Schicht nach Vereinbarung'],
       },
       scenarios: {
         title: 'Typische Arbeiten',
@@ -1030,7 +1030,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       whyChoose: {
         title: 'Warum PDC',
         items: [
-          { title: 'Wandsäge bis 430 mm', description: 'Die Husqvarna WS 482 HF schneidet Stahlbeton bis 430 mm Stärke. Bei dickeren Bauteilen senden Sie uns Maße und Fotos, wir schlagen eine Lösung vor.' },
+          { title: 'Wandsäge bis 730 mm', description: 'Die Husqvarna WS 482 HF schneidet Stahlbeton bis 730 mm Stärke. Bei dickeren Bauteilen senden Sie uns Maße und Fotos, wir schlagen eine Lösung vor.' },
           { title: 'Regeln des Betriebs', description: 'Wir arbeiten nach den Arbeitsschutz- und internen Regeln des Betriebs, mit Arbeitsfreigaben und Schutzausrüstung.' },
           { title: 'Reinigung nach der Arbeit', description: 'Den Arbeitsbereich reinigen wir vom Schlamm. Abfallentsorgung nach Vereinbarung.' },
         ],
@@ -1144,8 +1144,8 @@ export const b2bLandingPages: B2BPagesByLang = {
       faq: {
         title: 'Häufige Fragen zum Diamantbohren',
         items: [
-          { question: 'Welche Durchmesser und Tiefen sind möglich?', answer: 'Durchmesser Ø 32–160 mm, Tiefe bis 60 cm, in Stahlbeton, Ziegel und Stein. Größere Öffnungen schneiden wir mit der Wandsäge (bis 430 mm Stärke).' },
-          { question: 'Was, wenn das Bauteil dicker ist?', answer: 'Wir bohren bis 60 cm tief und sägen bis 430 mm Stärke. Bei dickeren Bauteilen senden Sie uns Maße und Fotos, wir schlagen eine Lösung vor.' },
+          { question: 'Welche Durchmesser und Tiefen sind möglich?', answer: 'Durchmesser Ø 32–160 mm, Tiefe bis 60 cm, in Stahlbeton, Ziegel und Stein. Größere Öffnungen schneiden wir mit der Wandsäge (bis 730 mm Stärke).' },
+          { question: 'Was, wenn das Bauteil dicker ist?', answer: 'Wir bohren bis 60 cm tief und sägen bis 730 mm Stärke. Bei dickeren Bauteilen senden Sie uns Maße und Fotos, wir schlagen eine Lösung vor.' },
           { question: 'Kann in tragenden Bauteilen gebohrt werden?', answer: 'Ja, nach Plan und Statik. Vor dem Bohren in tragenden Bauteilen prüfen wir die Lage; die Bohrkrone schneidet die Bewehrung sauber, ohne den Beton um das Loch auszubrechen.' },
           { question: 'Wie lange dauert die Arbeit?', answer: 'Das hängt von Anzahl der Löcher, Durchmessern und Zugang ab. Den Termin stimmen wir mit der Bauleitung ab.' },
         ],
@@ -1163,17 +1163,17 @@ export const b2bLandingPages: B2BPagesByLang = {
       meta: {
         title: 'Schneiden von Betondecken und Fundamenten | Stahlbeton – PDC',
         description:
-          'Diamantschneiden von Betondecken und Stahlbetonfundamenten bis 430 mm Stärke in Rijeka und im Kvarner. Öffnungen, Sanierungen und Leitungsdurchführungen nach Plan.',
+          'Diamantschneiden von Betondecken und Stahlbetonfundamenten bis 730 mm Stärke in Rijeka und im Kvarner. Öffnungen, Sanierungen und Leitungsdurchführungen nach Plan.',
       },
       hero: {
         badge: 'Decken und Fundamente',
         h1: 'Schneiden von Betondecken und Stahlbetonfundamenten',
         subtitle:
-          'Wir schneiden Decken, Böden und Fundamente bis 430 mm Stärke für Öffnungen, Sanierungen und Leitungsdurchführungen. Bei dickerem Beton senden Sie uns Maße und Fotos, wir schlagen eine Lösung vor.',
+          'Wir schneiden Decken, Böden und Fundamente bis 730 mm Stärke für Öffnungen, Sanierungen und Leitungsdurchführungen. Bei dickerem Beton senden Sie uns Maße und Fotos, wir schlagen eine Lösung vor.',
         ctaPrimary: 'Auftrag beschreiben',
         ctaSecondary: 'Anrufen',
         imageKey: 'diamondCutting',
-        trustPoints: ['Schneiden bis 430 mm Stärke', 'Nach Plan und Statik', 'Keine Schlagvibrationen'],
+        trustPoints: ['Schneiden bis 730 mm Stärke', 'Nach Plan und Statik', 'Keine Schlagvibrationen'],
       },
       scenarios: {
         title: 'Wann wir Decken und Fundamente schneiden',
@@ -1198,7 +1198,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       whyChoose: {
         title: 'Warum PDC',
         items: [
-          { title: 'Schnitte bis 430 mm', description: 'Die Wandsäge Husqvarna WS 482 HF schneidet bis 430 mm Stärke. Bei dickeren Decken und Fundamenten senden Sie uns Maße und Fotos, wir schlagen eine Lösung vor.' },
+          { title: 'Schnitte bis 730 mm', description: 'Die Wandsäge Husqvarna WS 482 HF schneidet bis 730 mm Stärke. Bei dickeren Decken und Fundamenten senden Sie uns Maße und Fotos, wir schlagen eine Lösung vor.' },
           { title: 'Keller und enge Räume', description: 'Wir arbeiten auch bei eingeschränktem Zugang.' },
           { title: 'Abstimmung mit dem Generalunternehmer', description: 'Termin, Zugang und Übergabe des Arbeitsbereichs stimmen wir mit der Bauleitung ab.' },
         ],
@@ -1228,7 +1228,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       faq: {
         title: 'Häufige Fragen zum Decken- und Fundamentschneiden',
         items: [
-          { question: 'Wie dick darf die Decke sein?', answer: 'Bis 430 mm. Bei dickeren Decken und Fundamenten senden Sie uns Maße und Fotos, wir schlagen eine Lösung vor.' },
+          { question: 'Wie dick darf die Decke sein?', answer: 'Bis 730 mm. Bei dickeren Decken und Fundamenten senden Sie uns Maße und Fotos, wir schlagen eine Lösung vor.' },
           { question: 'Ist eine statische Berechnung nötig?', answer: 'Bei tragenden Decken und Fundamenten ja. Die Lösung legt der Statiker (Planer) fest; wir schneiden danach.' },
           { question: 'Können Sie im Keller arbeiten?', answer: 'Ja, auch auf engem Raum und während andere Gewerke arbeiten.' },
           { question: 'Wie lange dauert die Arbeit?', answer: 'Das hängt von Stärke, Bewehrung und Anzahl der Schnitte ab. Einen Termin schlagen wir nach Durchsicht der Pläne oder Besichtigung vor.' },
@@ -1247,7 +1247,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       meta: {
         title: 'Aufzugsschacht im Bestand | Diamantschneiden – PDC',
         description:
-          'Aufzugsschächte in bestehenden Gebäuden: Diamantschneiden von Geschossdecken und Wänden bis 430 mm Stärke, nach Plan und Lösung des Statikers.',
+          'Aufzugsschächte in bestehenden Gebäuden: Diamantschneiden von Geschossdecken und Wänden bis 730 mm Stärke, nach Plan und Lösung des Statikers.',
       },
       hero: {
         badge: 'Aufzugsschacht im Bestand',
@@ -1257,7 +1257,7 @@ export const b2bLandingPages: B2BPagesByLang = {
         ctaPrimary: 'Schachtplanung senden',
         ctaSecondary: 'Anrufen',
         imageKey: 'openingCreation',
-        trustPoints: ['Schneiden nach Plan und Statik', 'Schnitte bis 430 mm Stärke', 'Leiser als Stemmen'],
+        trustPoints: ['Schneiden nach Plan und Statik', 'Schnitte bis 730 mm Stärke', 'Leiser als Stemmen'],
       },
       scenarios: {
         title: 'Wann ein Aufzugsschacht geschnitten wird',
@@ -1282,7 +1282,7 @@ export const b2bLandingPages: B2BPagesByLang = {
       whyChoose: {
         title: 'Warum PDC für Aufzugsschächte',
         items: [
-          { title: 'Ausrüstung', description: 'Wandsäge Husqvarna WS 482 HF (bis 430 mm Stärke) und Kernbohrgeräte. Bei dickeren Bauteilen senden Sie uns Maße und Fotos, wir schlagen eine Lösung vor.' },
+          { title: 'Ausrüstung', description: 'Wandsäge Husqvarna WS 482 HF (bis 730 mm Stärke) und Kernbohrgeräte. Bei dickeren Bauteilen senden Sie uns Maße und Fotos, wir schlagen eine Lösung vor.' },
           { title: 'Arbeit mit dem Planer', description: 'Wir schneiden nach der Aufzugsplanung, in Abstimmung mit Tragwerksplaner und Bauüberwachung.' },
           { title: 'Weniger Staub, leiser als Stemmen', description: 'Wasserkühlung und schlagfreies Schneiden erlauben die Arbeit in einem genutzten Gebäude.' },
         ],

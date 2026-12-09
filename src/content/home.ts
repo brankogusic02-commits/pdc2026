@@ -1,7 +1,7 @@
 import type { Language } from '../i18n/translations';
 
 // Homepage copy. Facts only: every number here is also stated on the
-// equipment pages (WS 482 HF 430 mm, DD 250-E / DD 150-U, max Ø 160 mm, QES 40 67 dB).
+// equipment pages (WS 482 HF 730 mm, DD 250-E / DD 150-U, max Ø 160 mm, QES 40 67 dB).
 
 const hr = {
   nav: { cut: 'Rezanje', drill: 'Bušenje', grind: 'Brušenje', services: 'Usluge', contractors: 'Za izvođače', gallery: 'Oprema', contact: 'Kontakt', call: 'Nazovite' },
@@ -16,7 +16,7 @@ const hr = {
     note: 'Besplatna procjena · odgovor isti radni dan',
   },
   facts: [
-    { value: '430', unit: 'mm', label: 'najveća dubina reza zidnom pilom' },
+    { value: '730', unit: 'mm', label: 'najveća dubina reza zidnom pilom' },
     { value: 'Ø 160', unit: 'mm', label: 'najveći promjer dijamantnog bušenja' },
     { value: '4', unit: 'razine', label: 'sjaja brušenog poda, od mat do visokog sjaja' },
     { value: '15+', unit: 'god.', label: 'iskustva s armiranim betonom' },
@@ -27,7 +27,7 @@ const hr = {
     lead: 'Svaka usluga ima svoju stranicu s detaljima i čestim pitanjima.',
     more: 'Detalji',
     items: [
-      { slug: 'rezanje-betona-rijeka', name: 'Dijamantno rezanje betona', use: 'Zidovi, ploče i podovi. Otvori za vrata, prozore i prolaze.', spec: 'do 430 mm' },
+      { slug: 'rezanje-betona-rijeka', name: 'Dijamantno rezanje betona', use: 'Zidovi, ploče i podovi. Otvori za vrata, prozore i prolaze.', spec: 'do 730 mm' },
       { slug: 'busenje-betona-rijeka', name: 'Bušenje betona', use: 'Rupe za napu, klimu, odvod, struju i vodu.', spec: 'Ø 32–160 mm' },
       { slug: 'dijamantno-busenje-rijeka', name: 'Dijamantno bušenje betona', use: 'Prolazi za ventilaciju, kanalizaciju i instalacije kroz armirani beton.', spec: 'do Ø 160 mm' },
       { slug: 'izrada-otvora-rijeka', name: 'Izrada otvora', use: 'Novi otvor u nosivom zidu ili ploči, rezan na mjeru i izvađen u blokovima.', spec: 'po projektu' },
@@ -51,7 +51,7 @@ const hr = {
     title: 'Oprema',
     lead: 'Radimo vlastitim strojevima. Kad na gradilištu nema struje, donosimo i agregat.',
     items: [
-      { name: 'Husqvarna WS 482 HF', role: 'Zidna pila', spec: 'rez do 430 mm', href: '/partners/husqvarna' },
+      { name: 'Husqvarna WS 482 HF', role: 'Zidna pila', spec: 'rez do 730 mm', href: '/partners/husqvarna' },
       { name: 'Husqvarna DM 400 · Hilti DD 250-E', role: 'Dijamantno bušenje', spec: 'Ø 32–160 mm, dubina do 60 cm', href: '/usluge/busenje-betona-rijeka' },
       { name: 'Husqvarna PG 5', role: 'Planetarna brusilica', spec: 'uz industrijski usisavač', href: '/usluge/brusenje-i-poliranje-betona-rijeka' },
       { name: 'Atlas Copco QES 40', role: 'Agregat niske buke', spec: '40 kVA', href: '/partners/atlas-copco' },
@@ -123,7 +123,7 @@ const en: HomeCopy = {
     note: 'Free estimate · same-day reply',
   },
   facts: [
-    { value: '430', unit: 'mm', label: 'max. wall saw cutting depth' },
+    { value: '730', unit: 'mm', label: 'max. wall saw cutting depth' },
     { value: 'Ø 160', unit: 'mm', label: 'largest core drilling diameter' },
     { value: '4', unit: 'levels', label: 'of ground-floor sheen, from matt to high gloss' },
     { value: '15+', unit: 'yrs', label: 'working with reinforced concrete' },
@@ -134,7 +134,7 @@ const en: HomeCopy = {
     lead: 'Each service has its own page with details and common questions.',
     more: 'Details',
     items: [
-      { slug: 'rezanje-betona-rijeka', name: 'Concrete cutting', use: 'Walls, slabs and floors. Openings for doors, windows and passages.', spec: 'up to 430 mm' },
+      { slug: 'rezanje-betona-rijeka', name: 'Concrete cutting', use: 'Walls, slabs and floors. Openings for doors, windows and passages.', spec: 'up to 730 mm' },
       { slug: 'busenje-betona-rijeka', name: 'Concrete drilling', use: 'Holes for hoods, AC, drains, power and water.', spec: 'Ø 32–160 mm' },
       { slug: 'dijamantno-busenje-rijeka', name: 'Core drilling in reinforced concrete', use: 'Ventilation, sewage and passages through thick reinforced concrete.', spec: 'up to Ø 160 mm' },
       { slug: 'izrada-otvora-rijeka', name: 'Openings', use: 'A new opening in a load-bearing wall or slab, cut to size and lifted out in blocks.', spec: 'to drawings' },
@@ -158,7 +158,7 @@ const en: HomeCopy = {
     title: 'Equipment',
     lead: 'We work with our own machines. Where there is no power on site, we bring a generator.',
     items: [
-      { name: 'Husqvarna WS 482 HF', role: 'Wall saw', spec: 'cuts up to 430 mm', href: '/partners/husqvarna' },
+      { name: 'Husqvarna WS 482 HF', role: 'Wall saw', spec: 'cuts up to 730 mm', href: '/partners/husqvarna' },
       { name: 'Husqvarna DM 400 · Hilti DD 250-E', role: 'Core drilling', spec: 'Ø 32–160 mm, up to 60 cm deep', href: '/usluge/busenje-betona-rijeka' },
       { name: 'Husqvarna PG 5', role: 'Planetary grinder', spec: 'with industrial vacuum', href: '/usluge/brusenje-i-poliranje-betona-rijeka' },
       { name: 'Atlas Copco QES 40', role: 'Low-noise generator', spec: '40 kVA', href: '/partners/atlas-copco' },
@@ -229,7 +229,7 @@ const de: HomeCopy = {
     note: 'Kostenlose Einschätzung · Antwort am selben Tag',
   },
   facts: [
-    { value: '430', unit: 'mm', label: 'max. Schnitttiefe der Wandsäge' },
+    { value: '730', unit: 'mm', label: 'max. Schnitttiefe der Wandsäge' },
     { value: 'Ø 160', unit: 'mm', label: 'größter Kernbohrdurchmesser' },
     { value: '4', unit: 'Stufen', label: 'Glanzgrad des geschliffenen Bodens, matt bis Hochglanz' },
     { value: '15+', unit: 'J.', label: 'Erfahrung mit Stahlbeton' },
@@ -240,7 +240,7 @@ const de: HomeCopy = {
     lead: 'Jede Leistung hat eine eigene Seite mit Details und häufigen Fragen.',
     more: 'Details',
     items: [
-      { slug: 'rezanje-betona-rijeka', name: 'Betonschneiden', use: 'Wände, Decken und Böden. Öffnungen für Türen, Fenster und Durchgänge.', spec: 'bis 430 mm' },
+      { slug: 'rezanje-betona-rijeka', name: 'Betonschneiden', use: 'Wände, Decken und Böden. Öffnungen für Türen, Fenster und Durchgänge.', spec: 'bis 730 mm' },
       { slug: 'busenje-betona-rijeka', name: 'Betonbohren', use: 'Bohrungen für Dunstabzug, Klima, Abfluss, Strom und Wasser.', spec: 'Ø 32–160 mm' },
       { slug: 'dijamantno-busenje-rijeka', name: 'Kernbohrung in Stahlbeton', use: 'Lüftung, Kanal und Durchbrüche durch dicken Stahlbeton.', spec: 'bis Ø 160 mm' },
       { slug: 'izrada-otvora-rijeka', name: 'Wandöffnungen', use: 'Neue Öffnung in tragender Wand oder Decke, maßgenau geschnitten und in Blöcken entfernt.', spec: 'nach Plan' },
@@ -264,7 +264,7 @@ const de: HomeCopy = {
     title: 'Ausrüstung',
     lead: 'Wir arbeiten mit eigenen Maschinen. Ohne Strom auf der Baustelle bringen wir einen Generator mit.',
     items: [
-      { name: 'Husqvarna WS 482 HF', role: 'Wandsäge', spec: 'Schnitte bis 430 mm', href: '/partners/husqvarna' },
+      { name: 'Husqvarna WS 482 HF', role: 'Wandsäge', spec: 'Schnitte bis 730 mm', href: '/partners/husqvarna' },
       { name: 'Husqvarna DM 400 · Hilti DD 250-E', role: 'Kernbohrung', spec: 'Ø 32–160 mm, bis 60 cm tief', href: '/usluge/busenje-betona-rijeka' },
       { name: 'Husqvarna PG 5', role: 'Planetenschleifer', spec: 'mit Industriesauger', href: '/usluge/brusenje-i-poliranje-betona-rijeka' },
       { name: 'Atlas Copco QES 40', role: 'Geräuscharmer Stromerzeuger', spec: '40 kVA', href: '/partners/atlas-copco' },
