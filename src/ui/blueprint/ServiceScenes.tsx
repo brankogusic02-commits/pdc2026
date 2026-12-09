@@ -38,7 +38,7 @@ function ServiceScene({ main, related, steps, more, drawing, flip, extra }: { ma
           </h3>
           <p className="fig mt-3 text-xl font-semibold text-lamp">{main.spec}</p>
         </div>
-        <div className={`sheet lg:col-span-7 lg:row-span-2 lg:row-start-1 lg:self-center ${flip ? 'lg:col-start-1' : 'lg:col-start-6'}`}>{drawing}</div>
+        <div className={`sheet scene-fig lg:col-span-7 lg:row-span-2 lg:row-start-1 lg:self-center ${flip ? 'lg:col-start-1' : 'lg:col-start-6'}`}>{drawing}</div>
         <div className={`lg:col-span-5 lg:self-start ${flip ? 'lg:col-start-8' : 'lg:col-start-1'} lg:row-start-2`}>
           <p className="text-fg-2">{main.use}</p>
           <ol className="mt-5 grid gap-2.5">

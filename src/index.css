@@ -248,6 +248,16 @@
   }
 }
 
+/* Phone: the drawing stays under the header while its text scrolls past below it. */
+@media (max-width: 767px) and (min-height: 600px) {
+  .scene.is-live .scene-fig {
+    position: sticky;
+    top: 64px;
+    z-index: 10;
+    box-shadow: 0 14px 22px -10px rgb(12 20 27 / 0.9);
+  }
+}
+
 /* The opening sheet draws itself once when the page loads. --t0 is the time already
    elapsed when React re-renders the prerendered page, so the drawing does not restart. */
 .ink { stroke-dasharray: 1px; }

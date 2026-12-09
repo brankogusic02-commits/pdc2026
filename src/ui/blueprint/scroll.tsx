@@ -12,9 +12,13 @@ type Mode = 'pin' | 'pass' | 'enter';
  *
  *  pin   – the element is taller than the screen and its stage sticks (large screens);
  *          on small screens it falls back to `pass`
- *  pass  – progress runs while the element's top crosses the screen
+ *  pass  – progress runs while the element crosses the screen, at a limited speed
  *  enter – progress runs while the element scrolls into view (page footer)
  */
+// Outside a pinned stage the drawing never plays faster than this, however hard the
+// visitor flicks: a full scene takes at least this many seconds.
+const MIN_SECONDS = 4.2;
+
 export function useScrollProgress<T extends HTMLElement>(mode: Mode) {
   const ref = useRef<T>(null);
   useEffect(() => {
@@ -24,28 +28,58 @@ export function useScrollProgress<T extends HTMLElement>(mode: Mode) {
     el.classList.add('is-live');
     let raf = 0;
     let near = true;
-    const update = () => {
-      raf = 0;
+    let shown = -1; // progress currently written to --p; -1 until the first measurement
+    let last = 0;
+
+    // Where the scroll position says the drawing should be, and whether it may jump straight there.
+    const measure = () => {
       const r = el.getBoundingClientRect();
       const vh = window.innerHeight;
       let p: number;
-      if (mode === 'enter') p = (vh - r.top) / Math.max(1, r.height);
-      else if (mode === 'pin' && pinQuery.matches && r.height > vh) p = -r.top / (r.height - vh);
-      else p = (vh * 0.82 - r.top) / (vh * 0.62);
-      el.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(4));
+      let direct = false;
+      if (mode === 'enter') {
+        p = (vh - r.top) / Math.max(1, r.height);
+        direct = true;
+      } else if (mode === 'pin' && pinQuery.matches && r.height > vh) {
+        p = -r.top / (r.height - vh);
+        direct = true;
+      } else {
+        // Runs from the moment the top is well inside the screen until most of the element has passed.
+        p = (vh * 0.6 - r.top) / Math.max(vh * 0.62, r.height - vh * 0.5);
+      }
+      return { target: Math.min(1, Math.max(0, p)), direct };
+    };
+    const write = (p: number) => {
+      shown = p;
+      el.style.setProperty('--p', p.toFixed(4));
+    };
+    const frame = (now: number) => {
+      raf = 0;
+      const { target, direct } = measure();
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      if (direct || shown < 0 || !near) return write(target);
+      const step = dt / MIN_SECONDS;
+      const next = Math.abs(target - shown) <= step ? target : shown + Math.sign(target - shown) * step;
+      write(next);
+      if (next !== target) raf = requestAnimationFrame(frame);
     };
     const queue = () => {
-      if (near && !raf) raf = requestAnimationFrame(update);
+      if (!near || raf) return;
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
     };
     const io = new IntersectionObserver(
       ([entry]) => {
         near = entry.isIntersecting;
-        update();
+        // Off screen there is nobody to watch: settle at once.
+        if (!near) write(measure().target);
+        else queue();
       },
-      { rootMargin: '25% 0px' },
+      { rootMargin: '10% 0px' },
     );
     io.observe(el);
-    update();
+    write(measure().target);
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
     return () => {
