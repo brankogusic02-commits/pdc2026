@@ -4,6 +4,7 @@ import { landingPages, landingPageOrder } from '../pages/landingPagesData';
 import { b2bLandingPages, b2bLandingPageOrder } from '../pages/b2bLandingPagesData';
 import { SITE } from '../site';
 import { TOWNS, cuttingSlug } from '../pages/townPagesData';
+import { Wordmark } from '../ui/blueprint/AreaMap';
 
 const COUNTRY = { hr: 'Hrvatska', en: 'Croatia', de: 'Kroatien' };
 const TOWN_LABELS = {
@@ -95,7 +96,10 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        <p className="small mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t border-hall-edge pt-6 text-fg-3">
+        <div className="mt-12 border-t border-hall-edge pt-10">
+          <Wordmark />
+        </div>
+        <p className="small mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-hall-edge pt-6 text-fg-3">
           <span>© {year} PDC. {c.footer.rights}</span>
           <span>{SITE.legalName}, {SITE.legalAddress}, OIB {SITE.oib}</span>
           <Link to="/privatnost" className="underline underline-offset-4 hover:text-fg">{c.form.privacyLink}</Link>
