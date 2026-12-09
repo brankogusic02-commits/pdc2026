@@ -204,5 +204,59 @@
   }
 }
 
+/* ---------- Blueprint drawings ----------
+   Light lines on the dark hall, red only for the cut. A scene sets --p (0..1) from scroll
+   (src/ui/blueprint/scroll.tsx); each animated element picks its own slice of it. */
+.scene { --p: 1; }
+.k { --t: clamp(0, calc((var(--p) - var(--a, 0)) / (var(--b, 1) - var(--a, 0))), 1); }
+.k2 { --u: clamp(0, calc((var(--p) - var(--c, 0)) / (var(--d, 1) - var(--c, 0))), 1); }
+/* draw a stroke (needs pathLength="1") */
+.dr { stroke-dasharray: 1px; stroke-dashoffset: calc((1 - var(--t)) * 1px); }
+.fd { opacity: var(--t); }
+/* appear as soon as the range starts */
+.on { opacity: calc(var(--t) * 30); }
+.sheet {
+  position: relative;
+  border: 1px solid rgb(var(--rule));
+  background-color: #111a22;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+}
+.bp text { font-family: 'Encode Sans', system-ui, sans-serif; font-stretch: 88%; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.step { opacity: calc(0.42 + var(--t) * 0.58); }
+.step-mark {
+  background: color-mix(in srgb, #f6c11f calc(var(--t) * 100%), transparent);
+  color: color-mix(in srgb, #141d26 calc(var(--t) * 100%), #f6c11f);
+}
+/* On a phone the drawings are half size: drop the small notes, enlarge the measurements. */
+@media (max-width: 767px) {
+  .bp .bp-note { display: none; }
+  .bp .bp-key { font-size: 26px; }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  .scene.is-live[data-pin] { height: calc(var(--scene-len, 230) * 1vh); }
+  .scene.is-live[data-pin] > .scene-stage {
+    position: sticky;
+    top: 72px;
+    height: calc(100vh - 72px);
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* The opening sheet draws itself once when the page loads. --t0 is the time already
+   elapsed when React re-renders the prerendered page, so the drawing does not restart. */
+.ink { stroke-dasharray: 1px; }
+@media (prefers-reduced-motion: no-preference) {
+  .ink { animation: ink var(--du, 0.9s) calc(var(--dl, 0s) - var(--t0, 0s)) cubic-bezier(0.6, 0, 0.2, 1) both; }
+  .rise { animation: rise 0.6s calc(var(--dl, 0s) - var(--t0, 0s)) ease-out both; }
+  @keyframes ink { from { stroke-dashoffset: 1px; } to { stroke-dashoffset: 0; } }
+  @keyframes rise { from { opacity: 0; } }
+}
+
 /* After utilities on purpose: Tailwind's text-* sizes carry their own line-height. */
 .display { line-height: 1.1; }

@@ -38,5 +38,14 @@ Uz to, jedini inscenirani pokret: pri otvaranju stranice fotografija u zaglavlju
 - **Čitljivost**: osnovni tekst 18 px (bio 17), sitni tekst 16 px (bio 15), ništa ispod 15 px.
 - **Mobitel**: niža fotografija u zaglavlju i niža traka za kolačiće, pa su gumbi za poziv i WhatsApp vidljivi u prvom ekranu i novom posjetitelju.
 
+## Crteži koji se crtaju skrolanjem (prosinac 2026.)
+Na vlasnikovu želju, po uzoru na stranice koje je pokazao, naslovnica je dobila tehničke crteže. Boje i font su ostali: svijetle linije na tamnoj hali, žuta za radnje, crvena (`#E03C18`) samo za rez.
+- **Zaglavlje** (`HeroSheet` u `src/ui/blueprint/drawings.tsx`): umjesto fotografije stoji pogled na zid s novim otvorom, rupama i linijom brušenog poda. Crta se jednom, pri otvaranju stranice.
+- **Što radimo** (`ServiceScenes.tsx`): rezanje, bušenje i brušenje su tri scene. Na velikom ekranu scena stoji na mjestu dok se crtež odvija skrolanjem; na mobitelu se crta dok prolazi ekranom. Tekstovi i linkovi usluga su isti kao prije.
+- **Gdje radimo** (`AreaMap.tsx`): prvo se nacrta Hrvatska, zatim Kvarner s mjestima. Obris je iz javnih podataka Natural Earth (`src/content/croatiaMap.ts`), shematski.
+- **Podnožje**: veliki natpis PDC koji se ispuni žutom, na svim stranicama.
+- Bez JavaScripta i uz prefers-reduced-motion svi su crteži odmah gotovi i ništa se ne zaustavlja. Na mobitelu su sitne bilješke u crtežima skrivene, a mjere uvećane.
+- Time su namjerno vraćene oznake u crtežima, koje je prvotni dizajn izbjegavao.
+
 ## Što nije dirano
 Tekstovi i činjenice, SEO, praćenje, logika i polja obrasca, rute, CSP. U `src/site.ts` dodane su četiri Google recenzije koje je odobrio vlasnik (dvije s tekstom, dvije samo s ocjenom). Dodani su samo kratki UI natpisi (hr/en/de): napomena uz shematske uzorke, legenda crteža, potpis i opis fotografije klijenta, gumb za zaustavljanje trake i "Foto: Husqvarna".
